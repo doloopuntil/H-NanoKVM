@@ -8,3 +8,4 @@ pub mod proxy;
 pub mod routes;
 pub mod serve;
 pub mod tls;
+pub mod vchacha;

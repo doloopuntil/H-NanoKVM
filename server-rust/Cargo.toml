@@ -30,6 +30,8 @@ hyper-util = { version = "0.1", features = ["tokio"] }
 getrandom = "0.4"
 futures-util = { version = "0.3.32", features = ["sink"] }
 md-5 = "0.10"
+# Poly1305 for the vector ChaCha20 experiment (src/http/vchacha.rs).
+poly1305 = "0.8"
 nix = { version = "0.31.3", features = ["fs", "ioctl", "mount", "net", "process", "signal", "term"] }
 rcgen = "0.14"
 # Types webrtc takes from its sans-I/O core; pinned with webrtc.
@@ -61,6 +63,8 @@ instant-acme = { version = "0.8.5", default-features = false, features = ["ring"
 mimalloc = { version = "0.1", default-features = false }
 
 [dev-dependencies]
+# Scalar stand-in for the vector ChaCha20 in host tests; already in Cargo.lock.
+chacha20 = "0.10"
 tempfile = "3"
 
 [profile.release]
@@ -74,6 +78,7 @@ panic = "abort"
 # stays at "z" because the binary runs from tmpfs.
 [profile.release.package]
 ring = { opt-level = 3 }
+poly1305 = { opt-level = 3 }
 rustls = { opt-level = 3 }
 tungstenite = { opt-level = 3 }
 tokio-tungstenite = { opt-level = 3 }
