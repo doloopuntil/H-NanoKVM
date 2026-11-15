@@ -36,7 +36,8 @@ fn build_vector_chacha() {
     const CHACHA: &str = "native/chacha20_xtheadvector.S";
     const POLY_PL: &str = "native/poly1305-riscv.pl";
     const POLY: &str = "native/poly1305_cryptogams.S";
-    for src in [CHACHA, POLY_PL, POLY] {
+    const POLY_VX: &str = "native/poly1305_xtheadvector.S";
+    for src in [CHACHA, POLY_PL, POLY, POLY_VX] {
         println!("cargo:rerun-if-changed={src}");
     }
     println!("cargo:rerun-if-env-changed=NANOKVM_XTHEADVECTOR_PREFIX");
@@ -53,6 +54,7 @@ fn build_vector_chacha() {
         (CHACHA, "chacha20_xtheadvector.o", None),
         (POLY, "poly1305.o", None),
         (POLY, "poly1305u.o", Some("-DHNK_MISALIGNED")),
+        (POLY_VX, "poly1305_xtheadvector.o", None),
     ];
     let lib = out.join("libhnk_vchacha.a");
 

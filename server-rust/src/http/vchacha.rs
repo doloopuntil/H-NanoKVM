@@ -113,7 +113,8 @@ fn chacha20_xor(key: &[u32; 8], nonce: &[u32; 3], counter: u32, data: &mut [u8])
     ok
 }
 
-/// Poly1305 with RFC 8439's zero padding: CRYPTOGAMS assembly on the device.
+/// Poly1305 with RFC 8439's zero padding: CRYPTOGAMS assembly on the device, the XTheadVector
+/// port (`native/poly1305_xtheadvector.S`) for long inputs.
 #[cfg(hnk_xtheadvector)]
 mod mac {
     use std::sync::atomic::{AtomicBool, Ordering};
@@ -125,45 +126,63 @@ mod mac {
         fn hnk_poly1305u_init(ctx: *mut u64, key: *const u8) -> i32;
         fn hnk_poly1305u_blocks(ctx: *mut u64, input: *const u8, len: usize, padbit: u32);
         fn hnk_poly1305u_emit(ctx: *const u64, mac: *mut u8, nonce: *const u32);
+        fn hnk_poly1305_blocks_vx(ctx: *mut u64, input: *const u8, len: usize, padbit: u32);
     }
 
     /// The variant with 64-bit misaligned loads, which the C906 does in hardware (the bench
     /// compares both).
     pub static MISALIGNED: AtomicBool = AtomicBool::new(true);
+    /// The vector blocks function (with the misaligned scalar code under it).
+    pub static VECTOR: AtomicBool = AtomicBool::new(true);
+
+    #[derive(Clone, Copy, PartialEq)]
+    enum Kind {
+        Aligned,
+        Misaligned,
+        Vector,
+    }
 
     pub struct Mac {
-        ctx: [u64; 6],
+        /// h, r, s1, top_power and the key powers of the vector code: 192 bytes.
+        ctx: [u64; 24],
         s: [u32; 4],
-        misaligned: bool,
+        kind: Kind,
     }
 
     impl Mac {
         pub fn new(key: &[u8; 32]) -> Self {
-            let mut ctx = [0u64; 6];
-            let misaligned = MISALIGNED.load(Ordering::Relaxed);
-            // SAFETY: ctx is the 48-byte context; key points to 16 readable bytes of r.
+            let mut ctx = [0u64; 24];
+            let kind = if VECTOR.load(Ordering::Relaxed) {
+                Kind::Vector
+            } else if MISALIGNED.load(Ordering::Relaxed) {
+                Kind::Misaligned
+            } else {
+                Kind::Aligned
+            };
+            // SAFETY: ctx is the zeroed 192-byte context; key points to 16 readable bytes of r.
             unsafe {
-                if misaligned {
-                    hnk_poly1305u_init(ctx.as_mut_ptr(), key.as_ptr());
-                } else {
+                if kind == Kind::Aligned {
                     hnk_poly1305_init(ctx.as_mut_ptr(), key.as_ptr());
+                } else {
+                    hnk_poly1305u_init(ctx.as_mut_ptr(), key.as_ptr());
                 }
             }
             Self {
                 ctx,
                 s: super::words(&key[16..]),
-                misaligned,
+                kind,
             }
         }
 
         fn blocks(&mut self, data: &[u8]) {
             debug_assert_eq!(data.len() % 16, 0);
-            // SAFETY: data is readable for data.len() bytes, whole 16-byte blocks.
+            let (ctx, ptr, len) = (self.ctx.as_mut_ptr(), data.as_ptr(), data.len());
+            // SAFETY: data is readable for len bytes, whole 16-byte blocks; ctx is initialised.
             unsafe {
-                if self.misaligned {
-                    hnk_poly1305u_blocks(self.ctx.as_mut_ptr(), data.as_ptr(), data.len(), 1);
-                } else {
-                    hnk_poly1305_blocks(self.ctx.as_mut_ptr(), data.as_ptr(), data.len(), 1);
+                match self.kind {
+                    Kind::Aligned => hnk_poly1305_blocks(ctx, ptr, len, 1),
+                    Kind::Misaligned => hnk_poly1305u_blocks(ctx, ptr, len, 1),
+                    Kind::Vector => hnk_poly1305_blocks_vx(ctx, ptr, len, 1),
                 }
             }
         }
@@ -184,10 +203,10 @@ mod mac {
             let mut tag = [0u8; 16];
             // SAFETY: ctx is initialised; tag has 16 bytes; s is the 16-byte nonce.
             unsafe {
-                if self.misaligned {
-                    hnk_poly1305u_emit(self.ctx.as_ptr(), tag.as_mut_ptr(), self.s.as_ptr());
-                } else {
+                if self.kind == Kind::Aligned {
                     hnk_poly1305_emit(self.ctx.as_ptr(), tag.as_mut_ptr(), self.s.as_ptr());
+                } else {
+                    hnk_poly1305u_emit(self.ctx.as_ptr(), tag.as_mut_ptr(), self.s.as_ptr());
                 }
             }
             tag
@@ -196,8 +215,14 @@ mod mac {
 
     impl Drop for Mac {
         fn drop(&mut self) {
-            self.ctx.iter_mut().for_each(|w| *w = 0);
-            self.s.iter_mut().for_each(|w| *w = 0);
+            for w in self.ctx.iter_mut() {
+                // SAFETY: w is a valid, exclusive reference.
+                unsafe { std::ptr::write_volatile(w, 0) };
+            }
+            for w in self.s.iter_mut() {
+                // SAFETY: as above.
+                unsafe { std::ptr::write_volatile(w, 0) };
+            }
         }
     }
 }
@@ -266,9 +291,12 @@ pub fn seal_in_place(
     tag
 }
 
-/// `/tmp/vchacha` holding "off" makes new connections seal with ring, for A/B runs.
-fn switched_off() -> bool {
-    std::fs::read_to_string("/tmp/vchacha").is_ok_and(|s| s.trim() == "off")
+/// `/tmp/vchacha` for A/B runs, read per new connection: "off" seals with ring, "scalar-poly"
+/// keeps the vector ChaCha20 with the scalar Poly1305.
+fn switch() -> String {
+    std::fs::read_to_string("/tmp/vchacha")
+        .map(|s| s.trim().to_string())
+        .unwrap_or_default()
 }
 
 fn cpu_has_xtheadvector() -> bool {
@@ -354,9 +382,11 @@ struct VectorAead(&'static dyn Tls13AeadAlgorithm);
 
 impl Tls13AeadAlgorithm for VectorAead {
     fn encrypter(&self, key: AeadKey, iv: Iv) -> Box<dyn MessageEncrypter> {
-        if switched_off() {
+        let switch = switch();
+        if switch == "off" {
             return self.0.encrypter(key, iv);
         }
+        bench::use_vector_poly1305(switch != "scalar-poly");
         let mut bytes = [0u8; 32];
         bytes.copy_from_slice(key.as_ref());
         Box::new(VectorEncrypter {
@@ -488,6 +518,13 @@ pub mod bench {
     pub fn use_misaligned_loads(on: bool) {
         #[cfg(hnk_xtheadvector)]
         mac::MISALIGNED.store(on, Ordering::Relaxed);
+        let _ = on;
+    }
+
+    /// Selects the vector Poly1305; no effect off the device.
+    pub fn use_vector_poly1305(on: bool) {
+        #[cfg(hnk_xtheadvector)]
+        mac::VECTOR.store(on, Ordering::Relaxed);
         let _ = on;
     }
 

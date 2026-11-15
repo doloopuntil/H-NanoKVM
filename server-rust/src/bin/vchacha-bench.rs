@@ -11,6 +11,18 @@ use tokio_rustls::rustls::{
 
 const RECORD: usize = 16_384;
 
+/// Poly1305 variants: name, vector, misaligned scalar loads.
+const MODES: [(&str, bool, bool); 3] = [
+    ("scalar", false, false),
+    ("scalar misaligned", false, true),
+    ("vector", true, true),
+];
+
+fn set_mode(vector: bool, misaligned: bool) {
+    bench::use_vector_poly1305(vector);
+    bench::use_misaligned_loads(misaligned);
+}
+
 fn main() {
     let records: usize = std::env::args()
         .nth(1)
@@ -20,18 +32,31 @@ fn main() {
         .map(|i| (i.wrapping_mul(2_654_435_761) >> 13) as u8)
         .collect();
 
-    for misaligned in [false, true] {
-        bench::use_misaligned_loads(misaligned);
+    for (name, vector, misaligned) in MODES {
+        set_mode(vector, misaligned);
         let mut bad = 0;
+        let mut checked = 0;
         for (n, len) in (0..2048).chain([4095, 4096, 16_383, 16_384]).enumerate() {
             let key: [u8; 32] = std::array::from_fn(|i| (i * 37 + n) as u8 | 0x80);
-            let input = &data[n % 8..n % 8 + len];
-            if bench::poly1305(&key, input) != bench::poly1305_reference(&key, input) {
+            for off in [n % 8, 5] {
+                let input = &data[off..off + len];
+                checked += 1;
+                if bench::poly1305(&key, input) != bench::poly1305_reference(&key, input) {
+                    bad += 1;
+                }
+            }
+        }
+        // All-ones key limbs and input: the largest values the limbs can hold.
+        let key = [0xffu8; 32];
+        for len in [192, 208, 256, 320, 1024, 16_384] {
+            let input = vec![0xffu8; len];
+            checked += 1;
+            if bench::poly1305(&key, &input) != bench::poly1305_reference(&key, &input) {
                 bad += 1;
             }
         }
         println!(
-            "Poly1305 misaligned={misaligned}: {bad} mismatches with RustCrypto, self-check {}",
+            "Poly1305 {name}: {bad} of {checked} differ from RustCrypto, self-check {}",
             bench::self_check_passes()
         );
     }
@@ -49,14 +74,14 @@ fn main() {
         }
         let secs = start.elapsed().as_secs_f64();
         println!(
-            "{name:<26} {:6.1} MB/s  {:7.1} us/record",
+            "{name:<34} {:6.1} MB/s  {:7.1} us/record",
             mb / secs,
             secs * 1e6 / records as f64
         );
     };
 
-    for misaligned in [false, true] {
-        bench::use_misaligned_loads(misaligned);
+    for (i, (name, vector, misaligned)) in MODES.into_iter().enumerate() {
+        set_mode(vector, misaligned);
         let (mut ring, mut ours) = bench::encrypters([5u8; 32]);
         let mut mismatches = 0;
         for (seq, len) in (0..RECORD).step_by(97).chain([RECORD]).enumerate() {
@@ -66,22 +91,21 @@ fn main() {
                 mismatches += 1;
             }
         }
-        println!("misaligned={misaligned}: records compared with ring, {mismatches} mismatches");
-        if !misaligned {
+        println!("Poly1305 {name}: records compared with ring, {mismatches} mismatches");
+        if i == 0 {
             time("ring seal", &mut |i| {
                 std::hint::black_box(ring.encrypt(msg(RECORD - 1), i as u64).expect("ring"));
             });
         }
-        time(&format!("vector seal, misaligned={misaligned}"), &mut |i| {
+        time(&format!("seal, Poly1305 {name}"), &mut |i| {
             std::hint::black_box(ours.encrypt(msg(RECORD - 1), i as u64).expect("ours"));
         });
         // The ciphertext of a TLS record starts 5 bytes into its buffer.
-        time(
-            &format!("Poly1305 at +5, misaligned={misaligned}"),
-            &mut |_| {
-                std::hint::black_box(bench::poly1305(&[5u8; 32], &data[5..5 + RECORD]));
-            },
-        );
+        for off in [0, 5] {
+            time(&format!("Poly1305 {name} at +{off}"), &mut |_| {
+                std::hint::black_box(bench::poly1305(&[5u8; 32], &data[off..off + RECORD]));
+            });
+        }
     }
     let mut buf = data[..RECORD].to_vec();
     time("vector ChaCha20 only", &mut |_| {
