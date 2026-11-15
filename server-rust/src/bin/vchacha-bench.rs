@@ -112,8 +112,53 @@ fn main() {
             });
         }
     }
-    // Seal breakdown for a full record (16,383 bytes + content type) at +5, both vector.
+    // Open: ours against ring's records, tampering, then timings (both vector).
     set_mode(true, true);
+    {
+        let (mut sealer, _) = bench::encrypters([5u8; 32]);
+        let (mut ring_open, mut ours_open) = bench::decrypters([5u8; 32]);
+        let (mut good, mut refused) = (0, 0);
+        let mut total = 0;
+        for (seq, len) in (0..RECORD).step_by(97).chain([RECORD - 1]).enumerate() {
+            let mut wire = sealer.encrypt(msg(len), seq as u64).expect("ring").encode();
+            let mut bad = wire.clone();
+            let at = 5 + (seq * 131) % (bad.len() - 5);
+            bad[at] ^= 1;
+            total += 1;
+            if ours_open
+                .decrypt(bench::inbound(&mut wire), seq as u64)
+                .is_ok_and(|m| m.payload == &data[..len])
+            {
+                good += 1;
+            }
+            if ours_open
+                .decrypt(bench::inbound(&mut bad), seq as u64)
+                .is_err()
+            {
+                refused += 1;
+            }
+        }
+        println!(
+            "open: {good} of {total} ring records opened, {refused} of {total} tampered refused"
+        );
+
+        let sealed = sealer.encrypt(msg(RECORD - 1), 7).expect("ring").encode();
+        let mut wire = sealed.clone();
+        time("open: record copy alone", &mut |_| {
+            wire.copy_from_slice(&sealed);
+            std::hint::black_box(&wire);
+        });
+        time("open: ring (incl. copy)", &mut |_| {
+            wire.copy_from_slice(&sealed);
+            assert!(ring_open.decrypt(bench::inbound(&mut wire), 7).is_ok());
+        });
+        time("open: vector (incl. copy)", &mut |_| {
+            wire.copy_from_slice(&sealed);
+            assert!(ours_open.decrypt(bench::inbound(&mut wire), 7).is_ok());
+        });
+    }
+
+    // Seal breakdown for a full record (16,383 bytes + content type) at +5, both vector.
     println!(
         "allocator: {}",
         if cfg!(bench_musl_malloc) {

@@ -12,9 +12,9 @@ use tokio_rustls::rustls::{
     CipherSuite, CipherSuiteCommon, ConnectionTrafficSecrets, ContentType, Error, ProtocolVersion,
     SupportedCipherSuite, Tls13CipherSuite,
     crypto::cipher::{
-        AeadKey, Iv, MessageDecrypter, MessageEncrypter, Nonce, OutboundChunks,
-        OutboundOpaqueMessage, OutboundPlainMessage, PrefixedPayload, Tls13AeadAlgorithm,
-        UnsupportedOperationError, make_tls13_aad,
+        AeadKey, InboundOpaqueMessage, InboundPlainMessage, Iv, MessageDecrypter, MessageEncrypter,
+        Nonce, OutboundChunks, OutboundOpaqueMessage, OutboundPlainMessage, PrefixedPayload,
+        Tls13AeadAlgorithm, UnsupportedOperationError, make_tls13_aad,
     },
 };
 use tracing::{info, warn};
@@ -25,6 +25,7 @@ const CHUNK: usize = 256;
 
 static DISABLED: AtomicBool = AtomicBool::new(false);
 static SEALED: AtomicU64 = AtomicU64::new(0);
+static OPENED: AtomicU64 = AtomicU64::new(0);
 
 #[cfg(hnk_xtheadvector)]
 unsafe extern "C" {
@@ -291,8 +292,61 @@ pub fn seal_in_place(
     tag
 }
 
-/// `/tmp/vchacha` for A/B runs, read per new connection: "off" seals with ring, "scalar-poly"
-/// keeps the vector ChaCha20 with the scalar Poly1305.
+/// What [`open_in_place`] found.
+#[derive(Debug, PartialEq)]
+pub enum Opened {
+    /// Tag good, data decrypted; the plaintext length.
+    Plain(usize),
+    /// Tag wrong; data untouched.
+    BadTag,
+    /// The vector code refused (counter range, VLEN); data untouched.
+    Unavailable,
+}
+
+/// RFC 8439 ChaCha20-Poly1305 open: checks the tag at the end of `payload` in constant time,
+/// then decrypts in place. Nothing is decrypted unless the tag matches.
+pub fn open_in_place(key: &[u8; 32], nonce: &[u8; 12], aad: &[u8], payload: &mut [u8]) -> Opened {
+    let Some(len) = payload.len().checked_sub(TAG_LEN) else {
+        return Opened::BadTag;
+    };
+    let (data, tag) = payload.split_at_mut(len);
+    let mut k: [u32; 8] = words(key);
+    let n: [u32; 3] = words(nonce);
+    let mut block0 = [0u8; 64];
+    let result = if !chacha20_xor(&k, &n, 0, &mut block0) {
+        Opened::Unavailable
+    } else {
+        let mut mac = mac::Mac::new(block0[..32].try_into().expect("32 bytes"));
+        mac.update_padded(aad);
+        mac.update_padded(data);
+        let mut lengths = [0u8; 16];
+        lengths[..8].copy_from_slice(&(aad.len() as u64).to_le_bytes());
+        lengths[8..].copy_from_slice(&(data.len() as u64).to_le_bytes());
+        mac.update_padded(&lengths);
+        let mut expected = mac.finalize();
+        let good = tags_equal(&expected, tag);
+        wipe(&mut expected);
+        if !good {
+            Opened::BadTag
+        } else if chacha20_xor(&k, &n, 1, data) {
+            Opened::Plain(len)
+        } else {
+            Opened::Unavailable
+        }
+    };
+    wipe(&mut block0);
+    k.iter_mut().for_each(|w| *w = 0);
+    result
+}
+
+/// Compares two tags without branching on their contents.
+fn tags_equal(a: &[u8; TAG_LEN], b: &[u8]) -> bool {
+    let diff = a.iter().zip(b).fold(0u8, |acc, (x, y)| acc | (x ^ y));
+    std::hint::black_box(diff) == 0 && b.len() == TAG_LEN
+}
+
+/// `/tmp/vchacha` for A/B runs, read per new connection: "off" is ring both ways, "scalar-poly"
+/// keeps the vector ChaCha20 with the scalar Poly1305, "ring-open" decrypts with ring.
 fn switch() -> String {
     std::fs::read_to_string("/tmp/vchacha")
         .map(|s| s.trim().to_string())
@@ -338,8 +392,36 @@ fn self_check(ring: &dyn Tls13AeadAlgorithm) -> bool {
             ) else {
                 return false;
             };
-            a.payload.as_ref() == b.payload.as_ref()
+            if a.payload.as_ref() != b.payload.as_ref() {
+                return false;
+            }
+            // Ours opens ring's record, and refuses it with one bit changed.
+            let mut opener = VectorDecrypter {
+                key: key.clone().try_into().expect("32 bytes"),
+                iv: Iv::copy(&[7u8; 12]),
+                ring: ring.decrypter(
+                    AeadKey::from(<[u8; 32]>::try_from(key.as_slice()).expect("32")),
+                    Iv::copy(&[7u8; 12]),
+                ),
+            };
+            let mut wire = b.encode();
+            let mut bad = wire.clone();
+            let last = bad.len() - 1;
+            bad[last] ^= 1;
+            let opened = opener
+                .decrypt(open_msg(&mut wire), seq as u64)
+                .is_ok_and(|m| m.payload == &data[..len] && m.typ == ContentType::ApplicationData);
+            opened && opener.decrypt(open_msg(&mut bad), seq as u64).is_err()
         })
+}
+
+/// An encoded record (5-byte header + payload) as rustls hands it to a decrypter.
+fn open_msg(wire: &mut [u8]) -> InboundOpaqueMessage<'_> {
+    InboundOpaqueMessage::new(
+        ContentType::ApplicationData,
+        ProtocolVersion::TLSv1_2,
+        &mut wire[5..],
+    )
 }
 
 /// ring's TLS 1.3 ChaCha20 suite with the vector encrypter, when the CPU has it and it passes.
@@ -397,7 +479,17 @@ impl Tls13AeadAlgorithm for VectorAead {
     }
 
     fn decrypter(&self, key: AeadKey, iv: Iv) -> Box<dyn MessageDecrypter> {
-        self.0.decrypter(key, iv)
+        let switch = switch();
+        if switch == "off" || switch == "ring-open" {
+            return self.0.decrypter(key, iv);
+        }
+        let mut bytes = [0u8; 32];
+        bytes.copy_from_slice(key.as_ref());
+        Box::new(VectorDecrypter {
+            key: bytes,
+            iv: Iv::copy(iv.as_ref()),
+            ring: self.0.decrypter(key, iv),
+        })
     }
 
     fn key_len(&self) -> usize {
@@ -478,6 +570,51 @@ impl MessageEncrypter for VectorEncrypter {
 
     fn encrypted_payload_len(&self, payload_len: usize) -> usize {
         self.ring.encrypted_payload_len(payload_len)
+    }
+}
+
+struct VectorDecrypter {
+    key: [u8; 32],
+    iv: Iv,
+    ring: Box<dyn MessageDecrypter>,
+}
+
+impl Drop for VectorDecrypter {
+    fn drop(&mut self) {
+        wipe(&mut self.key);
+    }
+}
+
+impl MessageDecrypter for VectorDecrypter {
+    fn decrypt<'a>(
+        &mut self,
+        mut msg: InboundOpaqueMessage<'a>,
+        seq: u64,
+    ) -> Result<InboundPlainMessage<'a>, Error> {
+        if DISABLED.load(Ordering::Relaxed) {
+            return self.ring.decrypt(msg, seq);
+        }
+        let payload = &mut msg.payload;
+        if payload.len() < TAG_LEN {
+            return Err(Error::DecryptError);
+        }
+        let nonce = Nonce::new(&self.iv, seq).0;
+        let aad = make_tls13_aad(payload.len());
+        match open_in_place(&self.key, &nonce, &aad, payload) {
+            Opened::Plain(len) => {
+                payload.truncate(len);
+                if OPENED.fetch_add(1, Ordering::Relaxed) == 0 {
+                    info!("first TLS record opened with the vector ChaCha20");
+                }
+                msg.into_tls13_unpadded_message()
+            }
+            Opened::BadTag => Err(Error::DecryptError),
+            Opened::Unavailable => {
+                DISABLED.store(true, Ordering::Relaxed);
+                warn!("vector ChaCha20 failed; ring seals and opens from now on");
+                self.ring.decrypt(msg, seq)
+            }
+        }
     }
 }
 
@@ -571,6 +708,30 @@ pub mod bench {
         cfg!(hnk_xtheadvector) && cpu_has_xtheadvector() && self_check(ring.aead_alg)
     }
 
+    /// ring's decrypter and ours for the same key, as the server would use them.
+    pub fn decrypters(key: [u8; 32]) -> (Box<dyn MessageDecrypter>, Box<dyn MessageDecrypter>) {
+        let SupportedCipherSuite::Tls13(ring) =
+            tokio_rustls::rustls::crypto::ring::cipher_suite::TLS13_CHACHA20_POLY1305_SHA256
+        else {
+            unreachable!()
+        };
+        let iv = || Iv::copy(&[9u8; 12]);
+        let ours = VectorDecrypter {
+            key,
+            iv: iv(),
+            ring: ring.aead_alg.decrypter(AeadKey::from(key), iv()),
+        };
+        (
+            ring.aead_alg.decrypter(AeadKey::from(key), iv()),
+            Box::new(ours),
+        )
+    }
+
+    /// An encoded record as rustls hands it to a decrypter.
+    pub fn inbound(wire: &mut [u8]) -> InboundOpaqueMessage<'_> {
+        open_msg(wire)
+    }
+
     /// ring's encrypter and ours for the same key, as the server would use them.
     pub fn encrypters(key: [u8; 32]) -> (Box<dyn MessageEncrypter>, Box<dyn MessageEncrypter>) {
         let SupportedCipherSuite::Tls13(ring) =
@@ -607,6 +768,53 @@ mod tests {
     #[test]
     fn records_match_ring() {
         assert!(self_check(ring_alg()));
+    }
+
+    #[test]
+    fn opens_what_ring_seals_at_every_length() {
+        let key = [4u8; 32];
+        let data: Vec<u8> = (0..1200u32).map(|i| (i * 7 + 1) as u8).collect();
+        let (mut ring, _) = bench::encrypters(key);
+        let (_, mut ours) = bench::decrypters(key);
+        for len in 0..data.len() {
+            let msg = OutboundPlainMessage {
+                typ: ContentType::ApplicationData,
+                version: ProtocolVersion::TLSv1_2,
+                payload: OutboundChunks::Single(&data[..len]),
+            };
+            let mut wire = ring.encrypt(msg, len as u64).unwrap().encode();
+            let plain = ours.decrypt(open_msg(&mut wire), len as u64).unwrap();
+            assert_eq!(plain.payload, &data[..len], "length {len}");
+        }
+    }
+
+    #[test]
+    fn refuses_tampered_records_and_leaves_them_untouched() {
+        let key = [6u8; 32];
+        let data = vec![0x5au8; 700];
+        let (mut ring, _) = bench::encrypters(key);
+        let (_, mut ours) = bench::decrypters(key);
+        let msg = || OutboundPlainMessage {
+            typ: ContentType::ApplicationData,
+            version: ProtocolVersion::TLSv1_2,
+            payload: OutboundChunks::Single(&data),
+        };
+        let wire = ring.encrypt(msg(), 3).unwrap().encode();
+        // payload bytes: first, middle, last before the tag, inside the tag
+        for at in [5, 300, wire.len() - 17, wire.len() - 1] {
+            let mut bad = wire.clone();
+            bad[at] ^= 0x80;
+            let before = bad.clone();
+            assert!(ours.decrypt(open_msg(&mut bad), 3).is_err(), "byte {at}");
+            assert_eq!(bad, before, "byte {at} changed the buffer");
+        }
+        // wrong sequence number, a record shorter than a tag
+        let mut good = wire.clone();
+        assert!(ours.decrypt(open_msg(&mut good), 4).is_err());
+        let mut short = wire[..5 + 15].to_vec();
+        assert!(ours.decrypt(open_msg(&mut short), 3).is_err());
+        let mut good = wire.clone();
+        assert!(ours.decrypt(open_msg(&mut good), 3).is_ok());
     }
 
     #[test]
