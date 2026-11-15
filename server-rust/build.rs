@@ -6,6 +6,7 @@ fn main() {
 
     println!("cargo:rerun-if-env-changed=NANOKVM_SYSROOT_LIB");
     println!("cargo:rustc-check-cfg=cfg(hnk_xtheadvector)");
+    println!("cargo:rustc-check-cfg=cfg(bench_musl_malloc)");
 
     if target.contains("riscv64") {
         build_vector_chacha();

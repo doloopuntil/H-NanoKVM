@@ -3,13 +3,18 @@
 
 use std::time::Instant;
 
-use nanokvm_rust_server::http::vchacha::bench;
+use nanokvm_rust_server::http::vchacha::{bench, seal_in_place as seal};
 use tokio_rustls::rustls::{
     ContentType, ProtocolVersion,
     crypto::cipher::{OutboundChunks, OutboundPlainMessage},
 };
 
 const RECORD: usize = 16_384;
+
+// The server's allocator, unless built with --cfg bench_musl_malloc.
+#[cfg(all(target_arch = "riscv64", target_env = "musl", not(bench_musl_malloc)))]
+#[global_allocator]
+static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
 
 /// Poly1305 variants: name, vector, misaligned scalar loads.
 const MODES: [(&str, bool, bool); 3] = [
@@ -107,6 +112,38 @@ fn main() {
             });
         }
     }
+    // Seal breakdown for a full record (16,383 bytes + content type) at +5, both vector.
+    set_mode(true, true);
+    println!(
+        "allocator: {}",
+        if cfg!(bench_musl_malloc) {
+            "musl"
+        } else {
+            "mimalloc"
+        }
+    );
+    let (key, nonce, aad) = ([5u8; 32], [1u8; 12], [23u8, 3, 3, 0x40, 0x11]);
+    let (_, mut ours) = bench::encrypters(key);
+    let mut rec = data[..5 + RECORD].to_vec();
+    time("whole encrypt (rustls hook)", &mut |i| {
+        std::hint::black_box(ours.encrypt(msg(RECORD - 1), i as u64).expect("ours"));
+    });
+    time("  record buffer: alloc + copy", &mut |_| {
+        std::hint::black_box(bench::record_buffer(&data[..RECORD - 1]));
+    });
+    time("  seal_in_place at +5", &mut |_| {
+        std::hint::black_box(seal(&key, &nonce, &aad, &mut rec[5..]));
+    });
+    time("    block 0 (Poly1305 key)", &mut |_| {
+        std::hint::black_box(bench::block0(&key, &nonce));
+    });
+    time("    ChaCha20 data at +5", &mut |_| {
+        assert!(bench::keystream(&key, &nonce, &mut rec[5..]));
+    });
+    time("    Poly1305 aad + data + lengths", &mut |_| {
+        std::hint::black_box(bench::mac_record(&key, &aad, &rec[5..]));
+    });
+
     let mut buf = data[..RECORD].to_vec();
     time("vector ChaCha20 only", &mut |_| {
         assert!(bench::keystream(&[5u8; 32], &[1u8; 12], &mut buf));

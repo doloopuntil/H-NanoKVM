@@ -497,6 +497,40 @@ pub mod bench {
         chacha20_xor(&words(key), &words(nonce), 1, data)
     }
 
+    /// ChaCha20 block 0, the Poly1305 key: a whole 256-byte chunk under the hood.
+    pub fn block0(key: &[u8; 32], nonce: &[u8; 12]) -> [u8; 64] {
+        let mut block = [0u8; 64];
+        chacha20_xor(&words(key), &words(nonce), 0, &mut block);
+        block
+    }
+
+    /// The tag over aad and data, as seal_in_place computes it.
+    pub fn mac_record(key: &[u8; 32], aad: &[u8], data: &[u8]) -> [u8; 16] {
+        let mut mac = mac::Mac::new(key);
+        mac.update_padded(aad);
+        mac.update_padded(data);
+        let mut lengths = [0u8; 16];
+        lengths[..8].copy_from_slice(&(aad.len() as u64).to_le_bytes());
+        lengths[8..].copy_from_slice(&(data.len() as u64).to_le_bytes());
+        mac.update_padded(&lengths);
+        mac.finalize()
+    }
+
+    /// The record buffer as VectorEncrypter::seal builds it, without sealing.
+    pub fn record_buffer(plain: &[u8]) -> usize {
+        let total = plain.len() + 1 + TAG_LEN;
+        let mut payload = PrefixedPayload::with_capacity(total);
+        payload.extend_from_chunks(&OutboundChunks::Single(plain));
+        payload.extend_from_slice(&[u8::from(ContentType::ApplicationData)]);
+        payload.extend_from_slice(&[0; TAG_LEN]);
+        let msg = OutboundOpaqueMessage::new(
+            ContentType::ApplicationData,
+            ProtocolVersion::TLSv1_2,
+            payload,
+        );
+        std::hint::black_box(msg).payload.as_ref().len()
+    }
+
     pub fn poly1305(key: &[u8; 32], data: &[u8]) -> [u8; 16] {
         let mut mac = mac::Mac::new(key);
         mac.update_padded(data);
