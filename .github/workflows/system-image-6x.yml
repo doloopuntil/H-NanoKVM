@@ -222,7 +222,7 @@ jobs:
       - name: Upload the system-update archive
         uses: actions/upload-artifact@v4
         with:
-          name: sg2002-6x-sd-update
+          name: hnanokvm-sd-update
           path: build/image-run/system-update/**
           retention-days: 14
           if-no-files-found: error
@@ -230,7 +230,7 @@ jobs:
       - name: Upload the SD image and reports
         uses: actions/upload-artifact@v4
         with:
-          name: sg2002-6x-sd-image
+          name: hnanokvm-sd-image
           path: |
             build/image-run/sd-image/**
             build/image-run/_reports/**

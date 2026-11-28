@@ -123,7 +123,7 @@ The devices read the releases of `doloopuntil/H-NanoKVM`:
   (`releases/latest/download/`), naming a `hnanokvm-kvmapp-<version>.tar.gz`. No
   workflow publishes it yet, so the system releases are created with `--latest=false`.
 
-The workflow `.github/workflows/release.yml` (manual) takes the `sg2002-6x-sd-update`
+The workflow `.github/workflows/release.yml` (manual) takes the `hnanokvm-sd-update`
 artifact of a finished image run, signs the metadata with the `UPDATE_SIGNING_KEY` secret,
 checks the signature against the public key in the repository, and with *publish* creates the
 version's release; with *promote stable* it points `hnanokvm-system-stable` at it. Without
@@ -211,7 +211,7 @@ make system-update-bundle SYSTEM_UPDATE_VERSION=0.1.0
 ```
 
 Create a raw boot/rootfs bundle from an H-NanoKVM SD image (the CI build also makes
-one, the `sg2002-6x-sd-update` artifact):
+one, the `hnanokvm-sd-update` artifact):
 
 ```sh
 scripts/extract-sd-raw-images.sh hnanokvm-6x.img.xz build/raw
