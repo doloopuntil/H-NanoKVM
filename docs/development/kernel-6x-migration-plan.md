@@ -30,7 +30,7 @@ Nothing here has been run on hardware.
 | Goal | No new closed binaries; keep building everything possible from source (see section 4.4). |
 | Integration shape | **Two `BR2_EXTERNAL` trees** in one build (section 1.1). |
 | Boot payload | **FIT** (kernel + DTBs in one file, the successor of today's `boot.sd`). The FIPs are separate and unchanged in role (section 6.5). |
-| libc | **musl 1.2.6 built for the T-Head extensions**, already on `main` (`MUSL_EXTRA_CFLAGS` in `external.mk`, commit `aebe6ec`); the vendor loader is gone. Remaining: device-side gates (section 6.6). |
+| libc | **musl 1.2.6 built for the T-Head extensions**, already on `main` (`MUSL_EXTRA_CFLAGS` in `external.mk`, commit `aebe6ec`); the vendor loader is gone. Kept after the A/B (section 6.6); remaining: the 24 h soak. |
 | T-Head ISA extensions | Enable them across the userland where the risk is manageable (section 6.7); **not** in the kernel or boot firmware. One feature set, one switch. |
 | Framebuffer | **None.** No `cvifb` boot-logo reservation (7.8 MiB) and no `soph_fb`: the NanoKVM has no display output, and the OLED is an I2C device driven from user space by `kvm_system`. |
 | Kernel optimisation | **`CONFIG_CC_OPTIMIZE_FOR_PERFORMANCE` (`-O2`)**, not the vendor 5.10's `-Os`. The out-of-tree media modules inherit it. Measured cost in section 6.4.1. |
@@ -638,8 +638,7 @@ binaries would still carry musl 1.2.5 (R8), so keep everything dynamic.
 - The loader keeps the name `ld-musl-riscv64.so.1`; do not reintroduce the `xthead`
   suffix.
 
-What is still open from the gates below: items 2 to 5 on the device (the webrtc
-reproduction, `libc-test`, the soak, and end-to-end FPS/CPU against a vanilla build).
+Gates still open: the 24 h soak (item 4). The rest is done (below), and the T-Head musl is kept.
 - Whole system (not preferred): `BR2_riscv_custom` with `BR2_RISCV_ISA_EXTRA`
   applies the string to every package.
 - GCC must accept the extensions: Buildroot offers GCC 13, 14 and 15; mainline GCC
@@ -656,10 +655,50 @@ Gates (all must pass before shipping the T-Head build; otherwise stay vanilla):
    under `qemu-riscv64 -cpu thead-c906` [I: QEMU has this CPU model; verify the
    version in use] and on the Lite.
 3. musl's `libc-test` passes on the device or under that QEMU model.
+   Done (2026-11-28, `scripts/libc-test`, libc-test `63e36e93` from repo.or.cz since
+   musl's git host returned 502): musl 1.2.6 with Buildroot's patches built twice with GCC 14,
+   with and without the T-Head `-march`, and the tests cross-built against each. On the Lite,
+   the dynamic tests against the image's own `libc.so`: 333 pass, 10 fail. The static tests
+   (each variant's own libc) fail the same 9 in both builds, and all 199 math tests run
+   through each variant's loader fail only `powf` in both. So no failure comes from the T-Head
+   flags. The 10: `ipc_msg/sem/shm` (System V IPC is off in the kernel), `pthread_atfork-errno-clobber`
+   (root ignores `RLIMIT_NPROC`), `wordexp` (the runner passes stray arguments), `powf` (FP
+   exception flags, also on vanilla), and `regexec-backref`, `regex-backref-oob`, `strptime`,
+   `strtold`, which probably test fixes newer than 1.2.6 (also on vanilla). Run from `/run`.
 4. No illegal-instruction faults across a 24 h soak; all supported xthead
    sub-extensions verified on the Lite, because the Cube and PCIe cannot be tested.
+   Second half done (2026-11-28): `scripts/thead-probe` runs 27 checks, one per instruction
+   family of the seven extensions, each in its own process, and compares the result. All
+   pass on the Lite and under QEMU `thead-c906`; a generic CPU gets SIGILL. Run it from
+   `/run` (`/tmp` is `noexec`): `ssh root@<host> 'cat > /run/thead-probe && chmod +x
+   /run/thead-probe && /run/thead-probe; rm -f /run/thead-probe' < thead-probe`. The soak
+   is still open.
 5. A/B measurement against vanilla 1.2.6 (libc microbenchmarks, then end-to-end FPS
    and CPU at 1080p). Ship only if the gain justifies the extra variant to maintain.
+   Microbenchmarks done (2026-11-28, `scripts/libc-test/bench.c`, static against each
+   variant's musl built with GCC 14, best of 2-4 alternating runs on the Lite): `memcpy`,
+   `memset`, `memchr`, `memcmp`, `strlen`, `strcmp`, `qsort` and `malloc`/`free` are within
+   +-5% of vanilla at every size (`memcpy` 0.96-1.03, `memcmp` 0.97-1.00; musl's `memcmp` and
+   `memchr` are byte loops, 140 and 640 MB/s). Only `memmove` differs: 1.23-1.29 for the
+   forward copy and 1.34-1.43 for the overlapping backward one, both byte loops. `snprintf`
+   scattered from 1.05 to 0.83 between runs, which is layout noise. The QEMU instruction counts
+   (25-36% fewer in `memcpy`) do not show up as time on the C906.
+   End-to-end done (2026-11-28): the baseline image (run 46171903643, `827c45d1`) against the
+   vanilla one (run 46175040956, `exp/vanilla-musl`, the same commit with the musl `-march` line
+   removed), both at the overdrive clock (1050 MHz; a first vanilla run at the standard 850 MHz
+   was discarded, since a fresh flash drops the setting and everything CPU-bound read 20% slower,
+   including the plain-built OpenSSL). MJPEG 1080p over HTTPS at 12.2 MB/s, `notes/cpu-per-mb.sh`,
+   3 runs of 30 s: T-Head 62.2, 61.9, 59.6 (mean 61.2) ms of CPU per MB, vanilla 62.2, 59.5, 57.3
+   (mean 59.7). Both fall over a session, so the 2% difference is inside the spread; there is
+   no measurable gain. A second T-Head session on the same image, five runs: 60.8, 60.7, 57.9,
+   57.2, 56.9, settling near 57 as the device warms up, where vanilla's last run was 57.3; the
+   send rate dipped to 8.8 MB/s in the first two runs (scene or client), with the same cost per MB. `gunzip | sha256sum` of 40.8 MB: 6.28 s against 6.29 s. TLS handshake
+   median 10.8 ms in both, ChaCha20-Poly1305 22.0 and 22.1 MB/s. Login timing at the same
+   clock was not taken (the Rust server is the same binary in both). The rule above would send
+   us back to vanilla, but decided 2026-11-28: **keep the T-Head musl**. It costs one line in
+   `external.mk` and one check, nothing fails that passes on vanilla, `memmove` is 25-43% faster
+   and the library is 0.9% smaller (5,274 of 106,634 instructions are T-Head ones: paired and
+   indexed loads and stores, zero-extends, conditional moves).
 
 Other userland pieces keep their toolchains: the Rust server targets generic
 `riscv64gc-unknown-linux-musl` (no T-Head code); the native C/C++ libraries stay
@@ -1594,8 +1633,9 @@ middleware builds without the SDK's ION headers, and `libkvm_mmf` has no vendor 
 (`kvm_mmf_noisp.c` holds the receiver settings). All of it is tested on the Lite: both FIPs
 boot, reboot restarts on both clock profiles, MJPEG and H.264 show a picture. Left:
 
-1. Flash the image with `c056f623` (`sample_common_sensor.c` as a `cvi_mpi` patch instead of
-   a copy) and check MJPEG, H.264 and one `reboot`. A local build matched the copy's library.
+1. Done (2026-11-28): the image with `c056f623` (`sample_common_sensor.c` as a `cvi_mpi` patch
+   instead of a copy) was flashed from CI (the commit is in run 46066877886) and checked on
+   the Lite (MJPEG, H.264 and `reboot` as for the earlier images). A local build had matched the copy's library.
 2. LT6911C address (checked against Sipeed's `NanoKVM` and `NanoKVM-OS`, 2026-11-25):
    `S15kvmhwd` calls an answer at `0x2c` an LT6911C, while the server, like libkvm before it,
    always talks to the bridge at `0x2b`. Sipeed's and NanoKVM-OS's own code do the same:
@@ -1736,7 +1776,7 @@ consider upstreaming it.
 | R9 | T-Head code generation defect or an extension missing on some silicon revision | Instruction probe on the Lite, QEMU `thead-c906`, vector comparisons, soak; one-variable rollback (section 6.7). |
 | R8 | A statically linked Rust musl binary carries musl 1.2.5 (stack-alignment bug) | The server build now links dynamically (`--dynamic-linker=/lib/ld-musl-riscv64.so.1` in `build-linked-libkvm.sh`). Keep it so; check new binaries with the byte pattern in the stack-alignment page. |
 | Q10 | Which Buildroot packages get T-Head builds, and globally or per package | Phase T measurements (section 6.7). |
-| Q9 | T-Head-flagged musl 1.2.6 | **Built on `main`** (GCC 14 accepts the string; QEMU `thead-c906` runs it). Still to do: device gates in 6.6, then keep or revert on the measurements. |
+| Q9 | T-Head-flagged musl 1.2.6 | **Built on `main`** (GCC 14 accepts the string; QEMU `thead-c906` runs it). **Kept** (2026-11-28): gates 1, 3 and 5 are done and the instruction probe half of 4; only the 24 h soak is open. |
 | Q11 | User-key approval for first setup (Phase 4) | Does the Lite's key thread run without an OLED; does PCIe have a user key; is the input device found by name on 6.18; the Wi-Fi hold moves from 1.5 s to 3 s. |
 
 ## Appendix A: trial-build recipe
