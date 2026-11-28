@@ -12,20 +12,11 @@ metadata from the GitHub latest-release endpoint.
 System updates use their own channel metadata so that a kernel/rootfs release
 does not become the GitHub `latest` release and break the application updater.
 
-The combined RC12 release is an explicit exception: tag
-`hardened-system-0.3.0-raw.12` carries both app `2.0.42` metadata and raw/SD
-assets, and is GitHub latest so the application updater can discover it. The tag
-still uses the exact `hardened-system-<version>` form required by deployed
-system URL validation. Existing installations manually install the app `2.0.42`
-key-transition prerelease first; only then should they use
-`hardened-system-preview`. The stable system channel is not moved by this RC.
-
 ## Release Channels
 
 Use fixed GitHub release tags as update channels:
 
-- `hardened-system-stable`: stable system-update metadata.
-- `hardened-system-preview`: preview system-update metadata.
+- `hnanokvm-system-stable`: stable system-update metadata.
 
 Each channel release carries a small metadata file:
 
@@ -37,7 +28,7 @@ system-update archive.
 Example stable metadata URL:
 
 ```text
-https://github.com/doloopuntil/H-NanoKVM/releases/download/hardened-system-stable/system-latest.json
+https://github.com/doloopuntil/H-NanoKVM/releases/download/hnanokvm-system-stable/system-latest.json
 ```
 
 Do not use `https://github.com/doloopuntil/H-NanoKVM/releases/latest/...` for
@@ -48,7 +39,7 @@ system updates while application updates still use that endpoint.
 A versioned system release tag should be named like:
 
 ```text
-hardened-system-0.1.0
+hnanokvm-system-0.1.0
 ```
 
 Expected assets:
@@ -124,10 +115,10 @@ or replaced by another upload or an online update.
 
 The devices read the releases of `doloopuntil/H-NanoKVM`:
 
-- **System:** the release `hardened-system-stable` holds `system-latest.json` and
+- **System:** the release `hnanokvm-system-stable` holds `system-latest.json` and
   `system-latest.json.sig`. The metadata names the archive of one version, which is
-  attached to the release `hardened-system-<version>` (with a copy of its metadata). The
-  device accepts raw downloads and release-notes links from `hardened-system-*` tags only.
+  attached to the release `hnanokvm-system-<version>` (with a copy of its metadata). The
+  device accepts raw downloads and release-notes links from `hnanokvm-system-*` tags only.
 - **Application:** `latest.json` and `latest.json.sig` of the latest release
   (`releases/latest/download/`), naming a `hardened-nanokvm-kvmapp-<version>.tar.gz`. No
   workflow publishes it yet, so the system releases are created with `--latest=false`.
@@ -135,7 +126,7 @@ The devices read the releases of `doloopuntil/H-NanoKVM`:
 The workflow `.github/workflows/release.yml` (manual) takes the `sg2002-6x-sd-update`
 artifact of a finished image run, signs the metadata with the `UPDATE_SIGNING_KEY` secret,
 checks the signature against the public key in the repository, and with *publish* creates the
-version's release; with *promote stable* it points `hardened-system-stable` at it. Without
+version's release; with *promote stable* it points `hnanokvm-system-stable` at it. Without
 *publish* it only signs and verifies, and keeps the files as the `signed-system-update`
 artifact. The private key is held by the maintainer; the repository never carries it.
 
@@ -249,7 +240,7 @@ Create channel metadata:
 ```sh
 make system-update-metadata \
   SYSTEM_UPDATE_VERSION=0.1.0 \
-  SYSTEM_UPDATE_TAG=hardened-system-0.1.0
+  SYSTEM_UPDATE_TAG=hnanokvm-system-0.1.0
 ```
 
 Without `SYSTEM_UPDATE_SIGNING_KEY`, the helper creates unsigned development
@@ -263,7 +254,7 @@ SYSTEM_UPDATE_SIGNING_KEY=/secure/path/release-key.pem \
 SYSTEM_UPDATE_SIGNATURE_KEY_ID=hnanokvm-release-001 \
 make system-update-metadata \
   SYSTEM_UPDATE_VERSION=0.1.0 \
-  SYSTEM_UPDATE_TAG=hardened-system-0.1.0
+  SYSTEM_UPDATE_TAG=hnanokvm-system-0.1.0
 ```
 
 Verify signed metadata:

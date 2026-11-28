@@ -2,7 +2,7 @@ name: H-NanoKVM system update release
 
 # Manual only. Signs the system-update archive of a finished image build with the release key
 # (the UPDATE_SIGNING_KEY secret) and publishes it as the GitHub releases the devices read:
-# a versioned release hardened-system-<version>, and optionally the stable channel.
+# a versioned release hnanokvm-system-<version>, and optionally the stable channel.
 on:
   workflow_dispatch:
     inputs:
@@ -71,7 +71,7 @@ jobs:
           SYSTEM_UPDATE_FORMAT=2 \
           SYSTEM_UPDATE_REQUIRED_APP_VERSION="$REQUIRED_APP_VERSION" \
             sh scripts/create-system-update-metadata.sh \
-            "$VERSION" "hardened-system-$VERSION" "$ARCHIVE" build/release/system-latest.json
+            "$VERSION" "hnanokvm-system-$VERSION" "$ARCHIVE" build/release/system-latest.json
           rm -f "$KEY_FILE"
           sh scripts/verify-system-update-metadata.sh \
             build/release/system-latest.json build/release/system-latest.json.sig "$PUBLIC_KEY"
@@ -95,7 +95,7 @@ jobs:
           IMAGE_RUN: ${{ inputs.image_run }}
         run: |
           set -eu
-          gh release create "hardened-system-$VERSION" \
+          gh release create "hnanokvm-system-$VERSION" \
             build/release/hardened-nanokvm-system-"$VERSION".tar.gz \
             build/release/system-latest.json build/release/system-latest.json.sig \
             --title "H-NanoKVM system $VERSION" \
@@ -108,10 +108,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          gh release view hardened-system-stable >/dev/null 2>&1 || \
-            gh release create hardened-system-stable \
+          gh release view hnanokvm-system-stable >/dev/null 2>&1 || \
+            gh release create hnanokvm-system-stable \
               --title "H-NanoKVM system update channel: stable" \
               --notes "The metadata the devices read; it names the release of the current version." \
               --latest=false
-          gh release upload hardened-system-stable \
+          gh release upload hnanokvm-system-stable \
             build/release/system-latest.json build/release/system-latest.json.sig --clobber

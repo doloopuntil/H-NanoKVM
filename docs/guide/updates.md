@@ -119,7 +119,7 @@ with a key of your own and upload it.
    device refuses every bundle upload and every install of an uploaded bundle,
    whoever signed it.
 3. Build the metadata with
-   `SYSTEM_UPDATE_SIGNING_KEY=local.pem SYSTEM_UPDATE_SIGNATURE_KEY_ID=local CHANNEL=dev scripts/create-system-update-metadata.sh <version> hardened-system-<version> <archive> system-latest.json`.
+   `SYSTEM_UPDATE_SIGNING_KEY=local.pem SYSTEM_UPDATE_SIGNATURE_KEY_ID=local CHANNEL=dev scripts/create-system-update-metadata.sh <version> hnanokvm-system-<version> <archive> system-latest.json`.
    This also writes `system-latest.json.sig`.
 4. Wrap the three files into one bundle with
    `scripts/create-system-update-bundle.sh <archive> system-latest.json system-latest.json.sig <version>.bundle.tar`.

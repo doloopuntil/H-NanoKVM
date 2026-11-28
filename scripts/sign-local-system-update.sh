@@ -46,7 +46,7 @@ TARGET="$TARGET" \
 SYSTEM_UPDATE_FORMAT=2 \
 SYSTEM_UPDATE_REQUIRED_APP_VERSION="$REQUIRED_APP_VERSION" \
   sh "$DIR/create-system-update-metadata.sh" \
-  "$VERSION" "hardened-system-$VERSION" "$ARCHIVE" "$WORK/system-latest.json" >/dev/null
+  "$VERSION" "hnanokvm-system-$VERSION" "$ARCHIVE" "$WORK/system-latest.json" >/dev/null
 
 sh "$DIR/create-system-update-bundle.sh" \
   "$ARCHIVE" "$WORK/system-latest.json" "$WORK/system-latest.json.sig" \

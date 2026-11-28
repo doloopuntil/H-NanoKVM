@@ -9,7 +9,7 @@ trap 'rm -rf "$WORK"' EXIT INT TERM
 
 VERSION=1.0.0
 APP_VERSION=3.0.0
-TAG="hardened-system-$VERSION"
+TAG="hnanokvm-system-$VERSION"
 ARCHIVE_NAME="hardened-nanokvm-system-$VERSION.tar.gz"
 ARCHIVE="$WORK/out/$ARCHIVE_NAME"
 

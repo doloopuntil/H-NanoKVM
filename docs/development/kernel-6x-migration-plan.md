@@ -1713,8 +1713,9 @@ The CI and image step (same day): the image is `hnanokvm-6x.img` (`genimage.cfg`
 path is `build/image-run`, and the "latest Buildroot" scripts, Make targets and variables lose
 the word: `bootstrap-buildroot.sh`, `configure-buildroot.sh`, `build-buildroot-rootfs.sh`,
 `test-buildroot-security-policy.sh`, `make buildroot-bootstrap` and friends,
-`HNANOKVM_BUILDROOT_ROOT`, `HNANOKVM_BUILDROOT_SOURCE_DIR`, `build/buildroot`. Left alone on purpose: release and key names (`hardened-system-*`,
-`hardened-nanokvm-kvmapp-<version>.tar.gz`) that devices and the update channel read.
+`HNANOKVM_BUILDROOT_ROOT`, `HNANOKVM_BUILDROOT_SOURCE_DIR`, `build/buildroot`. Left alone on purpose: the archive names (`hardened-nanokvm-system-*`,
+`hardened-nanokvm-kvmapp-<version>.tar.gz`) and the manifest kinds. The release tags became
+`hnanokvm-system-<version>` and `hnanokvm-system-stable` with the update channels (2026-11-29).
 
 Later the same day: the `/data` and `/tmp` names lost `hardened-` as well (no compatibility
 with the old ones), and the `NANOKVM_*` environment variables became `HNANOKVM_*` (build

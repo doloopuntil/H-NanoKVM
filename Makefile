@@ -11,7 +11,7 @@ SYSTEM_UPDATE_VERSION ?= 0.0.0-dev
 SYSTEM_UPDATE_TARGET ?= sg2002-hnanokvm-sd
 SYSTEM_UPDATE_PAYLOAD ?= build/system-update-payload
 SYSTEM_UPDATE_OUT ?= build/system-updates
-SYSTEM_UPDATE_TAG ?= hardened-system-$(SYSTEM_UPDATE_VERSION)
+SYSTEM_UPDATE_TAG ?= hnanokvm-system-$(SYSTEM_UPDATE_VERSION)
 
 .PHONY: help rust-app web-app rust-kvmapp buildroot-bootstrap buildroot-security-source buildroot-configure buildroot-rootfs system-update-bundle system-update-metadata test-system-update-v2 test-buildroot-security-policy all clean
 
