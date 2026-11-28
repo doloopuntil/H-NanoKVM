@@ -71,7 +71,7 @@ The Rust backend verifies trusted GitHub URLs, detached
 
 The server installs both from `/kvmapp/system/keys/` at every start, before it serves a
 request; a missing policy refuses every key. The only trusted key is
-`hnanokvm-release-2026`. Rotation is described in
+`hnanokvm-release`. Rotation is described in
 `kvmapp/system/keys/update-keys/README.md`.
 
 Unsigned channel metadata is accepted only for explicit development devices with
@@ -132,7 +132,7 @@ The devices read the releases of `doloopuntil/H-NanoKVM`:
   (`releases/latest/download/`), naming a `hardened-nanokvm-kvmapp-<version>.tar.gz`. No
   workflow publishes it yet, so the system releases are created with `--latest=false`.
 
-The workflow `.github/workflows/release.yml` (manual) takes the `system-update-archive-6x`
+The workflow `.github/workflows/release.yml` (manual) takes the `sg2002-6x-sd-update`
 artifact of a finished image run, signs the metadata with the `UPDATE_SIGNING_KEY` secret,
 checks the signature against the public key in the repository, and with *publish* creates the
 version's release; with *promote stable* it points `hardened-system-stable` at it. Without
@@ -220,7 +220,7 @@ make system-update-bundle SYSTEM_UPDATE_VERSION=0.1.0
 ```
 
 Create a raw boot/rootfs bundle from an H-NanoKVM SD image (the CI build also makes
-one, the `system-update-archive-6x` artifact):
+one, the `sg2002-6x-sd-update` artifact):
 
 ```sh
 scripts/extract-sd-raw-images.sh hnanokvm-6x.img.xz build/raw
@@ -260,7 +260,7 @@ Create signed channel metadata:
 
 ```sh
 SYSTEM_UPDATE_SIGNING_KEY=/secure/path/release-key.pem \
-SYSTEM_UPDATE_SIGNATURE_KEY_ID=hnanokvm-release-2026 \
+SYSTEM_UPDATE_SIGNATURE_KEY_ID=hnanokvm-release \
 make system-update-metadata \
   SYSTEM_UPDATE_VERSION=0.1.0 \
   SYSTEM_UPDATE_TAG=hardened-system-0.1.0
@@ -272,7 +272,7 @@ Verify signed metadata:
 scripts/verify-system-update-metadata.sh \
   build/system-updates/system-latest.json \
   build/system-updates/system-latest.json.sig \
-  kvmapp/system/keys/update-keys/hnanokvm-release-2026.pub.pem
+  kvmapp/system/keys/update-keys/hnanokvm-release.pub.pem
 ```
 
 The output defaults to:

@@ -87,13 +87,13 @@ the Buildroot userspace or the init scripts installed in the root filesystem.
 ### Updating from a CI build
 
 Each image build also publishes an unsigned system-update archive, as the
-`system-update-archive` artifact of the workflow run. Its version is the base
+`sg2002-6x-sd-update` artifact of the workflow run. Its version is the base
 system version with the run number as the last part, such as `0.4.57`, so each
 build is newer than the one before. To install it without an SD-card reflash:
 
 1. Create a key pair and set the public half as the local update key, as in
    steps 1 and 2 below.
-2. Download the `system-update-archive` artifact and unpack it.
+2. Download the `sg2002-6x-sd-update` artifact and unpack it.
 3. In the unpacked folder, run `sh sign-local-system-update.sh /path/to/local.pem`.
    It needs only `sh`, `openssl` and `tar`, so it works on macOS without Docker,
    and writes `<version>.bundle.tar` next to the script.
