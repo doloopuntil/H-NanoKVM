@@ -22,8 +22,8 @@ fi
 IMAGE="$1"
 EXPECTED_BACKEND="${EXPECTED_BACKEND:-rust}"
 EXPECTED_KVMAPP_VERSION="${EXPECTED_KVMAPP_VERSION:-}"
-EXPECTED_UPDATE_KEY_ID="${EXPECTED_UPDATE_KEY_ID:-}"
-EXPECTED_UPDATE_PUBLIC_KEY_DER_SHA256="${EXPECTED_UPDATE_PUBLIC_KEY_DER_SHA256:-}"
+EXPECTED_UPDATE_KEY_ID="${EXPECTED_UPDATE_KEY_ID:-hnanokvm-release-001}"
+EXPECTED_UPDATE_PUBLIC_KEY_DER_SHA256="${EXPECTED_UPDATE_PUBLIC_KEY_DER_SHA256:-d1a65994c27f460155f388d0a20c5d16fb379ee175b1629ae33bd12be96192e4}"
 BOOT_INIT_SCRIPTS="S00kmod S01fs S03usbdev S15kvmhwd S30eth S30wifi S50avahi-daemon S50sshd S95nanokvm"
 
 [ -f "$IMAGE" ] || die "rootfs image does not exist: $IMAGE"
@@ -109,7 +109,6 @@ require_dir /mnt/data
 require_regular /kvmapp/version
 require_regular /kvmapp/server/hnanokvm-server
 require_regular /kvmapp/backends/hnanokvm-server.rust
-require_regular /kvmapp/system/keys/system-update-signing.pub.pem
 if [ -n "$EXPECTED_UPDATE_KEY_ID" ]; then
   [ -n "$EXPECTED_UPDATE_PUBLIC_KEY_DER_SHA256" ] || \
     die "EXPECTED_UPDATE_PUBLIC_KEY_DER_SHA256 is required with EXPECTED_UPDATE_KEY_ID"
@@ -128,6 +127,7 @@ for script in $BOOT_INIT_SCRIPTS; do
   require_regular "/etc/init.d/$script"
 done
 
+reject_path /kvmapp/system/keys/system-update-signing.pub.pem
 reject_path /kvmapp/jpg_stream
 reject_path /kvmapp/kvm_system
 reject_path /kvmapp/kvm_new_app
@@ -155,13 +155,9 @@ if [ -n "$EXPECTED_UPDATE_KEY_ID" ]; then
   normalized_policy="$TMP_DIR/update-key-policy.normalized"
   sed -e 's/[[:space:]]*$//' -e '/^[[:space:]]*#/d' -e '/^[[:space:]]*$/d' \
     "$update_key_policy" | LC_ALL=C sort > "$normalized_policy"
-  cat > "$TMP_DIR/update-key-policy.expected" <<EOF
-hardened-system-dev
-hardened-system-prod-2026q3
-hardened-system-test
-EOF
+  printf '%s\n' "$EXPECTED_UPDATE_KEY_ID" > "$TMP_DIR/update-key-policy.expected"
   cmp -s "$normalized_policy" "$TMP_DIR/update-key-policy.expected" || \
-    die "unexpected RC12 update key policy"
+    die "unexpected update key policy"
 fi
 
 backend_file=$(dump_file /etc/kvm/backend backend)
