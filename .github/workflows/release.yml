@@ -1,0 +1,117 @@
+name: H-NanoKVM system update release
+
+# Manual only. Signs the system-update archive of a finished image build with the release key
+# (the UPDATE_SIGNING_KEY secret) and publishes it as the GitHub releases the devices read:
+# a versioned release hardened-system-<version>, and optionally the stable channel.
+on:
+  workflow_dispatch:
+    inputs:
+      image_run:
+        description: "Run id of a successful 'H-NanoKVM system image (Linux 6.18)' run"
+        required: true
+        type: string
+      publish:
+        description: "Create the version's release (off: sign and verify only)"
+        type: boolean
+        default: false
+      promote_stable:
+        description: "Also point the stable channel at this version (needs publish)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: system-update-release
+  cancel-in-progress: false
+
+env:
+  KEY_ID: hnanokvm-release-2026
+  PUBLIC_KEY: kvmapp/system/keys/update-keys/hnanokvm-release-2026.pub.pem
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download the system-update archive of the image run
+        uses: actions/download-artifact@v4
+        with:
+          name: system-update-archive-6x
+          run-id: ${{ inputs.image_run }}
+          github-token: ${{ github.token }}
+          path: build/archive
+
+      # The key exists only for this step, and is checked against the public key in the repo.
+      - name: Sign and verify the metadata
+        env:
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+        run: |
+          set -eu
+          [ -n "$UPDATE_SIGNING_KEY" ] || { echo "the UPDATE_SIGNING_KEY secret is not set" >&2; exit 1; }
+          info() { sed -n "s/^$1=//p" build/archive/update-info.env | head -n 1; }
+          VERSION=$(info VERSION)
+          TARGET=$(info TARGET)
+          REQUIRED_APP_VERSION=$(info REQUIRED_APP_VERSION)
+          ARCHIVE="build/archive/hardened-nanokvm-system-$VERSION.tar.gz"
+          [ -f "$ARCHIVE" ] || { echo "missing $ARCHIVE" >&2; exit 1; }
+          mkdir -p build/release
+          umask 077
+          KEY_FILE="$RUNNER_TEMP/release-key.pem"
+          printf '%s\n' "$UPDATE_SIGNING_KEY" > "$KEY_FILE"
+          SYSTEM_UPDATE_SIGNING_KEY="$KEY_FILE" \
+          SYSTEM_UPDATE_SIGNATURE_KEY_ID="$KEY_ID" \
+          CHANNEL=stable \
+          TARGET="$TARGET" \
+          SYSTEM_UPDATE_FORMAT=2 \
+          SYSTEM_UPDATE_REQUIRED_APP_VERSION="$REQUIRED_APP_VERSION" \
+            sh scripts/create-system-update-metadata.sh \
+            "$VERSION" "hardened-system-$VERSION" "$ARCHIVE" build/release/system-latest.json
+          rm -f "$KEY_FILE"
+          sh scripts/verify-system-update-metadata.sh \
+            build/release/system-latest.json build/release/system-latest.json.sig "$PUBLIC_KEY"
+          cp "$ARCHIVE" build/release/
+          cat build/release/system-latest.json
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Keep the signed files
+        uses: actions/upload-artifact@v4
+        with:
+          name: signed-system-update
+          path: build/release/**
+          retention-days: 14
+          if-no-files-found: error
+
+      # Not the "latest" release: that one is the application channel's.
+      - name: Create the release of this version
+        if: inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IMAGE_RUN: ${{ inputs.image_run }}
+        run: |
+          set -eu
+          gh release create "hardened-system-$VERSION" \
+            build/release/hardened-nanokvm-system-"$VERSION".tar.gz \
+            build/release/system-latest.json build/release/system-latest.json.sig \
+            --title "H-NanoKVM system $VERSION" \
+            --notes "Signed system update $VERSION, built by image run $IMAGE_RUN." \
+            --latest=false
+
+      - name: Point the stable channel at this version
+        if: inputs.publish && inputs.promote_stable
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh release view hardened-system-stable >/dev/null 2>&1 || \
+            gh release create hardened-system-stable \
+              --title "H-NanoKVM system update channel: stable" \
+              --notes "The metadata the devices read; it names the release of the current version." \
+              --latest=false
+          gh release upload hardened-system-stable \
+            build/release/system-latest.json build/release/system-latest.json.sig --clobber

@@ -68,6 +68,6 @@ are still accepted.
 | `paths.image_directory` | `/data` |
 | `paths.update_cache_dir` | `/data/.hnanokvm-cache` |
 | `paths.system_update_local_public_key` | `/etc/kvm/system-update-local.pub.pem` (set from the UI; trusted only for uploaded system bundles) |
-| `paths.system_update_public_key` | `/etc/kvm/system-update-signing.pub.pem` (copied from `/kvmapp/system/keys/` by `S95nanokvm`) |
+| `paths.update_trust_dir` | `/etc/kvm`: holds `update-keys/` and `update-key-policy`, installed from `/kvmapp/system/keys/` at every server start |
 
 Other settings live in their own files; see [Device files](device-files.md).

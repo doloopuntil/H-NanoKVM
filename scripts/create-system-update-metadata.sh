@@ -26,15 +26,15 @@ CHANNEL="${CHANNEL:-stable}"
 SIZE=$(wc -c < "$ARCHIVE" | tr -d ' ')
 SHA256=$(sha256_of "$ARCHIVE")
 SHA512=$(openssl dgst -sha512 -binary "$ARCHIVE" | base64 | tr -d '\n')
-URL="https://github.com/woffko/Hardened_NanoKVM/releases/download/$TAG/$NAME"
-RELEASE_NOTES_URL="https://github.com/woffko/Hardened_NanoKVM/releases/tag/$TAG"
+URL="https://github.com/doloopuntil/H-NanoKVM/releases/download/$TAG/$NAME"
+RELEASE_NOTES_URL="https://github.com/doloopuntil/H-NanoKVM/releases/tag/$TAG"
 SIGNING_KEY="${SYSTEM_UPDATE_SIGNING_KEY:-}"
 SYSTEM_UPDATE_FORMAT="${SYSTEM_UPDATE_FORMAT:-1}"
 REQUIRED_APP_VERSION="${SYSTEM_UPDATE_REQUIRED_APP_VERSION:-}"
 
 if [ -n "$SIGNING_KEY" ]; then
   SIGNATURE_ALGORITHM="${SYSTEM_UPDATE_SIGNATURE_ALGORITHM:-sha256-rsa-pkcs1-v1_5}"
-  SIGNATURE_KEY_ID="${SYSTEM_UPDATE_SIGNATURE_KEY_ID:-hardened-system-dev}"
+  SIGNATURE_KEY_ID="${SYSTEM_UPDATE_SIGNATURE_KEY_ID:-hnanokvm-release-2026}"
 else
   SIGNATURE_ALGORITHM="${SYSTEM_UPDATE_SIGNATURE_ALGORITHM:-unsigned}"
   SIGNATURE_KEY_ID="${SYSTEM_UPDATE_SIGNATURE_KEY_ID:-unsigned}"

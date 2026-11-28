@@ -10,11 +10,8 @@ use std::{
 
 use crate::{AppError, Result};
 
-pub const LEGACY_UPDATE_KEY_ID: &str = "hardened-system-dev";
-pub const LEGACY_TEST_UPDATE_KEY_ID: &str = "hardened-system-test";
 const UPDATE_KEYRING_DIR: &str = "update-keys";
 const UPDATE_KEY_POLICY_FILE: &str = "update-key-policy";
-const LEGACY_UPDATE_PUBLIC_KEY_FILE: &str = "system-update-signing.pub.pem";
 const UPDATE_PUBLIC_KEY_SUFFIX: &str = ".pub.pem";
 const MAX_UPDATE_KEY_ID_BYTES: usize = 128;
 const MAX_UPDATE_KEY_POLICY_BYTES: u64 = 16 * 1024;
@@ -22,7 +19,7 @@ const MAX_UPDATE_PUBLIC_KEY_BYTES: u64 = 64 * 1024;
 const MAX_BUNDLED_UPDATE_KEYS: usize = 64;
 static TRUST_TEMP_COUNTER: AtomicU64 = AtomicU64::new(0);
 
-pub fn install_bundled_update_trust(bundled_root: &Path, configured_key: &Path) -> Result<usize> {
+pub fn install_bundled_update_trust(bundled_root: &Path, trust_dir: &Path) -> Result<usize> {
     let bundled_metadata = match fs::symlink_metadata(bundled_root) {
         Ok(metadata) => metadata,
         Err(error) if error.kind() == ErrorKind::NotFound => return Ok(0),
@@ -30,15 +27,7 @@ pub fn install_bundled_update_trust(bundled_root: &Path, configured_key: &Path) 
     };
     require_secure_directory(bundled_root, &bundled_metadata)?;
 
-    let runtime_root = configured_key.parent().ok_or_else(|| {
-        AppError::Config("system update public key path has no parent".to_string())
-    })?;
-    let legacy_source = bundled_root.join(LEGACY_UPDATE_PUBLIC_KEY_FILE);
-    let legacy_bytes = read_bounded_regular_file(
-        &legacy_source,
-        MAX_UPDATE_PUBLIC_KEY_BYTES,
-        "bundled legacy update public key",
-    )?;
+    let runtime_root = trust_dir;
     let policy_source = bundled_root.join(UPDATE_KEY_POLICY_FILE);
     let policy_bytes = read_bounded_regular_file(
         &policy_source,
@@ -83,12 +72,6 @@ pub fn install_bundled_update_trust(bundled_root: &Path, configured_key: &Path) 
     }
 
     for key_id in &allowed {
-        if matches!(
-            key_id.as_str(),
-            LEGACY_UPDATE_KEY_ID | LEGACY_TEST_UPDATE_KEY_ID
-        ) {
-            continue;
-        }
         if !bundled_keys.contains_key(key_id) {
             return Err(AppError::Config(format!(
                 "update key policy references a missing bundled public key: {key_id}"
@@ -101,28 +84,15 @@ pub fn install_bundled_update_trust(bundled_root: &Path, configured_key: &Path) 
     ensure_secure_runtime_directory(&runtime_keyring)?;
     let runtime_policy = runtime_root.join(UPDATE_KEY_POLICY_FILE);
 
-    validate_replaceable_destination(configured_key)?;
     for key_id in &allowed {
-        if matches!(
-            key_id.as_str(),
-            LEGACY_UPDATE_KEY_ID | LEGACY_TEST_UPDATE_KEY_ID
-        ) {
-            continue;
-        }
         validate_replaceable_destination(
             &runtime_keyring.join(format!("{key_id}{UPDATE_PUBLIC_KEY_SUFFIX}")),
         )?;
     }
     validate_replaceable_destination(&runtime_policy)?;
 
-    let mut changed = usize::from(atomic_install_file(configured_key, &legacy_bytes, 0o644)?);
+    let mut changed = 0;
     for key_id in &allowed {
-        if matches!(
-            key_id.as_str(),
-            LEGACY_UPDATE_KEY_ID | LEGACY_TEST_UPDATE_KEY_ID
-        ) {
-            continue;
-        }
         let destination = runtime_keyring.join(format!("{key_id}{UPDATE_PUBLIC_KEY_SUFFIX}"));
         changed += usize::from(atomic_install_file(
             &destination,
@@ -136,19 +106,11 @@ pub fn install_bundled_update_trust(bundled_root: &Path, configured_key: &Path) 
     Ok(changed)
 }
 
-pub fn resolve_update_public_key(configured_key: &Path, key_id: &str) -> Result<PathBuf> {
+pub fn resolve_update_public_key(trust_dir: &Path, key_id: &str) -> Result<PathBuf> {
     validate_update_key_id(key_id)?;
+    enforce_update_key_policy(trust_dir, key_id)?;
 
-    let parent = configured_key.parent().ok_or_else(|| {
-        AppError::Config("system update public key path has no parent".to_string())
-    })?;
-    enforce_update_key_policy(parent, key_id)?;
-
-    if matches!(key_id, LEGACY_UPDATE_KEY_ID | LEGACY_TEST_UPDATE_KEY_ID) {
-        return require_public_key(configured_key.to_path_buf(), key_id);
-    }
-
-    let keyring = parent.join(UPDATE_KEYRING_DIR);
+    let keyring = trust_dir.join(UPDATE_KEYRING_DIR);
     let candidate = keyring.join(format!("{key_id}{UPDATE_PUBLIC_KEY_SUFFIX}"));
     if !candidate.starts_with(&keyring) {
         return Err(AppError::Config(
@@ -391,12 +353,12 @@ mod tests {
     use super::*;
     use std::os::unix::fs::symlink;
 
+    const KEY: &str = "hnanokvm-release-test";
+
     fn write_bundled_trust(root: &Path, policy: &[u8]) {
         fs::create_dir_all(root.join(UPDATE_KEYRING_DIR)).unwrap();
-        fs::write(root.join(LEGACY_UPDATE_PUBLIC_KEY_FILE), b"legacy").unwrap();
         fs::write(
-            root.join(UPDATE_KEYRING_DIR)
-                .join("hardened-system-prod-2026.pub.pem"),
+            root.join(UPDATE_KEYRING_DIR).join(format!("{KEY}.pub.pem")),
             b"production",
         )
         .unwrap();
@@ -408,101 +370,70 @@ mod tests {
         fs::write(root.join(UPDATE_KEY_POLICY_FILE), policy).unwrap();
     }
 
-    #[test]
-    fn resolves_legacy_and_keyring_public_keys_by_id() {
-        let temp = tempfile::tempdir().unwrap();
-        let configured = temp.path().join("system-update-signing.pub.pem");
-        std::fs::write(&configured, b"legacy").unwrap();
-        let keyring = temp.path().join(UPDATE_KEYRING_DIR);
-        std::fs::create_dir_all(&keyring).unwrap();
-        let production = keyring.join("hardened-system-prod-2026.pub.pem");
-        std::fs::write(&production, b"production").unwrap();
-        std::fs::write(
-            temp.path().join(UPDATE_KEY_POLICY_FILE),
-            b"hardened-system-dev\nhardened-system-test\nhardened-system-prod-2026\n",
-        )
-        .unwrap();
+    fn write_runtime_key(dir: &Path, key_id: &str) -> PathBuf {
+        let keyring = dir.join(UPDATE_KEYRING_DIR);
+        fs::create_dir_all(&keyring).unwrap();
+        let key = keyring.join(format!("{key_id}.pub.pem"));
+        fs::write(&key, b"production").unwrap();
+        key
+    }
 
-        assert_eq!(
-            resolve_update_public_key(&configured, LEGACY_UPDATE_KEY_ID).unwrap(),
-            configured
-        );
-        assert_eq!(
-            resolve_update_public_key(&configured, LEGACY_TEST_UPDATE_KEY_ID).unwrap(),
-            configured
-        );
-        assert_eq!(
-            resolve_update_public_key(&configured, "hardened-system-prod-2026").unwrap(),
-            production
-        );
+    #[test]
+    fn resolves_keyring_public_keys_by_id() {
+        let temp = tempfile::tempdir().unwrap();
+        let key = write_runtime_key(temp.path(), KEY);
+        fs::write(temp.path().join(UPDATE_KEY_POLICY_FILE), format!("{KEY}\n")).unwrap();
+
+        assert_eq!(resolve_update_public_key(temp.path(), KEY).unwrap(), key);
     }
 
     #[test]
     fn refuses_every_key_while_the_policy_is_missing() {
         let temp = tempfile::tempdir().unwrap();
-        let configured = temp.path().join("system-update-signing.pub.pem");
-        std::fs::write(&configured, b"legacy").unwrap();
-        let keyring = temp.path().join(UPDATE_KEYRING_DIR);
-        std::fs::create_dir_all(&keyring).unwrap();
-        std::fs::write(
-            keyring.join("hardened-system-prod-2026.pub.pem"),
-            b"production",
-        )
-        .unwrap();
+        write_runtime_key(temp.path(), KEY);
 
-        for key_id in [LEGACY_UPDATE_KEY_ID, "hardened-system-prod-2026"] {
-            let error = resolve_update_public_key(&configured, key_id).unwrap_err();
-            assert!(error.to_string().contains("policy is missing"), "{error}");
-        }
+        let error = resolve_update_public_key(temp.path(), KEY).unwrap_err();
+        assert!(error.to_string().contains("policy is missing"), "{error}");
     }
 
     #[test]
     fn rejects_unknown_or_unsafe_update_key_ids() {
         let temp = tempfile::tempdir().unwrap();
-        let configured = temp.path().join("system-update-signing.pub.pem");
-        std::fs::write(&configured, b"legacy").unwrap();
+        write_runtime_key(temp.path(), KEY);
+        fs::write(temp.path().join(UPDATE_KEY_POLICY_FILE), format!("{KEY}\n")).unwrap();
 
-        assert!(resolve_update_public_key(&configured, "unknown-key").is_err());
-        assert!(resolve_update_public_key(&configured, "../key").is_err());
-        assert!(resolve_update_public_key(&configured, "bad/key").is_err());
-        assert!(resolve_update_public_key(&configured, &"a".repeat(129)).is_err());
+        assert!(resolve_update_public_key(temp.path(), "unknown-key").is_err());
+        assert!(resolve_update_public_key(temp.path(), "../key").is_err());
+        assert!(resolve_update_public_key(temp.path(), "bad/key").is_err());
+        assert!(resolve_update_public_key(temp.path(), &"a".repeat(129)).is_err());
     }
 
     #[test]
-    fn policy_can_disable_the_legacy_key_after_rotation() {
+    fn the_policy_decides_which_installed_keys_are_trusted() {
         let temp = tempfile::tempdir().unwrap();
-        let configured = temp.path().join("system-update-signing.pub.pem");
-        std::fs::write(&configured, b"legacy").unwrap();
-        let keyring = temp.path().join(UPDATE_KEYRING_DIR);
-        std::fs::create_dir_all(&keyring).unwrap();
-        let production = keyring.join("hardened-system-prod-2026.pub.pem");
-        std::fs::write(&production, b"production").unwrap();
-        std::fs::write(
+        let key = write_runtime_key(temp.path(), KEY);
+        write_runtime_key(temp.path(), "retired-key");
+        fs::write(
             temp.path().join(UPDATE_KEY_POLICY_FILE),
-            b"# production trust set\nhardened-system-prod-2026\n",
+            format!("# production trust set\n{KEY}\n"),
         )
         .unwrap();
 
-        assert_eq!(
-            resolve_update_public_key(&configured, "hardened-system-prod-2026").unwrap(),
-            production
-        );
-        assert!(resolve_update_public_key(&configured, LEGACY_UPDATE_KEY_ID).is_err());
-        assert!(resolve_update_public_key(&configured, LEGACY_TEST_UPDATE_KEY_ID).is_err());
+        assert_eq!(resolve_update_public_key(temp.path(), KEY).unwrap(), key);
+        assert!(resolve_update_public_key(temp.path(), "retired-key").is_err());
     }
 
     #[test]
     fn rejects_empty_or_malformed_key_policy() {
         let temp = tempfile::tempdir().unwrap();
-        let configured = temp.path().join("system-update-signing.pub.pem");
-        std::fs::write(&configured, b"legacy").unwrap();
+        write_runtime_key(temp.path(), KEY);
         let policy = temp.path().join(UPDATE_KEY_POLICY_FILE);
 
-        std::fs::write(&policy, b"# no active keys\n").unwrap();
-        assert!(resolve_update_public_key(&configured, LEGACY_UPDATE_KEY_ID).is_err());
+        fs::write(&policy, b"# no active keys\n").unwrap();
+        assert!(resolve_update_public_key(temp.path(), KEY).is_err());
 
-        std::fs::write(&policy, b"../unsafe\n").unwrap();
-        assert!(resolve_update_public_key(&configured, LEGACY_UPDATE_KEY_ID).is_err());
+        fs::write(&policy, b"../unsafe\n").unwrap();
+        assert!(resolve_update_public_key(temp.path(), KEY).is_err());
     }
 
     #[test]
@@ -510,25 +441,17 @@ mod tests {
         let temp = tempfile::tempdir().unwrap();
         let bundled = temp.path().join("bundled");
         let runtime = temp.path().join("runtime");
-        write_bundled_trust(
-            &bundled,
-            b"hardened-system-dev\nhardened-system-test\nhardened-system-prod-2026\n",
-        );
+        write_bundled_trust(&bundled, format!("{KEY}\n").as_bytes());
         fs::create_dir(&runtime).unwrap();
-        let configured = runtime.join(LEGACY_UPDATE_PUBLIC_KEY_FILE);
 
-        assert_eq!(
-            install_bundled_update_trust(&bundled, &configured).unwrap(),
-            3
-        );
-        assert_eq!(fs::read(&configured).unwrap(), b"legacy");
+        assert_eq!(install_bundled_update_trust(&bundled, &runtime).unwrap(), 2);
         let production = runtime
             .join(UPDATE_KEYRING_DIR)
-            .join("hardened-system-prod-2026.pub.pem");
+            .join(format!("{KEY}.pub.pem"));
         assert_eq!(fs::read(&production).unwrap(), b"production");
         assert_eq!(
             fs::read(runtime.join(UPDATE_KEY_POLICY_FILE)).unwrap(),
-            b"hardened-system-dev\nhardened-system-test\nhardened-system-prod-2026\n"
+            format!("{KEY}\n").as_bytes()
         );
         assert!(
             !runtime
@@ -540,16 +463,10 @@ mod tests {
             fs::metadata(&production).unwrap().permissions().mode() & 0o777,
             0o644
         );
-        assert_eq!(
-            install_bundled_update_trust(&bundled, &configured).unwrap(),
-            0
-        );
+        assert_eq!(install_bundled_update_trust(&bundled, &runtime).unwrap(), 0);
 
         fs::set_permissions(&production, fs::Permissions::from_mode(0o600)).unwrap();
-        assert_eq!(
-            install_bundled_update_trust(&bundled, &configured).unwrap(),
-            1
-        );
+        assert_eq!(install_bundled_update_trust(&bundled, &runtime).unwrap(), 1);
         assert_eq!(
             fs::metadata(&production).unwrap().permissions().mode() & 0o777,
             0o644
@@ -563,12 +480,10 @@ mod tests {
         let runtime = temp.path().join("runtime");
         write_bundled_trust(&bundled, b"missing-production-key\n");
         fs::create_dir(&runtime).unwrap();
-        let configured = runtime.join(LEGACY_UPDATE_PUBLIC_KEY_FILE);
-        fs::write(&configured, b"existing-legacy").unwrap();
 
-        assert!(install_bundled_update_trust(&bundled, &configured).is_err());
-        assert_eq!(fs::read(&configured).unwrap(), b"existing-legacy");
+        assert!(install_bundled_update_trust(&bundled, &runtime).is_err());
         assert!(!runtime.join(UPDATE_KEY_POLICY_FILE).exists());
+        assert!(!runtime.join(UPDATE_KEYRING_DIR).exists());
     }
 
     #[test]
@@ -576,18 +491,16 @@ mod tests {
         let temp = tempfile::tempdir().unwrap();
         let bundled = temp.path().join("bundled");
         let runtime = temp.path().join("runtime");
-        write_bundled_trust(&bundled, b"hardened-system-prod-2026\n");
+        write_bundled_trust(&bundled, format!("{KEY}\n").as_bytes());
         let production = bundled
             .join(UPDATE_KEYRING_DIR)
-            .join("hardened-system-prod-2026.pub.pem");
+            .join(format!("{KEY}.pub.pem"));
         fs::remove_file(&production).unwrap();
         fs::write(temp.path().join("outside-key"), b"outside").unwrap();
         symlink(temp.path().join("outside-key"), &production).unwrap();
         fs::create_dir(&runtime).unwrap();
-        let configured = runtime.join(LEGACY_UPDATE_PUBLIC_KEY_FILE);
 
-        assert!(install_bundled_update_trust(&bundled, &configured).is_err());
-        assert!(!configured.exists());
+        assert!(install_bundled_update_trust(&bundled, &runtime).is_err());
         assert!(!runtime.join(UPDATE_KEY_POLICY_FILE).exists());
     }
 
@@ -596,18 +509,17 @@ mod tests {
         let temp = tempfile::tempdir().unwrap();
         let bundled = temp.path().join("bundled");
         let runtime = temp.path().join("runtime");
-        write_bundled_trust(&bundled, b"hardened-system-prod-2026\n");
+        write_bundled_trust(&bundled, format!("{KEY}\n").as_bytes());
         fs::create_dir(&runtime).unwrap();
         fs::create_dir(runtime.join(UPDATE_KEYRING_DIR)).unwrap();
         let sensitive = temp.path().join("sensitive");
         fs::write(&sensitive, b"do-not-touch").unwrap();
         let destination = runtime
             .join(UPDATE_KEYRING_DIR)
-            .join("hardened-system-prod-2026.pub.pem");
+            .join(format!("{KEY}.pub.pem"));
         symlink(&sensitive, &destination).unwrap();
-        let configured = runtime.join(LEGACY_UPDATE_PUBLIC_KEY_FILE);
 
-        install_bundled_update_trust(&bundled, &configured).unwrap();
+        install_bundled_update_trust(&bundled, &runtime).unwrap();
         assert_eq!(fs::read(&sensitive).unwrap(), b"do-not-touch");
         assert!(
             fs::symlink_metadata(&destination)

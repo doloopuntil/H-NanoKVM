@@ -53,7 +53,7 @@ The boot files:
 | `network/eth.rx-batching-off` | An empty file the operator creates to turn off Ethernet receive batching (`gro_flush_timeout` 200 µs, no interrupt deferral), which is on by default; uploads move more data with it. `S30eth` reads it at the next start. |
 | `time.json` | NTP servers and time zone. |
 | `syslog.json` | Remote syslog and log buffer settings. |
-| `system-update-signing.pub.pem` | Key that update metadata must be signed with. |
+| `update-keys/`, `update-key-policy` | Public keys that update metadata may be signed with, and the key IDs allowed. Installed at every start. |
 | `system-version.json` | Installed system version. |
 | `system-update-*.json`, `system-update-rollback.sh` | Pending system update, backup, boot-good marker and rollback script. |
 | `ssh_stop` | Present when SSH is turned off. |

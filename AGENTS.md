@@ -59,9 +59,9 @@ Details and known failures: [docs/development/testing.md](docs/development/testi
   the middleware are built from source. Change the workflow
   only with a real CI run to prove it
   ([docs/development/ci-image-build.md](docs/development/ci-image-build.md)).
-- **Update channels** in `application.rs` and `system_update.rs` still point at
-  `woffko/Hardened_NanoKVM`; this is a known open decision, not a bug to fix
-  silently.
+- **Update channels** are the releases of `doloopuntil/H-NanoKVM`, signed with
+  `hnanokvm-release-2026`, the only key in `kvmapp/system/keys/`. Never commit a private key;
+  `.github/workflows/release.yml` signs with the `UPDATE_SIGNING_KEY` secret.
 
 ## Style
 

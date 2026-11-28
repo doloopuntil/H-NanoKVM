@@ -318,11 +318,10 @@ over the account.
   include `latest.json.sig`; unsigned metadata is accepted only when
   `security.allow_unsigned_updates=true`.
 - Signed system-update metadata enforcement is implemented. Stable
-  metadata must verify against `paths.system_update_public_key`; unsigned
-  metadata is accepted only when `security.allow_unsigned_updates=true`.
-  `S95nanokvm` installs the bundled default public key from
-  `/kvmapp/system/keys/system-update-signing.pub.pem` into `/etc/kvm` before
-  the backend starts. The system-update installer also generates an init-time
+  metadata must verify against a key of `paths.update_trust_dir` (the keyring and
+  the policy); unsigned metadata is accepted only when
+  `security.allow_unsigned_updates=true`. The backend installs the bundled keyring
+  and policy from `/kvmapp/system/keys/` into `/etc/kvm` at every start. The system-update installer also generates an init-time
   rollback script, and
   `S95nanokvm` runs a boot watchdog that rolls back pending system updates when
   local health checks fail after boot.

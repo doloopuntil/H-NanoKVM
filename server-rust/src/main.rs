@@ -104,7 +104,7 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
 fn install_runtime_update_trust(config: &Config) {
     match install_bundled_update_trust(
         Path::new(BUNDLED_UPDATE_TRUST_DIR),
-        &config.paths.system_update_public_key,
+        &config.paths.update_trust_dir,
     ) {
         Ok(0) => {}
         Ok(changed) => info!(changed, "installed bundled system update trust"),

@@ -1,4 +1,2 @@
-# RC12 bridge trust set. Retire legacy IDs only in a later release.
-hardened-system-dev
-hardened-system-test
-hardened-system-prod-2026q3
+# The one release key the devices trust.
+hnanokvm-release-2026

@@ -385,7 +385,7 @@ async fn authorize_upload(
     let public_key = if key_id == LOCAL_KEY_ID {
         local_public_key_path(&config.paths.system_update_local_public_key)?
     } else {
-        resolve_update_public_key(&config.paths.system_update_public_key, key_id)?
+        resolve_update_public_key(&config.paths.update_trust_dir, key_id)?
     };
     verify_app_metadata_signature(&parts.metadata, signature, &public_key).await?;
     Ok(key_id.to_string())

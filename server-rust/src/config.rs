@@ -111,7 +111,8 @@ pub struct Paths {
     pub web_root: PathBuf,
     pub image_directory: PathBuf,
     pub update_cache_dir: PathBuf,
-    pub system_update_public_key: PathBuf,
+    /// Holds `update-keys/` and `update-key-policy`, installed from `/kvmapp/system/keys` at start.
+    pub update_trust_dir: PathBuf,
     pub system_update_local_public_key: PathBuf,
     /// Root's SSH keys, managed from the web UI.
     pub ssh_authorized_keys: PathBuf,
@@ -206,7 +207,7 @@ impl Default for Paths {
             web_root: PathBuf::from("/kvmapp/server/web"),
             image_directory: PathBuf::from("/data"),
             update_cache_dir: PathBuf::from("/data/.hnanokvm-cache"),
-            system_update_public_key: PathBuf::from("/etc/kvm/system-update-signing.pub.pem"),
+            update_trust_dir: PathBuf::from("/etc/kvm"),
             system_update_local_public_key: PathBuf::from("/etc/kvm/system-update-local.pub.pem"),
             ssh_authorized_keys: PathBuf::from("/root/.ssh/authorized_keys"),
             ssh_keys_only_flag: PathBuf::from("/etc/kvm/ssh_keys_only"),

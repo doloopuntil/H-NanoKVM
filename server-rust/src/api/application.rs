@@ -28,9 +28,9 @@ const APP_UPDATE_PENDING_FILE: &str = "/etc/kvm/app-update-pending.json";
 const APP_VERSION_FILE: &str = "/kvmapp/version";
 const DEFAULT_APP_VERSION: &str = "0.1.0";
 const GITHUB_RELEASE_LATEST_JSON: &str =
-    "https://github.com/woffko/Hardened_NanoKVM/releases/latest/download/latest.json";
+    "https://github.com/doloopuntil/H-NanoKVM/releases/latest/download/latest.json";
 const GITHUB_RELEASE_DOWNLOAD_PREFIX: &str =
-    "https://github.com/woffko/Hardened_NanoKVM/releases/download/";
+    "https://github.com/doloopuntil/H-NanoKVM/releases/download/";
 const MAX_UPDATE_BYTES: u64 = 128 * 1024 * 1024;
 const DOWNLOAD_TIMEOUT: Duration = Duration::from_secs(15 * 60);
 const METADATA_TIMEOUT: Duration = Duration::from_secs(45);
@@ -402,10 +402,8 @@ async fn enforce_app_metadata_signature(
             "unsupported application update metadata signature algorithm".to_string(),
         ));
     }
-    let public_key = resolve_update_public_key(
-        &config.paths.system_update_public_key,
-        &latest.signature_key_id,
-    )?;
+    let public_key =
+        resolve_update_public_key(&config.paths.update_trust_dir, &latest.signature_key_id)?;
 
     let signature_url = metadata_signature_url(metadata_url)?;
     let signature = fetch_app_metadata_signature(&signature_url).await?;
@@ -851,7 +849,7 @@ mod tests {
             name: "hardened-nanokvm-kvmapp-0.1.1.tar.gz".to_string(),
             sha512,
             size: 1024,
-            url: "https://github.com/woffko/Hardened_NanoKVM/releases/download/test/hardened-nanokvm-kvmapp-0.1.1.tar.gz".to_string(),
+            url: "https://github.com/doloopuntil/H-NanoKVM/releases/download/test/hardened-nanokvm-kvmapp-0.1.1.tar.gz".to_string(),
             signature_algorithm: APP_UPDATE_SIGNATURE_ALGORITHM.to_string(),
             signature_key_id: "hardened-system-dev".to_string(),
         };
@@ -866,7 +864,7 @@ mod tests {
             name: "hardened-nanokvm-kvmapp-0.1.1.tar.gz".to_string(),
             sha512,
             size: 1024,
-            url: "https://github.com/woffko/Hardened_NanoKVM/releases/download/test/hardened-nanokvm-kvmapp-0.1.1.tar.gz".to_string(),
+            url: "https://github.com/doloopuntil/H-NanoKVM/releases/download/test/hardened-nanokvm-kvmapp-0.1.1.tar.gz".to_string(),
             signature_algorithm: APP_UPDATE_UNSIGNED_ALGORITHM.to_string(),
             signature_key_id: "not-unsigned".to_string(),
         };

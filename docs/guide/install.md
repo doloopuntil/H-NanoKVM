@@ -27,8 +27,9 @@ SD-card images. Install those through the web GUI updater instead.
   artifact of the **H-NanoKVM system image (Linux 6.18)** workflow (see
   [CI image build](../development/ci-image-build.md)): `sd-image/hnanokvm-6x.img.xz`,
   with its checksum in `sd-image/SHA256SUMS`. Published release downloads
-  for 1.0.0 are not set up yet. Older images (up to RC12, system `0.3.0-raw.12`)
-  are on the woffko release page: <https://github.com/woffko/Hardened_NanoKVM/releases>.
+  for 1.0.0 are not set up yet (the releases carry signed system updates, not SD images).
+  Older images (up to RC12, system `0.3.0-raw.12`) are on woffko's release page:
+  <https://github.com/woffko/Hardened_NanoKVM/releases>.
 - Check the image against its SHA-256 before writing it.
 - If both `.img` and `.img.xz` are available, prefer `.img.xz`; the tools below
   can write it directly or stream-decompress it.

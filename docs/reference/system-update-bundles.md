@@ -1,16 +1,10 @@
 ---
-status: current for the format; channel state is woffko's as of RC12
+status: current
 applies-to: system-update metadata format 2
 last-checked: 2026-10-26
 ---
 
 # System-update bundles and channels
-
-> [!NOTE]
-> The bundle format, metadata and signing below still apply. The channel and
-> release state (tags, versions, "current" releases) describes
-> `woffko/Hardened_NanoKVM` at RC12. Channels for 0.4.0 are not set up yet; see
-> [Updates](../guide/updates.md).
 
 H-NanoKVM system updates are published separately from `kvmapp`
 application updates. Application updates continue to use signed `latest.json`
@@ -43,10 +37,10 @@ system-update archive.
 Example stable metadata URL:
 
 ```text
-https://github.com/woffko/Hardened_NanoKVM/releases/download/hardened-system-stable/system-latest.json
+https://github.com/doloopuntil/H-NanoKVM/releases/download/hardened-system-stable/system-latest.json
 ```
 
-Do not use `https://github.com/woffko/Hardened_NanoKVM/releases/latest/...` for
+Do not use `https://github.com/doloopuntil/H-NanoKVM/releases/latest/...` for
 system updates while application updates still use that endpoint.
 
 ## Versioned Release Assets
@@ -72,16 +66,13 @@ Expected channel asset:
 
 The Rust backend verifies trusted GitHub URLs, detached
 `system-latest.json.sig` signatures, archive sha256, and archive sha512. The
-public verification key must be installed at
-`/etc/kvm/system-update-signing.pub.pem` unless `paths.system_update_public_key`
-overrides it in `server.yaml`.
+`signature_key_id` must be listed in `update-key-policy` and have its public key in
+`update-keys/<key-id>.pub.pem`, both under `paths.update_trust_dir` (`/etc/kvm`).
 
-`S95nanokvm` installs the bundled key from
-`/kvmapp/system/keys/system-update-signing.pub.pem` into the default `/etc/kvm`
-path on service start. Key rotation for devices using the default path is
-therefore a `kvmapp` update followed by publishing channel metadata signed with
-the new private key. Devices that set `paths.system_update_public_key` to a
-custom path are responsible for provisioning that key themselves.
+The server installs both from `/kvmapp/system/keys/` at every start, before it serves a
+request; a missing policy refuses every key. The only trusted key is
+`hnanokvm-release-2026`. Rotation is described in
+`kvmapp/system/keys/update-keys/README.md`.
 
 Unsigned channel metadata is accepted only for explicit development devices with
 `security.allow_unsigned_updates: true`. In that case `system-latest.json` must
@@ -129,46 +120,24 @@ at upload and again before install. The staged archive and its record
 (`staged.json`) live in the application update cache until installed, discarded
 or replaced by another upload or an online update.
 
-## Current Published System Releases
+## Channels
 
-The current preview candidate is combined RC12, app `2.0.42` plus system
-`0.3.0-raw.12`, on tag `hardened-system-0.3.0-raw.12`. It uses Buildroot
-`2026.05.1` and Linux `5.10.265-tag-`; metadata format 2 requires app `2.0.42`
-and is signed by key ID `hardened-system-prod-2026q3`. The stable channel
-remains on `0.2.23-raw.1` until a separate promotion decision.
+The devices read the releases of `doloopuntil/H-NanoKVM`:
 
-The current `hardened-system-stable` channel points to the RC9 raw payload
-`0.2.23-raw.1`, published on companion tag
-`hardened-system-0.2.23-raw.1`. The full `hardened-rust-rc9` release also
-carries the matching raw bundle and SD-card image, but deployed device-side URL
-validation trusts raw downloads and release notes from `hardened-system-*`
-tags. The raw payload was built from the RC9 `2.0.32` H-NanoKVM SD image and
-contains gzip-compressed boot/rootfs partition images plus matching channel
-metadata. RC9 keeps the tested raw-update baseline and carries the Hardened
-mobile view for phones and touch tablets: mobile settings navigation, menu
-submenus, native mobile keyboard controls, separate on-screen HID keyboard,
-TouchSync pointer control, automatic KVM screen fitting, pinch-to-zoom,
-touch-drag panning, a forced Mobile view option, and post-RC8 mobile Settings
-segmented-control fixes. The mobile/tablet UI path was smoke-tested on NanoKVM
-Cube devices.
+- **System:** the release `hardened-system-stable` holds `system-latest.json` and
+  `system-latest.json.sig`. The metadata names the archive of one version, which is
+  attached to the release `hardened-system-<version>` (with a copy of its metadata). The
+  device accepts raw downloads and release-notes links from `hardened-system-*` tags only.
+- **Application:** `latest.json` and `latest.json.sig` of the latest release
+  (`releases/latest/download/`), naming a `hardened-nanokvm-kvmapp-<version>.tar.gz`. No
+  workflow publishes it yet, so the system releases are created with `--latest=false`.
 
-The current stable metadata intentionally separates several version fields:
-
-- system update version: `0.2.23-raw.1`;
-- base image: `2026-06-29-12-08-d88d58.img`;
-- Buildroot release: `2023.11.2`;
-- security backport level: `Buildroot 2023.11.3 package backports`.
-
-The stable channel is still the retained lab baseline. It is intended to validate the sysupgrade
-plumbing and SD-card recovery workflow, not to deliver real kernel or Buildroot
-security backports. The matching public key is bundled under
-`kvmapp/system/keys/system-update-signing.pub.pem`. Production use still needs a
-real release-key custody process before this channel should carry real
-kernel/rootfs security-backport payloads.
-
-Only the current stable/preview raw metadata should be used for normal testing.
-Older lab raw artifacts must not be installed unless a specific recovery or
-regression test explicitly requires them.
+The workflow `.github/workflows/release.yml` (manual) takes the `system-update-archive-6x`
+artifact of a finished image run, signs the metadata with the `UPDATE_SIGNING_KEY` secret,
+checks the signature against the public key in the repository, and with *publish* creates the
+version's release; with *promote stable* it points `hardened-system-stable` at it. Without
+*publish* it only signs and verifies, and keeps the files as the `signed-system-update`
+artifact. The private key is held by the maintainer; the repository never carries it.
 
 ## Bundle Layout
 
@@ -290,8 +259,8 @@ key.
 Create signed channel metadata:
 
 ```sh
-SYSTEM_UPDATE_SIGNING_KEY=/secure/path/system-update-signing.pem \
-SYSTEM_UPDATE_SIGNATURE_KEY_ID=hardened-system-2026q3 \
+SYSTEM_UPDATE_SIGNING_KEY=/secure/path/release-key.pem \
+SYSTEM_UPDATE_SIGNATURE_KEY_ID=hnanokvm-release-2026 \
 make system-update-metadata \
   SYSTEM_UPDATE_VERSION=0.1.0 \
   SYSTEM_UPDATE_TAG=hardened-system-0.1.0
@@ -303,7 +272,7 @@ Verify signed metadata:
 scripts/verify-system-update-metadata.sh \
   build/system-updates/system-latest.json \
   build/system-updates/system-latest.json.sig \
-  /secure/path/system-update-signing.pub.pem
+  kvmapp/system/keys/update-keys/hnanokvm-release-2026.pub.pem
 ```
 
 The output defaults to:

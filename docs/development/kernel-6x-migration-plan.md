@@ -1610,8 +1610,10 @@ boot, reboot restarts on both clock profiles, MJPEG and H.264 show a picture. Le
    shows `2b` and `2c`.
    A chip-ID check would also need the UXC's and D's IDs: the vendor probe knew only
    `0x1605` (LT6911C).
-3. The update channels still point at `woffko/Hardened_NanoKVM`: an open decision
-   ([Updates](../guide/updates.md)), not a bug.
+3. Update channels: decided 2026-11-28. The server reads the releases of
+   `doloopuntil/H-NanoKVM` and trusts only `hnanokvm-release-2026` (woffko's keys are gone);
+   `release.yml` signs and publishes system updates. Open: the first release, and a publisher
+   for the application channel.
 4. Open the pull request from `kernel-6x-migration` to `main`.
 
 Never build the FSBL with `SWITCH_32K_XTAL`: with the RTC on XTAL32K (`RTC_CTRL0` bit 10) a

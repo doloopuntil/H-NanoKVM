@@ -1,5 +1,5 @@
 ---
-status: current, channels pending
+status: current
 applies-to: system 0.4.0 / app 2.1.0
 last-checked: 2026-10-28
 ---
@@ -10,12 +10,14 @@ H-NanoKVM has two kinds of update, and they are kept apart on purpose:
 replacing the application is safe to retry, while a system update rewrites SD-card
 partitions and can leave a device that does not boot.
 
-> [!IMPORTANT]
-> **Update channels for 0.4.0 are not set up yet.** The server still reads the
-> channels of `woffko/Hardened_NanoKVM`, which do not carry 0.4.0. Until this fork
-> has channels of its own, install 0.4.0 by flashing an SD card
-> ([Install](install.md)) or by uploading an application archive through
-> **Offline updates**. This page will be updated when the channels exist.
+> [!NOTE]
+> The update channels are the releases of
+> [doloopuntil/H-NanoKVM](https://github.com/doloopuntil/H-NanoKVM/releases), signed with
+> this project's release key; the devices trust no other key (woffko's channels and keys
+> are not read any more). Until the first release is published, **Check** finds
+> nothing: install by flashing an SD card ([Install](install.md)) or by uploading a bundle
+> (**Local updates**, below). Only system updates are published so far; the application
+> channel (`latest.json` of the latest release) has no publisher yet.
 
 ## Application updates
 
