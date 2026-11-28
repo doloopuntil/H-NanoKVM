@@ -10,7 +10,7 @@ trap 'rm -rf "$WORK"' EXIT INT TERM
 VERSION=1.0.0
 APP_VERSION=3.0.0
 TAG="hnanokvm-system-$VERSION"
-ARCHIVE_NAME="hardened-nanokvm-system-$VERSION.tar.gz"
+ARCHIVE_NAME="hnanokvm-system-$VERSION.tar.gz"
 ARCHIVE="$WORK/out/$ARCHIVE_NAME"
 
 fail() {
@@ -21,7 +21,7 @@ fail() {
 mkdir -p "$WORK/stage/payload/images" "$WORK/out" "$WORK/meta"
 cat > "$WORK/stage/manifest.json" <<EOF
 {
-  "format": "hardened-nanokvm-system-update-v2",
+  "format": "hnanokvm-system-update-v2",
   "version": "$VERSION",
   "target": "sg2002-hnanokvm-sd",
   "required_app_version": "$APP_VERSION"
@@ -38,7 +38,7 @@ SYSTEM_UPDATE_FORMAT=2 \
 SYSTEM_UPDATE_REQUIRED_APP_VERSION="$APP_VERSION" \
 CHANNEL=preview \
 SYSTEM_UPDATE_SIGNING_KEY="$WORK/signing.pem" \
-SYSTEM_UPDATE_SIGNATURE_KEY_ID=hardened-system-test-v2 \
+SYSTEM_UPDATE_SIGNATURE_KEY_ID=hnanokvm-release-test \
   "$ROOT/scripts/create-system-update-metadata.sh" \
   "$VERSION" "$TAG" "$ARCHIVE" "$WORK/meta/system-latest.json" >/dev/null
 

@@ -14,7 +14,7 @@ Full SD-card images are `.img` or `.img.xz` files, for example
 `hnanokvm-6x.img.xz` from the CI build or
 `Hardened_NanoKVM_*_rust.img.xz` from older releases.
 
-Application update archives such as `hardened-nanokvm-kvmapp-*.tar.gz` are not
+Application update archives such as `hnanokvm-kvmapp-*.tar.gz` are not
 SD-card images. Install those through the web GUI updater instead.
 
 ## Before You Start

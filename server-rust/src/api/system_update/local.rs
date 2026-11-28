@@ -612,7 +612,7 @@ MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEq7aF5pQ3Z0m1b0v2eB9mYk4Qw3xV\n\
         builder.finish().unwrap();
     }
 
-    const ARCHIVE: &str = "hardened-nanokvm-system-0.1.0.tar.gz";
+    const ARCHIVE: &str = "hnanokvm-system-0.1.0.tar.gz";
 
     #[test]
     fn bundle_unwraps_metadata_signature_and_archive() {

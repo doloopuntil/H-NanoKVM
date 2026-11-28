@@ -81,7 +81,7 @@ SYSTEM_UPDATE_REQUIRED_APP_VERSION="$REQUIRED_APP_VERSION" \
   "$VERSION" "$TARGET" "$WORK/boot.vfat" "$WORK/rootfs.sd" "$WORK/archive" >/dev/null
 
 mkdir -p "$OUT_DIR"
-cp "$WORK/archive/hardened-nanokvm-system-$VERSION.tar.gz" "$OUT_DIR/"
+cp "$WORK/archive/hnanokvm-system-$VERSION.tar.gz" "$OUT_DIR/"
 cp "$ROOT_DIR/scripts/sign-local-system-update.sh" \
   "$ROOT_DIR/scripts/create-system-update-metadata.sh" \
   "$ROOT_DIR/scripts/create-system-update-bundle.sh" "$OUT_DIR/"

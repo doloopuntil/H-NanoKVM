@@ -32,7 +32,7 @@ case "$VERSION" in
 esac
 
 case "$NAME" in
-  hardened-nanokvm-kvmapp-*.tar.gz | nanokvm_*.tar.gz) ;;
+  hnanokvm-kvmapp-*.tar.gz | nanokvm_*.tar.gz) ;;
   *)
     echo "invalid update archive name: $NAME" >&2
     exit 1

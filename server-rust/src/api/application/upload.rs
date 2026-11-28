@@ -414,7 +414,7 @@ mod tests {
         let dir = bundle(&[
             ("latest.json", b"{}"),
             ("latest.json.sig", b"sig"),
-            ("hardened-nanokvm-kvmapp-2.1.0.tar.gz", b"archive"),
+            ("hnanokvm-kvmapp-2.1.0.tar.gz", b"archive"),
         ]);
         let parts = unwrap_bundle(&dir.path().join("bundle.tar"), dir.path()).unwrap();
         assert_eq!(parts.metadata, b"{}");
@@ -426,7 +426,7 @@ mod tests {
     fn rejects_unexpected_entries() {
         let dir = bundle(&[
             ("latest.json", b"{}"),
-            ("hardened-nanokvm-kvmapp-2.1.0.tar.gz", b"archive"),
+            ("hnanokvm-kvmapp-2.1.0.tar.gz", b"archive"),
             ("extra.sh", b"#!/bin/sh"),
         ]);
         assert!(unwrap_bundle(&dir.path().join("bundle.tar"), dir.path()).is_err());
@@ -434,14 +434,14 @@ mod tests {
 
     #[test]
     fn rejects_a_bundle_without_metadata() {
-        let dir = bundle(&[("hardened-nanokvm-kvmapp-2.1.0.tar.gz", b"archive")]);
+        let dir = bundle(&[("hnanokvm-kvmapp-2.1.0.tar.gz", b"archive")]);
         assert!(unwrap_bundle(&dir.path().join("bundle.tar"), dir.path()).is_err());
     }
 
     fn staged_in(dir: &Path, size: u64) {
         let staged = StagedApplication {
             version: "2.1.0".to_string(),
-            name: "hardened-nanokvm-kvmapp-2.1.0.tar.gz".to_string(),
+            name: "hnanokvm-kvmapp-2.1.0.tar.gz".to_string(),
             size,
             sha512: "0".repeat(128),
             signer: "local".to_string(),
@@ -455,18 +455,10 @@ mod tests {
         staged_in(dir.path(), 7);
         assert!(read_staged(dir.path()).is_none());
 
-        fs::write(
-            dir.path().join("hardened-nanokvm-kvmapp-2.1.0.tar.gz"),
-            b"archive",
-        )
-        .unwrap();
+        fs::write(dir.path().join("hnanokvm-kvmapp-2.1.0.tar.gz"), b"archive").unwrap();
         assert_eq!(read_staged(dir.path()).unwrap().version, "2.1.0");
 
-        fs::write(
-            dir.path().join("hardened-nanokvm-kvmapp-2.1.0.tar.gz"),
-            b"short",
-        )
-        .unwrap();
+        fs::write(dir.path().join("hnanokvm-kvmapp-2.1.0.tar.gz"), b"short").unwrap();
         assert!(read_staged(dir.path()).is_none());
     }
 

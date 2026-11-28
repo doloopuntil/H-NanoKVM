@@ -538,7 +538,7 @@ fn validate_update_filename(filename: &str) -> Result<()> {
             "update archive must be a tar.gz file".to_string(),
         ));
     }
-    if !(filename.starts_with("hardened-nanokvm-kvmapp-") || filename.starts_with("nanokvm_")) {
+    if !(filename.starts_with("hnanokvm-kvmapp-") || filename.starts_with("nanokvm_")) {
         return Err(AppError::BadRequest(
             "unsupported update archive name".to_string(),
         ));
@@ -834,10 +834,10 @@ mod tests {
 
     #[test]
     fn validates_kvmapp_update_filenames() {
-        assert!(validate_update_filename("hardened-nanokvm-kvmapp-0.1.1.tar.gz").is_ok());
+        assert!(validate_update_filename("hnanokvm-kvmapp-0.1.1.tar.gz").is_ok());
         assert!(validate_update_filename("nanokvm_1.2.3.tar.gz").is_ok());
-        assert!(validate_update_filename("../hardened-nanokvm-kvmapp-0.1.1.tar.gz").is_err());
-        assert!(validate_update_filename("hardened-nanokvm-kvmapp-0.1.1.zip").is_err());
+        assert!(validate_update_filename("../hnanokvm-kvmapp-0.1.1.tar.gz").is_err());
+        assert!(validate_update_filename("hnanokvm-kvmapp-0.1.1.zip").is_err());
         assert!(validate_update_filename("other-0.1.1.tar.gz").is_err());
     }
 
@@ -846,12 +846,12 @@ mod tests {
         let sha512 = STANDARD.encode([42_u8; 64]);
         let latest = LatestRelease {
             version: "0.1.1".to_string(),
-            name: "hardened-nanokvm-kvmapp-0.1.1.tar.gz".to_string(),
+            name: "hnanokvm-kvmapp-0.1.1.tar.gz".to_string(),
             sha512,
             size: 1024,
-            url: "https://github.com/doloopuntil/H-NanoKVM/releases/download/test/hardened-nanokvm-kvmapp-0.1.1.tar.gz".to_string(),
+            url: "https://github.com/doloopuntil/H-NanoKVM/releases/download/test/hnanokvm-kvmapp-0.1.1.tar.gz".to_string(),
             signature_algorithm: APP_UPDATE_SIGNATURE_ALGORITHM.to_string(),
-            signature_key_id: "hardened-system-dev".to_string(),
+            signature_key_id: "hnanokvm-release-test".to_string(),
         };
         assert!(validate_latest_release(&latest).is_ok());
     }
@@ -861,10 +861,10 @@ mod tests {
         let sha512 = STANDARD.encode([42_u8; 64]);
         let latest = LatestRelease {
             version: "0.1.1".to_string(),
-            name: "hardened-nanokvm-kvmapp-0.1.1.tar.gz".to_string(),
+            name: "hnanokvm-kvmapp-0.1.1.tar.gz".to_string(),
             sha512,
             size: 1024,
-            url: "https://github.com/doloopuntil/H-NanoKVM/releases/download/test/hardened-nanokvm-kvmapp-0.1.1.tar.gz".to_string(),
+            url: "https://github.com/doloopuntil/H-NanoKVM/releases/download/test/hnanokvm-kvmapp-0.1.1.tar.gz".to_string(),
             signature_algorithm: APP_UPDATE_UNSIGNED_ALGORITHM.to_string(),
             signature_key_id: "not-unsigned".to_string(),
         };

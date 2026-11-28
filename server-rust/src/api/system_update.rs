@@ -49,8 +49,8 @@ const SYSTEM_UPDATE_SIGNATURE_ALGORITHM: &str = "sha256-rsa-pkcs1-v1_5";
 const SYSTEM_UPDATE_UNSIGNED_ALGORITHM: &str = "unsigned";
 const SYSTEM_UPDATE_METADATA_FORMAT_V1: u32 = 1;
 const SYSTEM_UPDATE_METADATA_FORMAT_V2: u32 = 2;
-const SYSTEM_UPDATE_MANIFEST_FORMAT_V1: &str = "hardened-nanokvm-system-update-v1";
-const SYSTEM_UPDATE_MANIFEST_FORMAT_V2: &str = "hardened-nanokvm-system-update-v2";
+const SYSTEM_UPDATE_MANIFEST_FORMAT_V1: &str = "hnanokvm-system-update-v1";
+const SYSTEM_UPDATE_MANIFEST_FORMAT_V2: &str = "hnanokvm-system-update-v2";
 const MAX_SYSTEM_UPDATE_BYTES: u64 = 2 * 1024 * 1024 * 1024;
 const MAX_SYSTEM_UPDATE_PAYLOAD_BYTES: u64 = 2 * 1024 * 1024 * 1024;
 const METADATA_TIMEOUT: Duration = Duration::from_secs(45);
@@ -1050,7 +1050,7 @@ fn parse_os_release_value(line: &str, key: &str) -> Option<String> {
 }
 
 fn validate_latest_system(latest: &SystemLatest) -> Result<()> {
-    if latest.kind != "hardened-nanokvm-system-update" {
+    if latest.kind != "hnanokvm-system-update" {
         return Err(AppError::BadRequest(
             "invalid system update kind".to_string(),
         ));
@@ -3404,9 +3404,10 @@ fn validate_metadata_url(url: &str) -> Result<()> {
 }
 
 fn validate_system_release_url(url: &str) -> Result<()> {
+    let file = url.rsplit('/').next().unwrap_or_default();
     if !url.starts_with(GITHUB_SYSTEM_DOWNLOAD_PREFIX)
-        || !url.contains("/hardened-nanokvm-system-")
-        || !url.ends_with(".tar.gz")
+        || !file.starts_with("hnanokvm-system-")
+        || !file.ends_with(".tar.gz")
     {
         return Err(AppError::BadRequest(
             "untrusted system update URL".to_string(),
@@ -3426,7 +3427,7 @@ fn validate_release_notes_url(url: &str) -> Result<()> {
 
 fn validate_system_archive_name(name: &str) -> Result<()> {
     match name {
-        name if name.starts_with("hardened-nanokvm-system-") && name.ends_with(".tar.gz") => {
+        name if name.starts_with("hnanokvm-system-") && name.ends_with(".tar.gz") => {
             validate_filename(name)
         }
         _ => Err(AppError::BadRequest(
@@ -3491,26 +3492,26 @@ mod tests {
 
     fn valid_latest() -> SystemLatest {
         SystemLatest {
-            kind: "hardened-nanokvm-system-update".to_string(),
+            kind: "hnanokvm-system-update".to_string(),
             format: 1,
             channel: "stable".to_string(),
             version: "0.1.0".to_string(),
             target: DEFAULT_SYSTEM_TARGET.to_string(),
-            name: "hardened-nanokvm-system-0.1.0.tar.gz".to_string(),
+            name: "hnanokvm-system-0.1.0.tar.gz".to_string(),
             sha256: "a".repeat(64),
             sha512: STANDARD.encode([1_u8; 64]),
             size: 1024,
-            url: "https://github.com/doloopuntil/H-NanoKVM/releases/download/hnanokvm-system-0.1.0/hardened-nanokvm-system-0.1.0.tar.gz".to_string(),
+            url: "https://github.com/doloopuntil/H-NanoKVM/releases/download/hnanokvm-system-0.1.0/hnanokvm-system-0.1.0.tar.gz".to_string(),
             release_notes_url: "https://github.com/doloopuntil/H-NanoKVM/releases/tag/hnanokvm-system-0.1.0".to_string(),
             required_app_version: None,
             signature_algorithm: SYSTEM_UPDATE_SIGNATURE_ALGORITHM.to_string(),
-            signature_key_id: "hardened-system-test".to_string(),
+            signature_key_id: "hnanokvm-release-test".to_string(),
         }
     }
 
     fn valid_manifest(file: SystemManifestFile) -> SystemManifest {
         SystemManifest {
-            format: "hardened-nanokvm-system-update-v1".to_string(),
+            format: "hnanokvm-system-update-v1".to_string(),
             version: "0.1.0".to_string(),
             target: DEFAULT_SYSTEM_TARGET.to_string(),
             base_version: "2025-02-17-19-08-3649fe.img".to_string(),
@@ -3532,7 +3533,7 @@ mod tests {
 
     fn valid_raw_manifest() -> SystemManifest {
         SystemManifest {
-            format: "hardened-nanokvm-system-update-v1".to_string(),
+            format: "hnanokvm-system-update-v1".to_string(),
             version: "0.1.0-raw.1".to_string(),
             target: DEFAULT_SYSTEM_TARGET.to_string(),
             base_version: "2025-02-17-19-08-3649fe.img".to_string(),
@@ -3587,9 +3588,9 @@ mod tests {
         latest.required_app_version = Some("2.0.41".to_string());
         let mut manifest = valid_raw_manifest();
         latest.version = manifest.version.clone();
-        latest.name = format!("hardened-nanokvm-system-{}.tar.gz", latest.version);
+        latest.name = format!("hnanokvm-system-{}.tar.gz", latest.version);
         latest.url = format!(
-            "https://github.com/doloopuntil/H-NanoKVM/releases/download/hnanokvm-system-{0}/hardened-nanokvm-system-{0}.tar.gz",
+            "https://github.com/doloopuntil/H-NanoKVM/releases/download/hnanokvm-system-{0}/hnanokvm-system-{0}.tar.gz",
             latest.version
         );
         latest.release_notes_url = format!(
@@ -3664,22 +3665,22 @@ mod tests {
     #[test]
     fn rejects_untrusted_system_update_url() {
         let latest = SystemLatest {
-            kind: "hardened-nanokvm-system-update".to_string(),
+            kind: "hnanokvm-system-update".to_string(),
             format: 1,
             channel: "stable".to_string(),
             version: "0.1.0".to_string(),
             target: DEFAULT_SYSTEM_TARGET.to_string(),
-            name: "hardened-nanokvm-system-0.1.0.tar.gz".to_string(),
+            name: "hnanokvm-system-0.1.0.tar.gz".to_string(),
             sha256: "a".repeat(64),
             sha512: STANDARD.encode([1_u8; 64]),
             size: 1024,
-            url: "https://example.com/hardened-nanokvm-system-0.1.0.tar.gz".to_string(),
+            url: "https://example.com/hnanokvm-system-0.1.0.tar.gz".to_string(),
             release_notes_url:
                 "https://github.com/doloopuntil/H-NanoKVM/releases/tag/hnanokvm-system-0.1.0"
                     .to_string(),
             required_app_version: None,
             signature_algorithm: SYSTEM_UPDATE_SIGNATURE_ALGORITHM.to_string(),
-            signature_key_id: "hardened-system-test".to_string(),
+            signature_key_id: "hnanokvm-release-test".to_string(),
         };
 
         assert!(validate_latest_system(&latest).is_err());
@@ -3688,7 +3689,7 @@ mod tests {
     #[test]
     fn rejects_system_update_url_name_mismatch() {
         let mut latest = valid_latest();
-        latest.url = "https://github.com/doloopuntil/H-NanoKVM/releases/download/hnanokvm-system-0.1.0/hardened-nanokvm-system-other.tar.gz".to_string();
+        latest.url = "https://github.com/doloopuntil/H-NanoKVM/releases/download/hnanokvm-system-0.1.0/hnanokvm-system-other.tar.gz".to_string();
 
         assert!(validate_latest_system(&latest).is_err());
     }
@@ -3707,7 +3708,7 @@ mod tests {
     fn rejects_partial_unsigned_system_metadata_marker() {
         let mut latest = valid_latest();
         latest.signature_algorithm = SYSTEM_UPDATE_UNSIGNED_ALGORITHM.to_string();
-        latest.signature_key_id = "hardened-system-test".to_string();
+        latest.signature_key_id = "hnanokvm-release-test".to_string();
 
         assert!(validate_latest_system(&latest).is_err());
     }
@@ -3725,19 +3726,19 @@ mod tests {
     #[test]
     fn parses_script_generated_system_latest_metadata() {
         let raw = r#"{
-  "kind": "hardened-nanokvm-system-update",
+  "kind": "hnanokvm-system-update",
   "format": 1,
   "channel": "stable",
   "version": "0.1.0",
   "target": "sg2002-hnanokvm-sd",
-  "name": "hardened-nanokvm-system-0.1.0.tar.gz",
+  "name": "hnanokvm-system-0.1.0.tar.gz",
   "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
   "sha512": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ==",
   "size": 1024,
-  "url": "https://github.com/doloopuntil/H-NanoKVM/releases/download/hnanokvm-system-0.1.0/hardened-nanokvm-system-0.1.0.tar.gz",
+  "url": "https://github.com/doloopuntil/H-NanoKVM/releases/download/hnanokvm-system-0.1.0/hnanokvm-system-0.1.0.tar.gz",
   "release_notes_url": "https://github.com/doloopuntil/H-NanoKVM/releases/tag/hnanokvm-system-0.1.0",
   "signature_algorithm": "sha256-rsa-pkcs1-v1_5",
-  "signature_key_id": "hardened-system-test"
+  "signature_key_id": "hnanokvm-release-test"
 }"#;
 
         let latest: SystemLatest = serde_json::from_str(raw).unwrap();
@@ -4057,7 +4058,7 @@ mod tests {
         let hashes = hash_file(&file).unwrap();
 
         let manifest = SystemManifest {
-            format: "hardened-nanokvm-system-update-v1".to_string(),
+            format: "hnanokvm-system-update-v1".to_string(),
             version: "0.1.0".to_string(),
             target: DEFAULT_SYSTEM_TARGET.to_string(),
             base_version: "2025-02-17-19-08-3649fe.img".to_string(),
@@ -4101,7 +4102,7 @@ mod tests {
         let stored_hashes = hash_file(&file).unwrap();
 
         let manifest = SystemManifest {
-            format: "hardened-nanokvm-system-update-v1".to_string(),
+            format: "hnanokvm-system-update-v1".to_string(),
             version: "0.1.0".to_string(),
             target: DEFAULT_SYSTEM_TARGET.to_string(),
             base_version: "2025-02-17-19-08-3649fe.img".to_string(),
@@ -4142,7 +4143,7 @@ mod tests {
         let hashes = hash_file(&file).unwrap();
 
         let manifest = SystemManifest {
-            format: "hardened-nanokvm-system-update-v1".to_string(),
+            format: "hnanokvm-system-update-v1".to_string(),
             version: "0.1.0".to_string(),
             target: DEFAULT_SYSTEM_TARGET.to_string(),
             base_version: "2025-02-17-19-08-3649fe.img".to_string(),

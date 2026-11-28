@@ -116,7 +116,7 @@ else
 fi
 
 case "$NAME" in
-  hardened-nanokvm-system-*.tar.gz) ;;
+  hnanokvm-system-*.tar.gz) ;;
   *)
     echo "invalid system update archive name: $NAME" >&2
     exit 1
@@ -125,7 +125,7 @@ esac
 
 cat > "$OUTPUT" <<EOF
 {
-  "kind": "hardened-nanokvm-system-update",
+  "kind": "hnanokvm-system-update",
   "format": $SYSTEM_UPDATE_FORMAT,
   "channel": "$CHANNEL",
   "version": "$VERSION",

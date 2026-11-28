@@ -58,7 +58,7 @@ jobs:
           VERSION=$(info VERSION)
           TARGET=$(info TARGET)
           REQUIRED_APP_VERSION=$(info REQUIRED_APP_VERSION)
-          ARCHIVE="build/archive/hardened-nanokvm-system-$VERSION.tar.gz"
+          ARCHIVE="build/archive/hnanokvm-system-$VERSION.tar.gz"
           [ -f "$ARCHIVE" ] || { echo "missing $ARCHIVE" >&2; exit 1; }
           mkdir -p build/release
           umask 077
@@ -96,7 +96,7 @@ jobs:
         run: |
           set -eu
           gh release create "hnanokvm-system-$VERSION" \
-            build/release/hardened-nanokvm-system-"$VERSION".tar.gz \
+            build/release/hnanokvm-system-"$VERSION".tar.gz \
             build/release/system-latest.json build/release/system-latest.json.sig \
             --title "H-NanoKVM system $VERSION" \
             --notes "Signed system update $VERSION, built by image run $IMAGE_RUN." \

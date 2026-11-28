@@ -144,7 +144,7 @@ ROOTFS_BASE_VERSION="${ROOTFS_SYSTEM_BASE_VERSION:-$BASE_VERSION}"
 KERNEL_VERSION="${KERNEL_VERSION:-unknown}"
 RAW_IMAGE_COMPRESSION="${RAW_IMAGE_COMPRESSION:-gzip}"
 REQUIRED_FREE_BYTES="${REQUIRED_FREE_BYTES:-671088640}"
-BUNDLE_NAME="${BUNDLE_NAME:-hardened-nanokvm-system-$VERSION.tar.gz}"
+BUNDLE_NAME="${BUNDLE_NAME:-hnanokvm-system-$VERSION.tar.gz}"
 SYSTEM_UPDATE_FORMAT="${SYSTEM_UPDATE_FORMAT:-1}"
 REQUIRED_APP_VERSION="${SYSTEM_UPDATE_REQUIRED_APP_VERSION:-}"
 
@@ -169,7 +169,7 @@ case "$REQUIRED_FREE_BYTES" in
 esac
 
 case "$BUNDLE_NAME" in
-  hardened-nanokvm-system-*.tar.gz) ;;
+  hnanokvm-system-*.tar.gz) ;;
   *) die "invalid system update bundle name: $BUNDLE_NAME" ;;
 esac
 
@@ -215,7 +215,7 @@ MANIFEST="$STAGE_DIR/manifest.json"
 
 {
   printf '{\n'
-  printf '  "format": "hardened-nanokvm-system-update-v%s",\n' "$SYSTEM_UPDATE_FORMAT"
+  printf '  "format": "hnanokvm-system-update-v%s",\n' "$SYSTEM_UPDATE_FORMAT"
   printf '  "version": "%s",\n' "$VERSION"
   printf '  "target": "%s",\n' "$TARGET"
   printf '  "base_version": "%s",\n' "$BASE_VERSION"

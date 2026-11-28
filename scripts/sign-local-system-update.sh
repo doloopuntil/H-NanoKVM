@@ -31,7 +31,7 @@ TARGET=$(info TARGET)
 REQUIRED_APP_VERSION=$(info REQUIRED_APP_VERSION)
 [ -n "$VERSION" ] && [ -n "$TARGET" ] || { echo "error: update-info.env is incomplete" >&2; exit 1; }
 
-ARCHIVE="$DIR/hardened-nanokvm-system-$VERSION.tar.gz"
+ARCHIVE="$DIR/hnanokvm-system-$VERSION.tar.gz"
 [ -f "$ARCHIVE" ] || { echo "error: missing $ARCHIVE" >&2; exit 1; }
 
 WORK=$(mktemp -d)
