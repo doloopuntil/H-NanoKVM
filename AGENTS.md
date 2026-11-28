@@ -60,7 +60,7 @@ Details and known failures: [docs/development/testing.md](docs/development/testi
   only with a real CI run to prove it
   ([docs/development/ci-image-build.md](docs/development/ci-image-build.md)).
 - **Update channels** are the releases of `doloopuntil/H-NanoKVM`, signed with
-  `hnanokvm-release`, the only key in `kvmapp/system/keys/`. Never commit a private key;
+  `hnanokvm-release-001`, the only key in `kvmapp/system/keys/`. Never commit a private key;
   `.github/workflows/release.yml` signs with the `UPDATE_SIGNING_KEY` secret.
 
 ## Style

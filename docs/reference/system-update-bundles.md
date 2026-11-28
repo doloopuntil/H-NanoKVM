@@ -71,7 +71,7 @@ The Rust backend verifies trusted GitHub URLs, detached
 
 The server installs both from `/kvmapp/system/keys/` at every start, before it serves a
 request; a missing policy refuses every key. The only trusted key is
-`hnanokvm-release`. Rotation is described in
+`hnanokvm-release-001`. Rotation is described in
 `kvmapp/system/keys/update-keys/README.md`.
 
 Unsigned channel metadata is accepted only for explicit development devices with
@@ -260,7 +260,7 @@ Create signed channel metadata:
 
 ```sh
 SYSTEM_UPDATE_SIGNING_KEY=/secure/path/release-key.pem \
-SYSTEM_UPDATE_SIGNATURE_KEY_ID=hnanokvm-release \
+SYSTEM_UPDATE_SIGNATURE_KEY_ID=hnanokvm-release-001 \
 make system-update-metadata \
   SYSTEM_UPDATE_VERSION=0.1.0 \
   SYSTEM_UPDATE_TAG=hardened-system-0.1.0
@@ -272,7 +272,7 @@ Verify signed metadata:
 scripts/verify-system-update-metadata.sh \
   build/system-updates/system-latest.json \
   build/system-updates/system-latest.json.sig \
-  kvmapp/system/keys/update-keys/hnanokvm-release.pub.pem
+  kvmapp/system/keys/update-keys/hnanokvm-release-001.pub.pem
 ```
 
 The output defaults to:

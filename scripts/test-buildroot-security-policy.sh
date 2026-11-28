@@ -77,13 +77,13 @@ reject_text 'mktemp -d /tmp/hnanokvm-server' "$ROOT/kvmapp/system/init.d/S95nano
 reject_text 'KVM_SYSTEM_RUNTIME_DIR' "$ROOT/kvmapp/system/init.d/S95nanokvm"
 reject_text '"/tmp/hnanokvm-system-raw-update"' "$ROOT/server-rust/src/api/system_update.rs"
 test -f "$ROOT/kvmapp/system/keys/update-keys/README.md"
-test -f "$ROOT/kvmapp/system/keys/update-keys/hnanokvm-release.pub.pem"
+test -f "$ROOT/kvmapp/system/keys/update-keys/hnanokvm-release-001.pub.pem"
 test -f "$ROOT/kvmapp/system/keys/update-key-policy"
 test "$(openssl pkey -pubin \
-	-in "$ROOT/kvmapp/system/keys/update-keys/hnanokvm-release.pub.pem" \
+	-in "$ROOT/kvmapp/system/keys/update-keys/hnanokvm-release-001.pub.pem" \
 	-outform DER | sha256sum | awk '{print $1}')" = \
 	d1a65994c27f460155f388d0a20c5d16fb379ee175b1629ae33bd12be96192e4
-test "$(grep -v '^#' "$ROOT/kvmapp/system/keys/update-key-policy")" = hnanokvm-release
+test "$(grep -v '^#' "$ROOT/kvmapp/system/keys/update-key-policy")" = hnanokvm-release-001
 test ! -e "$ROOT/kvmapp/system/keys/system-update-signing.pub.pem"
 ! find "$ROOT/kvmapp" -type f -exec grep -Il -m 1 -- 'BEGIN .*PRIVATE KEY' {} + | grep -q .
 test -f "$PATCH_ROOT/libopenssl/3.6.3/0001-CVE-2026-54876-fix-OCSP-response-leak.patch"

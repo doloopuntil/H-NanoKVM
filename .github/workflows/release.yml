@@ -28,8 +28,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  KEY_ID: hnanokvm-release
-  PUBLIC_KEY: kvmapp/system/keys/update-keys/hnanokvm-release.pub.pem
+  KEY_ID: hnanokvm-release-001
+  PUBLIC_KEY: kvmapp/system/keys/update-keys/hnanokvm-release-001.pub.pem
 
 jobs:
   release:
