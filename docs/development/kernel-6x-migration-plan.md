@@ -1480,7 +1480,7 @@ U-Boot), so the kernel would load at the same address every boot; `RANDOM_KMALLO
 **Remove 5.10** (done 2026-11-13, not yet through CI). Gone: `system-image.yml`, the
 `hardened_sg2002_licheervnano_defconfig`, the 5.10 kernel, module, recovery-SD and raw-update
 scripts, `support/sg2002/kernel/5.10.265`. Kept because 6.x uses them: the osdrv patch named
-`linux-5.10.265-compat` (the 6.18 patch builds on it; a Phase 7 rename), `post-fakeroot.sh`,
+`build-fixes` (formerly `linux-5.10.265-compat`; the 6.18 patch builds on it), `post-fakeroot.sh`,
 the shared overlay, `post-build.sh` and BusyBox fragment, and the SDK's `linux_5.10` ION
 headers the middleware build reads. Found on the way: the 6.x defconfig never ran
 `post-fakeroot.sh`, so the 6.x images so far had a setuid BusyBox and the system accounts
@@ -1496,8 +1496,8 @@ mode, HTTPS and USB-management combination, checked with a recording fake `nft`;
 the new script reloads the same ruleset and opens and closes the ACME port), and the
 vendor-SDK stock build, the vendor upgrade and config probes, the pre-Buildroot
 `build-rust-sd-image.sh` path and the 5.10 hardening-batch device scripts went with their
-`Makefile` targets. Left: the server's and web UI's iptables tool status and rule views, unused
-on 6.x.
+`Makefile` targets. The server's and web UI's iptables tool status and rule views went too
+(2026-11-28): the firewall status reports the `nft` tool and the `nft list ruleset` text.
 
 **Remove `/dev/mem`** (added 2026-11-12). Root can read and write all physical memory,
 kernel included, through `/dev/mem`. That matters once root can no longer load unsigned
@@ -1657,7 +1657,7 @@ Decided 2026-11-25: the update target stays `sg2002-hnanokvm-sd` (SoC plus produ
 follows the convention, and a rename would strand installed systems), and the `sg2002`
 directories (`board/sg2002/`, `support/sg2002/`) stay. The server binary is now
 `hnanokvm-server` (branch `phase7/hnanokvm-server`), with the Go backend and backend-switch
-leftovers removed. Still on the old lower-case form: `/tmp/nanokvm-server.log` and `.pid`.
+leftovers removed; its log and pid file are `/tmp/hnanokvm-server.log` and `.pid`.
 
 The Buildroot external is renamed too (2026-11-25): `buildroot-external/hnanokvm` with
 external name `HNANOKVM` (`BR2_EXTERNAL_HNANOKVM_PATH`), the defconfig `hnanokvm_6x_defconfig`,
@@ -1766,7 +1766,7 @@ cp kbuild/vmlinux.symvers kbuild/Module.symvers
 
 # apply the patches in the order of rebuild-vendor-external-modules-5.10-baseline.sh
 P=buildroot-external/hardened-sg2002/board/sg2002/kernel/patches
-for p in soph-module-names linux-5.10.265-compat pwm-from-28215f2 lt-int \
+for p in soph-module-names build-fixes pwm-from-28215f2 lt-int \
          vi-log-level vi-dci-yuv-bypass sys-carveout-allocator venc-fixes; do
   patch -d osdrv -p1 --forward --fuzz=0 < $P/sophgo-osdrv-1b3a496-$p.patch
 done

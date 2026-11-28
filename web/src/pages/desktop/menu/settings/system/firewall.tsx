@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { useMemo, useRef, useState } from 'react';
-import { Button, Segmented, Spin, Tag } from 'antd';
+import { useMemo, useState } from 'react';
+import { Button, Spin, Tag } from 'antd';
 import type { TFunction } from 'i18next';
 import {
   LockKeyholeIcon,
@@ -18,8 +18,6 @@ import { useSettingsLoadState } from '@/hooks/useSettingsLoad.ts';
 import { LabelTip } from '@/components/label-tip.tsx';
 import { InfoRow, SectionDivider } from '@/components/setting-rows.tsx';
 
-type RulesTab = 'ipv4' | 'ipv6' | 'nft';
-
 type ModeOption = {
   mode: FirewallMode;
   icon: ReactNode;
@@ -34,14 +32,9 @@ export const FirewallSettings = () => {
   const { t } = useTranslation();
 
   const [status, setStatus] = useState<FirewallStatus | null>(null);
-  const [rulesTab, setRulesTab] = useState<RulesTab>('ipv4');
-  const rulesTabPicked = useRef(false);
   const [isApplying, setIsApplying] = useState(false);
 
-  const selectedRules = useMemo(() => {
-    if (!status) return '';
-    return status.rules[rulesTab] || t('settings.system.firewall.rules.empty');
-  }, [status, rulesTab, t]);
+  const rules = status ? status.rules || t('settings.system.firewall.rules.empty') : '';
 
   const effectiveMode = status?.effectiveMode || status?.config.mode || 'moderate';
 
@@ -101,10 +94,6 @@ export const FirewallSettings = () => {
   const { status: loadState, reload } = useSettingsLoadState(api.getStatus, (rsp) => {
     if (!rsp.data) throw new Error('missing firewall status');
     setStatus(rsp.data);
-    // With nftables the iptables views are empty; show the ruleset unless a tab was picked.
-    if (!rulesTabPicked.current && rsp.data.backend.preferred === 'nftables') {
-      setRulesTab('nft');
-    }
   });
   const isLoading = loadState === 'loading';
 
@@ -232,25 +221,9 @@ export const FirewallSettings = () => {
       <SectionDivider />
 
       <div className="space-y-3">
-        <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="text-neutral-400">{t('settings.system.firewall.rules.title')}</div>
-          <Segmented
-            size="small"
-            className="max-w-full overflow-x-auto"
-            value={rulesTab}
-            options={[
-              { value: 'ipv4', label: 'IPv4' },
-              { value: 'ipv6', label: 'IPv6' },
-              { value: 'nft', label: 'nft' }
-            ]}
-            onChange={(value) => {
-              rulesTabPicked.current = true;
-              setRulesTab(value as RulesTab);
-            }}
-          />
-        </div>
+        <div className="text-neutral-400">{t('settings.system.firewall.rules.title')}</div>
         <pre className="max-h-90 min-h-65 overflow-auto rounded-sm bg-black/50 p-3 font-mono text-xs leading-relaxed text-neutral-200">
-          {selectedRules}
+          {rules}
         </pre>
       </div>
 
@@ -259,12 +232,6 @@ export const FirewallSettings = () => {
       <div className="space-y-6">
         <div className="text-neutral-400">{t('settings.system.firewall.backends')}</div>
         <div className="space-y-3">
-          <InfoRow
-            label={t('settings.system.firewall.mode.current')}
-            value={status?.backend.preferred}
-          />
-          <InfoRow label="iptables" value={toolText(status?.backend.iptables)} />
-          <InfoRow label="ip6tables" value={toolText(status?.backend.ip6tables)} />
           <InfoRow label="nft" value={toolText(status?.backend.nft)} />
         </div>
       </div>

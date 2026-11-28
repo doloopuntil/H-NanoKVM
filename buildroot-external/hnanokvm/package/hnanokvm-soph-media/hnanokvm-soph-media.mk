@@ -16,7 +16,7 @@ HNANOKVM_SOPH_MEDIA_LICENSE = GPL-2.0
 # limits the cache ioctls to the same buffers.
 HNANOKVM_SOPH_MEDIA_PATCH_DIR = $(BR2_EXTERNAL_HNANOKVM_PATH)/board/sg2002/kernel/patches
 HNANOKVM_SOPH_MEDIA_OSDRV_PATCHES = \
-	soph-module-names linux-5.10.265-compat pwm-from-28215f2 lt-int \
+	soph-module-names build-fixes pwm-from-28215f2 lt-int \
 	vi-log-level vi-dci-yuv-bypass sys-carveout-allocator venc-fixes linux-6.18 \
 	sys-mmap vc-packets-in-carveout vc-timed-locks jpeg-wait-by-interrupt \
 	vpu-block-lock-sleeps jpeg-huffman-tables-without-vmalloc \

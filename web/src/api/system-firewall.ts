@@ -16,16 +16,9 @@ export type FirewallStatus = {
   httpsEnabled: boolean;
   httpsPort: number;
   backend: {
-    preferred: string;
-    iptables: FirewallTool;
-    ip6tables: FirewallTool;
     nft: FirewallTool;
   };
-  rules: {
-    ipv4: string;
-    ipv6: string;
-    nft: string;
-  };
+  rules: string;
   message: string;
 };
 
