@@ -30,11 +30,10 @@ Details and known failures: [docs/development/testing.md](docs/development/testi
 
 ## Rules that are easy to break
 
-- **Versions** live in three places that must agree, or the image build fails:
-  `kvmapp/version`, `HNANOKVM_KVMAPP_VERSION` in
-  `buildroot-external/hnanokvm/package/hnanokvm-kvmapp/hnanokvm-kvmapp.mk`,
-  and `EXPECTED_SYSTEM_VERSION`/`EXPECTED_KVMAPP_VERSION` in the workflow. The
-  application version is plain `x.y.z`.
+- **Versions.** The application version is `kvmapp/version` alone (plain `x.y.z`); the kvmapp
+  package and the build workflow read it. The system version is `EXPECTED_SYSTEM_VERSION` in
+  `build.yml`; CI update archives are `<that>.<run number>`. Raise `kvmapp/version` for every
+  application release: `release.yml` refuses one that is not newer than the published one.
 - **Boot scripts** are listed in `kvmapp/system/init.d/S95nanokvm`, the kvmapp
   `.mk` and `server-rust/src/main.rs`. A new init script goes into all three.
 - **One CPU core.** The server's Tokio runtime has one worker thread (input WebSockets

@@ -16,8 +16,8 @@ partitions and can leave a device that does not boot.
 > this project's release key; the devices trust no other key (woffko's channels and keys
 > are not read any more). Until the first release is published, **Check** finds
 > nothing: install by flashing an SD card ([Install](install.md)) or by uploading a bundle
-> (**Local updates**, below). Only system updates are published so far; the application
-> channel (`latest.json` of the latest release) has no publisher yet.
+> (**Local updates**, below). Both kinds of update can be published
+> ([System-update bundles](../reference/system-update-bundles.md#channels)); none is yet.
 
 ## Application updates
 
@@ -137,10 +137,20 @@ recover by itself from a device that cannot boot at all; reflash the card then.
 
 ## Which one to use
 
-Use an application update for anything inside `/kvmapp`. Use a system update, or
-a fresh SD card, only when the base system changes. A system bundle can require a
-minimum application version, so install the
-application update first when both are offered.
+Use an application update for anything inside `/kvmapp`: the server, the web UI, the init
+scripts and the native libraries. Use a system update, or a fresh SD card, only when the base
+system changes (kernel, media drivers, rootfs).
+
+The two check each other:
+
+- A system bundle can require a minimum application version, because the running application
+  performs the update. Install the application update first when both are offered.
+- An application update can require a minimum system version, because its native libraries
+  talk to the kernel media drivers. The device refuses it with "system update required" and the
+  system has to be updated first.
+- A system update replaces `/kvmapp` with the copy in its image, so an application update
+  installed before it is lost unless the image carries that application or a newer one. Releases
+  are cut so that this does not happen.
 
 ## For maintainers
 

@@ -1,8 +1,9 @@
-name: H-NanoKVM system update release
+name: H-NanoKVM update release
 
-# Manual only. Signs the system-update archive of a finished image build with the release key
-# (the UPDATE_SIGNING_KEY secret) and publishes it as the GitHub releases the devices read:
-# a versioned release hnanokvm-system-<version>, and optionally the stable channel.
+# Manual only. Signs the update archive of a finished image build with the release key (the
+# UPDATE_SIGNING_KEY secret) and publishes it as the GitHub releases the devices read:
+#   system       hnanokvm-system-<version>, and optionally the stable channel;
+#   application  hnanokvm-app-<version>, the latest release, which is where latest.json is read.
 on:
   workflow_dispatch:
     inputs:
@@ -10,26 +11,39 @@ on:
         description: "Run id of a successful 'H-NanoKVM system image build' run"
         required: true
         type: string
+      kind:
+        description: "What to release"
+        type: choice
+        options:
+          - system
+          - application
+        default: system
       publish:
-        description: "Create the version's release (off: sign and verify only)"
+        description: "Create the release (off: sign and verify only)"
         type: boolean
         default: false
       promote_stable:
-        description: "Also point the stable channel at this version (needs publish)"
+        description: "System only: also point the stable channel at this version (needs publish)"
         type: boolean
         default: false
+      required_system_version:
+        description: "Application only: the oldest system version this application runs on"
+        type: string
+        default: 1.0.0
 
 permissions:
   contents: write
   actions: read
 
 concurrency:
-  group: system-update-release
+  group: update-release
   cancel-in-progress: false
 
 env:
   KEY_ID: hnanokvm-release-001
   PUBLIC_KEY: kvmapp/system/keys/update-keys/hnanokvm-release-001.pub.pem
+  KIND: ${{ inputs.kind }}
+  ARTIFACT: ${{ inputs.kind == 'application' && 'hnanokvm-application-update' || 'hnanokvm-system-update' }}
 
 jobs:
   release:
@@ -39,57 +53,91 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Download the system-update archive of the image run
+      - name: Download the update archive of the image run
         uses: actions/download-artifact@v4
         with:
-          name: hnanokvm-system-update
+          name: ${{ env.ARTIFACT }}
           run-id: ${{ inputs.image_run }}
           github-token: ${{ github.token }}
           path: build/archive
 
       # The key exists only for this step, and is checked against the public key in the repo.
+      # The guards read the latest published application release.
       - name: Sign and verify the metadata
         env:
           UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          REQUIRED_SYSTEM_VERSION: ${{ inputs.required_system_version }}
         run: |
           set -eu
           [ -n "$UPDATE_SIGNING_KEY" ] || { echo "the UPDATE_SIGNING_KEY secret is not set" >&2; exit 1; }
           info() { sed -n "s/^$1=//p" build/archive/update-info.env | head -n 1; }
+          # true when $1 is at least $2
+          at_least() { [ "$(printf '%s\n%s\n' "$1" "$2" | sort -V | tail -n 1)" = "$1" ]; }
+          PUBLISHED=$(sh scripts/published-app-version.sh)
+          echo "latest published application release: ${PUBLISHED:-none}"
           VERSION=$(info VERSION)
-          TARGET=$(info TARGET)
-          REQUIRED_APP_VERSION=$(info REQUIRED_APP_VERSION)
-          ARCHIVE="build/archive/hnanokvm-system-$VERSION.tar.gz"
-          [ -f "$ARCHIVE" ] || { echo "missing $ARCHIVE" >&2; exit 1; }
           mkdir -p build/release
           umask 077
           KEY_FILE="$RUNNER_TEMP/release-key.pem"
           printf '%s\n' "$UPDATE_SIGNING_KEY" > "$KEY_FILE"
-          SYSTEM_UPDATE_SIGNING_KEY="$KEY_FILE" \
-          SYSTEM_UPDATE_SIGNATURE_KEY_ID="$KEY_ID" \
-          CHANNEL=stable \
-          TARGET="$TARGET" \
-          SYSTEM_UPDATE_FORMAT=2 \
-          SYSTEM_UPDATE_REQUIRED_APP_VERSION="$REQUIRED_APP_VERSION" \
-            sh scripts/create-system-update-metadata.sh \
-            "$VERSION" "hnanokvm-system-$VERSION" "$ARCHIVE" build/release/system-latest.json
-          rm -f "$KEY_FILE"
-          sh scripts/verify-system-update-metadata.sh \
-            build/release/system-latest.json build/release/system-latest.json.sig "$PUBLIC_KEY"
-          cp "$ARCHIVE" build/release/
-          cat build/release/system-latest.json
+
+          if [ "$KIND" = application ]; then
+            ARCHIVE="build/archive/hnanokvm-kvmapp-$VERSION.tar.gz"
+            [ -f "$ARCHIVE" ] || { echo "missing $ARCHIVE" >&2; exit 1; }
+            if [ -n "$PUBLISHED" ] && at_least "$PUBLISHED" "$VERSION"; then
+              echo "application $VERSION is not newer than the published $PUBLISHED: raise kvmapp/version" >&2
+              exit 1
+            fi
+            APP_UPDATE_SIGNING_KEY="$KEY_FILE" \
+            APP_UPDATE_SIGNATURE_KEY_ID="$KEY_ID" \
+            APP_UPDATE_REQUIRED_SYSTEM_VERSION="$REQUIRED_SYSTEM_VERSION" \
+              sh scripts/create-update-metadata.sh \
+              "$VERSION" "hnanokvm-app-$VERSION" "$ARCHIVE" build/release/latest.json
+            rm -f "$KEY_FILE"
+            sh scripts/verify-update-metadata.sh \
+              build/release/latest.json build/release/latest.json.sig "$PUBLIC_KEY"
+            cp "$ARCHIVE" build/release/
+            cat build/release/latest.json
+          else
+            TARGET=$(info TARGET)
+            REQUIRED_APP_VERSION=$(info REQUIRED_APP_VERSION)
+            BUNDLED_APP_VERSION=$(info BUNDLED_APP_VERSION)
+            ARCHIVE="build/archive/hnanokvm-system-$VERSION.tar.gz"
+            [ -f "$ARCHIVE" ] || { echo "missing $ARCHIVE" >&2; exit 1; }
+            [ -n "$BUNDLED_APP_VERSION" ] || { echo "update-info.env has no BUNDLED_APP_VERSION" >&2; exit 1; }
+            # A system update replaces /kvmapp with the image's copy: never ship an older one.
+            if [ -n "$PUBLISHED" ] && ! at_least "$BUNDLED_APP_VERSION" "$PUBLISHED"; then
+              echo "this system carries application $BUNDLED_APP_VERSION, older than the published $PUBLISHED: build from a newer commit" >&2
+              exit 1
+            fi
+            SYSTEM_UPDATE_SIGNING_KEY="$KEY_FILE" \
+            SYSTEM_UPDATE_SIGNATURE_KEY_ID="$KEY_ID" \
+            CHANNEL=stable \
+            TARGET="$TARGET" \
+            SYSTEM_UPDATE_FORMAT=2 \
+            SYSTEM_UPDATE_REQUIRED_APP_VERSION="$REQUIRED_APP_VERSION" \
+              sh scripts/create-system-update-metadata.sh \
+              "$VERSION" "hnanokvm-system-$VERSION" "$ARCHIVE" build/release/system-latest.json
+            rm -f "$KEY_FILE"
+            sh scripts/verify-system-update-metadata.sh \
+              build/release/system-latest.json build/release/system-latest.json.sig "$PUBLIC_KEY"
+            cp "$ARCHIVE" build/release/
+            cat build/release/system-latest.json
+          fi
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
 
       - name: Keep the signed files
         uses: actions/upload-artifact@v4
         with:
-          name: hnanokvm-system-update-signed
+          name: ${{ env.ARTIFACT }}-signed
           path: build/release/**
           retention-days: 14
           if-no-files-found: error
 
       # Not the "latest" release: that one is the application channel's.
-      - name: Create the release of this version
-        if: inputs.publish
+      - name: Create the system release of this version
+        if: inputs.publish && inputs.kind == 'system'
         env:
           GH_TOKEN: ${{ github.token }}
           IMAGE_RUN: ${{ inputs.image_run }}
@@ -103,7 +151,7 @@ jobs:
             --latest=false
 
       - name: Point the stable channel at this version
-        if: inputs.publish && inputs.promote_stable
+        if: inputs.publish && inputs.kind == 'system' && inputs.promote_stable
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -115,3 +163,18 @@ jobs:
               --latest=false
           gh release upload hnanokvm-system-stable \
             build/release/system-latest.json build/release/system-latest.json.sig --clobber
+
+      # The latest release: the application channel reads latest.json from it.
+      - name: Create the application release of this version
+        if: inputs.publish && inputs.kind == 'application'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IMAGE_RUN: ${{ inputs.image_run }}
+        run: |
+          set -eu
+          gh release create "hnanokvm-app-$VERSION" \
+            build/release/hnanokvm-kvmapp-"$VERSION".tar.gz \
+            build/release/latest.json build/release/latest.json.sig \
+            --title "H-NanoKVM application $VERSION" \
+            --notes "Signed application update $VERSION, built by image run $IMAGE_RUN." \
+            --latest

@@ -15,6 +15,9 @@ SIZE=$(wc -c < "$ARCHIVE" | tr -d ' ')
 SHA512=$(openssl dgst -sha512 -binary "$ARCHIVE" | base64 | tr -d '\n')
 URL="https://github.com/doloopuntil/H-NanoKVM/releases/download/$TAG/$NAME"
 SIGNING_KEY="${APP_UPDATE_SIGNING_KEY:-${SYSTEM_UPDATE_SIGNING_KEY:-}}"
+# Optional: the minimum system version this application needs (its native libraries talk to the
+# kernel media modules of the system image).
+REQUIRED_SYSTEM_VERSION="${APP_UPDATE_REQUIRED_SYSTEM_VERSION:-}"
 
 if [ -n "$SIGNING_KEY" ]; then
   SIGNATURE_ALGORITHM="${APP_UPDATE_SIGNATURE_ALGORITHM:-sha256-rsa-pkcs1-v1_5}"
@@ -22,6 +25,12 @@ if [ -n "$SIGNING_KEY" ]; then
 else
   SIGNATURE_ALGORITHM="${APP_UPDATE_SIGNATURE_ALGORITHM:-unsigned}"
   SIGNATURE_KEY_ID="${APP_UPDATE_SIGNATURE_KEY_ID:-unsigned}"
+fi
+
+if [ -n "$REQUIRED_SYSTEM_VERSION" ] && \
+  ! printf '%s' "$REQUIRED_SYSTEM_VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+  echo "invalid APP_UPDATE_REQUIRED_SYSTEM_VERSION: $REQUIRED_SYSTEM_VERSION" >&2
+  exit 1
 fi
 
 case "$VERSION" in
@@ -77,7 +86,7 @@ cat > "$OUTPUT" <<EOF
   "sha512": "$SHA512",
   "size": $SIZE,
   "url": "$URL",
-  "signature_algorithm": "$SIGNATURE_ALGORITHM",
+$(if [ -n "$REQUIRED_SYSTEM_VERSION" ]; then printf '  "required_system_version": "%s",\n' "$REQUIRED_SYSTEM_VERSION"; fi)  "signature_algorithm": "$SIGNATURE_ALGORITHM",
   "signature_key_id": "$SIGNATURE_KEY_ID"
 }
 EOF

@@ -33,12 +33,15 @@ jobs:
     env:
       RUN_ROOT: ${{ github.workspace }}/build/image-run
       EXPECTED_SYSTEM_VERSION: 1.0.0
-      EXPECTED_KVMAPP_VERSION: 1.0.0
       EXPECTED_KERNEL_RELEASE: 6.18.65
       HNANOKVM_KVMAPP_SOURCE_DIR: ${{ github.workspace }}/build/kvmapp-rust/kvmapp
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      # kvmapp/version is the one place of the application version.
+      - name: Read the application version
+        run: echo "EXPECTED_KVMAPP_VERSION=$(cat kvmapp/version)" >> "$GITHUB_ENV"
 
       # Rust is pinned: the runner's moving `stable` changed the link behaviour once already.
       - name: Install the build tools
@@ -112,8 +115,16 @@ jobs:
           grep -q "Poly1305 for RISC-V, CRYPTOGAMS" \
             server-rust/target/riscv64gc-unknown-linux-musl/release/hnanokvm-server
           RUST_TARGET=riscv64gc-unknown-linux-musl \
-            APP_VERSION="$(cat kvmapp/version)" \
+            APP_VERSION="$EXPECTED_KVMAPP_VERSION" \
+            ARTIFACT_NAME="hnanokvm-kvmapp-$EXPECTED_KVMAPP_VERSION.tar.gz" \
             scripts/package-rust-kvmapp.sh
+
+      # The application alone, for an update that does not change the system.
+      - name: Collect the application update
+        run: |
+          mkdir -p build/application-update
+          cp "build/artifacts/hnanokvm-kvmapp-$EXPECTED_KVMAPP_VERSION.tar.gz" build/application-update/
+          printf 'VERSION=%s\n' "$EXPECTED_KVMAPP_VERSION" > build/application-update/update-info.env
 
       - name: Build the kernel, media modules, FIPs and rootfs with Buildroot
         run: |
@@ -136,6 +147,7 @@ jobs:
           SYSTEM_VERSION="${EXPECTED_SYSTEM_VERSION%.*}.${{ github.run_number }}" \
           KERNEL_VERSION="$EXPECTED_KERNEL_RELEASE" \
           BUILDROOT_VERSION="$BUILDROOT_VERSION" \
+          BUNDLED_APP_VERSION="$EXPECTED_KVMAPP_VERSION" \
           REQUIRED_APP_VERSION=1.0.0 \
             scripts/package-local-system-update.sh \
             "$RUN_ROOT/buildroot/images/hnanokvm-system.img" \
@@ -150,6 +162,14 @@ jobs:
         with:
           name: hnanokvm-system-update
           path: build/image-run/system-update/**
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Upload the application update
+        uses: actions/upload-artifact@v4
+        with:
+          name: hnanokvm-application-update
+          path: build/application-update/**
           retention-days: 14
           if-no-files-found: error
 

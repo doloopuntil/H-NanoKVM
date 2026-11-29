@@ -104,7 +104,9 @@ a plain or gzip-compressed tar with exactly `latest.json`, `latest.json.sig`
 `scripts/create-update-metadata.sh`. `signature_key_id` selects the verifier as
 for system bundles: `local` is the key registered for system updates, any other id
 comes from the bundled keyring, and `unsigned` needs
-`security.allow_unsigned_updates`. The `url` field is ignored. Release-key bundles
+`security.allow_unsigned_updates`. The `url` field is ignored. A bundle whose metadata names
+a `required_system_version` newer than the installed system is refused ("system update
+required"), whoever signed it. Release-key bundles
 must be newer than the installed application; `local` and `unsigned` bundles may
 repeat or lower it. The archive size and SHA-512 in `latest.json` are checked
 at upload and again before install. The staged archive and its record
@@ -120,15 +122,24 @@ The devices read the releases of `doloopuntil/H-NanoKVM`:
   attached to the release `hnanokvm-system-<version>` (with a copy of its metadata). The
   device accepts raw downloads and release-notes links from `hnanokvm-system-*` tags only.
 - **Application:** `latest.json` and `latest.json.sig` of the latest release
-  (`releases/latest/download/`), naming a `hnanokvm-kvmapp-<version>.tar.gz`. No
-  workflow publishes it yet, so the system releases are created with `--latest=false`.
+  (`releases/latest/download/`), naming a `hnanokvm-kvmapp-<version>.tar.gz` attached to the same
+  release, `hnanokvm-app-<version>`. It is the one release marked latest; the system releases
+  are created with `--latest=false`. The metadata may carry `required_system_version`
+  (`x.y.z`): the oldest system the application's native libraries work with.
 
-The workflow `.github/workflows/release.yml` (manual) takes the `hnanokvm-system-update`
-artifact of a finished image run, signs the metadata with the `UPDATE_SIGNING_KEY` secret,
-checks the signature against the public key in the repository, and with *publish* creates the
-version's release; with *promote stable* it points `hnanokvm-system-stable` at it. Without
-*publish* it only signs and verifies, and keeps the files as the `hnanokvm-system-update-signed`
+The workflow `.github/workflows/release.yml` (manual) takes the update artifact of a finished
+image run (`hnanokvm-system-update`, or `hnanokvm-application-update` for *kind* `application`),
+signs the metadata with the `UPDATE_SIGNING_KEY` secret, checks the signature against the public
+key in the repository, and with *publish* creates the version's release; for the system, *promote
+stable* also points `hnanokvm-system-stable` at it. Without *publish* it only signs and verifies,
+and keeps the files as the `hnanokvm-system-update-signed` or `hnanokvm-application-update-signed`
 artifact. The private key is held by the maintainer; the repository never carries it.
+
+Two guards read the latest published application release (`scripts/published-app-version.sh`):
+an application release must be newer than it (raise `kvmapp/version`), and a system release is
+refused when the application inside its image is older than it, because a system update
+replaces `/kvmapp`. The application's `required_system_version` is the workflow's input of that
+name (default `1.0.0`); raise it when the application needs a newer system.
 
 ## Bundle Layout
 

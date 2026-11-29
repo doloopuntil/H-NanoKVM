@@ -1653,8 +1653,8 @@ boot, reboot restarts on both clock profiles, MJPEG and H.264 show a picture. Le
    `0x1605` (LT6911C).
 3. Update channels: decided 2026-11-28. The server reads the releases of
    `doloopuntil/H-NanoKVM` and trusts only `hnanokvm-release-001` (woffko's keys are gone);
-   `release.yml` signs and publishes system updates. Open: the first release, and a publisher
-   for the application channel.
+   `release.yml` signs and publishes system and application updates (2026-11-29; an
+   application update may require a minimum system version). Open: the first release.
 4. Open the pull request from `kernel-6x-migration` to `main`.
 
 Never build the FSBL with `SWITCH_32K_XTAL`: with the RTC on XTAL32K (`RTC_CTRL0` bit 10) a

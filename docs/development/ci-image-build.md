@@ -20,14 +20,14 @@ The run takes about 40 minutes with warm caches and longer from cold. When it fi
   list, the hashes and `summary.md`.
 - `hnanokvm-system-update` (14 days) holds the unsigned system-update archive made from the
   same image.
+- `hnanokvm-application-update` (14 days) holds `hnanokvm-kvmapp-<version>.tar.gz`, the
+  application alone, and the version in `update-info.env`.
 
 Flash the `.img.xz` as described in [Install](../guide/install.md).
 
-Three places must carry the same version or the build fails: `kvmapp/version`,
-`HNANOKVM_KVMAPP_VERSION` in
-`buildroot-external/hnanokvm/package/hnanokvm-kvmapp/hnanokvm-kvmapp.mk`,
-and `EXPECTED_SYSTEM_VERSION` / `EXPECTED_KVMAPP_VERSION` in the workflow (both jobs that
-set them).
+The application version is `kvmapp/version`: the kvmapp package and the workflow read it, and
+the build checks the staged package and the installed `/kvmapp/version` against it. The system
+version is `EXPECTED_SYSTEM_VERSION` in `build.yml`.
 
 ## What it builds
 

@@ -4,7 +4,8 @@
 #
 ################################################################################
 
-HNANOKVM_KVMAPP_VERSION = 1.0.0
+# kvmapp/version is the one place of the application version.
+HNANOKVM_KVMAPP_VERSION = $(strip $(shell cat $(BR2_EXTERNAL_HNANOKVM_PATH)/../../kvmapp/version))
 HNANOKVM_KVMAPP_SOURCE_DIR ?= \
 	$(abspath $(BR2_EXTERNAL_HNANOKVM_PATH)/../../build/kvmapp-rust/kvmapp)
 HNANOKVM_KVMAPP_SITE = $(HNANOKVM_KVMAPP_SOURCE_DIR)
