@@ -17,7 +17,7 @@ changed on it.
 | --- | --- |
 | Board | NanoKVM Lite: `/etc/kvm/hw` = `beta`, no `oled_exist`, no `wifi_exist` |
 | HDMI bridge variant | `ux` (`/etc/kvm/hdmi_version`) |
-| System / app | 0.4.34 / 2.1.0, Buildroot 2026.05.1, kernel `5.10.265-tag-` |
+| System / app | the last 5.10 build, Buildroot 2026.05.1, kernel `5.10.265-tag-` |
 | Build | the commit that became `aebe6ec` on `main` (T-Head musl 1.2.6); `main` has since changed only server code |
 | CPU mode | overdrive FIP (`cpu.overdrive`, `cpu.overdrive.keep`) |
 | `/boot` | 31.9 MiB, 12.4 MiB used: `boot.sd` 11.7 MB, three FIPs of 441 KB each |

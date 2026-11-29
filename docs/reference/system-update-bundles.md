@@ -1,7 +1,7 @@
 ---
 status: current
 applies-to: system-update metadata format 2
-last-checked: 2026-10-26
+last-checked: 2026-11-29
 ---
 
 # System-update bundles and channels
@@ -289,15 +289,15 @@ build/system-updates/system-latest.json.sig      # when signing key is set
 build/system-updates/system-latest.json.sig.base64
 ```
 
-## Revoked Experimental Raw Release
+## Raw updates built from the wrong rootfs
 
-Do not use `hardened-system-0.1.0-raw.1`. It was built from the vendor SDK stock
+A raw update must never be built from the vendor SDK stock
 rootfs instead of the patched H-NanoKVM SD image rootfs. A device that installs
 that raw bundle can boot into plain Buildroot without `/kvmapp`, NanoKVM init,
 or the expected network/runtime configuration and therefore may require SD-card
 reflash recovery.
 
-Any replacement raw release must pass:
+A raw release must pass:
 
 ```sh
 scripts/validate-nanokvm-rootfs.sh <rootfs.sd>

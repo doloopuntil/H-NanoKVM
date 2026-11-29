@@ -1,6 +1,6 @@
 ---
 status: plan (Phases 0 to 2 done on the Lite: 6.18 boots, media modules load, HDMI capture streams; the musl/T-Head userland part is on main)
-applies-to: system 0.4.0 -> next system release on Linux 6.18
+applies-to: the last 5.10 system -> system 1.0.0 on Linux 6.18
 last-checked: 2026-11-06 (Phase 2 on the Lite: 11 media modules, MJPEG, WebRTC and Direct H.264)
 ---
 
@@ -1234,7 +1234,7 @@ the 95-minute `vendor-sdk-stock` build if the FIP no longer needs it), update do
 for `/dev/mem` and the 6.18 hardening settings).
 
 Docs (done 2026-11-11): `ci-image-build.md` describes `system-image-6x.yml` (five jobs,
-artifacts, checks) and keeps the 5.10 pipeline and the raw.12 history apart;
+artifacts, checks) and keeps the 5.10 pipeline history apart;
 `device-files.md` has the FIT boot files, `rec`, `hdmi_version`/`hdmi_mode` and the named
 GPIO lines; `init-scripts.md` has the initramfs, `S00kmod`'s 11 modules and the reduced
 `S15kvmhwd`; `security-model.md` has the 6.18 kernel settings (read from `/proc/config.gz`
@@ -1667,7 +1667,7 @@ single convention. Today the product appears as Hardened NanoKVM, H-NanoKVM,
 `hnanokvm`, `hardened-nanokvm`, `h-nanokvm` (host name) and `NanoKVM-Server`; the
 board as `sg2002`, `licheervnano`, `cv181x`/`cv18xx`, `soph_`/`cvi_`/`cvitek`; and
 the build as `hardened-sg2002-*` packages and images, `HARDENED_SG2002_`, `NANOKVM_`,
-`LATEST_BUILDROOT_` and `KERNEL_5_10_265_` variables and the `build/rc12-run` path.
+`LATEST_BUILDROOT_` and `KERNEL_5_10_265_` variables and the old run-directory path.
 The convention (decided 2026-11-07), capitalised as the context needs:
 
 | Thing | Name |

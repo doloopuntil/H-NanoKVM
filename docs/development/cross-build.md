@@ -222,8 +222,8 @@ and rebuild before publishing or installing the archive.
 
 ## Manual Device Install
 
-BusyBox `tar` on system 0.4.0 handles gzip (`tar -xzf`); images before 0.4.0 do
-not. For those, create an uncompressed tar on the host:
+BusyBox `tar` handles gzip (`tar -xzf`). To avoid compressing on the device, you can also
+create an uncompressed tar on the host:
 
 ```sh
 tar -C build/kvmapp-rust -cf build/artifacts/nanokvm-kvmapp-rust.tar kvmapp MANIFEST.txt
@@ -324,12 +324,10 @@ not a stock rootfs without `/kvmapp`, `/etc/kvm`, NanoKVM init, or web assets.
 
 Raw partition updates overwrite boot and rootfs. The app updater used to launch
 them must preserve and restore user settings before reboot. Do not test or
-publish a raw update path from an app older than `2.0.12` when the bundle uses
-gzip payloads, because older app versions do not understand
-`images/rootfs.sd.gz`. Do not publish a raw update path from an app older than
-`2.0.11` even for uncompressed payloads, because those versions do not restore
-`/boot` network settings, `/etc/kvm` account/config state, SSH host keys, root
-password files, or extension state after the raw write.
+publish a raw update path from an app that predates the 1.0.0 line: older
+versions do not understand `images/rootfs.sd.gz`, and do not restore `/boot` network
+settings, `/etc/kvm` account/config state, SSH host keys, root password files, or
+extension state after the raw write.
 
 Current raw bundles should use the default gzip payload mode. The updater keeps
 `rootfs.sd.gz` and `boot.vfat.gz` compressed in the extracted staging tree and

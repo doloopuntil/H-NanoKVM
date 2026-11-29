@@ -54,7 +54,7 @@ Details and known failures: [docs/development/testing.md](docs/development/testi
   cannot restyle antd; utilities override antd without `!`, which only beats inline
   styles. Keep that order. Style antd's inner parts through its `styles` prop where antd names them.
 - **Image workflow**: do not reintroduce downloads of published Hardened
-  artifacts (the raw.12 system, the 2.0.42 app archive); `libkvm_mmf` and
+  artifacts (earlier system images, application archives); `libkvm_mmf` and
   the middleware are built from source. Change the workflow
   only with a real CI run to prove it
   ([docs/development/ci-image-build.md](docs/development/ci-image-build.md)).

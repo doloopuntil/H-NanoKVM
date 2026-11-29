@@ -6,7 +6,7 @@ last-checked: 2026-11-07
 
 # Web input hygiene
 
-Four small faults in the browser side of HID input, found by the RC12 audit
+Four small faults in the browser side of HID input, found by an audit
 (L-B11), and the host test that keeps them fixed:
 `node scripts/test-web-input-hygiene.cjs`. It transpiles the real modules with
 the web tree's TypeScript compiler and runs them with stubs for the socket

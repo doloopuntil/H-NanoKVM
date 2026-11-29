@@ -1,7 +1,7 @@
 ---
 status: current
 applies-to: system 1.0.0 / app 1.0.0
-last-checked: 2026-10-28
+last-checked: 2026-11-29
 ---
 
 # Updates
@@ -16,8 +16,10 @@ partitions and can leave a device that does not boot.
 > this project's release key; the devices trust no other key (woffko's channels and keys
 > are not read any more). Until the first release is published, **Check** finds
 > nothing: install by flashing an SD card ([Install](install.md)) or by uploading a bundle
-> (**Local updates**, below). Both kinds of update can be published
-> ([System-update bundles](../reference/system-update-bundles.md#channels)); none is yet.
+> (**Local updates**, below). Application 1.0.0 is published (release `hnanokvm-app-1.0.0`);
+> no system update is yet, so **Check** finds nothing under System. A device still on woffko's
+> firmware or on a system before this one cannot read these channels and has to be flashed
+> ([System-update bundles](../reference/system-update-bundles.md#channels) has the publishing side).
 
 ## Application updates
 

@@ -10,7 +10,7 @@ maintained.
 For people running the device.
 
 - [Install: flash an SD card](guide/install.md), including the first boot
-- [Updates](guide/updates.md): application and system updates (channels for 0.4.0 pending)
+- [Updates](guide/updates.md): application and system updates
 - [Sign-in and two-factor](guide/sign-in.md)
 - [Firewall modes](guide/firewall.md)
 - [HTTPS certificate](guide/https-certificate.md): Tailscale or Let's Encrypt instead of the self-signed one
@@ -51,16 +51,12 @@ For people running the device.
 ## Releases
 
 - [Changelog](../CHANGELOG.md): the list of release pages
-- [System 1.0.0 / application 1.0.0, Linux 6.18](releases/1.0.0.md) (unreleased)
-- [System 0.4.0 / application 2.1.0](releases/0.4.0.md) (never published; included in 1.0.0)
-- [RC12: application 2.0.42 / system 0.3.0-raw.12](releases/rc12-2.0.42-raw.12.md)
-  and its [key transition](releases/2.0.42-key-transition.md)
-- [RC11: application 2.0.40 / system 0.3.0-raw.10](releases/rc11-2.0.40-raw.10.md)
+- [System 1.0.0 / application 1.0.0, Linux 6.18](releases/1.0.0.md) (application published, system not yet)
 
 ## Archive
 
-Engineering records from the RC9 to RC12 work in woffko/Hardened_NanoKVM, kept
-for provenance:
+Engineering records of the Linux 5.10 line and its releases, kept for
+provenance:
 
 - Kernel 5.10.265 port: [plan](archive/vendor-kernel-5.10-security-plan.md),
   [recovery candidate](archive/kernel-5.10.265-recovery-candidate.md), hardening
@@ -68,8 +64,9 @@ for provenance:
   [user namespaces](archive/kernel-5.10.265-phase3-userns-disable.md),
   [SLUB freelist](archive/kernel-5.10.265-phase3-slab-freelist.md),
   [init-on-alloc](archive/kernel-5.10.265-phase3-init-on-alloc.md))
+- CI: [the 5.10 pipeline's history](archive/ci-image-build-5.10-history.md)
 - Buildroot port: [2026.05 port log](archive/latest-buildroot-port.md),
-  [raw.11 security maintenance](archive/security-maintenance-raw11.md),
+  [security maintenance](archive/security-maintenance-raw11.md),
   [newer-Buildroot study](archive/new-buildroot-sysupgrade-study.md),
   [2023.11 backport plan](archive/buildroot-2023-security-backport-plan.md),
   [vendor SDK build](archive/vendor-sdk-build.md)
@@ -77,8 +74,8 @@ for provenance:
   [update safety notes](archive/system-update-live-inventory.md),
   [key transition](archive/key-transition-2026q3.md),
   [release channel archive](archive/release-archive.md)
-- Acceptance: [raw.9 checklist](archive/raw9-physical-acceptance-checklist.md),
-  [RC12 physical gates](archive/rc12-final-physical-gates.md)
+- Acceptance: [acceptance checklist](archive/raw9-physical-acceptance-checklist.md),
+  [physical gates](archive/rc12-final-physical-gates.md)
 - Native code: [C/C++ audit and remediation](archive/native-code-audit.md),
   [kvm_system migration plan](archive/kvm-system-rust-migration-plan.md)
 - Working notes: [developer handoff](archive/handoff.md),

@@ -17,9 +17,12 @@ updates, and a locked-down default configuration. It builds on
 
 > [!NOTE]
 > This is beta firmware. The current version is **system 1.0.0 with
-> application 1.0.0**. It is not published as a release yet: build the SD image
-> in CI and flash it ([Install](docs/guide/install.md)). Online update channels
-> for 1.0.0 are still to be set up.
+> application 1.0.0**. The application is published as the release
+> [`hnanokvm-app-1.0.0`](https://github.com/doloopuntil/H-NanoKVM/releases/tag/hnanokvm-app-1.0.0);
+> the system is not yet. Build the SD image in CI and flash it
+> ([Install](docs/guide/install.md)). A device already on 1.0.0 updates from this
+> repository's releases ([Updates](docs/guide/updates.md)); one on an older system or on
+> another firmware has to be flashed once.
 
 ## Coming from sipeed/NanoKVM
 
@@ -31,7 +34,7 @@ updates, and a locked-down default configuration. It builds on
 | First sign-in | `admin`/`admin` | You create the account on first boot; no default password, no reset |
 | Sign-in security | Password | Argon2id, CSRF and origin checks, lockout, optional TOTP two-factor |
 | Firewall | Not managed | Managed modes, local-only by default |
-| Updates | Application OTA | Signed application updates and guarded full-system updates |
+| Updates | Application OTA | Signed application and system updates from this repository's releases, one release key |
 | Remote access | Tailscale | Tailscale and WireGuard |
 | Web terminal | Hidden by a toggle | Off by default and guarded by the session |
 | AI assistant | PicoClaw | PicoClaw 0.3.1 with a pinned installer and a redesigned sidebar |
@@ -64,12 +67,16 @@ Not carried over: the Go server, multiple user accounts, upstream's OTA servers
 
 ## Install and update
 
-1. Build the image with the [CI image build](docs/development/ci-image-build.md),
-   or use an older published image from woffko's releases.
+1. Build the image with the [CI image build](docs/development/ci-image-build.md). No
+   system release is published yet.
 2. Flash it to a microSD card: [Install](docs/guide/install.md).
 3. Open the device in a browser and create the account.
 
-Updates are explained in [Updates](docs/guide/updates.md).
+Later, update from **Settings > System > Updates**. Application updates (the server, the web UI,
+the scripts) and system updates (kernel and root filesystem) are published as separate
+releases of this repository, signed with its release key, and each checks that the other is
+recent enough. Offline bundles need a key you register on the device. See
+[Updates](docs/guide/updates.md).
 
 ## Documentation
 

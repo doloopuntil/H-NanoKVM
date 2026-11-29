@@ -18,7 +18,7 @@ none is fetched.
 --proto-redir =https` and with `--max-filesize` set to the pinned size. It then
 hashes the file on a blocking thread and removes it unless the digest matches.
 A failed transfer also leaves no file. There is no wget fallback (BusyBox wget
-in RC12 has no HTTPS) and no other transport.
+has no HTTPS) and no other transport.
 
 | Package | Release file | Size | SHA-256 |
 | --- | --- | --- | --- |
