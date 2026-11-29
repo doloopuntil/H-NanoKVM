@@ -3515,7 +3515,7 @@ mod tests {
             version: "0.1.0".to_string(),
             target: DEFAULT_SYSTEM_TARGET.to_string(),
             base_version: "2025-02-17-19-08-3649fe.img".to_string(),
-            kernel_version: "5.10.4-tag-".to_string(),
+            kernel_version: "6.18.64".to_string(),
             required_app_version: None,
             source_commit: "abcdef1".to_string(),
             created_utc: "2026-06-28T00:00:00Z".to_string(),
@@ -3537,7 +3537,7 @@ mod tests {
             version: "0.1.0-raw.1".to_string(),
             target: DEFAULT_SYSTEM_TARGET.to_string(),
             base_version: "2025-02-17-19-08-3649fe.img".to_string(),
-            kernel_version: "5.10.4-tag-hardened.1".to_string(),
+            kernel_version: "6.18.65".to_string(),
             required_app_version: None,
             source_commit: "abcdef1".to_string(),
             created_utc: "2026-06-28T00:00:00Z".to_string(),
@@ -3752,14 +3752,14 @@ mod tests {
   "version": "0.1.2-raw.1",
   "target": "sg2002-hnanokvm-sd",
   "base_version": "2026-01-05-1_4_1.img",
-  "kernel_version": "5.10.4-tag-",
+  "kernel_version": "6.18.64",
   "rootfs_version": "Buildroot 2023.11.2"
 }"#,
         )
         .unwrap();
         assert_eq!(snake.version.as_deref(), Some("0.1.2-raw.1"));
         assert_eq!(snake.base_version.as_deref(), Some("2026-01-05-1_4_1.img"));
-        assert_eq!(snake.kernel_version.as_deref(), Some("5.10.4-tag-"));
+        assert_eq!(snake.kernel_version.as_deref(), Some("6.18.64"));
         assert_eq!(snake.rootfs_version.as_deref(), Some("Buildroot 2023.11.2"));
 
         let camel: PersistedSystemVersion = serde_json::from_str(
@@ -3767,14 +3767,14 @@ mod tests {
   "version": "0.1.2-raw.1",
   "target": "sg2002-hnanokvm-sd",
   "baseVersion": "2026-01-05-1_4_1.img",
-  "kernelVersion": "5.10.4-tag-",
+  "kernelVersion": "6.18.64",
   "rootfsVersion": "Buildroot 2023.11.2"
 }"#,
         )
         .unwrap();
         assert_eq!(camel.version.as_deref(), Some("0.1.2-raw.1"));
         assert_eq!(camel.base_version.as_deref(), Some("2026-01-05-1_4_1.img"));
-        assert_eq!(camel.kernel_version.as_deref(), Some("5.10.4-tag-"));
+        assert_eq!(camel.kernel_version.as_deref(), Some("6.18.64"));
         assert_eq!(camel.rootfs_version.as_deref(), Some("Buildroot 2023.11.2"));
     }
 
@@ -4062,7 +4062,7 @@ mod tests {
             version: "0.1.0".to_string(),
             target: DEFAULT_SYSTEM_TARGET.to_string(),
             base_version: "2025-02-17-19-08-3649fe.img".to_string(),
-            kernel_version: "5.10.4-tag-hardened.1".to_string(),
+            kernel_version: "6.18.65".to_string(),
             required_app_version: None,
             source_commit: "abcdef1".to_string(),
             created_utc: "2026-06-28T00:00:00Z".to_string(),
@@ -4106,7 +4106,7 @@ mod tests {
             version: "0.1.0".to_string(),
             target: DEFAULT_SYSTEM_TARGET.to_string(),
             base_version: "2025-02-17-19-08-3649fe.img".to_string(),
-            kernel_version: "5.10.4-tag-hardened.1".to_string(),
+            kernel_version: "6.18.65".to_string(),
             required_app_version: None,
             source_commit: "abcdef1".to_string(),
             created_utc: "2026-06-28T00:00:00Z".to_string(),
@@ -4147,7 +4147,7 @@ mod tests {
             version: "0.1.0".to_string(),
             target: DEFAULT_SYSTEM_TARGET.to_string(),
             base_version: "2025-02-17-19-08-3649fe.img".to_string(),
-            kernel_version: "5.10.4-tag-hardened.1".to_string(),
+            kernel_version: "6.18.65".to_string(),
             required_app_version: None,
             source_commit: "abcdef1".to_string(),
             created_utc: "2026-06-28T00:00:00Z".to_string(),

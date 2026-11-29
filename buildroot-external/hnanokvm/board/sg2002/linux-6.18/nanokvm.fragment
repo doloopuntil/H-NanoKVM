@@ -7,7 +7,7 @@ CONFIG_ERRATA_THEAD=y
 CONFIG_ERRATA_THEAD_MAE=y
 CONFIG_ERRATA_THEAD_CMO=y
 
-# Full preemption, as the vendor 5.10: the VI threads and the polling codecs share one core
+# Full preemption: the VI threads and the polling codecs share one core
 # CONFIG_PREEMPT_NONE is not set
 CONFIG_PREEMPT=y
 
@@ -18,7 +18,7 @@ CONFIG_PREEMPT=y
 CONFIG_FLATMEM_MANUAL=y
 # CONFIG_SPARSEMEM_MANUAL is not set
 
-# Hardening carried over from 5.10
+# Hardening
 CONFIG_SECURITY_DMESG_RESTRICT=y
 # CONFIG_USER_NS is not set
 CONFIG_SLAB_FREELIST_RANDOM=y
@@ -149,7 +149,7 @@ CONFIG_MDIO_BUS_MUX_MMIOREG=y
 
 # Nothing maps /dev/mem: media buffers go through /dev/cvi-sys, RTC registers through nvmem
 # CONFIG_DEVMEM is not set
-# As on 5.10: no BSD ptys, no /proc/<pid>/pagemap or smaps; and no /dev/port
+# No BSD ptys, no /proc/<pid>/pagemap or smaps, and no /dev/port
 # CONFIG_LEGACY_PTYS is not set
 # CONFIG_PROC_PAGE_MONITOR is not set
 # CONFIG_DEVPORT is not set

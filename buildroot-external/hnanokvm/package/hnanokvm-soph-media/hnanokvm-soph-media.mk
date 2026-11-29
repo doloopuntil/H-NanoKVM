@@ -11,7 +11,7 @@ HNANOKVM_SOPH_MEDIA_SITE = https://github.com/sophgo/osdrv.git
 HNANOKVM_SOPH_MEDIA_SITE_METHOD = git
 HNANOKVM_SOPH_MEDIA_LICENSE = GPL-2.0
 
-# The eight osdrv patches of the 5.10 image, in its order, then the 6.18 port, then
+# The osdrv patches in build order: the base fixes, the 6.18 port, then
 # media buffers mapped through /dev/cvi-sys instead of /dev/mem. sys-cache-ops-in-buffers
 # limits the cache ioctls to the same buffers.
 HNANOKVM_SOPH_MEDIA_PATCH_DIR = $(BR2_EXTERNAL_HNANOKVM_PATH)/board/sg2002/kernel/patches

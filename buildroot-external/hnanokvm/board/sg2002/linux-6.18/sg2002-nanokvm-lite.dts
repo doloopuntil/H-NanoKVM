@@ -52,7 +52,7 @@
 			no-map;
 		};
 
-		/* soph_sys carveout, mapped for cached access. Size only, as on 5.10: U-Boot may */
+		/* soph_sys carveout, mapped for cached access. Size only: U-Boot may */
 		/* relocate the DTB into a fixed region, and soph_sys zeroes it at probe. */
 		media_carveout: media {
 			size = <0x4b00000>;

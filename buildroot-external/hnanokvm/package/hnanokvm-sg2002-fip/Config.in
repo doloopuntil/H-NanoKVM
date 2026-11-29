@@ -21,6 +21,6 @@ config BR2_PACKAGE_HNANOKVM_SG2002_FIP_C906L_IMAGE
 	string "C906L firmware image"
 	help
 	  Binary loaded onto the C906L core by the FSBL. Empty leaves
-	  the core idle, as on the 5.10 images.
+	  the core idle.
 
 endif
