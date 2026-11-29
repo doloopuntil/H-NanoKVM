@@ -1184,6 +1184,23 @@ Phase 3 checks are done on the Lite.
   `scripts/build-*-edid.py`. It notes that a Cube or Lite applies a new EDID only
   after a power cycle (except with an LT6911D), which fits the missing reset line
   above; the UI must say so.
+  - RGB range declaration (looked at 2026-11-29, not ported). NanoKVM-OS (`28d0796b`,
+    `9d8aefbf`) appends a CTA Video Capability Data Block with QS=1, QY=0 to every profile but
+    the stock one (`scripts/edid-rgb-range.py`) and programs it once at first start. Without it
+    a source must send limited-range RGB in CE modes such as 1080p60, and the receiver reads
+    that as full range: black arrives as 16 in every codec. The Lite's receiver (LT6911UXC,
+    `/etc/kvm/hdmi_version` `ux`) serves the factory EDID: 256 bytes, one CTA extension, no
+    such block (read from the host with `edid-decode`). The test host (a Linux PC) still
+    sends full range: its H.264 background is exactly 0, so it is not affected. Hosts that
+    follow the EDID strictly (NVIDIA on Windows, in NanoKVM-OS's case) would be. Worth doing
+    with the rest of the EDID flow, not alone: it needs the profiles, a write path that
+    locks out the capture code, and the power-cycle notice. Until then, a host with gray
+    blacks in every codec is set to full output range. The tool in `tools/nanokvm_update_edid`
+    only writes; reading the receiver's EDID on the device writes its flash-access
+    registers, so it is not a harmless read while capture runs.
+  - The MJPEG-only gray (black at 16, H.264 black) was the JPEG range, a different problem,
+    fixed by the VPSS BT.709 output from NanoKVM-OS (osdrv `vpss-bt709-channel-output`, cvi_mpi
+    and uapi `video-format-bt709`, `mmf_vi_chn_set_jfif`).
 - Idle timeout: PCIe only. The setting is hidden on other boards, and without a
   bridge reset libkvm only clears a flag. The Lite's 22-pin CSI connector has no
   free line for one (LicheeRV Nano schematics 70405/70415/70418): CAM_IO0 is
