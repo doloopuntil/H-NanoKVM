@@ -1,0 +1,21 @@
+From: Gleb Pesin <dormancygrace@gmail.com>
+Subject: [PATCH] video: VIDEO_FORMAT_LINEAR_BT709
+
+The osdrv uapi headers libkvm_mmf compiles against: the header hunk of the
+osdrv patch vpss-bt709-channel-output, which carries the value to user space.
+
+---
+diff --git a/interdrv/include/common/uapi/linux/cvi_comm_video.h b/interdrv/include/common/uapi/linux/cvi_comm_video.h
+index 102dc82..4b7440f 100644
+--- a/interdrv/include/common/uapi/linux/cvi_comm_video.h
++++ b/interdrv/include/common/uapi/linux/cvi_comm_video.h
+@@ -234,6 +234,9 @@ typedef enum _PIXEL_FORMAT_E {
+ // ++++++++ If you want to change these interfaces, please contact the isp team. ++++++++
+ typedef enum _VIDEO_FORMAT_E {
+ 	VIDEO_FORMAT_LINEAR = 0,
++	/* Linear; a VPSS channel converts to limited-range BT.709 YCbCr
++	 * instead of full-range BT.601 (JFIF). */
++	VIDEO_FORMAT_LINEAR_BT709,
+ 	VIDEO_FORMAT_MAX
+ } VIDEO_FORMAT_E;
+ // -------- If you want to change these interfaces, please contact the isp team. --------

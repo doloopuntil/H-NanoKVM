@@ -50,3 +50,8 @@ apply cvi-mpi-693a72a-no-devmem-commands.patch
 ! grep -q 'system("devmem' "$DEST/cvi_mpi/modules/sys/src/cvi_sys.c"
 apply cvi-mpi-693a72a-sensor-live-size-and-ini-bounds.patch
 grep -q kvm_read_dimension "$DEST/cvi_mpi/sample/common/sample_common_sensor.c"
+apply cvi-mpi-693a72a-video-format-bt709.patch
+grep -q VIDEO_FORMAT_LINEAR_BT709 "$DEST/cvi_mpi/include/linux/cvi_comm_video.h"
+# The same enum value in the uapi headers libkvm_mmf compiles against.
+patch -d "$DEST/osdrv-uapi" -p1 --forward --fuzz=0 <"$PATCHES/osdrv-uapi-1b3a496-video-format-bt709.patch"
+grep -q VIDEO_FORMAT_LINEAR_BT709 "$DEST/osdrv-uapi/interdrv/include/common/uapi/linux/cvi_comm_video.h"
