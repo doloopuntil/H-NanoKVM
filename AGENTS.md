@@ -9,7 +9,7 @@ Firmware for the SG2002 NanoKVM: a Rust web server (`server-rust/`) that
 replaces upstream's Go server, the React UI (`web/`), the application package
 installed to `/kvmapp` (`kvmapp/`), a Buildroot external tree
 (`buildroot-external/`), and native video code (`support/sg2002/`). The whole SD
-image is built by `.github/workflows/system-image-6x.yml` (Linux 6.18).
+image is built by `.github/workflows/build.yml` (Linux 6.18).
 
 ## Commands
 
@@ -23,7 +23,7 @@ corepack pnpm --dir web lint
 corepack pnpm --dir web build
 sh -n kvmapp/system/init.d/<script>
 scripts/build-sg2002-native.sh <cross-prefix> <sdk-dir> <out>   # libkvm_mmf
-gh workflow run system-image-6x.yml --ref <branch>   # full SD image build
+gh workflow run build.yml --ref <branch>   # full SD image build
 ```
 
 Details and known failures: [docs/development/testing.md](docs/development/testing.md).

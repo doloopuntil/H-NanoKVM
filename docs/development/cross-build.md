@@ -34,7 +34,7 @@ loads `libkvm_mmf` at run time.
 
 ## Toolchain
 
-CI pins Rust `1.99.0` (`RUST_VERSION` in `.github/workflows/system-image-6x.yml`);
+CI pins Rust `1.99.0` (`RUST_VERSION` in `.github/workflows/build.yml`);
 use the same version locally. The link step uses the position-independent C
 runtime objects (`Scrt1.o`, `crtbeginS.o`, `crtendS.o`) because newer Rust no
 longer links with the non-PIC `crt1.o`.

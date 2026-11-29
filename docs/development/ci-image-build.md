@@ -2,7 +2,7 @@
 status: current
 applies-to: system 1.0.0 / app 3.0.0 (Linux 6.18)
 last-checked: 2026-11-26
-source: .github/workflows/system-image-6x.yml
+source: .github/workflows/build.yml
 ---
 
 # CI image build
@@ -10,7 +10,7 @@ source: .github/workflows/system-image-6x.yml
 ## Run it
 
 ```sh
-gh workflow run system-image-6x.yml --ref <branch>
+gh workflow run build.yml --ref <branch>
 ```
 
 The run takes about 40 minutes with warm caches and longer from cold. When it finishes:
@@ -31,7 +31,7 @@ set them).
 
 ## What it builds
 
-`.github/workflows/system-image-6x.yml` builds the SD image from source on
+`.github/workflows/build.yml` builds the SD image from source on
 `ubuntu-latest`, `workflow_dispatch` only. One Buildroot tree, configured from
 `hnanokvm_6x_defconfig` with two external trees (this repository's
 `buildroot-external/hnanokvm` and the pinned licheerv tree fetched by

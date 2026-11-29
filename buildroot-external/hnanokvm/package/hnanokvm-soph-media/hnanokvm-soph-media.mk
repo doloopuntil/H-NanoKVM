@@ -4,7 +4,7 @@
 #
 ################################################################################
 
-# The osdrv release the middleware headers come from (SOPHGO_OSDRV_SHA in system-image-6x.yml);
+# The osdrv release the middleware headers come from (SOPHGO_OSDRV_SHA in build.yml);
 # the middleware's ioctl ABI depends on it.
 HNANOKVM_SOPH_MEDIA_VERSION = 1b3a49649d18488ecf54fb4fcb6c27599e433fdc
 HNANOKVM_SOPH_MEDIA_SITE = https://github.com/sophgo/osdrv.git

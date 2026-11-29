@@ -19,7 +19,7 @@ The Rust server is the only supported backend for these runtime assets.
 
 Sections below that name `system-image.yml`, `vendor-sdk-stock` or `support/sg2002/kernel/5.10.265`
 describe the 5.10 build, removed on 2026-11-13; git history keeps it. The 6.x workflow,
-`system-image-6x.yml`, builds the native code in its `build-image` job with Buildroot's GCC.
+`build.yml`, builds the native code in its `build-image` job with Buildroot's GCC.
 
 ## No OpenCV
 
