@@ -187,7 +187,7 @@ assemble_stage() {
 	SOURCE_DATE_EPOCH="$(cat "$OUTPUT_DIR/source-date-epoch")" \
 		sh "$BOARD_DIR/post-image.sh" "$IMAGES"
 
-	for file in hnanokvm.img boot.vfat; do
+	for file in hnanokvm-system.img boot.vfat; do
 		[ -f "$IMAGES/$file" ] || die "missing post-image output: $IMAGES/$file"
 	done
 
@@ -201,7 +201,7 @@ assemble_stage() {
 	grep -q "Type:         RAMDisk Image" "$REPORT_DIR/boot-itb.txt" || die "FIT has no initramfs"
 	grep -q "Type:         Flat Device Tree" "$REPORT_DIR/boot-itb.txt" || die "FIT has no DTB"
 
-	sha256sum "$IMAGES/hnanokvm.img" "$IMAGES/boot.vfat" "$IMAGES/rootfs.ext4" \
+	sha256sum "$IMAGES/hnanokvm-system.img" "$IMAGES/boot.vfat" "$IMAGES/rootfs.ext4" \
 		"$IMAGES/boot-input/boot.itb" > "$REPORT_DIR/sha256.txt"
 	cat > "$REPORT_DIR/summary.md" <<EOF
 - target **$EXPECTED_TARGET**, kernel **Linux $EXPECTED_KERNEL_RELEASE**, kernel patches 0001-0007 applied

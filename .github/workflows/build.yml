@@ -138,12 +138,12 @@ jobs:
           BUILDROOT_VERSION="$BUILDROOT_VERSION" \
           REQUIRED_APP_VERSION=2.0.41 \
             scripts/package-local-system-update.sh \
-            "$RUN_ROOT/buildroot/images/hnanokvm.img" \
+            "$RUN_ROOT/buildroot/images/hnanokvm-system.img" \
             "$RUN_ROOT/system-update"
           mkdir -p "$RUN_ROOT/sd-image"
-          xz -T0 -6 -c "$RUN_ROOT/buildroot/images/hnanokvm.img" \
-            > "$RUN_ROOT/sd-image/hnanokvm.img.xz"
-          (cd "$RUN_ROOT/sd-image" && sha256sum hnanokvm.img.xz > SHA256SUMS)
+          xz -T0 -6 -c "$RUN_ROOT/buildroot/images/hnanokvm-system.img" \
+            > "$RUN_ROOT/sd-image/hnanokvm-system.img.xz"
+          (cd "$RUN_ROOT/sd-image" && sha256sum hnanokvm-system.img.xz > SHA256SUMS)
 
       - name: Upload the system-update archive
         uses: actions/upload-artifact@v4

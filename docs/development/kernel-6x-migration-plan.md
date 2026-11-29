@@ -1709,7 +1709,7 @@ the packages `hnanokvm-*` (`hnanokvm-sg2002-fip`, `hnanokvm-sg2002-codec-firmwar
 variables `HNANOKVM_6X_*` and `fsbl-patches/` for the FSBL patch. The sections above that
 describe the 5.10 work keep the names of their time.
 
-The CI and image step (same day): the image is `hnanokvm.img` (`genimage.cfg`,
+The CI and image step (same day): the image is `hnanokvm-system.img` (`genimage.cfg`,
 `post-image.sh`, which also writes it to `/boot/ver`; the workflow, scripts and docs), the run
 path is `build/image-run`, and the "latest Buildroot" scripts, Make targets and variables lose
 the word: `bootstrap-buildroot.sh`, `configure-buildroot.sh`, `build-buildroot-rootfs.sh`,
@@ -1720,7 +1720,7 @@ release tags (`hnanokvm-system-<version>`, `hnanokvm-system-stable`), the archiv
 (`hnanokvm-system-update`, `-v1`, `-v2`).
 The `6x` suffix is gone from the build (2026-11-29), since the 6.x kernel is the only one:
 `build-buildroot-image.sh`, `build-native.sh`, `validate-rootfs.sh`, `hnanokvm_defconfig`, the image
-`hnanokvm.img`, the `HNANOKVM_IMAGE_*` variables, the cache keys and the diagnostics artifact. The
+`hnanokvm-system.img`, the `HNANOKVM_IMAGE_*` variables, the cache keys and the diagnostics artifact. The
 sections above keep the names of their time.
 
 Later the same day: the `/data` and `/tmp` names lost `hardened-` as well (no compatibility

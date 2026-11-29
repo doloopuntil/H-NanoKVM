@@ -11,7 +11,7 @@ the device through its first boot. A fresh card is also the recovery path: there
 is no password reset, so lost credentials mean reflashing.
 
 Full SD-card images are `.img` or `.img.xz` files, for example
-`hnanokvm.img.xz` from the CI build or
+`hnanokvm-system.img.xz` from the CI build or
 `Hardened_NanoKVM_*_rust.img.xz` from older releases.
 
 Application update archives such as `hnanokvm-kvmapp-*.tar.gz` are not
@@ -25,7 +25,7 @@ SD-card images. Install those through the web GUI updater instead.
   ("alpha", OLED at I2C address `0x3d`) is not supported from system 1.0.0 on.
 - Get an image. For system `1.0.0`, the image is the `hnanokvm-system-image`
   artifact of the **H-NanoKVM system image build** workflow (see
-  [CI image build](../development/ci-image-build.md)): `sd-image/hnanokvm.img.xz`,
+  [CI image build](../development/ci-image-build.md)): `sd-image/hnanokvm-system.img.xz`,
   with its checksum in `sd-image/SHA256SUMS`. Published release downloads
   for 1.0.0 are not set up yet (the releases carry signed system updates, not SD images).
   Older images (up to RC12, system `0.3.0-raw.12`) are on woffko's release page:

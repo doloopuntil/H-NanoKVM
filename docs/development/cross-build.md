@@ -310,7 +310,7 @@ The SD image and its system-update archive are built by CI from source
 by hand:
 
 ```sh
-scripts/extract-sd-raw-images.sh hnanokvm.img.xz build/raw
+scripts/extract-sd-raw-images.sh hnanokvm-system.img.xz build/raw
 RAW_IMAGE_COMPRESSION=gzip REQUIRED_FREE_BYTES=671088640 \
   scripts/create-raw-system-update-bundle.sh "<system-version>" sg2002-hnanokvm-sd \
   build/raw/boot.vfat build/raw/rootfs.sd build/system-updates
