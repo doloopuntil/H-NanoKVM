@@ -148,7 +148,7 @@ jobs:
       - name: Upload the system-update archive
         uses: actions/upload-artifact@v4
         with:
-          name: hnanokvm-sd-update
+          name: hnanokvm-system-update
           path: build/image-run/system-update/**
           retention-days: 14
           if-no-files-found: error

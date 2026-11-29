@@ -42,7 +42,7 @@ jobs:
       - name: Download the system-update archive of the image run
         uses: actions/download-artifact@v4
         with:
-          name: hnanokvm-sd-update
+          name: hnanokvm-system-update
           run-id: ${{ inputs.image_run }}
           github-token: ${{ github.token }}
           path: build/archive

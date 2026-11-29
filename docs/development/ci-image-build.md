@@ -18,7 +18,7 @@ The run takes about 40 minutes with warm caches and longer from cold. When it fi
 - `hnanokvm-sd-image` (kept 14 days) holds `sd-image/hnanokvm-6x.img.xz` with its
   `SHA256SUMS`, and `_reports/` with the boot-partition listing, the FIT summary, the module
   list, the hashes and `summary.md`.
-- `hnanokvm-sd-update` (14 days) holds the unsigned system-update archive made from the
+- `hnanokvm-system-update` (14 days) holds the unsigned system-update archive made from the
   same image.
 
 Flash the `.img.xz` as described in [Install](../guide/install.md).
