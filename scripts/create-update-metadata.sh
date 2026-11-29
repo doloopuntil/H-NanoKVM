@@ -79,6 +79,13 @@ else
   fi
 fi
 
+# A literal newline: a command substitution would strip it.
+REQUIRED_SYSTEM_LINE=""
+if [ -n "$REQUIRED_SYSTEM_VERSION" ]; then
+  REQUIRED_SYSTEM_LINE="  \"required_system_version\": \"$REQUIRED_SYSTEM_VERSION\",
+"
+fi
+
 cat > "$OUTPUT" <<EOF
 {
   "version": "$VERSION",
@@ -86,7 +93,7 @@ cat > "$OUTPUT" <<EOF
   "sha512": "$SHA512",
   "size": $SIZE,
   "url": "$URL",
-$(if [ -n "$REQUIRED_SYSTEM_VERSION" ]; then printf '  "required_system_version": "%s",\n' "$REQUIRED_SYSTEM_VERSION"; fi)  "signature_algorithm": "$SIGNATURE_ALGORITHM",
+${REQUIRED_SYSTEM_LINE}  "signature_algorithm": "$SIGNATURE_ALGORITHM",
   "signature_key_id": "$SIGNATURE_KEY_ID"
 }
 EOF

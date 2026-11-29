@@ -25,6 +25,9 @@ sh "$ROOT/scripts/verify-update-metadata.sh" "$WORK/plain.json" "$WORK/plain.jso
 # with the field: present, valid JSON, and signed together with the rest
 APP_UPDATE_REQUIRED_SYSTEM_VERSION=1.0.5 make_metadata "$WORK/required.json"
 grep -q '"required_system_version": "1.0.5",' "$WORK/required.json" || fail "field missing"
+grep -q '^  "required_system_version": "1.0.5",$' "$WORK/required.json" || fail "field not on its own line"
+grep -q '^  "signature_algorithm": ' "$WORK/required.json" || fail "signature_algorithm not on its own line"
+grep -q '^  "signature_algorithm": ' "$WORK/plain.json" || fail "plain: signature_algorithm not on its own line"
 grep -q '"url": "https://github.com/doloopuntil/H-NanoKVM/releases/download/hnanokvm-app-1.0.1/hnanokvm-kvmapp-1.0.1.tar.gz"' \
 	"$WORK/required.json" || fail "url"
 grep -q '"signature_key_id": "hnanokvm-release-test"' "$WORK/required.json" || fail "key id"
