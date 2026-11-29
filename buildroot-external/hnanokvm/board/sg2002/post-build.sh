@@ -13,6 +13,7 @@ PATCHELF="${HOST_DIR:-}/bin/patchelf"
 EXPECTED_RUST_RUNPATH='/kvmapp/server/dl_lib'
 RUNTIME_KERNEL_VERSION="${HNANOKVM_RUNTIME_KERNEL_VERSION:-}"
 RUNTIME_SYSTEM_VERSION="${HNANOKVM_RUNTIME_SYSTEM_VERSION:-}"
+RUNTIME_BASE_VERSION="${HNANOKVM_RUNTIME_BASE_VERSION:-}"
 
 # Buildroot's per-package accounting files live in package build directories.
 # Local packages that copy their complete source root must never leak these
@@ -63,8 +64,8 @@ if [ -n "$LINUX_DIR" ] && grep -qx 'CONFIG_MODULE_SIG_ALL=y' "$LINUX_DIR/.config
 	done
 fi
 
-if [ -n "$RUNTIME_SYSTEM_VERSION" ] || [ -n "$RUNTIME_KERNEL_VERSION" ]; then
-	case "$RUNTIME_SYSTEM_VERSION$RUNTIME_KERNEL_VERSION" in
+if [ -n "$RUNTIME_SYSTEM_VERSION" ] || [ -n "$RUNTIME_KERNEL_VERSION" ] || [ -n "$RUNTIME_BASE_VERSION" ]; then
+	case "$RUNTIME_SYSTEM_VERSION$RUNTIME_KERNEL_VERSION$RUNTIME_BASE_VERSION" in
 		*['&|\\']*)
 			echo "runtime metadata override contains unsupported sed characters" >&2
 			exit 1
@@ -78,6 +79,11 @@ if [ -n "$RUNTIME_SYSTEM_VERSION" ] || [ -n "$RUNTIME_KERNEL_VERSION" ]; then
 	if [ -n "$RUNTIME_SYSTEM_VERSION" ]; then
 		sed -i \
 			-e "s|\"version\": \"[^\"]*\"|\"version\": \"$RUNTIME_SYSTEM_VERSION\"|" \
+			"$SYSTEM_VERSION_FILE"
+	fi
+	if [ -n "$RUNTIME_BASE_VERSION" ]; then
+		sed -i \
+			-e "s|\"base_version\": \"[^\"]*\"|\"base_version\": \"$RUNTIME_BASE_VERSION\"|" \
 			"$SYSTEM_VERSION_FILE"
 	fi
 	if [ -n "$RUNTIME_KERNEL_VERSION" ]; then

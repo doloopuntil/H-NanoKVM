@@ -210,7 +210,7 @@ Known exceptions:
   an sshd that refuses them still starts without them.
 - ntpd is a client only: the default restriction adds `noserve`, each configured server gets its
   own `restrict source` entry. The NULL-interface crash fix woffko added as a rootfs patch is not
-  needed: Buildroot 2026.05.1 already carries it.
+  needed: Buildroot 2026.11 already carries it.
 - The DHCPv6 hook lets only an address literal reach `ip` or a `nameserver` line and only domain
   names reach `search`, and it removes the `/128` it added when the lease ends or changes.
 - The front panel (OLED, button, Wi-Fi setup) is a thread of the server, written in Rust. It

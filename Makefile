@@ -27,10 +27,10 @@ help:
 	@echo "  rust-app      - Build Rust application server"
 	@echo "  web-app       - Build frontend into web/dist"
 	@echo "  rust-kvmapp   - Package Rust backend into build/kvmapp-rust"
-	@echo "  buildroot-bootstrap - Fetch the isolated upstream Buildroot 2026.05.1 port probe"
+	@echo "  buildroot-bootstrap - Fetch the pinned upstream Buildroot release"
 	@echo "  buildroot-source - Prepare the pinned Buildroot source with our patches"
 	@echo "  buildroot-configure - Configure the tracked SG2002 BR2_EXTERNAL port skeleton"
-	@echo "  buildroot-rootfs - Build the SG2002 Buildroot 2026.05.1 rootfs candidate"
+	@echo "  buildroot-rootfs - Build the SG2002 Buildroot rootfs candidate"
 	@echo "  system-update-bundle   - Package a staged system-update payload"
 	@echo "  system-update-metadata - Generate GitHub latest JSON for the system bundle"
 	@echo "  test-system-update-v2 - Test metadata/manifest v2 and minimum-app enforcement artifacts"
@@ -55,7 +55,7 @@ rust-kvmapp: rust-app
 	@echo "Packaging Rust kvmapp..."
 	@RUST_TARGET="$(RUST_TARGET)" scripts/package-rust-kvmapp.sh
 
-# Fetch Buildroot 2026.05.1 and prepare it with the tracked security patches.
+# Fetch the Buildroot release pinned in scripts/buildroot-pin.sh and prepare it with the tracked patches.
 buildroot-bootstrap:
 	@scripts/bootstrap-buildroot.sh
 

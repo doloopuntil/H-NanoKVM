@@ -50,7 +50,7 @@ require_line '# BR2_TARGET_ENABLE_ROOT_LOGIN is not set' "$DEFCONFIG"
 reject_text 'BR2_TARGET_GENERIC_ROOT_PASSWD=' "$DEFCONFIG"
 require_line 'BR2_ROOTFS_POST_BUILD_SCRIPT="$(BR2_EXTERNAL_HNANOKVM_PATH)/board/sg2002/post-build.sh"' "$DEFCONFIG"
 require_line '# BR2_PACKAGE_LIBOPENSSL_ENABLE_QUIC is not set' "$DEFCONFIG"
-require_line '# BR2_PACKAGE_HOSTAPD_DRIVER_HOSTAP is not set' "$DEFCONFIG"
+require_line '# BR2_PACKAGE_LIBOPENSSL_ENABLE_TLS_DEPRECATED_EC is not set' "$DEFCONFIG"
 require_line 'BR2_PACKAGE_HOSTAPD_DRIVER_NL80211=y' "$DEFCONFIG"
 require_line '# BR2_PACKAGE_HOSTAPD_ACS is not set' "$DEFCONFIG"
 require_line '# BR2_PACKAGE_HOSTAPD_VLAN is not set' "$DEFCONFIG"
@@ -86,12 +86,11 @@ test "$(openssl pkey -pubin \
 test "$(grep -v '^#' "$ROOT/kvmapp/system/keys/update-key-policy")" = hnanokvm-release-001
 test ! -e "$ROOT/kvmapp/system/keys/system-update-signing.pub.pem"
 ! find "$ROOT/kvmapp" -type f -exec grep -Il -m 1 -- 'BEGIN .*PRIVATE KEY' {} + | grep -q .
-test -f "$PATCH_ROOT/libopenssl/3.6.3/0001-CVE-2026-54876-fix-OCSP-response-leak.patch"
 test -f "$PATCH_ROOT/busybox/1.38.0/0012-CVE-2026-38753-fix-awk-sub-use-after-free.patch"
 test -f "$PATCH_ROOT/busybox/1.38.0/0013-CVE-2026-38755-limit-ash-function-recursion.patch"
 test -f "$PATCH_ROOT/busybox/1.38.0/0014-CVE-2026-38754-clear-stale-ifs-regions.patch"
 
-for patch in "$ROOT"/buildroot-external/hnanokvm/buildroot-patches/2026.05.1/*.patch; do
+for patch in "$ROOT"/buildroot-external/hnanokvm/buildroot-patches/*/*.patch; do
 	verify_prepare_hash "$patch"
 done
 

@@ -7,5 +7,11 @@ compiling the unused 802.11be/MLO parser and its associated attack surface.
 diff --git a/package/hostapd/hostapd.mk b/package/hostapd/hostapd.mk
 --- a/package/hostapd/hostapd.mk
 +++ b/package/hostapd/hostapd.mk
-@@ -56 +55,0 @@ HOSTAPD_CONFIG_ENABLE += \
+@@ -49,7 +49,6 @@
+ ifeq ($(BR2_PACKAGE_HOSTAPD_HAS_WIFI_DRIVERS),y)
+ HOSTAPD_CONFIG_ENABLE += \
+ 	CONFIG_HS20 \
 -	CONFIG_IEEE80211BE \
+ 	CONFIG_IEEE80211AX \
+ 	CONFIG_IEEE80211AC \
+ 	CONFIG_IEEE80211N \

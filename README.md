@@ -29,7 +29,7 @@ updates, and a locked-down default configuration. It builds on
 | | sipeed/NanoKVM | H-NanoKVM |
 | --- | --- | --- |
 | Web server | Go (`server/`) | Rust (`server-rust/`), same API and UI |
-| Base system | Vendor SDK, Buildroot 2023.11, Linux 5.10.4 | Buildroot 2026.05.1, Linux 6.18 with kernel hardening |
+| Base system | Vendor SDK, Buildroot 2023.11, Linux 5.10.4 | Buildroot 2026.11, Linux 6.18 with kernel hardening |
 | How it is built | Vendor build | Whole SD image rebuilt from source in GitHub Actions |
 | First sign-in | `admin`/`admin` | You create the account on first boot; no default password, no reset |
 | Sign-in security | Password | Argon2id, CSRF and origin checks, lockout, optional TOTP two-factor |

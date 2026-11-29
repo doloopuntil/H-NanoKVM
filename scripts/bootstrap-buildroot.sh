@@ -2,22 +2,13 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-BUILDROOT_VERSION="${BUILDROOT_VERSION:-2026.05.1}"
+. "$ROOT/scripts/buildroot-pin.sh"
 BUILDROOT_DOWNLOAD_BASE="${BUILDROOT_DOWNLOAD_BASE:-https://buildroot.org/downloads}"
 PROBE_ROOT="${HNANOKVM_BUILDROOT_ROOT:-$ROOT/build/buildroot}"
 DOWNLOAD_DIR="${BUILDROOT_DOWNLOAD_DIR:-$ROOT/build/downloads}"
 ARCHIVE="${DOWNLOAD_DIR}/buildroot-${BUILDROOT_VERSION}.tar.xz"
 SOURCE_DIR="${PROBE_ROOT}/buildroot-${BUILDROOT_VERSION}"
 URL="${BUILDROOT_DOWNLOAD_BASE}/buildroot-${BUILDROOT_VERSION}.tar.xz"
-
-case "$BUILDROOT_VERSION" in
-  2026.05.1) ;;
-  *)
-    echo "unsupported probe version: $BUILDROOT_VERSION" >&2
-    echo "set BUILDROOT_VERSION only after recording the new upstream source" >&2
-    exit 1
-    ;;
-esac
 
 mkdir -p "$DOWNLOAD_DIR" "$PROBE_ROOT"
 

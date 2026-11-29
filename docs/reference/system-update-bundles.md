@@ -216,7 +216,7 @@ mkdir -p build/system-update-payload/rootfs/etc
 Create the bundle:
 
 ```sh
-BASE_VERSION=Buildroot-2026.05.1-port \
+BASE_VERSION=Buildroot-2026.11-port \
 KERNEL_VERSION=6.18.65 \
 make system-update-bundle SYSTEM_UPDATE_VERSION=0.1.0
 ```

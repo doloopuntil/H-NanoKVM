@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-BUILDROOT_VERSION="${BUILDROOT_VERSION:-2026.05.1}"
+. "$ROOT/scripts/buildroot-pin.sh"
 PROBE_ROOT="${HNANOKVM_BUILDROOT_ROOT:-$ROOT/build/buildroot}"
 UPSTREAM_DIR="${HNANOKVM_BUILDROOT_SOURCE_DIR:-$PROBE_ROOT/buildroot-${BUILDROOT_VERSION}-patched}"
 EXTERNAL_DIR="${HNANOKVM_EXTERNAL_DIR:-$ROOT/buildroot-external/hnanokvm}"

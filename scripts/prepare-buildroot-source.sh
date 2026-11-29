@@ -2,13 +2,16 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-VERSION=2026.05.1
+. "$ROOT/scripts/buildroot-pin.sh"
+VERSION=$BUILDROOT_VERSION
+# 2026.11-rc2, 2026.11 and 2026.11.1 share one patch series
+SERIES="$(printf '%s' "$VERSION" | sed -E 's/-rc[0-9]+$//; s/^([0-9]+\.[0-9]+)\..*/\1/')"
 ARCHIVE="${BUILDROOT_ARCHIVE:-$ROOT/build/downloads/buildroot-${VERSION}.tar.xz}"
 PROBE_ROOT="${HNANOKVM_BUILDROOT_ROOT:-$ROOT/build/buildroot}"
 OUTPUT_DIR="${HNANOKVM_BUILDROOT_SOURCE_DIR:-$PROBE_ROOT/buildroot-${VERSION}-patched}"
-PATCH_DIR="$ROOT/buildroot-external/hnanokvm/buildroot-patches/${VERSION}"
+PATCH_DIR="$ROOT/buildroot-external/hnanokvm/buildroot-patches/${SERIES}"
 SHARED_DL_DIR="${HNANOKVM_BUILDROOT_DL_DIR:-$PROBE_ROOT/buildroot-${VERSION}/dl}"
-EXPECTED_ARCHIVE_SHA256=ae7f706f087b9ae9083a10a587368dfbf53103c28bf81c2d690198dc4090cb58
+EXPECTED_ARCHIVE_SHA256=$BUILDROOT_ARCHIVE_SHA256
 
 verify_sha256() {
 	path=$1
@@ -26,14 +29,8 @@ verify_sha256() {
 }
 
 verify_sha256 "$ARCHIVE" "$EXPECTED_ARCHIVE_SHA256" "Buildroot archive"
-verify_sha256 "$PATCH_DIR/0001-openssh-10.6p2.patch" \
-	e321a5264416e1ad21014b1b2252f65d8992741a70b951c11f63bdc3093ac522 \
-	"OpenSSH Buildroot patch"
-verify_sha256 "$PATCH_DIR/0002-hostapd-2.12-minimal.patch" \
-	ca5e3458ab7a641d26354b7461e4d1a35a7bc23bb3ef61362dc75b2e7097b29b \
-	"hostapd Buildroot patch"
-verify_sha256 "$PATCH_DIR/0003-hostapd-disable-11be.patch" \
-	52caa5ffca51d8406c2896857c519667f1a7acec587b53f332298cef57be2ade \
+verify_sha256 "$PATCH_DIR/0001-hostapd-disable-11be.patch" \
+	66e43b78d82b158a782bd7a0b436c68a09f0102e4013571eabb4cf590da82848 \
 	"hostapd 11be removal patch"
 
 if [ -e "$OUTPUT_DIR" ]; then
@@ -41,8 +38,7 @@ if [ -e "$OUTPUT_DIR" ]; then
 		echo "refusing unknown existing security source: $OUTPUT_DIR" >&2
 		exit 1
 	}
-	grep -qx 'buildroot=2026.05.1' "$OUTPUT_DIR/.hnanokvm-buildroot-patches"
-	grep -qx 'openssh=10.6p2' "$OUTPUT_DIR/.hnanokvm-buildroot-patches"
+	grep -qx "buildroot=$VERSION" "$OUTPUT_DIR/.hnanokvm-buildroot-patches"
 	grep -qx 'hostapd=2.12-no-11be' "$OUTPUT_DIR/.hnanokvm-buildroot-patches"
 	for patch_file in "$PATCH_DIR"/*.patch; do
 		grep -Fqx "$(sha256sum "$patch_file")" "$OUTPUT_DIR/.hnanokvm-buildroot-patches" || {
@@ -60,32 +56,14 @@ trap 'rm -rf "$WORK"' EXIT INT TERM
 tar -C "$WORK" -xf "$ARCHIVE"
 SOURCE="$WORK/buildroot-${VERSION}"
 
-verify_sha256 "$SOURCE/package/openssh/openssh.mk" \
-	a679015bfc0d90e665c6d9955552a9283d84884df21342bb31f0cf7ed5ec16d2 \
-	"upstream OpenSSH recipe"
-verify_sha256 "$SOURCE/package/openssh/openssh.hash" \
-	0d8429fe8a6446ed5e0417e77ea09ec471a784702d4743e632460904d0013487 \
-	"upstream OpenSSH hash"
-verify_sha256 "$SOURCE/package/hostapd/hostapd.mk" \
-	d9cef193170ca7f06f5365617511fcb39c1257d0b4643443275ff975d3c07c05 \
+verify_sha256 "$SOURCE/package/hostapd/hostapd.mk" "$BUILDROOT_HOSTAPD_MK_SHA256" \
 	"upstream hostapd recipe"
-verify_sha256 "$SOURCE/package/hostapd/hostapd.hash" \
-	425801c2ca3ee777162394dcb87a32336a468c44974eaca9707c335029fb4bb0 \
-	"upstream hostapd hash"
-verify_sha256 "$SOURCE/package/hostapd/0001-RADIUS-Drop-pending-request-only-when-accepting-the-response.patch" \
-	3d27e7efacdcdb84a3ba1ce1c56d24e4c26bef49b78d17efa4b0024f9a04ec54 \
-	"obsolete hostapd patch 1"
-verify_sha256 "$SOURCE/package/hostapd/0002-RADIUS-Fix-pending-request-dropping.patch" \
-	77c86463807cda922ed4da9762391f14fc3648454d01d358f743158e0687b1dc \
-	"obsolete hostapd patch 2"
 
 for patch_file in "$PATCH_DIR"/*.patch; do
 	patch -d "$SOURCE" -p1 --forward --batch -F 0 -i "$patch_file"
 done
-rm -f \
-	"$SOURCE/package/hostapd/0001-RADIUS-Drop-pending-request-only-when-accepting-the-response.patch" \
-	"$SOURCE/package/hostapd/0002-RADIUS-Fix-pending-request-dropping.patch"
 
+# Upstream carries these fixed releases itself.
 grep -q '^OPENSSH_VERSION_MAJOR = 10.6$' "$SOURCE/package/openssh/openssh.mk"
 grep -q '^HOSTAPD_VERSION = 2.12$' "$SOURCE/package/hostapd/hostapd.mk"
 ! grep -q 'CONFIG_IEEE80211BE' "$SOURCE/package/hostapd/hostapd.mk"
@@ -101,9 +79,8 @@ fi
 ln -s "$SHARED_DL_DIR" "$SOURCE/dl"
 
 {
-	printf 'buildroot=2026.05.1\n'
+	printf 'buildroot=%s\n' "$VERSION"
 	printf 'archive_sha256=%s\n' "$EXPECTED_ARCHIVE_SHA256"
-	printf 'openssh=10.6p2\n'
 	printf 'hostapd=2.12-no-11be\n'
 	sha256sum "$PATCH_DIR"/*.patch
 } > "$SOURCE/.hnanokvm-buildroot-patches"
