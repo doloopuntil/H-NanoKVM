@@ -156,7 +156,7 @@ jobs:
       - name: Upload the SD image and reports
         uses: actions/upload-artifact@v4
         with:
-          name: hnanokvm-sd-image
+          name: hnanokvm-system-image
           path: |
             build/image-run/sd-image/**
             build/image-run/_reports/**

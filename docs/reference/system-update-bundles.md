@@ -127,7 +127,7 @@ The workflow `.github/workflows/release.yml` (manual) takes the `hnanokvm-system
 artifact of a finished image run, signs the metadata with the `UPDATE_SIGNING_KEY` secret,
 checks the signature against the public key in the repository, and with *publish* creates the
 version's release; with *promote stable* it points `hnanokvm-system-stable` at it. Without
-*publish* it only signs and verifies, and keeps the files as the `signed-system-update`
+*publish* it only signs and verifies, and keeps the files as the `hnanokvm-system-update-signed`
 artifact. The private key is held by the maintainer; the repository never carries it.
 
 ## Bundle Layout

@@ -15,7 +15,7 @@ gh workflow run build.yml --ref <branch>
 
 The run takes about 40 minutes with warm caches and longer from cold. When it finishes:
 
-- `hnanokvm-sd-image` (kept 14 days) holds `sd-image/hnanokvm-6x.img.xz` with its
+- `hnanokvm-system-image` (kept 14 days) holds `sd-image/hnanokvm-6x.img.xz` with its
   `SHA256SUMS`, and `_reports/` with the boot-partition listing, the FIT summary, the module
   list, the hashes and `summary.md`.
 - `hnanokvm-system-update` (14 days) holds the unsigned system-update archive made from the
