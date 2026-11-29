@@ -27,7 +27,7 @@ jobs:
   # libkvm_mmf and link the server. Then Buildroot without its post-image step, which runs
   # as its own step after the checks.
   build-image:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # 360 minutes is the hard cap on GitHub-hosted runners.
     timeout-minutes: 360
     env:
