@@ -1387,7 +1387,8 @@ which every unit has (the Lite has Reset and a user button):
   initramfs binaries, `SOURCE_DATE_EPOCH`); `assemble-image` runs `post-image.sh`,
   the boot checks and packaging from it and can be rerun alone. ccache (2 GB) and the
   download cache are saved even when the build fails. The assemble stage was checked
-  locally against a stand-in handoff.
+  locally against a stand-in handoff. (Removed 2026-11-29: CI builds and assembles in one job,
+  `build-image`, with no handoff or native-build artifact.)
 
 ### Phase 5: Cube (Full) and PCIe by review
 

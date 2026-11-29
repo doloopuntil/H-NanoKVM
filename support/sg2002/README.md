@@ -9,5 +9,5 @@
 
 `libkvm_mmf.so` is a plain CMake target (`CMakeLists.txt`, toolchain file
 `cmake/buildroot-musl.cmake`) built with Buildroot's musl GCC, the toolchain that builds the
-rootfs. CI's `build-buildroot` job is the reference build; [Build and deploy the server](../../docs/development/cross-build.md)
+rootfs. CI's `build-image` job is the reference build; [Build and deploy the server](../../docs/development/cross-build.md)
 shows how to run the same scripts locally.

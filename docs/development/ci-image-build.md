@@ -58,12 +58,11 @@ an ext4 root partition).
 
 ## Pipeline shape
 
-Two jobs. They hand each other files as workflow artifacts (tarred, since artifacts drop
-permissions and symlinks), so "re-run failed jobs" reuses everything that already
-succeeded. The vendor SDK is not built: nothing in the 6.18 image comes from its stock
-image.
+One job, `build-image`, with the compiler and download caches saved even when it fails, so a
+rerun mostly compiles from cache. The vendor SDK is not built: nothing in the 6.18 image
+comes from its stock image.
 
-- **`build-buildroot`**: runs `scripts/build-buildroot-6x-image.sh toolchain` first, which
+- **`build-image`**: runs `scripts/build-buildroot-6x-image.sh toolchain` first, which
   configures Buildroot and builds only its cross-compiler (GCC 14.4) and musl 1.2.6. That one
   toolchain then builds the Sophgo middleware (`scripts/build-sdk-middleware.sh`), and, after
   `scripts/stage-sg2002-sdk.sh` has staged its headers and sample code, `libkvm_mmf.so` with
@@ -85,16 +84,13 @@ image.
   `scripts/validate-6x-rootfs.sh`: BusyBox not setuid, every account but root locked and root
   locked until the first setup, no empty SSH passwords, the pinned filesystem UUID, required and
   forbidden packages, the Avahi limits, musl built for the T-Head extensions, and the installed init scripts matching the packaged ones). It
-  uploads the native build for inspection and a handoff for the next job: the images, the host tools without the cross
-  toolchain, `gen_init_cpio`, the initramfs binaries and `SOURCE_DATE_EPOCH`. The compiler
-  cache (2 GB) and the download cache are saved even when the build fails.
-- **`assemble-image`** (`needs: build-buildroot`): runs `post-image.sh` from the handoff
+  then, in the same job, a further step runs `post-image.sh`
   (`build-buildroot-6x-image.sh assemble`), checks the boot partition (three FIPs,
   `boot.scr`, `boot.itb`, `ver`) and the FIT (LZ4 kernel, DTB, initramfs), packages the
   system-update archive with `scripts/package-local-system-update.sh`, and compresses the
-  image. It can be rerun alone, so a late failure does not cost the Buildroot hour.
+  image.
 
-All jobs run in the `sg2002-image-build-6x` concurrency group
+The workflow runs in the `hnanokvm-image-build` concurrency group
 (`cancel-in-progress: false`): dispatches queue rather than race.
 
 ### What the 6.18 build sources differently from the removed 5.10 pipeline
@@ -106,7 +102,7 @@ All jobs run in the `sg2002-image-build-6x` concurrency group
 | Kernel modules | 57 in-tree, external and media modules into the `/mnt/system/ko` skeleton | built in except the 11 media modules (`hnanokvm-soph-media`) and the Wi-Fi/BT modules |
 | FSBL, OpenSBI, U-Boot | vendor SDK stock build (U-Boot 2021.10) | FSBL from `sophgo/fsbl`, OpenSBI 1.8.1 and U-Boot 2025.10 from Buildroot |
 | Boot payload | `boot.sd` | `boot.scr` and the verified FIT `boot.itb` |
-| Media middleware and `libkvm` | `build-native-libkvm`, T-Head GCC 10.2 | Buildroot's GCC 14.4, in `build-buildroot` |
+| Media middleware and `libkvm` | `build-native-libkvm`, T-Head GCC 10.2 | Buildroot's GCC 14.4, in the `build-image` job |
 | GCC runtime | `vendor-sdk-stock` | Buildroot's, in `/usr/lib` |
 | `libsns_lt6911.so` | `vendor-sdk-stock` | not shipped: nothing loads it |
 
@@ -157,11 +153,11 @@ scope" below). **The pipeline no longer fetches this archive at all.**
 | Content | How it's sourced now | Evidence |
 | --- | --- | --- |
 | All kernel modules (in-tree, external and media; the manifests list them and `scripts/expected-module-count.sh` adds them up) | Rebuilt from source: in-tree modules from this pipeline's own kernel build; the video, codec and other `interdrv` modules (including the media modules) from public `sophgo/osdrv` at `SOPHGO_OSDRV_SHA` with the `sophgo-osdrv-1b3a496-*.patch` set; WiFi/BT/touch (`3rd/`) from the vendor SDK's `osdrv/extdrv` | `support/sg2002/kernel/5.10.265/manifests/external-modules.txt`; workflow steps "Fetch public sophgo/osdrv source" through "Substitute freshly-built modules into the runtime staging dir" |
-| `libkvm_mmf.so` | Built from source in the `build-buildroot` job: `support/sg2002` with plain CMake and Buildroot's own GCC 14.4 (the toolchain that builds the rootfs), at `-O2`. `libkvm_mmf.so` compiles in the vendor SDK's LT6911 driver with the chip-ID probe removed, starts capture without the ISP and links no ISP/3A library. MaixCDK's camera, image and I2C layers are gone, and so is `libkvm.so`: the Rust backend links `libkvm_mmf.so` directly. Never depended on raw.12 either way | `scripts/build-sg2002-native.sh`; `server-rust/scripts/build-linked-libkvm.sh` |
+| `libkvm_mmf.so` | Built from source in the `build-image` job: `support/sg2002` with plain CMake and Buildroot's own GCC 14.4 (the toolchain that builds the rootfs), at `-O2`. `libkvm_mmf.so` compiles in the vendor SDK's LT6911 driver with the chip-ID probe removed, starts capture without the ISP and links no ISP/3A library. MaixCDK's camera, image and I2C layers are gone, and so is `libkvm.so`: the Rust backend links `libkvm_mmf.so` directly. Never depended on raw.12 either way | `scripts/build-sg2002-native.sh`; `server-rust/scripts/build-linked-libkvm.sh` |
 | OpenCV (`core`/`highgui`/`imgcodecs`/`imgproc`, and `video`/`dnn`/`calib3d`/`features2d`/`flann`/`protobuf` before them) | No longer shipped: only MaixCDK's image class used OpenCV, and nothing links it any more. `libgomp` went with them (only `opencv_core` needed it) | `support/sg2002/CMakeLists.txt` |
 | `/mnt/system/usr/bin` (49 CVITEK sample/test binaries) | Deleted entirely -- no static or `dlopen()` reference anywhere in tracked source | `server-rust/native/README.md` ("/mnt/system/usr") |
 | `/mnt/system/usr/lib` minus one file (32 files incl. `3rd/`) | Deleted entirely -- proven redundant against `dl_lib`'s search-path priority | same |
-| `libsys.so`, `libvenc.so`, `libvdec.so`, `libvi.so`, `libvpss.so`, `libvo.so`, `libgdc.so`, `librgn.so`, `libini.so` | Built from source in `build-buildroot` with Buildroot's GCC: public `sophgo/cvi_mpi` at `SOPHGO_CVI_MPI_SHA` (the same Sophgo release as the kernel modules), with its own flags but `-O2` instead of `-Os` and the T-Head scalar extensions and `support/sg2002/middleware-patches/`, by `scripts/build-sdk-middleware.sh`. The old `libvpu.so` is split into `libvi`/`libvpss`/`libvo`/`libgdc`/`librgn` and no longer ships. The sensor enum and names come from `sophgo/SensorSupportList` at `SOPHGO_SENSOR_LIST_SHA`. `libkvm_mmf.so` links against them, compiles against the same release's headers and sample code, and the image ships them | workflow steps "Fetch the sources" (`scripts/fetch-sophgo-middleware.sh`) and "Build the native libraries" (`scripts/build-native-6x.sh`) |
+| `libsys.so`, `libvenc.so`, `libvdec.so`, `libvi.so`, `libvpss.so`, `libvo.so`, `libgdc.so`, `librgn.so`, `libini.so` | Built from source in the `build-image` job with Buildroot's GCC: public `sophgo/cvi_mpi` at `SOPHGO_CVI_MPI_SHA` (the same Sophgo release as the kernel modules), with its own flags but `-O2` instead of `-Os` and the T-Head scalar extensions and `support/sg2002/middleware-patches/`, by `scripts/build-sdk-middleware.sh`. The old `libvpu.so` is split into `libvi`/`libvpss`/`libvo`/`libgdc`/`librgn` and no longer ships. The sensor enum and names come from `sophgo/SensorSupportList` at `SOPHGO_SENSOR_LIST_SHA`. `libkvm_mmf.so` links against them, compiles against the same release's headers and sample code, and the image ships them | workflow steps "Fetch the sources" (`scripts/fetch-sophgo-middleware.sh`) and "Build the native libraries" (`scripts/build-native-6x.sh`) |
 | The ~19 other CVI/audio middleware libraries `dl_lib` carried (`libcvi_*`, `libaac*`, `libcli.so`, etc.) and the 8 closed ISP/3A libraries (`libisp*`, `libae`/`af`/`awb`, `libcvi_bin*`, `libcvi_ispd2`) | Removed: nothing loads them. The image build fails unless `dl_lib` holds exactly `libkvm`, `libkvm_mmf` and the nine source-built middleware libraries | `scripts/build-buildroot-6x-image.sh`; `server-rust/native/README.md` ("dl_lib's prebuilt middleware") |
 | GCC runtime libs (`libstdc++`, `libgcc_s`) | Buildroot installs its own into `/usr/lib`, from the GCC that builds `libkvm` and the middleware. The T-Head GCC 10.2 copies (`libstdc++.so.6.0.28`, `libgcc_s.so.1`, `libatomic.so.1.2.0`) that `dl_lib` carried are gone, and the build fails if `dl_lib` ships any GCC runtime library. The vendor `libc.so` is no longer shipped: musl's loader serves `libc.so` itself | `scripts/build-buildroot-6x-image.sh` |
 | T-Head musl loader (`ld-musl-riscv64xthead.so.1`) | No longer shipped: its riscv64 `__clone` misaligns thread stacks, so everything runs on Buildroot's musl 1.2.6 loader ([riscv64 thread stack alignment](riscv-musl-stack-alignment.md)) | same |

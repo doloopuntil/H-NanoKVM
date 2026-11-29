@@ -1,13 +1,13 @@
-name: H-NanoKVM system image (Linux 6.18)
+name: H-NanoKVM system image build
 
 # Manual only: builds one Buildroot tree with Linux 6.18, the Sophgo media modules, the FIPs,
 # U-Boot and the rootfs, and with its toolchain the middleware and libkvm_mmf; then the SD
-# image and an unsigned system-update archive. Multi-hour; do not run it on every push.
+# image and an unsigned system-update archive, all in one job. Do not run it on every push.
 on:
   workflow_dispatch: {}
 
 concurrency:
-  group: sg2002-image-build-6x
+  group: hnanokvm-image-build
   cancel-in-progress: false
 
 env:
@@ -23,10 +23,10 @@ env:
   LICHEERV_EXTERNAL_SHA: 1e7b8dd2e6a034c7f282b66470c5d064e53b3ac8
 
 jobs:
-  # The long part: Buildroot without its post-image step. Its handoff artifact lets
-  # assemble-image be rerun on its own in minutes. Buildroot's toolchain is built first: the
-  # same GCC and musl build the Sophgo middleware and libkvm_mmf and link the server.
-  build-buildroot:
+  # Buildroot's toolchain is built first: the same GCC and musl build the Sophgo middleware and
+  # libkvm_mmf and link the server. Then Buildroot without its post-image step, which runs
+  # as its own step after the checks.
+  build-image:
     runs-on: ubuntu-24.04
     # 360 minutes is the hard cap on GitHub-hosted runners.
     timeout-minutes: 360
@@ -119,86 +119,12 @@ jobs:
         run: |
           HNANOKVM_6X_OUTPUT_DIR="$RUN_ROOT/buildroot" \
           HNANOKVM_6X_REPORT_DIR="$RUN_ROOT/_reports/build" \
-          HNANOKVM_6X_HANDOFF="$RUN_ROOT/buildroot-6x-handoff.tar.zst" \
             scripts/build-buildroot-6x-image.sh build
           df -h /
 
-      - name: Upload the native build
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: native-libkvm-build
-          path: build/native-libkvm/**
-          retention-days: 14
-          if-no-files-found: warn
-
-      - name: Upload the Buildroot handoff for assemble-image
-        uses: actions/upload-artifact@v4
-        with:
-          name: buildroot-6x-handoff
-          path: build/image-run/buildroot-6x-handoff.tar.zst
-          retention-days: 7
-          if-no-files-found: error
-
-      - name: Upload Buildroot logs on failure
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: buildroot-6x-diagnostics
-          path: |
-            build/image-run/buildroot/.config
-            build/image-run/buildroot/build/*/config.log
-            build/image-run/buildroot/build/linux-*/.config
-            build/image-run/_reports/**
-          retention-days: 7
-          if-no-files-found: warn
-
-      - name: Save the Buildroot compiler cache
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: ~/.buildroot-ccache
-          key: buildroot-6x-ccache-${{ github.run_id }}-${{ github.run_attempt }}
-
-      - name: Save the Buildroot package downloads
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: build/buildroot-package-dl-cache
-          key: buildroot-6x-dl-${{ github.run_id }}-${{ github.run_attempt }}
-
-  # post-image.sh (boot.vfat with the FIT, the SD image), the boot checks and packaging, from
-  # the handoff alone.
-  assemble-image:
-    needs: [build-buildroot]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    env:
-      RUN_ROOT: ${{ github.workspace }}/build/image-run
-      EXPECTED_SYSTEM_VERSION: 1.0.0
-      EXPECTED_KVMAPP_VERSION: 3.0.0
-      EXPECTED_KERNEL_RELEASE: 6.18.65
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Install host tools
+      # post-image.sh (boot.vfat with the FIT, the SD image) and the boot checks.
+      - name: Assemble the boot partition and the SD image
         run: |
-          sudo apt-get update
-          sudo apt-get install -y mtools e2fsprogs util-linux xz-utils zstd openssl
-
-      - name: Download the Buildroot handoff
-        uses: actions/download-artifact@v4
-        with:
-          name: buildroot-6x-handoff
-          path: ${{ runner.temp }}/handoff
-
-      # The handoff is unpacked at the same absolute path as in build-buildroot: Buildroot's host
-      # tools carry it in their RPATH.
-      - name: Unpack the handoff and assemble the boot partition and the SD image
-        run: |
-          mkdir -p "$RUN_ROOT/buildroot"
-          zstd -dc "$RUNNER_TEMP/handoff/buildroot-6x-handoff.tar.zst" | tar -xf - -C "$RUN_ROOT/buildroot"
           HNANOKVM_6X_OUTPUT_DIR="$RUN_ROOT/buildroot" \
           HNANOKVM_6X_REPORT_DIR="$RUN_ROOT/_reports/image" \
             scripts/build-buildroot-6x-image.sh assemble
@@ -236,3 +162,31 @@ jobs:
             build/image-run/_reports/**
           retention-days: 14
           if-no-files-found: error
+
+      - name: Upload Buildroot logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: buildroot-6x-diagnostics
+          path: |
+            build/image-run/buildroot/.config
+            build/image-run/buildroot/build/*/config.log
+            build/image-run/buildroot/build/linux-*/.config
+            build/image-run/_reports/**
+            build/native-libkvm/**
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Save the Buildroot compiler cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.buildroot-ccache
+          key: buildroot-6x-ccache-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Save the Buildroot package downloads
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: build/buildroot-package-dl-cache
+          key: buildroot-6x-dl-${{ github.run_id }}-${{ github.run_attempt }}

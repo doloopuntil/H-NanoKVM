@@ -2,11 +2,9 @@
 # Builds the Linux 6.18 SD image (hnanokvm_6x_defconfig) and checks what it holds.
 #   toolchain configure and build only Buildroot's cross-compiler and musl, which then build
 #             the native code and link the server; build continues in the same output
-#   build     Buildroot make without the post-image step, kernel and rootfs checks, and
-#             HNANOKVM_6X_HANDOFF (a tar.zst of what assemble needs)
+#   build     Buildroot make without the post-image step, and the kernel and rootfs checks
 #   assemble  post-image.sh (boot.vfat with the FIT, the SD image) and the boot checks
-# With no argument it runs both. CI runs them as separate jobs, so a failure in assembly
-# reruns in minutes.
+# With no argument it runs both; CI runs them as two steps of one job.
 set -euo pipefail
 
 ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
@@ -14,7 +12,6 @@ STAGE="${1:-all}"
 BUILDROOT_SOURCE="${HNANOKVM_BUILDROOT_SOURCE_DIR:-$ROOT/build/buildroot/buildroot-2026.05.1-raw11-security}"
 OUTPUT_DIR="${HNANOKVM_6X_OUTPUT_DIR:-$ROOT/build/buildroot/sg2002-6x}"
 REPORT_DIR="${HNANOKVM_6X_REPORT_DIR:-$ROOT/build/buildroot/sg2002-6x-report}"
-HANDOFF="${HNANOKVM_6X_HANDOFF:-$OUTPUT_DIR.handoff.tar.zst}"
 KVMAPP_DIR="${HNANOKVM_KVMAPP_SOURCE_DIR:-$ROOT/build/kvmapp-rust/kvmapp}"
 LICHEERV_DIR="${LICHEERV_EXTERNAL_DIR:-$ROOT/build/buildroot-external-licheervnano}"
 BOARD_DIR="$ROOT/buildroot-external/hnanokvm/board/sg2002/linux-6.18"
@@ -63,7 +60,7 @@ toolchain_stage() {
 build_stage() {
 	: "${EXPECTED_SYSTEM_VERSION:?set EXPECTED_SYSTEM_VERSION}"
 	: "${EXPECTED_KVMAPP_VERSION:?set EXPECTED_KVMAPP_VERSION}"
-	require_commands debugfs readelf strings zstd
+	require_commands debugfs readelf strings
 	[ -e "$REPORT_DIR" ] && die "refusing to reuse report directory: $REPORT_DIR"
 	# Continue after the toolchain stage, or configure a new output
 	if [ -f "$OUTPUT_DIR/.toolchain-stage" ]; then
@@ -174,29 +171,6 @@ libvenc.so libvi.so libvo.so libvpss.so"
 	make -s -C "$BUILDROOT_SOURCE" O="$OUTPUT_DIR" printvars VARS=SOURCE_DATE_EPOCH \
 		| sed -n 's/^SOURCE_DATE_EPOCH=//p' > "$OUTPUT_DIR/source-date-epoch"
 	[ -s "$OUTPUT_DIR/source-date-epoch" ] || die "could not read SOURCE_DATE_EPOCH"
-
-	# What post-image.sh reads: the images, the host tools (without the cross toolchain),
-	# gen_init_cpio, and the initramfs binaries from the target (merged /usr).
-	(
-		cd "$OUTPUT_DIR"
-		{
-			echo source-date-epoch
-			echo images
-			echo "build/linux-$EXPECTED_KERNEL_RELEASE/usr/gen_init_cpio"
-			echo target/bin
-			echo target/lib
-			echo target/sbin
-			echo target/usr/bin/busybox
-			echo target/usr/sbin/e2fsck
-			echo target/usr/lib/libc.so
-			find target/usr/lib -maxdepth 1 \( -name 'libext2fs.so*' -o -name 'libcom_err.so*' \
-				-o -name 'libblkid.so*' -o -name 'libuuid.so*' -o -name 'libe2p.so*' \)
-			find host -mindepth 1 -maxdepth 1 ! -name 'riscv64-buildroot-linux-musl' \
-				! -name libexec ! -name share ! -name include
-		} > "$REPORT_DIR/handoff-files.txt"
-		tar --exclude=host/lib/gcc --exclude=images/rootfs.tar -cf - -T "$REPORT_DIR/handoff-files.txt" | zstd -q -T0 -o "$HANDOFF"
-	)
-	ls -l "$HANDOFF"
 }
 
 assemble_stage() {

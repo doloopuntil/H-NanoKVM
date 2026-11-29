@@ -140,7 +140,7 @@ successfully but fails on the device with `Exec format error`.
 
 Native video changes are not rebuilt by Cargo. `libkvm_mmf.so` is a plain CMake target in `support/sg2002/CMakeLists.txt`
 (`cmake/buildroot-musl.cmake`), built with Buildroot's own GCC, the toolchain
-that builds the rootfs. CI's `build-buildroot` job is the reference build;
+that builds the rootfs. CI's `build-image` job is the reference build;
 locally, run the same scripts on a Linux host or in a Linux container (on macOS,
 keep the Buildroot output on a Docker volume, not a bind mount):
 

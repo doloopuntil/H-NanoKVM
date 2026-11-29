@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       image_run:
-        description: "Run id of a successful 'H-NanoKVM system image (Linux 6.18)' run"
+        description: "Run id of a successful 'H-NanoKVM system image build' run"
         required: true
         type: string
       publish:
