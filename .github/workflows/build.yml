@@ -80,15 +80,15 @@ jobs:
           key: buildroot-ccache-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: buildroot-ccache-
 
-      # Buildroot with its security-patched source; licheerv's external tree (board patches, FSBL
+      # Buildroot with our patches applied; licheerv's external tree (board patches, FSBL
       # patches) and the FSBL source for the FIPs; the Sophgo middleware, the uapi headers of the
       # same release and the sensor list.
       - name: Fetch the sources
         run: |
           mkdir -p build/buildroot-package-dl-cache
           make buildroot-bootstrap
-          BUILDROOT_SECURITY_DL_DIR="${{ github.workspace }}/build/buildroot-package-dl-cache" \
-            make buildroot-security-source
+          HNANOKVM_BUILDROOT_DL_DIR="${{ github.workspace }}/build/buildroot-package-dl-cache" \
+            make buildroot-source
           LICHEERV_EXTERNAL_SHA="$LICHEERV_EXTERNAL_SHA" scripts/fetch-licheerv-external.sh
           SOPHGO_FSBL_SHA="$SOPHGO_FSBL_SHA" scripts/fetch-sg2002-boot-source.sh
           scripts/fetch-sophgo-middleware.sh "$RUNNER_TEMP"

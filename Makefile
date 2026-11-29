@@ -13,7 +13,7 @@ SYSTEM_UPDATE_PAYLOAD ?= build/system-update-payload
 SYSTEM_UPDATE_OUT ?= build/system-updates
 SYSTEM_UPDATE_TAG ?= hnanokvm-system-$(SYSTEM_UPDATE_VERSION)
 
-.PHONY: help rust-app web-app rust-kvmapp buildroot-bootstrap buildroot-security-source buildroot-configure buildroot-rootfs system-update-bundle system-update-metadata test-system-update-v2 test-buildroot-security-policy all clean
+.PHONY: help rust-app web-app rust-kvmapp buildroot-bootstrap buildroot-source buildroot-configure buildroot-rootfs system-update-bundle system-update-metadata test-system-update-v2 test-buildroot-security-policy all clean
 
 # Default target
 all: rust-kvmapp
@@ -28,7 +28,7 @@ help:
 	@echo "  web-app       - Build frontend into web/dist"
 	@echo "  rust-kvmapp   - Package Rust backend into build/kvmapp-rust"
 	@echo "  buildroot-bootstrap - Fetch the isolated upstream Buildroot 2026.05.1 port probe"
-	@echo "  buildroot-security-source - Prepare the pinned Buildroot security-patched source"
+	@echo "  buildroot-source - Prepare the pinned Buildroot source with our patches"
 	@echo "  buildroot-configure - Configure the tracked SG2002 BR2_EXTERNAL port skeleton"
 	@echo "  buildroot-rootfs - Build the SG2002 Buildroot 2026.05.1 rootfs candidate"
 	@echo "  system-update-bundle   - Package a staged system-update payload"
@@ -59,8 +59,8 @@ rust-kvmapp: rust-app
 buildroot-bootstrap:
 	@scripts/bootstrap-buildroot.sh
 
-buildroot-security-source: buildroot-bootstrap
-	@scripts/prepare-buildroot-2026.05.1-security-source.sh
+buildroot-source: buildroot-bootstrap
+	@scripts/prepare-buildroot-source.sh
 
 buildroot-configure: buildroot-bootstrap
 	@scripts/configure-buildroot.sh

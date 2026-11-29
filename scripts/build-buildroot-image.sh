@@ -9,7 +9,7 @@ set -euo pipefail
 
 ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 STAGE="${1:-all}"
-BUILDROOT_SOURCE="${HNANOKVM_BUILDROOT_SOURCE_DIR:-$ROOT/build/buildroot/buildroot-2026.05.1-raw11-security}"
+BUILDROOT_SOURCE="${HNANOKVM_BUILDROOT_SOURCE_DIR:-$ROOT/build/buildroot/buildroot-2026.05.1-patched}"
 OUTPUT_DIR="${HNANOKVM_IMAGE_OUTPUT_DIR:-$ROOT/build/buildroot/image}"
 REPORT_DIR="${HNANOKVM_IMAGE_REPORT_DIR:-$ROOT/build/buildroot/image-report}"
 KVMAPP_DIR="${HNANOKVM_KVMAPP_SOURCE_DIR:-$ROOT/build/kvmapp-rust/kvmapp}"

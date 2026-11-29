@@ -5,9 +5,9 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 VERSION=2026.05.1
 ARCHIVE="${BUILDROOT_ARCHIVE:-$ROOT/build/downloads/buildroot-${VERSION}.tar.xz}"
 PROBE_ROOT="${HNANOKVM_BUILDROOT_ROOT:-$ROOT/build/buildroot}"
-OUTPUT_DIR="${HNANOKVM_BUILDROOT_SECURITY_SOURCE_DIR:-$PROBE_ROOT/buildroot-${VERSION}-raw11-security}"
+OUTPUT_DIR="${HNANOKVM_BUILDROOT_SOURCE_DIR:-$PROBE_ROOT/buildroot-${VERSION}-patched}"
 PATCH_DIR="$ROOT/buildroot-external/hnanokvm/buildroot-patches/${VERSION}"
-SHARED_DL_DIR="${BUILDROOT_SECURITY_DL_DIR:-$PROBE_ROOT/buildroot-${VERSION}/dl}"
+SHARED_DL_DIR="${HNANOKVM_BUILDROOT_DL_DIR:-$PROBE_ROOT/buildroot-${VERSION}/dl}"
 EXPECTED_ARCHIVE_SHA256=ae7f706f087b9ae9083a10a587368dfbf53103c28bf81c2d690198dc4090cb58
 
 verify_sha256() {
@@ -37,15 +37,15 @@ verify_sha256 "$PATCH_DIR/0003-hostapd-disable-11be.patch" \
 	"hostapd 11be removal patch"
 
 if [ -e "$OUTPUT_DIR" ]; then
-	[ -f "$OUTPUT_DIR/.hnanokvm-security-backports" ] || {
+	[ -f "$OUTPUT_DIR/.hnanokvm-buildroot-patches" ] || {
 		echo "refusing unknown existing security source: $OUTPUT_DIR" >&2
 		exit 1
 	}
-	grep -qx 'buildroot=2026.05.1' "$OUTPUT_DIR/.hnanokvm-security-backports"
-	grep -qx 'openssh=10.6p2' "$OUTPUT_DIR/.hnanokvm-security-backports"
-	grep -qx 'hostapd=2.12-no-11be' "$OUTPUT_DIR/.hnanokvm-security-backports"
+	grep -qx 'buildroot=2026.05.1' "$OUTPUT_DIR/.hnanokvm-buildroot-patches"
+	grep -qx 'openssh=10.6p2' "$OUTPUT_DIR/.hnanokvm-buildroot-patches"
+	grep -qx 'hostapd=2.12-no-11be' "$OUTPUT_DIR/.hnanokvm-buildroot-patches"
 	for patch_file in "$PATCH_DIR"/*.patch; do
-		grep -Fqx "$(sha256sum "$patch_file")" "$OUTPUT_DIR/.hnanokvm-security-backports" || {
+		grep -Fqx "$(sha256sum "$patch_file")" "$OUTPUT_DIR/.hnanokvm-buildroot-patches" || {
 			echo "existing security source was prepared with a different patch series" >&2
 			exit 1
 		}
@@ -106,7 +106,7 @@ ln -s "$SHARED_DL_DIR" "$SOURCE/dl"
 	printf 'openssh=10.6p2\n'
 	printf 'hostapd=2.12-no-11be\n'
 	sha256sum "$PATCH_DIR"/*.patch
-} > "$SOURCE/.hnanokvm-security-backports"
+} > "$SOURCE/.hnanokvm-buildroot-patches"
 
 mv "$SOURCE" "$OUTPUT_DIR"
-printf 'Prepared Buildroot security source: %s\n' "$OUTPUT_DIR"
+printf 'Prepared the patched Buildroot source: %s\n' "$OUTPUT_DIR"

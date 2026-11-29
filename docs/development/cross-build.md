@@ -144,11 +144,11 @@ that builds the rootfs. CI's `build-image` job is the reference build;
 locally, run the same scripts on a Linux host or in a Linux container (on macOS,
 keep the Buildroot output on a Docker volume, not a bind mount):
 
-1. Build Buildroot's cross-compiler and musl. This needs the security-patched
+1. Build Buildroot's cross-compiler and musl. This needs the patched
    Buildroot source and the licheerv external tree, as in the workflow:
 
    ```sh
-   make buildroot-bootstrap buildroot-security-source
+   make buildroot-bootstrap buildroot-source
    LICHEERV_EXTERNAL_SHA=<from the workflow> scripts/fetch-licheerv-external.sh
    HNANOKVM_IMAGE_OUTPUT_DIR=/work/br scripts/build-buildroot-image.sh toolchain
    CROSS=/work/br/host/bin/riscv64-buildroot-linux-musl-

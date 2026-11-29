@@ -4,16 +4,16 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BUILDROOT_VERSION="${BUILDROOT_VERSION:-2026.05.1}"
 PROBE_ROOT="${HNANOKVM_BUILDROOT_ROOT:-$ROOT/build/buildroot}"
-UPSTREAM_DIR="${HNANOKVM_BUILDROOT_SOURCE_DIR:-$PROBE_ROOT/buildroot-${BUILDROOT_VERSION}-raw11-security}"
+UPSTREAM_DIR="${HNANOKVM_BUILDROOT_SOURCE_DIR:-$PROBE_ROOT/buildroot-${BUILDROOT_VERSION}-patched}"
 EXTERNAL_DIR="${HNANOKVM_EXTERNAL_DIR:-$ROOT/buildroot-external/hnanokvm}"
 # Further BR2_EXTERNAL trees, colon-separated (the 6.x build adds licheerv's)
 EXTRA_EXTERNALS="${HNANOKVM_EXTRA_EXTERNALS:-}"
-OUTPUT_DIR="${HNANOKVM_BUILDROOT_OUTPUT_DIR:-$PROBE_ROOT/sg2002-config-${BUILDROOT_VERSION}-raw11}"
+OUTPUT_DIR="${HNANOKVM_BUILDROOT_OUTPUT_DIR:-$PROBE_ROOT/hnanokvm-config-${BUILDROOT_VERSION}}"
 DEFCONFIG="${HNANOKVM_DEFCONFIG:-hnanokvm_defconfig}"
 
 [ -f "$UPSTREAM_DIR/Makefile" ] || {
   echo "missing Buildroot probe source: $UPSTREAM_DIR" >&2
-  echo "run: make buildroot-security-source" >&2
+  echo "run: make buildroot-source" >&2
   exit 1
 }
 
