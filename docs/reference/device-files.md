@@ -1,7 +1,7 @@
 ---
 status: current
 applies-to: system 1.0.0 / app 1.0.0 (Linux 6.18)
-last-checked: 2026-11-28
+last-checked: 2026-11-29
 source: constants in server-rust/src and kvmapp/system/init.d
 ---
 
@@ -124,7 +124,8 @@ loss) as nvmem devices under `/sys/bus/nvmem/devices/`, in little-endian 32-bit 
 | --- | --- |
 | `/kvmapp/` | The application: `server/hnanokvm-server`, `server/web/`, `server/dl_lib/` (native libraries), `system/init.d/`, `system/keys/`, `version`. Replaced by an application update. |
 | `/kvmapp/kvm/` | Runtime state shared with the native video code: the HDMI input size (`width`, `height`), whether a signal is captured (`state`), frame rate, quality, Wi-Fi state. |
-| `/data/.hnanokvm-cache/` | Downloaded and staged updates. |
+| `/data/.hnanokvm-cache/` | Downloaded and staged system updates. |
+| `/root/.hnanokvm-cache/` | Downloaded and staged application updates. |
 | `/root/.picoclaw/` | PicoClaw configuration, `.security.yml` with the model API key, and `workspace/sessions/`. |
 | `/root/.tailscale/` | Tailscale state. |
 | `/tmp/hnanokvm-syslog/messages` | Local log buffer (tmpfs, lost on reboot). |

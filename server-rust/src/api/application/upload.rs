@@ -43,9 +43,9 @@ pub async fn upload_check(
     State(state): State<AppState>,
     Query(query): Query<UploadCheckQuery>,
 ) -> Result<impl IntoResponse> {
-    let cache_dir = application_update_cache_dir(&state.config.paths.update_cache_dir);
+    let cache_dir = state.config.paths.application_update_cache_dir.clone();
     ensure_local_key(&state.config.paths.system_update_local_public_key)?;
-    crate::api::storage::ensure_writable(&state.config.paths.update_cache_dir)?;
+    crate::api::storage::ensure_writable(&state.config.paths.application_update_cache_dir)?;
     crate::api::download::ensure_no_image_transfer()?;
     if UPDATE_LOCK.lock().map(|busy| *busy).unwrap_or(false) {
         return Err(AppError::Conflict("update already in progress".to_string()));
@@ -73,14 +73,14 @@ pub async fn upload(
     mut multipart: Multipart,
 ) -> Result<Json<ApiResponse<StagedApplication>>> {
     ensure_local_key(&state.config.paths.system_update_local_public_key)?;
-    crate::api::storage::ensure_writable(&state.config.paths.update_cache_dir)?;
+    crate::api::storage::ensure_writable(&state.config.paths.application_update_cache_dir)?;
     crate::api::download::ensure_no_image_transfer()?;
     let _guard = acquire_update_lock()?;
     let config = crate::config::Config::read().unwrap_or_else(|err| {
         tracing::warn!(error = %err, "failed to refresh config before application update upload");
         (*state.config).clone()
     });
-    let cache_dir = application_update_cache_dir(&state.config.paths.update_cache_dir);
+    let cache_dir = state.config.paths.application_update_cache_dir.clone();
     prepare_cache_dir(&cache_dir)?;
 
     let upload_len = headers
@@ -104,7 +104,7 @@ pub async fn upload(
 
 /// The bundle staged by an earlier upload, if it is still complete.
 pub async fn staged(State(state): State<AppState>) -> Result<impl IntoResponse> {
-    let cache_dir = application_update_cache_dir(&state.config.paths.update_cache_dir);
+    let cache_dir = state.config.paths.application_update_cache_dir.clone();
     let staged = tokio::task::spawn_blocking(move || read_staged(&cache_dir))
         .await
         .map_err(|err| AppError::Internal(format!("staged read task failed: {err}")))?;
@@ -115,9 +115,7 @@ pub async fn staged(State(state): State<AppState>) -> Result<impl IntoResponse> 
 /// Drop the staged bundle.
 pub async fn discard(State(state): State<AppState>) -> Result<Json<ApiResponse<()>>> {
     let _guard = acquire_update_lock()?;
-    remove_dir_if_exists(&application_update_cache_dir(
-        &state.config.paths.update_cache_dir,
-    ))?;
+    remove_dir_if_exists(&state.config.paths.application_update_cache_dir)?;
 
     Ok(Json(ApiResponse::<()>::ok_empty()))
 }
@@ -128,9 +126,9 @@ pub async fn install(
     Extension(CurrentSession(session)): Extension<CurrentSession>,
 ) -> Result<Json<ApiResponse<()>>> {
     ensure_local_key(&state.config.paths.system_update_local_public_key)?;
-    crate::api::storage::ensure_writable(&state.config.paths.update_cache_dir)?;
+    crate::api::storage::ensure_writable(&state.config.paths.application_update_cache_dir)?;
     let _guard = acquire_update_lock()?;
-    let cache_dir = application_update_cache_dir(&state.config.paths.update_cache_dir);
+    let cache_dir = state.config.paths.application_update_cache_dir.clone();
 
     let checked_dir = cache_dir.clone();
     let (archive, staged) = tokio::task::spawn_blocking(move || {

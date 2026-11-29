@@ -111,6 +111,9 @@ pub struct Paths {
     pub web_root: PathBuf,
     pub image_directory: PathBuf,
     pub update_cache_dir: PathBuf,
+    /// Application updates stage on the root filesystem: `/data` is read-only while the virtual
+    /// disk is shared with the host, and the install moves the package into `/kvmapp` from here.
+    pub application_update_cache_dir: PathBuf,
     /// Holds `update-keys/` and `update-key-policy`, installed from `/kvmapp/system/keys` at start.
     pub update_trust_dir: PathBuf,
     pub system_update_local_public_key: PathBuf,
@@ -207,6 +210,7 @@ impl Default for Paths {
             web_root: PathBuf::from("/kvmapp/server/web"),
             image_directory: PathBuf::from("/data"),
             update_cache_dir: PathBuf::from("/data/.hnanokvm-cache"),
+            application_update_cache_dir: PathBuf::from("/root/.hnanokvm-cache/application-update"),
             update_trust_dir: PathBuf::from("/etc/kvm"),
             system_update_local_public_key: PathBuf::from("/etc/kvm/system-update-local.pub.pem"),
             ssh_authorized_keys: PathBuf::from("/root/.ssh/authorized_keys"),
@@ -320,6 +324,14 @@ impl Config {
 mod tests {
     use super::*;
     use std::os::unix::fs::{PermissionsExt, symlink};
+
+    #[test]
+    fn application_updates_stage_off_the_data_partition() {
+        // /data is read-only while the virtual disk is shared with the host
+        let paths = Paths::default();
+        assert!(!paths.application_update_cache_dir.starts_with("/data"));
+        assert!(paths.application_update_cache_dir.starts_with("/root"));
+    }
 
     #[test]
     fn default_disables_legacy_admin_bootstrap() {

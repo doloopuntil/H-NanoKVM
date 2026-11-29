@@ -30,7 +30,8 @@ web UI fixes ship this way.
 
 In **Settings > System > Updates**:
 
-- **Application** checks the online channel. The device accepts an update only
+- **Application** checks the online channel and stages the archive on the root filesystem, so it
+  works with the virtual disk on. The device accepts an update only
   when its `latest.json` carries a valid signature and the downloaded archive
   matches the SHA-512 in it.
 - **Upload application bundle** takes one signed bundle from this computer and

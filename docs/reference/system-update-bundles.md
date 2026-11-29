@@ -327,10 +327,11 @@ SDK image build is established. The selected SDK bootstrap path is documented in
 The Rust backend currently supports manual download, verification, install,
 rollback, and boot-watchdog rollback:
 
-The default update cache root is `/data/.hnanokvm-cache`. Application
-updates use the `application-update` subdirectory; system updates use the
-`system-update` subdirectory so large rootfs images and rollback backups do not
-consume the root filesystem.
+System updates stage in `/data/.hnanokvm-cache/system-update`, so large rootfs images and
+rollback backups do not consume the root filesystem. That needs `/data` writable: with the virtual
+disk on, the server refuses with a message to turn it off. Application updates stage in
+`/root/.hnanokvm-cache/application-update` instead (`paths.application_update_cache_dir`), so they
+work with the virtual disk on, and the install moves the package into `/kvmapp` on the same filesystem.
 
 - `GET /api/system-update/check` validates `system-latest.json`, rejects
   unsigned metadata by default, downloads `system-latest.json.sig` for signed

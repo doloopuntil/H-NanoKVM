@@ -1,7 +1,7 @@
 ---
 status: current
 applies-to: system 1.0.0 / app 1.0.0 (Linux 6.18)
-last-checked: 2026-11-20
+last-checked: 2026-11-29
 ---
 
 # Security model
@@ -181,8 +181,8 @@ Known exceptions:
 ## File And Archive Risk Inventory
 
 - Account file: `/etc/kvm/pwd`, mode `0600`.
-- Update cache: `/data/.hnanokvm-cache`; application updates use
-  `application-update`, system updates use `system-update`.
+- Update caches: `/data/.hnanokvm-cache/system-update` for system updates and
+  `/root/.hnanokvm-cache/application-update` for application updates.
 - System-update archives are constrained to declared payload roots and reject
   runtime/cache roots such as `/dev`, `/proc`, `/sys`, `/run`, `/tmp`, `/data`,
   `/kvmapp`, and `/root/.kvmcache`.

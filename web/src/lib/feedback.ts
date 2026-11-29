@@ -54,7 +54,7 @@ function failureDetail(rsp?: Rsp) {
 }
 
 // Keyed by text: identical failures at once show a single toast.
-function toastFailure(rsp?: Rsp) {
+export function toastFailure(rsp?: Rsp) {
   const detail = failureDetail(rsp);
   toast.error(i18n.t('common.actionFailed'), {
     description: detail,

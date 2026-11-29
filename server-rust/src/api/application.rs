@@ -34,7 +34,6 @@ const GITHUB_RELEASE_DOWNLOAD_PREFIX: &str =
 const MAX_UPDATE_BYTES: u64 = 128 * 1024 * 1024;
 const DOWNLOAD_TIMEOUT: Duration = Duration::from_secs(15 * 60);
 const METADATA_TIMEOUT: Duration = Duration::from_secs(45);
-const APPLICATION_UPDATE_CACHE_DIR_NAME: &str = "application-update";
 const APP_UPDATE_SIGNATURE_ALGORITHM: &str = "sha256-rsa-pkcs1-v1_5";
 const APP_UPDATE_UNSIGNED_ALGORITHM: &str = "unsigned";
 
@@ -124,9 +123,9 @@ pub async fn update(State(state): State<AppState>) -> Result<Json<ApiResponse<()
         ));
     }
 
-    crate::api::storage::ensure_writable(&state.config.paths.update_cache_dir)?;
+    crate::api::storage::ensure_writable(&state.config.paths.application_update_cache_dir)?;
     let _guard = acquire_update_lock()?;
-    let cache_dir = application_update_cache_dir(&state.config.paths.update_cache_dir);
+    let cache_dir = state.config.paths.application_update_cache_dir.clone();
 
     prepare_cache_dir(&cache_dir)?;
     let latest = get_latest(&state.config).await?;
@@ -651,10 +650,6 @@ fn prepare_cache_dir(cache_dir: &Path) -> Result<()> {
     remove_dir_if_exists(cache_dir)?;
     fs::create_dir_all(cache_dir)?;
     Ok(())
-}
-
-fn application_update_cache_dir(cache_root: &Path) -> PathBuf {
-    cache_root.join(APPLICATION_UPDATE_CACHE_DIR_NAME)
 }
 
 fn acquire_update_lock() -> Result<UpdateGuard> {

@@ -18,7 +18,7 @@ import type {
 import * as firewallApi from '@/api/system-firewall.ts';
 import type { FirewallStatus } from '@/api/system-firewall.ts';
 import * as vmApi from '@/api/vm.ts';
-import { attempt, confirm } from '@/lib/feedback.ts';
+import { attempt, confirm, toastFailure } from '@/lib/feedback.ts';
 import { waitForRestart } from '@/lib/restart.ts';
 import { PageHeader } from '@/components/page-header.tsx';
 import { RebootTag } from '@/components/reboot-tag.tsx';
@@ -402,17 +402,22 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
     setIsLocked(true);
     setStatus('updating');
 
+    // the server's own refusal, such as a read-only /data, is shown as the other updates show it
+    const failed = (rsp?: { code: number; msg?: string }) => {
+      setStatus('failed');
+      setErrMsg(t('settings.update.updateFailed'));
+      setIsLocked(false);
+      toastFailure(rsp);
+    };
+
     api
       .update()
-      .then((rsp: any) => {
-        if (rsp.code === 0) return reloadWhenRestarted();
-
-        setStatus('failed');
-        setErrMsg(t('settings.update.updateFailed'));
-        setIsLocked(false);
-      })
-      // the connection may have dropped because the server is already restarting
-      .catch(() => reloadWhenRestarted());
+      .then((rsp: any) => (rsp.code === 0 ? reloadWhenRestarted() : failed(rsp)))
+      // without an answer the connection may have dropped because the server is restarting
+      .catch((err) => {
+        const body = err?.response?.data;
+        return body ? failed(body) : reloadWhenRestarted();
+      });
   }
 
   // the server restarts after an application update; reload once it answers again

@@ -1,7 +1,7 @@
 ---
 status: current
 applies-to: system 1.0.0 / app 1.0.0
-last-checked: 2026-11-11
+last-checked: 2026-11-29
 source: server-rust/src/config.rs
 ---
 
@@ -66,7 +66,8 @@ are still accepted.
 | `paths.session_secret_file` | `/etc/kvm/session_secret` (unused, no longer created) |
 | `paths.web_root` | `/kvmapp/server/web` |
 | `paths.image_directory` | `/data` |
-| `paths.update_cache_dir` | `/data/.hnanokvm-cache` |
+| `paths.update_cache_dir` | `/data/.hnanokvm-cache`: system updates |
+| `paths.application_update_cache_dir` | `/root/.hnanokvm-cache/application-update`: application updates, on the root filesystem because `/data` is read-only while the virtual disk is shared with the host |
 | `paths.system_update_local_public_key` | `/etc/kvm/system-update-local.pub.pem` (set from the UI; trusted only for uploaded system bundles) |
 | `paths.update_trust_dir` | `/etc/kvm`: holds `update-keys/` and `update-key-policy`, installed from `/kvmapp/system/keys/` at every server start |
 
