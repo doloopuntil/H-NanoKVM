@@ -909,6 +909,11 @@ async fn download_system_asset(latest: &SystemLatest, target: &Path) -> Result<(
     Ok(())
 }
 
+/// The installed system version, as the update check reads it.
+pub(crate) fn installed_system_version() -> String {
+    read_current_system_version().version
+}
+
 fn read_current_system_version() -> SystemVersion {
     let mut version = SystemVersion {
         version: DEFAULT_SYSTEM_VERSION.to_string(),
@@ -2414,7 +2419,7 @@ fn system_update_is_newer(current: &SystemVersion, latest: &SystemLatest) -> boo
         && compare_system_versions(&latest.version, &current.version) == Some(Ordering::Greater)
 }
 
-fn compare_system_versions(left: &str, right: &str) -> Option<Ordering> {
+pub(crate) fn compare_system_versions(left: &str, right: &str) -> Option<Ordering> {
     let left = ParsedSystemVersion::parse(left)?;
     let right = ParsedSystemVersion::parse(right)?;
     Some(left.cmp(&right))

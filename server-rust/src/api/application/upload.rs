@@ -193,6 +193,7 @@ async fn stage_upload(
     let signer = authorize_upload(config, &parts, &latest).await?;
 
     ensure_upgrade(&signer, &latest.version)?;
+    super::enforce_required_system_version(&latest)?;
 
     let archive = cache_dir.join(&latest.name);
     fs::rename(&parts.archive, &archive)?;

@@ -15,7 +15,7 @@ use tokio::{fs as tokio_fs, time};
 
 use crate::{
     AppError, Result,
-    api::system_firewall,
+    api::{system_firewall, system_update},
     error::ApiResponse,
     state::AppState,
     system::command::{AllowedCommand, CommandOutput, run_allowed},
@@ -69,6 +69,10 @@ struct LatestRelease {
     signature_algorithm: String,
     #[serde(default)]
     signature_key_id: String,
+    /// Minimum system version this application needs: its native libraries talk to the kernel
+    /// media modules of the system image.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    required_system_version: Option<String>,
 }
 
 struct UpdateGuard;
@@ -127,6 +131,7 @@ pub async fn update(State(state): State<AppState>) -> Result<Json<ApiResponse<()
     prepare_cache_dir(&cache_dir)?;
     let latest = get_latest(&state.config).await?;
     check_forward(&current_app_version(), &latest.version)?;
+    enforce_required_system_version(&latest)?;
     let archive = cache_dir.join(&latest.name);
     download_release_asset(&latest, &archive).await?;
     verify_sha512(&archive, &latest.sha512)?;
@@ -160,6 +165,27 @@ fn check_forward(installed: &str, offered: &str) -> Result<()> {
         None => Err(AppError::BadRequest(
             "the installed and offered app versions cannot be compared".to_string(),
         )),
+    }
+}
+
+fn system_requirement_error_for(installed: &str, latest: &LatestRelease) -> Option<String> {
+    let required = latest.required_system_version.as_deref()?;
+    match system_update::compare_system_versions(installed, required) {
+        Some(std::cmp::Ordering::Less) => Some(format!(
+            "system update required: current {installed}, required {required}"
+        )),
+        Some(_) => None,
+        None => Some(format!(
+            "cannot compare system versions: current {installed}, required {required}"
+        )),
+    }
+}
+
+/// An application update refuses to install on a system older than the one it was built for.
+fn enforce_required_system_version(latest: &LatestRelease) -> Result<()> {
+    match system_requirement_error_for(&system_update::installed_system_version(), latest) {
+        Some(error) => Err(AppError::BadRequest(error)),
+        None => Ok(()),
     }
 }
 
@@ -360,6 +386,11 @@ fn validate_latest_fields(latest: &LatestRelease) -> Result<()> {
         ));
     }
     validate_signature_fields(&latest.signature_algorithm, &latest.signature_key_id)?;
+    if let Some(required) = &latest.required_system_version {
+        validate_version(required).map_err(|_| {
+            AppError::BadRequest("required_system_version must be x.y.z".to_string())
+        })?;
+    }
     Ok(())
 }
 
@@ -852,8 +883,57 @@ mod tests {
             url: "https://github.com/doloopuntil/H-NanoKVM/releases/download/test/hnanokvm-kvmapp-0.1.1.tar.gz".to_string(),
             signature_algorithm: APP_UPDATE_SIGNATURE_ALGORITHM.to_string(),
             signature_key_id: "hnanokvm-release-test".to_string(),
+            required_system_version: None,
         };
         assert!(validate_latest_release(&latest).is_ok());
+    }
+
+    fn latest_requiring(system: Option<&str>) -> LatestRelease {
+        LatestRelease {
+            version: "1.0.1".to_string(),
+            name: "hnanokvm-kvmapp-1.0.1.tar.gz".to_string(),
+            sha512: STANDARD.encode([42_u8; 64]),
+            size: 1024,
+            url: "https://github.com/doloopuntil/H-NanoKVM/releases/download/test/hnanokvm-kvmapp-1.0.1.tar.gz".to_string(),
+            signature_algorithm: APP_UPDATE_SIGNATURE_ALGORITHM.to_string(),
+            signature_key_id: "hnanokvm-release-test".to_string(),
+            required_system_version: system.map(str::to_string),
+        }
+    }
+
+    #[test]
+    fn an_application_update_needs_the_system_it_was_built_for() {
+        let none = latest_requiring(None);
+        assert_eq!(system_requirement_error_for("1.0.0", &none), None);
+
+        let needs = latest_requiring(Some("1.0.5"));
+        let error = system_requirement_error_for("1.0.4", &needs).unwrap();
+        assert!(error.contains("system update required"), "{error}");
+        assert_eq!(system_requirement_error_for("1.0.5", &needs), None);
+        assert_eq!(system_requirement_error_for("1.1.0", &needs), None);
+        assert_eq!(system_requirement_error_for("1.0.10", &needs), None);
+        assert!(system_requirement_error_for("garbage", &needs).is_some());
+    }
+
+    #[test]
+    fn the_required_system_version_is_plain_semver_and_optional() {
+        assert!(validate_latest_fields(&latest_requiring(Some("1.0.5"))).is_ok());
+        assert!(validate_latest_fields(&latest_requiring(None)).is_ok());
+        for bad in ["1.0", "1.x.0", "", "1.0.5-raw.1"] {
+            assert!(
+                validate_latest_fields(&latest_requiring(Some(bad))).is_err(),
+                "{bad}"
+            );
+        }
+        let with: LatestRelease = serde_json::from_str(
+            r#"{"version":"1.0.1","name":"n","sha512":"s","size":1,"required_system_version":"1.0.5"}"#,
+        )
+        .unwrap();
+        assert_eq!(with.required_system_version.as_deref(), Some("1.0.5"));
+        let without: LatestRelease =
+            serde_json::from_str(r#"{"version":"1.0.1","name":"n","sha512":"s","size":1}"#)
+                .unwrap();
+        assert_eq!(without.required_system_version, None);
     }
 
     #[test]
@@ -867,6 +947,7 @@ mod tests {
             url: "https://github.com/doloopuntil/H-NanoKVM/releases/download/test/hnanokvm-kvmapp-0.1.1.tar.gz".to_string(),
             signature_algorithm: APP_UPDATE_UNSIGNED_ALGORITHM.to_string(),
             signature_key_id: "not-unsigned".to_string(),
+            required_system_version: None,
         };
         assert!(validate_latest_release(&latest).is_err());
     }
