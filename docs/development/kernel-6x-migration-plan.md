@@ -627,7 +627,7 @@ binaries would still carry musl 1.2.5 (R8), so keep everything dynamic.
 - The server's C code (`ring`, built by `cc`) gets the same set through
   `CFLAGS_riscv64gc_unknown_linux_musl` in `build-linked-libkvm.sh`; that needs clang
   17 or newer (CI has 18).
-- `validate-6x-rootfs.sh` (before 2026-11-13 the 5.10 rootfs validator) checks that
+- `validate-rootfs.sh` (before 2026-11-13 the 5.10 rootfs validator) checks that
   `/usr/lib/libc.so` carries `xtheadmempair` in its architecture tag.
 - Evidence recorded in the commit: under QEMU's `thead-c906` model, musl built by GCC
   14 runs 25-36% fewer instructions in `memcpy`/`memmove`/`memset` on buffers of 4 KB
@@ -1372,7 +1372,7 @@ which every unit has (the Lite has Reset and a user button):
   `build-native-libkvm` from `system-image.yml`, then one `build-image` job:
   `scripts/fetch-licheerv-external.sh` (pinned `019ffc86`) and
   `fetch-sg2002-boot-source.sh`, the kvmapp bridge, and
-  `scripts/build-buildroot-6x-image.sh`, which configures Buildroot with both external
+  `scripts/build-buildroot-image.sh`, which configures Buildroot with both external
   trees, builds kernel, media modules, FIPs, U-Boot and rootfs, and checks the result
   (kernel release and patches 0001-0003, boot partition files, the FIT parts, the 11
   modules, `libsns_lt6911.so` (now the GCC runtime), `system-version.json`,
@@ -1525,7 +1525,7 @@ the shared overlay, `post-build.sh` and BusyBox fragment, and the SDK's `linux_5
 headers the middleware build reads. Found on the way: the 6.x defconfig never ran
 `post-fakeroot.sh`, so the 6.x images so far had a setuid BusyBox and the system accounts
 unlocked (`*`, not `!`) while root has a hash, the condition for CVE-2026-123158. The 6.x
-defconfig now runs it, and `scripts/validate-6x-rootfs.sh` keeps the 5.10 validator's checks
+defconfig now runs it, and `scripts/validate-rootfs.sh` keeps the 5.10 validator's checks
 that still apply (BusyBox mode, account locking, empty SSH passwords, the pinned filesystem
 UUID, required and forbidden packages, Avahi limits, T-Head builds without vector, packaged
 and installed init scripts); on the ce85d2b8 image everything passes but BusyBox mode and the
@@ -1703,13 +1703,13 @@ directories (`board/sg2002/`, `support/sg2002/`) stay. The server binary is now
 leftovers removed; its log and pid file are `/tmp/hnanokvm-server.log` and `.pid`.
 
 The Buildroot external is renamed too (2026-11-25): `buildroot-external/hnanokvm` with
-external name `HNANOKVM` (`BR2_EXTERNAL_HNANOKVM_PATH`), the defconfig `hnanokvm_6x_defconfig`,
+external name `HNANOKVM` (`BR2_EXTERNAL_HNANOKVM_PATH`), the defconfig `hnanokvm_defconfig`,
 the packages `hnanokvm-*` (`hnanokvm-sg2002-fip`, `hnanokvm-sg2002-codec-firmware`,
 `hnanokvm-soph-media`, `hnanokvm-kvmapp`, ...) with their `HNANOKVM_*` variables, the script
 variables `HNANOKVM_6X_*` and `fsbl-patches/` for the FSBL patch. The sections above that
 describe the 5.10 work keep the names of their time.
 
-The CI and image step (same day): the image is `hnanokvm-6x.img` (`genimage.cfg`,
+The CI and image step (same day): the image is `hnanokvm.img` (`genimage.cfg`,
 `post-image.sh`, which also writes it to `/boot/ver`; the workflow, scripts and docs), the run
 path is `build/image-run`, and the "latest Buildroot" scripts, Make targets and variables lose
 the word: `bootstrap-buildroot.sh`, `configure-buildroot.sh`, `build-buildroot-rootfs.sh`,
@@ -1718,6 +1718,10 @@ the word: `bootstrap-buildroot.sh`, `configure-buildroot.sh`, `build-buildroot-r
 release tags (`hnanokvm-system-<version>`, `hnanokvm-system-stable`), the archives
 (`hnanokvm-system-<version>.tar.gz`, `hnanokvm-kvmapp-<version>.tar.gz`) and the manifest kinds
 (`hnanokvm-system-update`, `-v1`, `-v2`).
+The `6x` suffix is gone from the build (2026-11-29), since the 6.x kernel is the only one:
+`build-buildroot-image.sh`, `build-native.sh`, `validate-rootfs.sh`, `hnanokvm_defconfig`, the image
+`hnanokvm.img`, the `HNANOKVM_IMAGE_*` variables, the cache keys and the diagnostics artifact. The
+sections above keep the names of their time.
 
 Later the same day: the `/data` and `/tmp` names lost `hardened-` as well (no compatibility
 with the old ones), and the `NANOKVM_*` environment variables became `HNANOKVM_*` (build

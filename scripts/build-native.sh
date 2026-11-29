@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build everything the server links or ships natively, with Buildroot's cross-compiler: the
 # Sophgo middleware, libkvm_mmf.so, the server's link-time sysroot and its dl_lib directory.
-# Usage: build-native-6x.sh CROSS_PREFIX SOURCE_DIR
+# Usage: build-native.sh CROSS_PREFIX SOURCE_DIR
 # SOURCE_DIR holds cvi_mpi/, osdrv-uapi/ and sensor-list/ (scripts/fetch-sophgo-middleware.sh);
 # sg2002-sdk/ is staged there too. Outputs: build/native-libkvm, server-rust/sysroot and
 # server-rust/native/dl_lib.

@@ -2,7 +2,7 @@
 set -eu
 
 ROOT="$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)"
-DEFCONFIG="$ROOT/buildroot-external/hnanokvm/configs/hnanokvm_6x_defconfig"
+DEFCONFIG="$ROOT/buildroot-external/hnanokvm/configs/hnanokvm_defconfig"
 PATCH_ROOT="$ROOT/buildroot-external/hnanokvm/board/sg2002/patches"
 PREPARE="$ROOT/scripts/prepare-buildroot-2026.05.1-security-source.sh"
 PACKAGE_SCRIPT="$ROOT/scripts/package-rust-kvmapp.sh"

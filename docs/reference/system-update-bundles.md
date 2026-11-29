@@ -214,7 +214,7 @@ Create a raw boot/rootfs bundle from an H-NanoKVM SD image (the CI build also ma
 one, the `hnanokvm-system-update` artifact):
 
 ```sh
-scripts/extract-sd-raw-images.sh hnanokvm-6x.img.xz build/raw
+scripts/extract-sd-raw-images.sh hnanokvm.img.xz build/raw
 scripts/create-raw-system-update-bundle.sh 1.0.0 sg2002-hnanokvm-sd \
   build/raw/boot.vfat build/raw/rootfs.sd build/system-updates
 ```

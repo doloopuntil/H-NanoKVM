@@ -15,7 +15,7 @@ gh workflow run build.yml --ref <branch>
 
 The run takes about 40 minutes with warm caches and longer from cold. When it finishes:
 
-- `hnanokvm-system-image` (kept 14 days) holds `sd-image/hnanokvm-6x.img.xz` with its
+- `hnanokvm-system-image` (kept 14 days) holds `sd-image/hnanokvm.img.xz` with its
   `SHA256SUMS`, and `_reports/` with the boot-partition listing, the FIT summary, the module
   list, the hashes and `summary.md`.
 - `hnanokvm-system-update` (14 days) holds the unsigned system-update archive made from the
@@ -33,7 +33,7 @@ set them).
 
 `.github/workflows/build.yml` builds the SD image from source on
 `ubuntu-latest`, `workflow_dispatch` only. One Buildroot tree, configured from
-`hnanokvm_6x_defconfig` with two external trees (this repository's
+`hnanokvm_defconfig` with two external trees (this repository's
 `buildroot-external/hnanokvm` and the pinned licheerv tree fetched by
 `scripts/fetch-licheerv-external.sh`), builds:
 
@@ -53,7 +53,7 @@ set them).
 
 `board/sg2002/linux-6.18/post-image.sh` then packs the boot FIT (`boot.itb`: LZ4 kernel,
 DTB and the recovery initramfs, each with a SHA-256 hash U-Boot checks), `boot.scr`, the
-32 MiB boot partition and `hnanokvm-6x.img` (`genimage.cfg`: a FAT boot partition and
+32 MiB boot partition and `hnanokvm.img` (`genimage.cfg`: a FAT boot partition and
 an ext4 root partition).
 
 ## Pipeline shape
@@ -62,7 +62,7 @@ One job, `build-image`, with the compiler and download caches saved even when it
 rerun mostly compiles from cache. The vendor SDK is not built: nothing in the 6.18 image
 comes from its stock image.
 
-- **`build-image`**: runs `scripts/build-buildroot-6x-image.sh toolchain` first, which
+- **`build-image`**: runs `scripts/build-buildroot-image.sh toolchain` first, which
   configures Buildroot and builds only its cross-compiler (GCC 14.4) and musl 1.2.6. That one
   toolchain then builds the Sophgo middleware (`scripts/build-sdk-middleware.sh`), and, after
   `scripts/stage-sg2002-sdk.sh` has staged its headers and sample code, `libkvm_mmf.so` with
@@ -72,7 +72,7 @@ comes from its stock image.
   that `libkvm_mmf.so` exports exactly its map, which covers what the server binds. The Rust
   server links against the fresh `libkvm_mmf` and against `libc.so` and the
   headers from the sysroot of Buildroot's compiler, the same musl it runs on. The job then runs
-  `scripts/build-buildroot-6x-image.sh build` in the same output directory: Buildroot without
+  `scripts/build-buildroot-image.sh build` in the same output directory: Buildroot without
   the post-image step, followed by checks on the result (the kernel
   release string and patches 0001-0007, `DEVMEM` off, signed modules only, lockdown and the memory-safety
   options in the kernel `.config`, a signature on every `.ko`, no `devmem` in BusyBox, U-Boot's `BOOTDELAY=0` and its TRNG seed options,
@@ -81,11 +81,11 @@ comes from its stock image.
   GCC runtime, OpenCV or `libgomp` in `dl_lib`, a `libsys.so` that maps through
   `/dev/cvi-sys` and not `/dev/mem`, the `sg2002-hnanokvm-sd` target and
   kernel version in `system-version.json`, `scripts/validate-nanokvm-rootfs.sh`, and
-  `scripts/validate-6x-rootfs.sh`: BusyBox not setuid, every account but root locked and root
+  `scripts/validate-rootfs.sh`: BusyBox not setuid, every account but root locked and root
   locked until the first setup, no empty SSH passwords, the pinned filesystem UUID, required and
   forbidden packages, the Avahi limits, musl built for the T-Head extensions, and the installed init scripts matching the packaged ones). It
   then, in the same job, a further step runs `post-image.sh`
-  (`build-buildroot-6x-image.sh assemble`), checks the boot partition (three FIPs,
+  (`build-buildroot-image.sh assemble`), checks the boot partition (three FIPs,
   `boot.scr`, `boot.itb`, `ver`) and the FIT (LZ4 kernel, DTB, initramfs), packages the
   system-update archive with `scripts/package-local-system-update.sh`, and compresses the
   image.
@@ -157,9 +157,9 @@ scope" below). **The pipeline no longer fetches this archive at all.**
 | OpenCV (`core`/`highgui`/`imgcodecs`/`imgproc`, and `video`/`dnn`/`calib3d`/`features2d`/`flann`/`protobuf` before them) | No longer shipped: only MaixCDK's image class used OpenCV, and nothing links it any more. `libgomp` went with them (only `opencv_core` needed it) | `support/sg2002/CMakeLists.txt` |
 | `/mnt/system/usr/bin` (49 CVITEK sample/test binaries) | Deleted entirely -- no static or `dlopen()` reference anywhere in tracked source | `server-rust/native/README.md` ("/mnt/system/usr") |
 | `/mnt/system/usr/lib` minus one file (32 files incl. `3rd/`) | Deleted entirely -- proven redundant against `dl_lib`'s search-path priority | same |
-| `libsys.so`, `libvenc.so`, `libvdec.so`, `libvi.so`, `libvpss.so`, `libvo.so`, `libgdc.so`, `librgn.so`, `libini.so` | Built from source in the `build-image` job with Buildroot's GCC: public `sophgo/cvi_mpi` at `SOPHGO_CVI_MPI_SHA` (the same Sophgo release as the kernel modules), with its own flags but `-O2` instead of `-Os` and the T-Head scalar extensions and `support/sg2002/middleware-patches/`, by `scripts/build-sdk-middleware.sh`. The old `libvpu.so` is split into `libvi`/`libvpss`/`libvo`/`libgdc`/`librgn` and no longer ships. The sensor enum and names come from `sophgo/SensorSupportList` at `SOPHGO_SENSOR_LIST_SHA`. `libkvm_mmf.so` links against them, compiles against the same release's headers and sample code, and the image ships them | workflow steps "Fetch the sources" (`scripts/fetch-sophgo-middleware.sh`) and "Build the native libraries" (`scripts/build-native-6x.sh`) |
-| The ~19 other CVI/audio middleware libraries `dl_lib` carried (`libcvi_*`, `libaac*`, `libcli.so`, etc.) and the 8 closed ISP/3A libraries (`libisp*`, `libae`/`af`/`awb`, `libcvi_bin*`, `libcvi_ispd2`) | Removed: nothing loads them. The image build fails unless `dl_lib` holds exactly `libkvm`, `libkvm_mmf` and the nine source-built middleware libraries | `scripts/build-buildroot-6x-image.sh`; `server-rust/native/README.md` ("dl_lib's prebuilt middleware") |
-| GCC runtime libs (`libstdc++`, `libgcc_s`) | Buildroot installs its own into `/usr/lib`, from the GCC that builds `libkvm` and the middleware. The T-Head GCC 10.2 copies (`libstdc++.so.6.0.28`, `libgcc_s.so.1`, `libatomic.so.1.2.0`) that `dl_lib` carried are gone, and the build fails if `dl_lib` ships any GCC runtime library. The vendor `libc.so` is no longer shipped: musl's loader serves `libc.so` itself | `scripts/build-buildroot-6x-image.sh` |
+| `libsys.so`, `libvenc.so`, `libvdec.so`, `libvi.so`, `libvpss.so`, `libvo.so`, `libgdc.so`, `librgn.so`, `libini.so` | Built from source in the `build-image` job with Buildroot's GCC: public `sophgo/cvi_mpi` at `SOPHGO_CVI_MPI_SHA` (the same Sophgo release as the kernel modules), with its own flags but `-O2` instead of `-Os` and the T-Head scalar extensions and `support/sg2002/middleware-patches/`, by `scripts/build-sdk-middleware.sh`. The old `libvpu.so` is split into `libvi`/`libvpss`/`libvo`/`libgdc`/`librgn` and no longer ships. The sensor enum and names come from `sophgo/SensorSupportList` at `SOPHGO_SENSOR_LIST_SHA`. `libkvm_mmf.so` links against them, compiles against the same release's headers and sample code, and the image ships them | workflow steps "Fetch the sources" (`scripts/fetch-sophgo-middleware.sh`) and "Build the native libraries" (`scripts/build-native.sh`) |
+| The ~19 other CVI/audio middleware libraries `dl_lib` carried (`libcvi_*`, `libaac*`, `libcli.so`, etc.) and the 8 closed ISP/3A libraries (`libisp*`, `libae`/`af`/`awb`, `libcvi_bin*`, `libcvi_ispd2`) | Removed: nothing loads them. The image build fails unless `dl_lib` holds exactly `libkvm`, `libkvm_mmf` and the nine source-built middleware libraries | `scripts/build-buildroot-image.sh`; `server-rust/native/README.md` ("dl_lib's prebuilt middleware") |
+| GCC runtime libs (`libstdc++`, `libgcc_s`) | Buildroot installs its own into `/usr/lib`, from the GCC that builds `libkvm` and the middleware. The T-Head GCC 10.2 copies (`libstdc++.so.6.0.28`, `libgcc_s.so.1`, `libatomic.so.1.2.0`) that `dl_lib` carried are gone, and the build fails if `dl_lib` ships any GCC runtime library. The vendor `libc.so` is no longer shipped: musl's loader serves `libc.so` itself | `scripts/build-buildroot-image.sh` |
 | T-Head musl loader (`ld-musl-riscv64xthead.so.1`) | No longer shipped: its riscv64 `__clone` misaligns thread stacks, so everything runs on Buildroot's musl 1.2.6 loader ([riscv64 thread stack alignment](riscv-musl-stack-alignment.md)) | same |
 | `libsns_lt6911.so` (LT6911 HDMI sensor plugin) | Sourced from `vendor-sdk-stock` too, from real checked-in C source in the pinned vendor SDK commit (`middleware/v2/component/isp/sensor/cv182x/lontium_lt6911/`, `sg200x` symlinked to `cv182x`). No longer byte-identical to an unmodified vendor build, deliberately: `fsbl-patches/lt6911-sensor-id-probe-removed.patch` removes the chip-ID probe, which never succeeds on this board while HDMI capture works without it. The other files `vendor-sdk-stock` produces are untouched, except `fip.bin` (next row) | `server-rust/native/README.md` ("libc.so, GCC runtime, loaders, and libsns_lt6911.so"); `buildroot-external/hnanokvm/board/sg2002/fsbl-patches/lt6911-sensor-id-probe-removed.patch` |
 | `fip.bin`, `fip.std.bin`, `fip.od.bin` (FSBL, OpenSBI, U-Boot) | `vendor-sdk-stock` builds with `fsbl-patches/fsbl-overdrive-clocks.patch`, which sets `CONFIG_OD_CLK_SEL=y` in the board defconfig: the FSBL's overdrive table runs the C906 at 1050 MHz instead of 850 MHz, the video encoder at 515 MHz instead of 396 MHz, and raises VDDC from 0.96 V to 1.00 V. That build is kept as `fip.od.bin`; `build-vendor-sdk-stock.sh` then rebuilds only the FSBL with `CONFIG_OD_CLK_SEL=n` for the standard-clock `fip.bin`. The boot partition carries both, plus `fip.std.bin` as the standard copy; the server copies one over `fip.bin` (Settings > System > Performance). New images boot with standard clocks. System updates ship all three | `fsbl/plat/cv181x/platform.c` (`sys_pll_od`) in the pinned vendor SDK; `scripts/build-vendor-sdk-stock.sh`; `buildroot-external/hnanokvm/board/sg2002/fsbl-patches/fsbl-overdrive-clocks.patch` |

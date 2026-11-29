@@ -9,7 +9,7 @@ EXTERNAL_DIR="${HNANOKVM_EXTERNAL_DIR:-$ROOT/buildroot-external/hnanokvm}"
 # Further BR2_EXTERNAL trees, colon-separated (the 6.x build adds licheerv's)
 EXTRA_EXTERNALS="${HNANOKVM_EXTRA_EXTERNALS:-}"
 OUTPUT_DIR="${HNANOKVM_BUILDROOT_OUTPUT_DIR:-$PROBE_ROOT/sg2002-config-${BUILDROOT_VERSION}-raw11}"
-DEFCONFIG="${HNANOKVM_DEFCONFIG:-hnanokvm_6x_defconfig}"
+DEFCONFIG="${HNANOKVM_DEFCONFIG:-hnanokvm_defconfig}"
 
 [ -f "$UPSTREAM_DIR/Makefile" ] || {
   echo "missing Buildroot probe source: $UPSTREAM_DIR" >&2

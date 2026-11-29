@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds the Linux 6.18 SD image (hnanokvm_6x_defconfig) and checks what it holds.
+# Builds the Linux 6.18 SD image (hnanokvm_defconfig) and checks what it holds.
 #   toolchain configure and build only Buildroot's cross-compiler and musl, which then build
 #             the native code and link the server; build continues in the same output
 #   build     Buildroot make without the post-image step, and the kernel and rootfs checks
@@ -10,8 +10,8 @@ set -euo pipefail
 ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 STAGE="${1:-all}"
 BUILDROOT_SOURCE="${HNANOKVM_BUILDROOT_SOURCE_DIR:-$ROOT/build/buildroot/buildroot-2026.05.1-raw11-security}"
-OUTPUT_DIR="${HNANOKVM_6X_OUTPUT_DIR:-$ROOT/build/buildroot/sg2002-6x}"
-REPORT_DIR="${HNANOKVM_6X_REPORT_DIR:-$ROOT/build/buildroot/sg2002-6x-report}"
+OUTPUT_DIR="${HNANOKVM_IMAGE_OUTPUT_DIR:-$ROOT/build/buildroot/image}"
+REPORT_DIR="${HNANOKVM_IMAGE_REPORT_DIR:-$ROOT/build/buildroot/image-report}"
 KVMAPP_DIR="${HNANOKVM_KVMAPP_SOURCE_DIR:-$ROOT/build/kvmapp-rust/kvmapp}"
 LICHEERV_DIR="${LICHEERV_EXTERNAL_DIR:-$ROOT/build/buildroot-external-licheervnano}"
 BOARD_DIR="$ROOT/buildroot-external/hnanokvm/board/sg2002/linux-6.18"
@@ -42,7 +42,7 @@ configure() {
 	[ -e "$OUTPUT_DIR" ] && die "refusing to reuse Buildroot output: $OUTPUT_DIR"
 	HNANOKVM_BUILDROOT_SOURCE_DIR="$BUILDROOT_SOURCE" \
 	HNANOKVM_BUILDROOT_OUTPUT_DIR="$OUTPUT_DIR" \
-	HNANOKVM_DEFCONFIG=hnanokvm_6x_defconfig \
+	HNANOKVM_DEFCONFIG=hnanokvm_defconfig \
 	HNANOKVM_EXTRA_EXTERNALS="$LICHEERV_DIR" \
 		"$ROOT/scripts/configure-buildroot.sh"
 }
@@ -165,7 +165,7 @@ libvenc.so libvi.so libvo.so libvpss.so"
 		die "system-version.json kernel_version is not $EXPECTED_KERNEL_RELEASE"
 	EXPECTED_KVMAPP_VERSION="$EXPECTED_KVMAPP_VERSION" \
 		"$ROOT/scripts/validate-nanokvm-rootfs.sh" "$ROOTFS"
-	"$ROOT/scripts/validate-6x-rootfs.sh" "$ROOTFS" || die "rootfs checks failed"
+	"$ROOT/scripts/validate-rootfs.sh" "$ROOTFS" || die "rootfs checks failed"
 
 	# The date Buildroot stamps files with, so assembly matches a one-pass build
 	make -s -C "$BUILDROOT_SOURCE" O="$OUTPUT_DIR" printvars VARS=SOURCE_DATE_EPOCH \
@@ -187,7 +187,7 @@ assemble_stage() {
 	SOURCE_DATE_EPOCH="$(cat "$OUTPUT_DIR/source-date-epoch")" \
 		sh "$BOARD_DIR/post-image.sh" "$IMAGES"
 
-	for file in hnanokvm-6x.img boot.vfat; do
+	for file in hnanokvm.img boot.vfat; do
 		[ -f "$IMAGES/$file" ] || die "missing post-image output: $IMAGES/$file"
 	done
 
@@ -201,7 +201,7 @@ assemble_stage() {
 	grep -q "Type:         RAMDisk Image" "$REPORT_DIR/boot-itb.txt" || die "FIT has no initramfs"
 	grep -q "Type:         Flat Device Tree" "$REPORT_DIR/boot-itb.txt" || die "FIT has no DTB"
 
-	sha256sum "$IMAGES/hnanokvm-6x.img" "$IMAGES/boot.vfat" "$IMAGES/rootfs.ext4" \
+	sha256sum "$IMAGES/hnanokvm.img" "$IMAGES/boot.vfat" "$IMAGES/rootfs.ext4" \
 		"$IMAGES/boot-input/boot.itb" > "$REPORT_DIR/sha256.txt"
 	cat > "$REPORT_DIR/summary.md" <<EOF
 - target **$EXPECTED_TARGET**, kernel **Linux $EXPECTED_KERNEL_RELEASE**, kernel patches 0001-0007 applied

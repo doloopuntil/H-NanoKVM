@@ -11,7 +11,7 @@ for tool in debugfs readelf; do
 	command -v "$tool" >/dev/null 2>&1 || { echo "error: $tool is required" >&2; exit 2; }
 done
 
-TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/validate-6x-rootfs.XXXXXX")"
+TMP_DIR="$(mktemp -d "${TMPDIR:-/tmp}/validate-rootfs.XXXXXX")"
 trap 'rm -rf "$TMP_DIR"' EXIT INT TERM
 FAILED=0
 fail() {
