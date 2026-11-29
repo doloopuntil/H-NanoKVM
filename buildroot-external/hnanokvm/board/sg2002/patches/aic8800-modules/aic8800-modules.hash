@@ -1,0 +1,3 @@
+# Locally computed; the git archive Buildroot makes of licheervnano 3bf6e4d2 (varyhin).
+# Buildroot 2026.11 refuses a download without a hash under BR2_DOWNLOAD_FORCE_CHECK_HASHES.
+sha256  3fe09d26aff585dd72f9f750c49299c3b730eae78fcf21c7f0d1a9a21d959427  aic8800-modules-3bf6e4d22956d8d36644abac4b514d68ef8f0e81-git4.tar.gz
