@@ -75,7 +75,10 @@ mod tests {
             .accounts
             .set_account("operator", "correct horse battery")
             .unwrap();
-        let session = state.sessions.issue("operator", 900).await;
+        let session = state
+            .sessions
+            .issue("operator", crate::auth::role::Role::Admin, 900)
+            .await;
         (dir, state, session)
     }
 

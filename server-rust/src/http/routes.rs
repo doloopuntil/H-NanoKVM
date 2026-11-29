@@ -10,8 +10,8 @@ use crate::{
     api::{
         account, account_totp, application, autostart, compatibility, cpu_clock, download, hid,
         https_cert, monitor, network, picoclaw, script, ssh_keys, storage, stream, system_firewall,
-        system_log, system_time, system_update, tailscale, tls_switch, trusted_proxies, upload, vm,
-        watchdog, webrtc_stream, wireguard,
+        system_log, system_time, system_update, tailscale, tls_switch, trusted_proxies, upload,
+        users, vm, watchdog, webrtc_stream, wireguard,
     },
     http::middleware::{conceal_internal_errors, picoclaw_internal, protected},
     security::headers::security_headers,
@@ -22,6 +22,16 @@ use crate::{
 pub fn build(state: AppState) -> Router {
     let protected_routes = Router::new()
         .route("/api/auth/logout", post(account::logout))
+        .route(
+            "/api/auth/users",
+            get(users::list_users).post(users::create_user),
+        )
+        .route("/api/auth/users/{username}", delete(users::delete_user))
+        .route("/api/auth/users/{username}/role", post(users::set_role))
+        .route(
+            "/api/auth/users/{username}/password",
+            post(users::reset_password),
+        )
         .route("/api/auth/account", get(account::get_account))
         .route(
             "/api/auth/password",

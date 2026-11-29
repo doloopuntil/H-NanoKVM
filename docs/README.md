@@ -42,7 +42,7 @@ For people running the device.
 - [Offloading work to the C906L](development/c906l-offload.md): where the main core's time goes in video and uploads, and why the second core stays parked
 - [Kernel 6.x Phase 0 baseline](development/kernel-6x-phase0-baseline.md): what the 5.10 Lite uses and how fast it is, for comparison
 - [Testing](development/testing.md)
-- [Restricted accounts](development/user-roles-proposal.md): proposed viewer/operator/admin roles and a route-by-route classification
+- [Restricted accounts](development/user-roles-proposal.md): viewer/operator/admin roles and a route-by-route classification
 - [Rust dependency audit](development/dependency-audit.md)
 - [riscv64 thread stack alignment](development/riscv-musl-stack-alignment.md): why the
   server runs on Buildroot's musl loader

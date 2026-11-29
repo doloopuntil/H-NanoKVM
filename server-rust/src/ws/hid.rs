@@ -508,6 +508,10 @@ pub async fn connect(
     current: Option<Extension<CurrentSession>>,
     mut request: Request,
 ) -> Result<Response> {
+    // With authentication off there is no session and so no role to restrict.
+    let can_control = current
+        .as_ref()
+        .is_none_or(|Extension(CurrentSession(session))| session.role.can_control());
     let session = TransportSession::capture(&state.config, current)?;
     if !validate_ws_origin(request.headers(), &state.config, &client) {
         return Err(AppError::Forbidden("invalid websocket origin".to_string()));
@@ -523,12 +527,16 @@ pub async fn connect(
         .max_message_size(Some(MAX_WS_MESSAGE_BYTES))
         .max_frame_size(Some(MAX_WS_MESSAGE_BYTES));
     input::on_upgrade(upgrade, config, move |socket| {
-        handle_socket(socket, session)
+        handle_socket(socket, session, can_control)
     });
     Ok(response)
 }
 
-async fn handle_socket(socket: WebSocketStream<Box<dyn Socket>>, session: TransportSession) {
+async fn handle_socket(
+    socket: WebSocketStream<Box<dyn Socket>>,
+    session: TransportSession,
+    can_control: bool,
+) {
     // The socket lives as long as the login that opened it: logout, a password change or expiry
     // end it, and the keys and buttons it held are released.
     if !session.is_active() {
@@ -583,6 +591,8 @@ async fn handle_socket(socket: WebSocketStream<Box<dyn Socket>>, session: Transp
 
         match data[0] {
             HEARTBEAT_EVENT => {}
+            // A viewer watches; its input never reaches the target.
+            KEYBOARD_EVENT | MOUSE_EVENT if !can_control => {}
             KEYBOARD_EVENT => {
                 if data.len() != 9 {
                     continue;

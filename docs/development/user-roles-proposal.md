@@ -1,15 +1,25 @@
 ---
-status: proposal
+status: in progress
 applies-to: app 1.0.0
 last-checked: 2026-11-29
 ---
 
 # Restricted accounts: roles and route access
 
-Nothing here is implemented. The server has one account, and every protected
-route sits behind one layer (`protected` in `server-rust/src/http/middleware.rs`)
-that only checks for a valid session. This page proposes three fixed roles and
-classifies every route in `server-rust/src/http/routes.rs`.
+Branch `feat/user-roles`. The server side is implemented; the web UI is not.
+This page describes three fixed roles and classifies every route in
+`server-rust/src/http/routes.rs`.
+
+Where it lives:
+
+- `auth/role.rs`: the `Role` type, ordered Viewer < Operator < Admin.
+- `auth/password.rs`: the account file holds a list of accounts, each with a
+  role. A file from before roles, with one bare account, loads as one Admin.
+- `http/access.rs`: `required_role(method, path)`, checked by `protected` for
+  every session. It lists only what a Viewer or an Operator may reach, so a new
+  route needs an Admin until someone opens it there.
+- `api/users.rs`: the Admin-only account endpoints.
+- `ws/hid.rs`: a Viewer's input frames are dropped.
 
 ## Why
 
@@ -55,15 +65,17 @@ access point), `/api/network/wifi/verify`.
 | `/api/auth/logout`, `account`, `password` (own) | Viewer | Every role manages its own login. |
 | `/api/auth/totp*` (enroll, confirm, disable, backup codes) | Viewer | Acts on the caller's own account. |
 | `/api/auth/totp/required` | Admin | Device-wide policy toggle. |
+| `GET` and `POST /api/auth/users`, `DELETE /api/auth/users/{username}`, `POST .../role`, `POST .../password` | Admin | Account management. |
 | `/api/stream/mjpeg`, `h264`, `h264/direct` | Viewer | The picture. |
 | `/api/ws` | Viewer | Needs a per-message check, see below. |
 | `/api/vm/info`, `hardware`, `monitor`, `reboot-pending`; `GET` of `hostname`, `web-title`, `oled`; `/api/application/version`; `/api/system-update/version` | Viewer | The UI needs these to render. |
 | `/api/vm/session-lock/touch` | Viewer | Idle keep-alive. |
-| `/api/hid/paste`, `reset`, `mode`, `leds`; `GET /api/hid/shortcuts` | Operator | `reset` clears stuck keys. |
+| `POST /api/hid/paste`, `reset`, `mode`; `GET /api/hid/mode`, `leds`, `shortcuts` | Operator | `reset` clears stuck keys. |
 | `/api/vm/mouse-jiggler` (GET, POST, trailing-slash POST) | Operator | Keeps the target awake. |
 | `POST /api/vm/screen` | Operator | Picture settings; shared state, a judgement call. |
 | `GET /api/vm/hdmi`, `POST /api/vm/hdmi/reset` | Operator | Recovers the picture. |
-| `/api/vm/gpio` | Operator | ATX power and reset pulses on the target. |
+| `GET /api/vm/gpio` | Viewer | The power and disk LEDs. |
+| `POST /api/vm/gpio` | Operator | ATX power and reset pulses on the target. |
 | `POST /api/network/wol`, `GET /api/network/wol/mac` | Operator | Wake-on-LAN. |
 | `GET /api/storage/image`, `image/mounted`, `cdrom` | Operator | Library read. |
 | `POST /api/storage/image/mount`, `usb/reconnect` | Operator | Attaching a medium. |
@@ -98,10 +110,14 @@ Admin-only access to `gateway/ws` decides who can start the agent.
 - **Fail closed.** A route added without a role requires Admin.
 - **`/api/ws` checks per message.** The socket must stay open for a viewer and
   ignore input.
-- **Long-lived transports.** The WebSocket and the streams outlive the request
-  that opened them. `TransportSession` and `SessionLifetime` track liveness but
-  do not re-read the role, so demoting or disabling an account needs a revoke or
-  refresh hook, as in the Go server.
+- **Roles are fixed at login.** A session carries the role it was issued with.
+  Changing a role, deleting an account or resetting its password revokes that
+  account's sessions, which also ends its WebSocket, streams and terminal. The
+  user signs in again under the new role.
+- **The root password belongs to Admins.** Changing your own password changes
+  the root password only for an Admin. A reset by another Admin never does.
+  SSH keeps accepting passwords unless some Admin has two-factor auth or a key
+  is registered.
 - **Power versus reboot.** `vm/gpio` powers the target (Operator);
   `vm/system/reboot` restarts the KVM (Admin).
 - **Judgement calls.** `vm/screen`, `mouse-jiggler` and `usb/reconnect` change
@@ -112,12 +128,24 @@ Admin-only access to `gateway/ws` decides who can start the agent.
   target, not of the device.
 - **Keys outlive roles.** Any API key the AI agent holds survives a demotion
   unless it is rotated.
-- **Storage.** `Account` becomes a list with a role, and TOTP becomes per
-  account. The existing account becomes the first Admin. Sign-in cost stays
-  per account: Argon2 takes seconds on this board.
+- **Last Admin.** The last Admin cannot be demoted or deleted, and nobody can
+  delete their own account.
+- **Sign-in cost.** Argon2 takes seconds on this board. An unknown username is
+  hashed against a stand-in, so it costs the same as a wrong password.
 
 ## Tests
 
-For each route group, one test per role asserting 200 or 403, plus a test that
-a viewer's input frames on `/api/ws` are dropped and one that demoting an
-account closes its open transports.
+- `http/access.rs`: the table, including that an unknown route needs an Admin
+  and that opening one method leaves the others closed.
+- `http/middleware.rs`: a Viewer and an Operator get a 403 on the routes above
+  them; an Admin lists, promotes and resets accounts; the last Admin is kept.
+- `auth/password.rs`: independent accounts, last-Admin rule, role kept across
+  a password change, a file from before roles.
+
+Not yet covered: the Viewer's dropped input frames on `/api/ws`, and the web UI.
+
+## Open
+
+- Web UI: a user-management page, role-aware menus, translations in every
+  language file.
+- `docs/reference/api.md` and `security-model.md` still describe one account.

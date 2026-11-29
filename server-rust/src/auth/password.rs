@@ -1,4 +1,8 @@
-use std::{fs, path::PathBuf};
+use std::{
+    fs,
+    path::PathBuf,
+    sync::{Mutex, OnceLock},
+};
 
 use argon2::{
     Argon2,
@@ -8,7 +12,11 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use subtle::ConstantTimeEq;
 
-use crate::{AppError, Result, auth::token::random_bytes, fsutil::write_0600_atomic};
+use crate::{
+    AppError, Result,
+    auth::{role::Role, token::random_bytes},
+    fsutil::write_0600_atomic,
+};
 
 pub const LEGACY_DEFAULT_USERNAME: &str = "admin";
 pub const LEGACY_DEFAULT_PASSWORD: &str = "admin";
@@ -47,39 +55,90 @@ pub struct TotpConfig {
 pub struct Account {
     pub username: String,
     pub password: String,
+    #[serde(default = "Role::admin")]
+    pub role: Role,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub totp: Option<TotpConfig>,
+}
+
+#[derive(Serialize, Deserialize)]
+struct AccountFile {
+    users: Vec<Account>,
 }
 
 #[derive(Debug)]
 pub struct AccountStore {
     path: PathBuf,
+    // Every change reads the file, edits the list and writes it back.
+    write_lock: Mutex<()>,
 }
 
 impl AccountStore {
     pub fn new(path: PathBuf) -> Self {
-        Self { path }
+        Self {
+            path,
+            write_lock: Mutex::new(()),
+        }
     }
 
     pub fn exists(&self) -> bool {
         self.path.exists()
     }
 
-    pub fn load(&self) -> Result<Option<Account>> {
+    /// Every account, in the order they were created. A file from before roles
+    /// holds one bare account, which becomes the Admin.
+    pub fn list(&self) -> Result<Vec<Account>> {
         if !self.path.exists() {
-            return Ok(None);
+            return Ok(Vec::new());
         }
         let data = fs::read_to_string(&self.path)?;
-        let account = serde_json::from_str::<Account>(&data)
-            .map_err(|err| AppError::Config(format!("invalid account file: {err}")))?;
-        Ok(Some(account))
+        let invalid =
+            |err: serde_json::Error| AppError::Config(format!("invalid account file: {err}"));
+        let value: serde_json::Value = serde_json::from_str(&data).map_err(invalid)?;
+        if value.get("users").is_some() {
+            Ok(serde_json::from_value::<AccountFile>(value)
+                .map_err(invalid)?
+                .users)
+        } else {
+            Ok(vec![
+                serde_json::from_value::<Account>(value).map_err(invalid)?,
+            ])
+        }
     }
 
+    pub fn find(&self, username: &str) -> Result<Option<Account>> {
+        Ok(self
+            .list()?
+            .into_iter()
+            .find(|account| account.username == username))
+    }
+
+    pub fn role_of(&self, username: &str) -> Result<Option<Role>> {
+        Ok(self.find(username)?.map(|account| account.role))
+    }
+
+    /// Creates the Admin `username`, or replaces that account's password and
+    /// keeps its role and enrolment. First-account setup and tests use this;
+    /// password changes go through `set_password`.
     pub fn set_account(&self, username: &str, password: &str) -> Result<()> {
         validate_username(username)?;
         validate_password(password)?;
         let hash = hash_password(password)?;
-        self.write_account(username, &hash)
+        let _guard = self.lock();
+        let mut users = self.list()?;
+        match users
+            .iter_mut()
+            .find(|account| account.username == username)
+        {
+            Some(account) => account.password = hash,
+            None => users.push(Account {
+                username: username.to_string(),
+                password: hash,
+                role: Role::Admin,
+                totp: None,
+            }),
+        }
+        self.store(&users)
     }
 
     pub fn seed_legacy_default_account(&self) -> Result<bool> {
@@ -87,46 +146,97 @@ impl AccountStore {
             return Ok(false);
         }
         let hash = hash_password_unchecked(LEGACY_DEFAULT_PASSWORD)?;
-        self.write_account(LEGACY_DEFAULT_USERNAME, &hash)?;
+        let _guard = self.lock();
+        self.store(&[Account {
+            username: LEGACY_DEFAULT_USERNAME.to_string(),
+            password: hash,
+            role: Role::Admin,
+            totp: None,
+        }])?;
         Ok(true)
     }
 
-    fn write_account(&self, username: &str, hash: &str) -> Result<()> {
-        // A password change must not silently disable two-factor auth, so
-        // carry any existing enrolment across. A rename is treated as a
-        // different account and starts clean.
-        let totp = self
-            .load()?
-            .filter(|existing| existing.username == username)
-            .and_then(|existing| existing.totp);
-
-        self.store(&Account {
-            username: username.to_string(),
-            password: hash.to_string(),
-            totp,
-        })
+    /// Replaces an existing account's password. Role and two-factor
+    /// enrolment stay, so a password change cannot switch two-factor off.
+    pub fn set_password(&self, username: &str, password: &str) -> Result<()> {
+        validate_password(password)?;
+        let hash = hash_password(password)?;
+        self.update(username, |account| account.password = hash)
     }
 
-    fn store(&self, account: &Account) -> Result<()> {
-        let data = serde_json::to_vec(account)
-            .map_err(|err| AppError::Internal(format!("account serialization failed: {err}")))?;
+    pub fn create_user(&self, username: &str, password: &str, role: Role) -> Result<()> {
+        validate_username(username)?;
+        validate_password(password)?;
+        let hash = hash_password(password)?;
+        let _guard = self.lock();
+        let mut users = self.list()?;
+        if users.iter().any(|account| account.username == username) {
+            return Err(AppError::Conflict("username already exists".to_string()));
+        }
+        users.push(Account {
+            username: username.to_string(),
+            password: hash,
+            role,
+            totp: None,
+        });
+        self.store(&users)
+    }
+
+    /// Changes a role. The last Admin cannot be demoted.
+    pub fn set_role(&self, username: &str, role: Role) -> Result<()> {
+        let _guard = self.lock();
+        let mut users = self.list()?;
+        let account = find_mut(&mut users, username)?;
+        account.role = role;
+        require_admin(&users)?;
+        self.store(&users)
+    }
+
+    /// Removes an account. The last Admin cannot be removed.
+    pub fn delete_user(&self, username: &str) -> Result<()> {
+        let _guard = self.lock();
+        let mut users = self.list()?;
+        let before = users.len();
+        users.retain(|account| account.username != username);
+        if users.len() == before {
+            return Err(AppError::NotFound("unknown account".to_string()));
+        }
+        require_admin(&users)?;
+        self.store(&users)
+    }
+
+    /// Whether any Admin has two-factor auth, which decides if SSH may still
+    /// take a password: the root password is the Admin's.
+    pub fn admin_totp_enabled(&self) -> Result<bool> {
+        Ok(self
+            .list()?
+            .iter()
+            .any(|account| account.role == Role::Admin && account.totp.is_some()))
+    }
+
+    fn lock(&self) -> std::sync::MutexGuard<'_, ()> {
+        self.write_lock
+            .lock()
+            .unwrap_or_else(|poisoned| poisoned.into_inner())
+    }
+
+    fn update(&self, username: &str, change: impl FnOnce(&mut Account)) -> Result<()> {
+        let _guard = self.lock();
+        let mut users = self.list()?;
+        change(find_mut(&mut users, username)?);
+        self.store(&users)
+    }
+
+    fn store(&self, users: &[Account]) -> Result<()> {
+        let data = serde_json::to_vec(&AccountFile {
+            users: users.to_vec(),
+        })
+        .map_err(|err| AppError::Internal(format!("account serialization failed: {err}")))?;
         write_0600_atomic(&self.path, &data)
     }
 
-    /// The stored account, if the username matches the one on file.
-    fn load_matching(&self, username: &str) -> Result<Account> {
-        let account = self
-            .load()?
-            .filter(|account| account.username == username)
-            .ok_or_else(|| AppError::BadRequest("unknown account".to_string()))?;
-        Ok(account)
-    }
-
     pub fn totp_config(&self, username: &str) -> Result<Option<TotpConfig>> {
-        Ok(self
-            .load()?
-            .filter(|account| account.username == username)
-            .and_then(|account| account.totp))
+        Ok(self.find(username)?.and_then(|account| account.totp))
     }
 
     pub fn totp_enabled(&self, username: &str) -> Result<bool> {
@@ -134,21 +244,19 @@ impl AccountStore {
     }
 
     pub fn set_totp(&self, username: &str, totp: TotpConfig) -> Result<()> {
-        let mut account = self.load_matching(username)?;
-        account.totp = Some(totp);
-        self.store(&account)
+        self.update(username, |account| account.totp = Some(totp))
     }
 
     pub fn clear_totp(&self, username: &str) -> Result<()> {
-        let mut account = self.load_matching(username)?;
-        account.totp = None;
-        self.store(&account)
+        self.update(username, |account| account.totp = None)
     }
 
     /// Spend one backup code. Returns false when it does not match any unused
     /// code; on success the code is removed so it cannot be reused.
     pub fn consume_backup_code(&self, username: &str, code: &str) -> Result<bool> {
-        let mut account = self.load_matching(username)?;
+        let _guard = self.lock();
+        let mut users = self.list()?;
+        let account = find_mut(&mut users, username)?;
         let Some(totp) = account.totp.as_mut() else {
             return Ok(false);
         };
@@ -157,23 +265,44 @@ impl AccountStore {
         };
 
         totp.backup_codes.remove(index);
-        self.store(&account)?;
+        self.store(&users)?;
         Ok(true)
     }
 
     pub fn verify(&self, username: &str, password: &str) -> Result<bool> {
-        let Some(account) = self.load()? else {
+        let Some(account) = self.find(username)? else {
+            // An unknown name hashes against a stand-in, so it takes as long as a wrong password
+            // and does not reveal which names exist.
+            verify_password(dummy_hash()?, password)?;
             return Ok(false);
         };
-        // The hash is checked for every username, so a wrong username takes as long as a wrong
-        // password and does not reveal which names exist.
-        let password_ok = verify_password(&account.password, password)?;
-        let username_ok: bool = account
-            .username
-            .as_bytes()
-            .ct_eq(username.as_bytes())
-            .into();
-        Ok(username_ok && password_ok)
+        verify_password(&account.password, password)
+    }
+}
+
+fn dummy_hash() -> Result<&'static str> {
+    static HASH: OnceLock<String> = OnceLock::new();
+    if let Some(hash) = HASH.get() {
+        return Ok(hash);
+    }
+    let hash = hash_password_unchecked("not a password anyone has")?;
+    Ok(HASH.get_or_init(|| hash))
+}
+
+fn find_mut<'a>(users: &'a mut [Account], username: &str) -> Result<&'a mut Account> {
+    users
+        .iter_mut()
+        .find(|account| account.username == username)
+        .ok_or_else(|| AppError::BadRequest("unknown account".to_string()))
+}
+
+fn require_admin(users: &[Account]) -> Result<()> {
+    if users.iter().any(|account| account.role == Role::Admin) {
+        Ok(())
+    } else {
+        Err(AppError::Conflict(
+            "at least one administrator is required".to_string(),
+        ))
     }
 }
 
@@ -345,7 +474,14 @@ mod tests {
         let store = AccountStore::new(dir.path().join("pwd"));
         let password = "synthetic\nlegacy password";
         let hash = hash_password_unchecked(password).unwrap();
-        store.write_account("operator", &hash).unwrap();
+        store
+            .store(&[Account {
+                username: "operator".to_string(),
+                password: hash,
+                role: Role::Admin,
+                totp: None,
+            }])
+            .unwrap();
         assert!(store.verify("operator", password).unwrap());
         assert!(
             !store
@@ -395,14 +531,19 @@ mod tests {
     }
 
     #[test]
-    fn the_hash_is_checked_for_a_wrong_username_too() {
+    fn an_unknown_username_is_refused_against_a_stand_in_hash() {
         let (_dir, store) = store_with_account();
         store
-            .write_account("operator", "not a password hash")
+            .store(&[Account {
+                username: "operator".to_string(),
+                password: "not a password hash".to_string(),
+                role: Role::Admin,
+                totp: None,
+            }])
             .unwrap();
-        // An unusable hash is an error for any username, which proves the hash is read first.
-        assert!(store.verify("someone", "anything at all").is_err());
+        // An unusable stored hash is an error for its own account only.
         assert!(store.verify("operator", "anything at all").is_err());
+        assert!(!store.verify("someone", "anything at all").unwrap());
     }
 
     fn totp_with(hashes: Vec<String>) -> TotpConfig {
@@ -424,9 +565,11 @@ mod tests {
         )
         .unwrap();
 
-        let account = AccountStore::new(path).load().unwrap().unwrap();
+        let account = AccountStore::new(path).find("admin").unwrap().unwrap();
         assert_eq!(account.username, "admin");
         assert!(account.totp.is_none());
+        // The only account of that era could do everything.
+        assert_eq!(account.role, Role::Admin);
     }
 
     #[test]
@@ -437,7 +580,7 @@ mod tests {
         store.set_totp("operator", totp_with(vec![])).unwrap();
 
         store
-            .set_account("operator", "a different password")
+            .set_password("operator", "a different password")
             .unwrap();
 
         assert!(store.totp_enabled("operator").unwrap());
@@ -445,15 +588,91 @@ mod tests {
     }
 
     #[test]
-    fn renaming_the_account_does_not_inherit_enrolment() {
+    fn a_second_account_does_not_inherit_enrolment() {
         let (_dir, store) = store_with_account();
         store.set_totp("operator", totp_with(vec![])).unwrap();
 
         store
-            .set_account("someone-else", "correct horse battery")
+            .create_user("someone-else", "correct horse battery", Role::Viewer)
             .unwrap();
 
         assert!(!store.totp_enabled("someone-else").unwrap());
+        assert!(store.totp_enabled("operator").unwrap());
+    }
+
+    #[test]
+    fn accounts_are_independent() {
+        let (_dir, store) = store_with_account();
+        store
+            .create_user("watcher", "another long password", Role::Viewer)
+            .unwrap();
+
+        assert!(store.verify("watcher", "another long password").unwrap());
+        assert!(!store.verify("watcher", "correct horse battery").unwrap());
+        assert!(store.verify("operator", "correct horse battery").unwrap());
+        assert_eq!(store.role_of("watcher").unwrap(), Some(Role::Viewer));
+        assert_eq!(store.role_of("operator").unwrap(), Some(Role::Admin));
+        assert_eq!(store.role_of("nobody").unwrap(), None);
+        assert!(!store.verify("nobody", "correct horse battery").unwrap());
+    }
+
+    #[test]
+    fn a_username_cannot_be_created_twice() {
+        let (_dir, store) = store_with_account();
+        assert!(matches!(
+            store.create_user("operator", "correct horse battery", Role::Viewer),
+            Err(AppError::Conflict(_))
+        ));
+        assert_eq!(store.role_of("operator").unwrap(), Some(Role::Admin));
+    }
+
+    #[test]
+    fn the_last_admin_cannot_be_demoted_or_deleted() {
+        let (_dir, store) = store_with_account();
+        store
+            .create_user("watcher", "another long password", Role::Viewer)
+            .unwrap();
+
+        assert!(matches!(
+            store.set_role("operator", Role::Operator),
+            Err(AppError::Conflict(_))
+        ));
+        assert!(matches!(
+            store.delete_user("operator"),
+            Err(AppError::Conflict(_))
+        ));
+        assert_eq!(store.role_of("operator").unwrap(), Some(Role::Admin));
+
+        store.set_role("watcher", Role::Admin).unwrap();
+        store.set_role("operator", Role::Operator).unwrap();
+        store.delete_user("operator").unwrap();
+        assert_eq!(store.list().unwrap().len(), 1);
+    }
+
+    #[test]
+    fn a_password_change_keeps_the_role() {
+        let (_dir, store) = store_with_account();
+        store
+            .create_user("watcher", "another long password", Role::Viewer)
+            .unwrap();
+        store
+            .set_password("watcher", "a new long password")
+            .unwrap();
+        assert_eq!(store.role_of("watcher").unwrap(), Some(Role::Viewer));
+        assert!(store.verify("watcher", "a new long password").unwrap());
+        assert!(store.set_password("nobody", "a new long password").is_err());
+    }
+
+    #[test]
+    fn only_an_admins_enrolment_counts_for_ssh() {
+        let (_dir, store) = store_with_account();
+        store
+            .create_user("watcher", "another long password", Role::Viewer)
+            .unwrap();
+        store.set_totp("watcher", totp_with(vec![])).unwrap();
+        assert!(!store.admin_totp_enabled().unwrap());
+        store.set_totp("operator", totp_with(vec![])).unwrap();
+        assert!(store.admin_totp_enabled().unwrap());
     }
 
     #[test]

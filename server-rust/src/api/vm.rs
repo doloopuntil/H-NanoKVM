@@ -2061,7 +2061,10 @@ mod tests {
         };
         config.security.allow_terminal = true;
         let state = AppState::new(config).await.unwrap();
-        let login = state.sessions.issue("admin", 60).await;
+        let login = state
+            .sessions
+            .issue("admin", crate::auth::role::Role::Admin, 60)
+            .await;
         let ticket = state.terminal_tickets.issue(&login, 120).await;
         let router = Router::new()
             .route("/api/vm/terminal", get(terminal))

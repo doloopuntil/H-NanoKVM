@@ -89,7 +89,9 @@ mod tests {
     async fn consumes_ticket_once_for_same_session() {
         let store = TerminalTicketStore::new();
         let sessions = SessionStore::new();
-        let session = sessions.issue("admin", 300).await;
+        let session = sessions
+            .issue("admin", crate::auth::role::Role::Admin, 300)
+            .await;
         let ticket = store.issue(&session, 120).await;
 
         assert!(store.consume(&ticket.token, &session).await);
@@ -100,8 +102,12 @@ mod tests {
     async fn rejects_ticket_for_different_session() {
         let store = TerminalTicketStore::new();
         let sessions = SessionStore::new();
-        let session_a = sessions.issue("admin", 300).await;
-        let session_b = sessions.issue("admin", 300).await;
+        let session_a = sessions
+            .issue("admin", crate::auth::role::Role::Admin, 300)
+            .await;
+        let session_b = sessions
+            .issue("admin", crate::auth::role::Role::Admin, 300)
+            .await;
         let ticket = store.issue(&session_a, 120).await;
 
         assert!(!store.consume(&ticket.token, &session_b).await);
@@ -111,7 +117,9 @@ mod tests {
     async fn ticket_deadline_does_not_exceed_session_deadline() {
         let store = TerminalTicketStore::new();
         let sessions = SessionStore::new();
-        let session = sessions.issue("admin", 1).await;
+        let session = sessions
+            .issue("admin", crate::auth::role::Role::Admin, 1)
+            .await;
         let ticket = store.issue(&session, 120).await;
 
         assert!(ticket.expires_at <= session.expires_at);
@@ -122,7 +130,9 @@ mod tests {
         for expire in [false, true] {
             let store = TerminalTicketStore::new();
             let sessions = SessionStore::new();
-            let session = sessions.issue("admin", 300).await;
+            let session = sessions
+                .issue("admin", crate::auth::role::Role::Admin, 300)
+                .await;
             let ticket = store.issue(&session, 120).await;
             if expire {
                 sessions.retime(&session.token, 0).await.unwrap();

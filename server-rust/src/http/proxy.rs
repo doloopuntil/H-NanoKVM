@@ -708,7 +708,10 @@ mod tests {
         #[tokio::test]
         async fn csrf_origin_follows_the_forwarded_scheme() {
             let (_dir, state) = state(&["10.66.0.1"]).await;
-            let session = state.sessions.issue("operator", 900).await;
+            let session = state
+                .sessions
+                .issue("operator", crate::auth::role::Role::Admin, 900)
+                .await;
             let https = ("x-forwarded-proto", "https");
             let secure_origin = ("origin", "https://kvm.example.com");
             let plain_origin = ("origin", "http://kvm.example.com");
@@ -723,7 +726,10 @@ mod tests {
         #[tokio::test]
         async fn csrf_origin_ignores_the_scheme_from_an_untrusted_peer() {
             let (_dir, state) = state(&["10.66.0.1"]).await;
-            let session = state.sessions.issue("operator", 900).await;
+            let session = state
+                .sessions
+                .issue("operator", crate::auth::role::Role::Admin, 900)
+                .await;
             let extra = [
                 ("x-forwarded-proto", "https"),
                 ("origin", "http://kvm.example.com"),

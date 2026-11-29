@@ -300,7 +300,10 @@ mod tests {
         config.paths.ssh_keys_only_flag = root.join("ssh_keys_only");
         let state = AppState::new(config).await.unwrap();
         state.accounts.set_account("operator", PASSWORD).unwrap();
-        let session = state.sessions.issue("operator", 900).await;
+        let session = state
+            .sessions
+            .issue("operator", crate::auth::role::Role::Admin, 900)
+            .await;
         (dir, state, session)
     }
 

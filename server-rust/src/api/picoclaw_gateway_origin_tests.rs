@@ -19,7 +19,10 @@ async fn the_gateway_socket_refuses_a_missing_or_foreign_origin_before_any_effec
         ..crate::config::Config::default()
     };
     let state = AppState::new(config).await.unwrap();
-    let login = state.sessions.issue("admin", 60).await;
+    let login = state
+        .sessions
+        .issue("admin", crate::auth::role::Role::Admin, 60)
+        .await;
     let router = Router::new()
         .route("/api/picoclaw/gateway/ws", get(gateway_ws))
         .route_layer(from_fn_with_state(state.clone(), protected))
@@ -94,7 +97,10 @@ async fn the_gateway_relay_closes_when_its_session_ends() {
         ..crate::config::Config::default()
     };
     let state = AppState::new(config).await.unwrap();
-    let login = state.sessions.issue("admin", 60).await;
+    let login = state
+        .sessions
+        .issue("admin", crate::auth::role::Role::Admin, 60)
+        .await;
     let transport = TransportSession::capture(
         &state.config,
         Some(Extension(CurrentSession(login.clone()))),

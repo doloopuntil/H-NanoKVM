@@ -13,7 +13,7 @@ use crate::{
     auth::session::{Session, SessionLifetime},
     config::Config,
     error::{ApiResponse, InternalErrorDetail},
-    http::{proxy::ClientInfo, tls::ClientAddr},
+    http::{access::required_role, proxy::ClientInfo, tls::ClientAddr},
     state::AppState,
     ws::origin::is_host_origin,
 };
@@ -82,6 +82,11 @@ pub async fn protected(
     let Some(session) = state.sessions.validate(&token).await else {
         return AppError::Unauthorized.into_response();
     };
+
+    if session.role < required_role(req.method(), req.uri().path()) {
+        return AppError::Forbidden("this account's role does not allow that".to_string())
+            .into_response();
+    }
 
     if state.config.security.require_csrf && is_state_changing(req.method()) {
         let csrf_header = req
@@ -345,7 +350,10 @@ mod tests {
                 .accounts
                 .set_account("operator", "correct horse battery")
                 .unwrap();
-            let session = state.sessions.issue("operator", 900).await;
+            let session = state
+                .sessions
+                .issue("operator", crate::auth::role::Role::Admin, 900)
+                .await;
             (dir, state, session)
         }
 
@@ -447,7 +455,9 @@ mod tests {
         let config = Config::default();
         assert!(TransportSession::capture(&config, None).is_err());
         let store = crate::auth::session::SessionStore::new();
-        let session = store.issue("admin", 60).await;
+        let session = store
+            .issue("admin", crate::auth::role::Role::Admin, 60)
+            .await;
         let guard =
             TransportSession::capture(&config, Some(Extension(CurrentSession(session.clone()))))
                 .unwrap();
@@ -479,5 +489,192 @@ mod tests {
                 .await
                 .is_err()
         );
+    }
+
+    mod roles {
+        use axum::{
+            body::{Body, to_bytes},
+            http::{HeaderValue, StatusCode},
+        };
+        use tower::ServiceExt;
+
+        use super::*;
+        use crate::{auth::role::Role, http::routes};
+
+        const DENIED: &str = "role does not allow";
+
+        async fn state() -> (tempfile::TempDir, AppState) {
+            let dir = tempfile::tempdir().unwrap();
+            let mut config = Config::default();
+            config.paths.account_file = dir.path().canonicalize().unwrap().join("pwd");
+            let state = AppState::new(config).await.unwrap();
+            state
+                .accounts
+                .set_account("owner", "correct horse battery")
+                .unwrap();
+            for (name, role) in [("watcher", Role::Viewer), ("driver", Role::Operator)] {
+                state
+                    .accounts
+                    .create_user(name, "correct horse battery", role)
+                    .unwrap();
+            }
+            (dir, state)
+        }
+
+        async fn call(
+            state: &AppState,
+            session: &Session,
+            method: Method,
+            path: &str,
+            body: &'static str,
+        ) -> (StatusCode, String) {
+            let req = Request::builder()
+                .method(method)
+                .uri(path)
+                .header(header::AUTHORIZATION, format!("Bearer {}", session.token))
+                .header(
+                    "x-csrf-token",
+                    HeaderValue::from_str(&session.csrf_token).unwrap(),
+                )
+                .header(header::CONTENT_TYPE, "application/json")
+                .body(Body::from(body))
+                .unwrap();
+            let rsp = routes::build(state.clone()).oneshot(req).await.unwrap();
+            let status = rsp.status();
+            let bytes = to_bytes(rsp.into_body(), usize::MAX).await.unwrap();
+            (status, String::from_utf8_lossy(&bytes).into_owned())
+        }
+
+        fn denied((status, body): &(StatusCode, String)) -> bool {
+            *status == StatusCode::FORBIDDEN && body.contains(DENIED)
+        }
+
+        #[tokio::test]
+        async fn a_viewer_reaches_only_the_picture_and_its_own_login() {
+            let (_dir, state) = state().await;
+            let session = state.sessions.issue("watcher", Role::Viewer, 900).await;
+
+            let account = call(&state, &session, Method::GET, "/api/auth/account", "").await;
+            assert!(!denied(&account), "{account:?}");
+            assert!(account.1.contains("viewer"), "{account:?}");
+
+            for (method, path) in [
+                (Method::POST, "/api/hid/paste"),
+                (Method::POST, "/api/vm/gpio"),
+                (Method::POST, "/api/storage/image/mount"),
+                (Method::GET, "/api/storage/image"),
+                (Method::GET, "/api/vm/terminal"),
+                (Method::POST, "/api/vm/system/reboot"),
+                (Method::GET, "/api/auth/users"),
+            ] {
+                let rsp = call(&state, &session, method.clone(), path, "{}").await;
+                assert!(denied(&rsp), "{method} {path}: {rsp:?}");
+            }
+        }
+
+        #[tokio::test]
+        async fn an_operator_uses_the_target_but_not_the_device() {
+            let (_dir, state) = state().await;
+            let session = state.sessions.issue("driver", Role::Operator, 900).await;
+
+            for (method, path) in [
+                (Method::POST, "/api/hid/paste"),
+                (Method::POST, "/api/vm/gpio"),
+                (Method::GET, "/api/storage/image"),
+            ] {
+                let rsp = call(&state, &session, method.clone(), path, "{}").await;
+                assert!(!denied(&rsp), "{method} {path}: {rsp:?}");
+            }
+            for (method, path) in [
+                (Method::GET, "/api/vm/terminal"),
+                (Method::POST, "/api/vm/system/reboot"),
+                (Method::POST, "/api/storage/image/delete"),
+                (Method::POST, "/api/application/install"),
+                (Method::GET, "/api/auth/users"),
+                (Method::POST, "/api/auth/users"),
+            ] {
+                let rsp = call(&state, &session, method.clone(), path, "{}").await;
+                assert!(denied(&rsp), "{method} {path}: {rsp:?}");
+            }
+        }
+
+        #[tokio::test]
+        async fn an_admin_manages_accounts_and_a_change_ends_the_old_sessions() {
+            let (_dir, state) = state().await;
+            let admin = state.sessions.issue("owner", Role::Admin, 900).await;
+            let watcher = state.sessions.issue("watcher", Role::Viewer, 900).await;
+
+            let list = call(&state, &admin, Method::GET, "/api/auth/users", "").await;
+            assert_eq!(list.0, StatusCode::OK, "{list:?}");
+            assert!(
+                list.1.contains("watcher") && list.1.contains("driver"),
+                "{list:?}"
+            );
+            assert!(!list.1.contains("password"), "{list:?}");
+
+            let promoted = call(
+                &state,
+                &admin,
+                Method::POST,
+                "/api/auth/users/watcher/role",
+                r#"{"role":"operator"}"#,
+            )
+            .await;
+            assert_eq!(promoted.0, StatusCode::OK, "{promoted:?}");
+            assert_eq!(
+                state.accounts.role_of("watcher").unwrap(),
+                Some(Role::Operator)
+            );
+            // The old session still says Viewer, so it ends and the user signs in again.
+            assert!(state.sessions.validate(&watcher.token).await.is_none());
+        }
+
+        #[tokio::test]
+        async fn an_admin_cannot_remove_the_last_admin_or_themselves() {
+            let (_dir, state) = state().await;
+            let admin = state.sessions.issue("owner", Role::Admin, 900).await;
+
+            let own = call(&state, &admin, Method::DELETE, "/api/auth/users/owner", "").await;
+            assert!(own.1.contains("your own account"), "{own:?}");
+
+            let demote = call(
+                &state,
+                &admin,
+                Method::POST,
+                "/api/auth/users/owner/role",
+                r#"{"role":"viewer"}"#,
+            )
+            .await;
+            assert!(demote.1.contains("administrator"), "{demote:?}");
+            assert_eq!(state.accounts.role_of("owner").unwrap(), Some(Role::Admin));
+        }
+
+        #[tokio::test]
+        async fn a_reset_password_ends_that_accounts_sessions_and_keeps_its_role() {
+            let (_dir, state) = state().await;
+            let admin = state.sessions.issue("owner", Role::Admin, 900).await;
+            let driver = state.sessions.issue("driver", Role::Operator, 900).await;
+
+            let reset = call(
+                &state,
+                &admin,
+                Method::POST,
+                "/api/auth/users/driver/password",
+                r#"{"password":"a brand new password"}"#,
+            )
+            .await;
+            assert_eq!(reset.0, StatusCode::OK, "{reset:?}");
+            assert!(state.sessions.validate(&driver.token).await.is_none());
+            assert!(
+                state
+                    .accounts
+                    .verify("driver", "a brand new password")
+                    .unwrap()
+            );
+            assert_eq!(
+                state.accounts.role_of("driver").unwrap(),
+                Some(Role::Operator)
+            );
+        }
     }
 }

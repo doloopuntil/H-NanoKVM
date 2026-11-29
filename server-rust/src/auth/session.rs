@@ -5,7 +5,7 @@ use std::{
 
 use tokio::sync::RwLock;
 
-use crate::auth::token::random_token;
+use crate::auth::{role::Role, token::random_token};
 
 #[path = "session_lifetime.rs"]
 mod lifetime;
@@ -15,6 +15,8 @@ pub(crate) use lifetime::{SessionEnd, SessionLifetime};
 pub struct Session {
     pub token: String,
     pub username: String,
+    /// Fixed at login. A role change revokes the account's sessions.
+    pub role: Role,
     pub csrf_token: String,
     pub expires_at: Instant,
     pub expires_at_unix: u64,
@@ -52,13 +54,14 @@ impl SessionStore {
         Self::default()
     }
 
-    pub async fn issue(&self, username: &str, ttl_secs: u64) -> Session {
+    pub async fn issue(&self, username: &str, role: Role, ttl_secs: u64) -> Session {
         let token = random_token(32);
         let csrf_token = random_token(32);
         let (expires_at, expires_at_unix) = deadline(ttl_secs);
         let session = Session {
             token: token.clone(),
             username: username.to_string(),
+            role,
             csrf_token,
             expires_at,
             expires_at_unix,
@@ -163,9 +166,13 @@ mod tests {
     #[tokio::test]
     async fn logout_revokes_old_captures_but_not_a_same_name_login() {
         let store = SessionStore::new();
-        let old = store.issue("admin", 60).await;
+        let old = store
+            .issue("admin", crate::auth::role::Role::Admin, 60)
+            .await;
         let capture = store.validate(&old.token).await.unwrap().lifetime();
-        let next = store.issue("admin", 60).await;
+        let next = store
+            .issue("admin", crate::auth::role::Role::Admin, 60)
+            .await;
         store.revoke(&old.token).await;
         assert_eq!(capture.ended().await, SessionEnd::Revoked);
         assert!(store.validate(&old.token).await.is_none());
@@ -177,9 +184,15 @@ mod tests {
     #[tokio::test]
     async fn user_revocation_ends_all_of_that_users_handles_only() {
         let store = SessionStore::new();
-        let first = store.issue("admin", 60).await;
-        let second = store.issue("admin", 60).await;
-        let unrelated = store.issue("other", 60).await;
+        let first = store
+            .issue("admin", crate::auth::role::Role::Admin, 60)
+            .await;
+        let second = store
+            .issue("admin", crate::auth::role::Role::Admin, 60)
+            .await;
+        let unrelated = store
+            .issue("other", crate::auth::role::Role::Admin, 60)
+            .await;
         store.revoke_user("admin").await;
         assert_eq!(first.lifetime().ended().await, SessionEnd::Revoked);
         assert_eq!(second.lifetime().ended().await, SessionEnd::Revoked);
@@ -192,11 +205,15 @@ mod tests {
     #[tokio::test]
     async fn retime_of_an_expired_store_entry_does_not_resurrect_captures() {
         let store = SessionStore::new();
-        let session = store.issue("admin", 0).await;
+        let session = store
+            .issue("admin", crate::auth::role::Role::Admin, 0)
+            .await;
         assert!(store.retime(&session.token, 300).await.is_none());
         assert_eq!(session.lifetime().ended().await, SessionEnd::Expired);
         assert!(store.validate(&session.token).await.is_none());
-        let next = store.issue("admin", 60).await;
+        let next = store
+            .issue("admin", crate::auth::role::Role::Admin, 60)
+            .await;
         assert!(next.lifetime().is_active());
         assert_eq!(session.lifetime().ended().await, SessionEnd::Expired);
     }
@@ -204,7 +221,9 @@ mod tests {
     #[tokio::test]
     async fn retime_updates_a_capture_and_zero_ttl_ends_it_without_validate() {
         let store = SessionStore::new();
-        let session = store.issue("admin", 60).await;
+        let session = store
+            .issue("admin", crate::auth::role::Role::Admin, 60)
+            .await;
         let capture = session.lifetime();
         let renewed = store.retime(&session.token, 300).await.unwrap();
         assert!(renewed.expires_at > session.expires_at);
@@ -218,14 +237,22 @@ mod tests {
     async fn revoke_and_retime_in_either_order_cannot_renew_a_revoked_login() {
         for renew_first in [false, true] {
             let store = SessionStore::new();
-            let session = store.issue("admin", 60).await;
+            let session = store
+                .issue("admin", crate::auth::role::Role::Admin, 60)
+                .await;
             if renew_first {
                 store.retime(&session.token, 300).await.unwrap();
             }
             store.revoke(&session.token).await;
             assert_eq!(session.lifetime().ended().await, SessionEnd::Revoked);
             assert!(store.retime(&session.token, 300).await.is_none());
-            assert!(store.issue("admin", 60).await.lifetime().is_active());
+            assert!(
+                store
+                    .issue("admin", crate::auth::role::Role::Admin, 60)
+                    .await
+                    .lifetime()
+                    .is_active()
+            );
             assert_eq!(session.lifetime().ended().await, SessionEnd::Revoked);
         }
     }
@@ -234,7 +261,10 @@ mod tests {
     async fn losing_the_store_revokes_captures_without_a_reference_cycle() {
         let captured = {
             let store = SessionStore::new();
-            store.issue("admin", 60).await.lifetime()
+            store
+                .issue("admin", crate::auth::role::Role::Admin, 60)
+                .await
+                .lifetime()
         };
         assert_eq!(captured.ended().await, SessionEnd::Revoked);
     }
@@ -242,7 +272,9 @@ mod tests {
     #[tokio::test]
     async fn touching_a_live_session_slides_its_deadline() {
         let store = SessionStore::new();
-        let session = store.issue("admin", 2).await;
+        let session = store
+            .issue("admin", crate::auth::role::Role::Admin, 2)
+            .await;
 
         let touched = store.touch(&session.token, 3600).await.unwrap();
         assert!(touched.expires_at > session.expires_at + Duration::from_secs(3000));
@@ -257,7 +289,9 @@ mod tests {
     #[tokio::test]
     async fn touching_an_expired_session_does_not_revive_it() {
         let store = SessionStore::new();
-        let session = store.issue("admin", 0).await;
+        let session = store
+            .issue("admin", crate::auth::role::Role::Admin, 0)
+            .await;
 
         assert!(store.touch(&session.token, 3600).await.is_none());
         assert!(store.validate(&session.token).await.is_none());
@@ -272,9 +306,13 @@ mod tests {
     #[tokio::test]
     async fn an_expired_session_is_pruned_at_the_next_login_and_its_lifetime_ends() {
         let store = SessionStore::new();
-        let expired = store.issue("admin", 0).await;
+        let expired = store
+            .issue("admin", crate::auth::role::Role::Admin, 0)
+            .await;
         let capture = expired.lifetime.clone();
-        let live = store.issue("admin", 60).await;
+        let live = store
+            .issue("admin", crate::auth::role::Role::Admin, 60)
+            .await;
         assert_eq!(store.sessions.read().await.len(), 1);
         assert!(!capture.is_active());
         assert!(store.validate(&expired.token).await.is_none());
@@ -284,14 +322,22 @@ mod tests {
     #[tokio::test]
     async fn the_store_is_capped_and_revokes_the_session_closest_to_expiry() {
         let store = SessionStore::new();
-        let first = store.issue("admin", 60).await;
+        let first = store
+            .issue("admin", crate::auth::role::Role::Admin, 60)
+            .await;
         let capture = store.validate(&first.token).await.unwrap().lifetime();
         let mut later = Vec::new();
         for offset in 1..MAX_SESSIONS {
-            later.push(store.issue("admin", 60 + offset as u64).await);
+            later.push(
+                store
+                    .issue("admin", crate::auth::role::Role::Admin, 60 + offset as u64)
+                    .await,
+            );
         }
         assert_eq!(store.sessions.read().await.len(), MAX_SESSIONS);
-        let newest = store.issue("admin", 600).await;
+        let newest = store
+            .issue("admin", crate::auth::role::Role::Admin, 600)
+            .await;
         assert_eq!(store.sessions.read().await.len(), MAX_SESSIONS);
         assert!(store.validate(&first.token).await.is_none());
         assert!(!capture.is_active(), "the evicted session's transports end");

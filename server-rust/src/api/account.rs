@@ -13,6 +13,7 @@ use crate::{
         clock,
         password::{AccountStore, MAX_PASSWORD_BYTES, TotpConfig, validate_account_credentials},
         pending_totp::PENDING_TTL_SECS,
+        role::Role,
         totp::{self, ReplayGuard},
     },
     error::ApiResponse,
@@ -98,6 +99,7 @@ pub struct ChangePasswordReq {
 #[derive(Debug, Serialize)]
 pub struct AccountRsp {
     pub username: String,
+    pub role: Role,
     #[serde(rename = "csrfToken")]
     pub csrf_token: String,
     #[serde(rename = "expiresAt")]
@@ -508,7 +510,15 @@ async fn issue_session_response(
     totp_enrollment_required: bool,
 ) -> Result<(HeaderMap, Json<ApiResponse<LoginRsp>>)> {
     let session_lock_duration = state.session_lock_duration();
-    let session = state.sessions.issue(username, session_lock_duration).await;
+    // Fails closed: an account that vanished since the password check gets no session.
+    let role = state
+        .accounts
+        .role_of(username)?
+        .ok_or(AppError::InvalidCredentials)?;
+    let session = state
+        .sessions
+        .issue(username, role, session_lock_duration)
+        .await;
 
     let mut headers = HeaderMap::new();
     headers.insert(
@@ -575,13 +585,11 @@ pub async fn get_account(
 ) -> Result<impl IntoResponse> {
     let account = state
         .accounts
-        .load()?
+        .find(&session.username)?
         .ok_or_else(|| AppError::NotFound("account not initialized".to_string()))?;
-    if account.username != session.username {
-        return Err(AppError::Forbidden("session/account mismatch".to_string()));
-    }
     Ok(Json(ApiResponse::ok(AccountRsp {
         username: account.username,
+        role: account.role,
         csrf_token: session.csrf_token,
         expires_at: session.expires_at_unix,
         logout_on_browser_close: state.logout_on_browser_close(),
@@ -610,8 +618,15 @@ pub async fn change_password(
     verify_password_limited(&state, &source_ip, &req.username, &req.current_password).await?;
     require_second_factor(&state, &req.username, &source_ip, req.code.as_deref()).await?;
     validate_account_credentials(&req.username, &req.password)?;
-    change_root_password(&req.password).await?;
-    state.accounts.set_account(&req.username, &req.password)?;
+    // The root password is the administrators'; other roles keep their own.
+    if session.role == Role::Admin {
+        change_root_password(&req.password).await?;
+    }
+    let accounts = state.accounts.clone();
+    let (username, password) = (req.username.clone(), req.password.clone());
+    tokio::task::spawn_blocking(move || accounts.set_password(&username, &password))
+        .await
+        .map_err(|_| AppError::Internal("password change failed".to_string()))??;
     if state.config.security.revoke_tokens_on_password_change {
         state.sessions.revoke_user(&req.username).await;
     }
@@ -1156,7 +1171,10 @@ mod tests {
             .accounts
             .set_account("operator", "correct horse battery")
             .unwrap();
-        let session = state.sessions.issue("operator", 900).await;
+        let session = state
+            .sessions
+            .issue("operator", crate::auth::role::Role::Admin, 900)
+            .await;
 
         let refused = change_password(
             State(state.clone()),
@@ -1184,7 +1202,10 @@ mod tests {
     async fn password_change_needs_a_code_when_enrolled() {
         let (_dir, state) = state_with_account(5).await;
         state.accounts.set_totp("operator", config()).unwrap();
-        let session = state.sessions.issue("operator", 900).await;
+        let session = state
+            .sessions
+            .issue("operator", crate::auth::role::Role::Admin, 900)
+            .await;
 
         let refused = change_password(
             State(state.clone()),

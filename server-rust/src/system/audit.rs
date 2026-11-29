@@ -63,6 +63,18 @@ pub fn totp_backup_codes_regenerated(username: &str) {
     );
 }
 
+pub fn account_changed(actor: &str, action: &str, target: &str) {
+    emit(
+        84,
+        &format!(
+            "{TAG}: account {} user={} by={}",
+            sanitize(action),
+            sanitize(target),
+            sanitize(actor)
+        ),
+    );
+}
+
 pub fn ssh_key_added(username: &str, fingerprint: &str) {
     emit(
         84,

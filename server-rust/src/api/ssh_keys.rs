@@ -161,8 +161,8 @@ pub async fn remove_key(
 /// Sets the keys-only flag when a key is registered or the account has two-factor auth, and
 /// restarts a running sshd when it changes. Failures are logged: the web change has happened.
 pub async fn sync_keys_only(state: &AppState) {
-    let totp = match state.accounts.load() {
-        Ok(account) => account.is_some_and(|a| a.totp.is_some()),
+    let totp = match state.accounts.admin_totp_enabled() {
+        Ok(enabled) => enabled,
         Err(err) => {
             warn!(error = %err, "cannot read the account; SSH password logins unchanged");
             return;

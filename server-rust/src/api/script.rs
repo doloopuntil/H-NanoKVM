@@ -434,8 +434,14 @@ mod tests {
         };
         config.security.allow_terminal = true;
         let state = AppState::new(config).await.unwrap();
-        let session = state.sessions.issue("admin", 60).await;
-        let other = state.sessions.issue("admin", 60).await;
+        let session = state
+            .sessions
+            .issue("admin", crate::auth::role::Role::Admin, 60)
+            .await;
+        let other = state
+            .sessions
+            .issue("admin", crate::auth::role::Role::Admin, 60)
+            .await;
         let header = |ticket: &str| {
             let mut headers = HeaderMap::new();
             headers.insert(UNLOCK_HEADER, ticket.parse().unwrap());
