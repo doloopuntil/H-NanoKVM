@@ -896,6 +896,29 @@ const tr = {
           '8': '8 - Tümü'
         }
       },
+      users: {
+        title: 'Hesaplar',
+        existing: 'Mevcut hesaplar',
+        newTitle: 'Yeni hesap',
+        role: 'Rol',
+        roleHelp: 'İzleyiciler ekranı izler. Operatörler hedef makineyi de kullanır. Yöneticiler cihazı da değiştirir ve hesapları yönetir.',
+        roles: {
+          viewer: 'İzleyici',
+          operator: 'Operatör',
+          admin: 'Yönetici'
+        },
+        you: 'Bu sizsiniz',
+        add: 'Hesap ekle',
+        added: 'Hesap eklendi',
+        roleChanged: 'Rol değiştirildi. Hesabın yeniden oturum açması gerekir.',
+        reset: 'Parolayı sıfırla',
+        resetTitle: '{{username}} için parolayı sıfırla',
+        resetHelp: 'Hesabın oturumu kapatılır ve bundan sonra yeni parolayı kullanır.',
+        newPassword: 'Yeni parola',
+        resetDone: 'Parola değiştirildi',
+        deleteTitle: '{{username}} silinsin mi?',
+        deleted: 'Hesap silindi'
+      },
       user: {
         title: 'Kullanıcı'
       },
@@ -1335,7 +1358,8 @@ const tr = {
       toggle: 'Tam ekrana geç'
     },
     menu: {
-      collapse: 'Menüyü küçült'
+      collapse: 'Menüyü küçült',
+      viewOnly: 'Salt görüntüleme'
     }
   }
 };

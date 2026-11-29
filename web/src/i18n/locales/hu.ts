@@ -904,6 +904,29 @@ const hu = {
           '8': '8 - Mind'
         }
       },
+      users: {
+        title: 'Fiókok',
+        existing: 'Meglévő fiókok',
+        newTitle: 'Új fiók',
+        role: 'Szerepkör',
+        roleHelp: 'A megfigyelők nézik a képernyőt. Az operátorok a célgépet is használják. A rendszergazdák az eszközt is módosítják, és kezelik a fiókokat.',
+        roles: {
+          viewer: 'Megfigyelő',
+          operator: 'Operátor',
+          admin: 'Rendszergazda'
+        },
+        you: 'Ez Ön',
+        add: 'Fiók hozzáadása',
+        added: 'Fiók hozzáadva',
+        roleChanged: 'A szerepkör megváltozott. A fióknak újra be kell jelentkeznie.',
+        reset: 'Jelszó visszaállítása',
+        resetTitle: '{{username}} jelszavának visszaállítása',
+        resetHelp: 'A fiók ki lesz jelentkeztetve, és mostantól az új jelszót használja.',
+        newPassword: 'Új jelszó',
+        resetDone: 'Jelszó megváltoztatva',
+        deleteTitle: 'Törli a következőt: {{username}}?',
+        deleted: 'Fiók törölve'
+      },
       user: {
         title: 'Felhasználó'
       },
@@ -1348,7 +1371,8 @@ const hu = {
       toggle: 'Teljes képernyő váltás'
     },
     menu: {
-      collapse: 'Menü összecsukása'
+      collapse: 'Menü összecsukása',
+      viewOnly: 'Csak megtekintés'
     }
   }
 };

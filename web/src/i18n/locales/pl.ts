@@ -897,6 +897,29 @@ const pl = {
           '8': '8 - Wszystko'
         }
       },
+      users: {
+        title: 'Konta',
+        existing: 'Istniejące konta',
+        newTitle: 'Nowe konto',
+        role: 'Rola',
+        roleHelp: 'Obserwatorzy oglądają ekran. Operatorzy używają też maszyny docelowej. Administratorzy zmieniają też urządzenie i zarządzają kontami.',
+        roles: {
+          viewer: 'Obserwator',
+          operator: 'Operator',
+          admin: 'Administrator'
+        },
+        you: 'To Ty',
+        add: 'Dodaj konto',
+        added: 'Dodano konto',
+        roleChanged: 'Rola została zmieniona. Konto musi zalogować się ponownie.',
+        reset: 'Zresetuj hasło',
+        resetTitle: 'Zresetuj hasło dla {{username}}',
+        resetHelp: 'Konto zostanie wylogowane i od teraz używa nowego hasła.',
+        newPassword: 'Nowe hasło',
+        resetDone: 'Hasło zostało zmienione',
+        deleteTitle: 'Usunąć {{username}}?',
+        deleted: 'Konto zostało usunięte'
+      },
       user: {
         title: 'Użytkownik'
       },
@@ -1342,7 +1365,8 @@ const pl = {
       toggle: 'Przełącz tryb pełnoekranowy'
     },
     menu: {
-      collapse: 'Zwiń menu'
+      collapse: 'Zwiń menu',
+      viewOnly: 'Tylko podgląd'
     }
   }
 };

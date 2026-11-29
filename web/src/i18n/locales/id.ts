@@ -899,6 +899,29 @@ const id = {
           '8': '8 - Semua'
         }
       },
+      users: {
+        title: 'Akun',
+        existing: 'Akun yang ada',
+        newTitle: 'Akun baru',
+        role: 'Peran',
+        roleHelp: 'Penonton melihat layar. Operator juga menggunakan mesin target. Administrator juga mengubah perangkat dan mengelola akun.',
+        roles: {
+          viewer: 'Penonton',
+          operator: 'Operator',
+          admin: 'Administrator'
+        },
+        you: 'Ini Anda',
+        add: 'Tambah akun',
+        added: 'Akun ditambahkan',
+        roleChanged: 'Peran diubah. Akun harus masuk lagi.',
+        reset: 'Atur ulang kata sandi',
+        resetTitle: 'Atur ulang kata sandi untuk {{username}}',
+        resetHelp: 'Akun dikeluarkan dan memakai kata sandi baru mulai sekarang.',
+        newPassword: 'Kata sandi baru',
+        resetDone: 'Kata sandi diubah',
+        deleteTitle: 'Hapus {{username}}?',
+        deleted: 'Akun dihapus'
+      },
       user: {
         title: 'Pengguna'
       },
@@ -1337,7 +1360,8 @@ const id = {
       toggle: 'Beralih layar penuh'
     },
     menu: {
-      collapse: 'Tutup menu'
+      collapse: 'Tutup menu',
+      viewOnly: 'Hanya lihat'
     }
   }
 };

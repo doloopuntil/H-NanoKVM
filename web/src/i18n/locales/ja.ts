@@ -898,6 +898,29 @@ const ja = {
           '8': '8 - すべて'
         }
       },
+      users: {
+        title: 'アカウント',
+        existing: '既存のアカウント',
+        newTitle: '新しいアカウント',
+        role: 'ロール',
+        roleHelp: '閲覧者は画面を見るだけです。オペレーターは対象のマシンも操作します。管理者はデバイスの変更とアカウントの管理もできます。',
+        roles: {
+          viewer: '閲覧者',
+          operator: 'オペレーター',
+          admin: '管理者'
+        },
+        you: 'これはあなたです',
+        add: 'アカウントを追加',
+        added: 'アカウントを追加しました',
+        roleChanged: 'ロールを変更しました。アカウントは再度サインインする必要があります。',
+        reset: 'パスワードをリセット',
+        resetTitle: '{{username}} のパスワードをリセット',
+        resetHelp: 'アカウントはサインアウトされ、以降は新しいパスワードを使います。',
+        newPassword: '新しいパスワード',
+        resetDone: 'パスワードを変更しました',
+        deleteTitle: '{{username}} を削除しますか？',
+        deleted: 'アカウントを削除しました'
+      },
       user: {
         title: 'ユーザー'
       },
@@ -1338,7 +1361,8 @@ const ja = {
       toggle: '全画面表示切り替え'
     },
     menu: {
-      collapse: 'メニューを折りたたむ'
+      collapse: 'メニューを折りたたむ',
+      viewOnly: '表示のみ'
     }
   }
 };

@@ -900,6 +900,29 @@ const fi = {
           '8': '8 - Kaikki'
         }
       },
+      users: {
+        title: 'Tilit',
+        existing: 'Olemassa olevat tilit',
+        newTitle: 'Uusi tili',
+        role: 'Rooli',
+        roleHelp: 'Katselijat katsovat näyttöä. Operaattorit käyttävät myös kohdekonetta. Ylläpitäjät muuttavat myös laitetta ja hallitsevat tilejä.',
+        roles: {
+          viewer: 'Katselija',
+          operator: 'Operaattori',
+          admin: 'Ylläpitäjä'
+        },
+        you: 'Tämä olet sinä',
+        add: 'Lisää tili',
+        added: 'Tili lisätty',
+        roleChanged: 'Rooli vaihdettu. Tilin täytyy kirjautua uudelleen sisään.',
+        reset: 'Nollaa salasana',
+        resetTitle: 'Nollaa käyttäjän {{username}} salasana',
+        resetHelp: 'Tili kirjataan ulos ja se käyttää tästä lähtien uutta salasanaa.',
+        newPassword: 'Uusi salasana',
+        resetDone: 'Salasana vaihdettu',
+        deleteTitle: 'Poistetaanko {{username}}?',
+        deleted: 'Tili poistettu'
+      },
       user: {
         title: 'Käyttäjä'
       },
@@ -1338,7 +1361,8 @@ const fi = {
       toggle: 'Vaihda koko näyttö'
     },
     menu: {
-      collapse: 'Pienennä valikko'
+      collapse: 'Pienennä valikko',
+      viewOnly: 'Vain katselu'
     }
   }
 };

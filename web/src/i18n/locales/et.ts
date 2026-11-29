@@ -887,6 +887,29 @@ const et = {
           '8': '8 - Kõik'
         }
       },
+      users: {
+        title: 'Kontod',
+        existing: 'Olemasolevad kontod',
+        newTitle: 'Uus konto',
+        role: 'Roll',
+        roleHelp: 'Vaatajad vaatavad ekraani. Operaatorid kasutavad ka sihtarvutit. Administraatorid muudavad ka seadet ja haldavad kontosid.',
+        roles: {
+          viewer: 'Vaataja',
+          operator: 'Operaator',
+          admin: 'Administraator'
+        },
+        you: 'See oled sina',
+        add: 'Lisa konto',
+        added: 'Konto lisatud',
+        roleChanged: 'Roll muudetud. Konto peab uuesti sisse logima.',
+        reset: 'Lähtesta parool',
+        resetTitle: 'Lähtesta kasutaja {{username}} parool',
+        resetHelp: 'Konto logitakse välja ja see kasutab nüüdsest uut parooli.',
+        newPassword: 'Uus parool',
+        resetDone: 'Parool muudetud',
+        deleteTitle: 'Kas kustutada {{username}}?',
+        deleted: 'Konto kustutatud'
+      },
       user: {
         title: 'Kasutaja'
       },
@@ -1323,7 +1346,8 @@ const et = {
       toggle: 'Lülita täisekraan'
     },
     menu: {
-      collapse: 'Ahenda menüü'
+      collapse: 'Ahenda menüü',
+      viewOnly: 'Ainult vaatamine'
     }
   }
 };

@@ -883,6 +883,29 @@ const ko = {
           '8': '8 - 모두'
         }
       },
+      users: {
+        title: '계정',
+        existing: '기존 계정',
+        newTitle: '새 계정',
+        role: '역할',
+        roleHelp: '시청자는 화면을 봅니다. 운영자는 대상 컴퓨터도 사용합니다. 관리자는 장치를 변경하고 계정도 관리합니다.',
+        roles: {
+          viewer: '시청자',
+          operator: '운영자',
+          admin: '관리자'
+        },
+        you: '본인입니다',
+        add: '계정 추가',
+        added: '계정을 추가했습니다',
+        roleChanged: '역할이 변경되었습니다. 계정은 다시 로그인해야 합니다.',
+        reset: '비밀번호 재설정',
+        resetTitle: '{{username}}의 비밀번호 재설정',
+        resetHelp: '계정이 로그아웃되고 지금부터 새 비밀번호를 사용합니다.',
+        newPassword: '새 비밀번호',
+        resetDone: '비밀번호를 변경했습니다',
+        deleteTitle: '{{username}}을 삭제하시겠습니까?',
+        deleted: '계정을 삭제했습니다'
+      },
       user: {
         title: '사용자'
       },
@@ -1312,7 +1335,8 @@ const ko = {
       toggle: '전체 화면 전환'
     },
     menu: {
-      collapse: '메뉴 접기'
+      collapse: '메뉴 접기',
+      viewOnly: '보기 전용'
     }
   }
 };

@@ -21,7 +21,8 @@ import {
   SettingsIcon,
   ShieldEllipsisIcon,
   SlidersHorizontalIcon,
-  UserRoundIcon
+  UserRoundIcon,
+  UsersRoundIcon
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import semver from 'semver';
@@ -29,6 +30,8 @@ import semver from 'semver';
 import * as api from '@/api/application.ts';
 import { attempt } from '@/lib/feedback.ts';
 import * as ls from '@/lib/localstorage.ts';
+import { roleAtLeast } from '@/lib/role.ts';
+import { roleAtom } from '@/jotai/account.ts';
 import { isKeyboardEnableAtom } from '@/jotai/keyboard.ts';
 import { closeSettingsRequestAtom, submenuOpenCountAtom } from '@/jotai/settings.ts';
 import { useIsTouchLayout } from '@/hooks/useResponsiveLayout.ts';
@@ -42,6 +45,7 @@ import { Appearance } from './appearance';
 import { Device } from './device';
 import { System, type SystemSection } from './system';
 import { Tailscale } from './tailscale';
+import { Users } from './users';
 import { Wireguard } from './wireguard';
 
 type Tab = {
@@ -58,9 +62,12 @@ export const Settings = () => {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
-  const [currentTab, setCurrentTab] = useState('about');
+  const isAdmin = roleAtLeast(useAtomValue(roleAtom), 'admin');
+  // the pages below the user group are the ones every role has
+  const firstTab = isAdmin ? 'about' : 'user.account';
+  const [currentTab, setCurrentTab] = useState(firstTab);
   // the groups open on the desktop; they start closed
-  const [openGroups, setOpenGroups] = useState<string[]>([]);
+  const [openGroups, setOpenGroups] = useState<string[]>(isAdmin ? [] : ['user']);
   const scrollViewportRef = useRef<HTMLDivElement>(null);
   const isTouchLayout = useIsTouchLayout();
 
@@ -78,7 +85,7 @@ export const Settings = () => {
     component: <System section={section} setIsLocked={setIsLocked} />
   });
 
-  const tabs: Tab[] = [
+  const allTabs: Tab[] = [
     {
       id: 'about',
       icon: <InfoIcon size={16} />,
@@ -107,7 +114,17 @@ export const Settings = () => {
           icon: <PaletteIcon size={16} />,
           title: t('settings.appearance.title'),
           component: <Appearance />
-        }
+        },
+        ...(isAdmin
+          ? [
+              {
+                id: 'user.users',
+                icon: <UsersRoundIcon size={16} />,
+                title: t('settings.users.title'),
+                component: <Users />
+              }
+            ]
+          : [])
       ]
     },
     {
@@ -153,6 +170,8 @@ export const Settings = () => {
       ]
     }
   ];
+  // everyone has the user group; the rest changes the device
+  const tabs = isAdmin ? allTabs : allTabs.filter((tab) => tab.id === 'user');
 
   const pages = tabs.flatMap((tab) => tab.children ?? [tab]);
   const currentGroup = tabs.find((tab) => tab.children?.some((child) => child.id === currentTab));
@@ -210,7 +229,7 @@ export const Settings = () => {
   function finishClose() {
     setIsKeyboardEnable(true);
     setIsModalOpen(false);
-    setCurrentTab('about');
+    setCurrentTab(firstTab);
     setSubmenuOpenCount((count) => Math.max(0, count - 1));
   }
 

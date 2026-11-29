@@ -897,6 +897,29 @@ const da = {
           '8': '8 - Alle'
         }
       },
+      users: {
+        title: 'Konti',
+        existing: 'Eksisterende konti',
+        newTitle: 'Ny konto',
+        role: 'Rolle',
+        roleHelp: 'Seere ser skærmen. Operatører bruger også målmaskinen. Administratorer ændrer også enheden og administrerer konti.',
+        roles: {
+          viewer: 'Seer',
+          operator: 'Operatør',
+          admin: 'Administrator'
+        },
+        you: 'Det er dig',
+        add: 'Tilføj konto',
+        added: 'Konto tilføjet',
+        roleChanged: 'Rollen er ændret. Kontoen skal logge ind igen.',
+        reset: 'Nulstil adgangskode',
+        resetTitle: 'Nulstil adgangskode for {{username}}',
+        resetHelp: 'Kontoen bliver logget ud og bruger den nye adgangskode fra nu af.',
+        newPassword: 'Ny adgangskode',
+        resetDone: 'Adgangskode ændret',
+        deleteTitle: 'Slet {{username}}?',
+        deleted: 'Konto slettet'
+      },
       user: {
         title: 'Bruger'
       },
@@ -1335,7 +1358,8 @@ const da = {
       toggle: 'Skift fuldskærm'
     },
     menu: {
-      collapse: 'Skjul menu'
+      collapse: 'Skjul menu',
+      viewOnly: 'Kun visning'
     }
   }
 };

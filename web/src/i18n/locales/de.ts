@@ -908,6 +908,29 @@ const de = {
           '8': '8 - Alle'
         }
       },
+      users: {
+        title: 'Konten',
+        existing: 'Vorhandene Konten',
+        newTitle: 'Neues Konto',
+        role: 'Rolle',
+        roleHelp: 'Betrachter sehen den Bildschirm. Bediener nutzen zusätzlich den Zielrechner. Administratoren ändern zusätzlich das Gerät und verwalten die Konten.',
+        roles: {
+          viewer: 'Betrachter',
+          operator: 'Bediener',
+          admin: 'Administrator'
+        },
+        you: 'Das sind Sie',
+        add: 'Konto hinzufügen',
+        added: 'Konto hinzugefügt',
+        roleChanged: 'Rolle geändert. Das Konto muss sich erneut anmelden.',
+        reset: 'Passwort zurücksetzen',
+        resetTitle: 'Passwort für {{username}} zurücksetzen',
+        resetHelp: 'Das Konto wird abgemeldet und verwendet ab jetzt das neue Passwort.',
+        newPassword: 'Neues Passwort',
+        resetDone: 'Passwort geändert',
+        deleteTitle: '{{username}} löschen?',
+        deleted: 'Konto gelöscht'
+      },
       user: {
         title: 'Benutzer'
       },
@@ -1356,7 +1379,8 @@ const de = {
       toggle: 'Vollbild ein/aus'
     },
     menu: {
-      collapse: 'Menü einklappen'
+      collapse: 'Menü einklappen',
+      viewOnly: 'Nur Ansicht'
     }
   }
 };

@@ -905,6 +905,29 @@ const it = {
           '8': '8 - Tutto'
         }
       },
+      users: {
+        title: 'Account',
+        existing: 'Account esistenti',
+        newTitle: 'Nuovo account',
+        role: 'Ruolo',
+        roleHelp: 'Gli spettatori guardano lo schermo. Gli operatori usano anche la macchina di destinazione. Gli amministratori modificano anche il dispositivo e gestiscono gli account.',
+        roles: {
+          viewer: 'Spettatore',
+          operator: 'Operatore',
+          admin: 'Amministratore'
+        },
+        you: 'Sei tu',
+        add: 'Aggiungi account',
+        added: 'Account aggiunto',
+        roleChanged: "Ruolo modificato. L'account deve accedere di nuovo.",
+        reset: 'Reimposta password',
+        resetTitle: 'Reimposta la password di {{username}}',
+        resetHelp: "L'account viene disconnesso e usa la nuova password da ora in poi.",
+        newPassword: 'Nuova password',
+        resetDone: 'Password modificata',
+        deleteTitle: 'Eliminare {{username}}?',
+        deleted: 'Account eliminato'
+      },
       user: {
         title: 'Utente'
       },
@@ -1351,7 +1374,8 @@ const it = {
       toggle: 'Attiva/disattiva schermo intero'
     },
     menu: {
-      collapse: 'Comprimi menu'
+      collapse: 'Comprimi menu',
+      viewOnly: 'Sola visualizzazione'
     }
   }
 };

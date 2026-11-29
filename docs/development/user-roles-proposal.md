@@ -6,7 +6,7 @@ last-checked: 2026-11-29
 
 # Restricted accounts: roles and route access
 
-Branch `feat/user-roles`. The server side is implemented; the web UI is not.
+Branch `feat/user-roles`. The server side and the web UI are implemented.
 This page describes three fixed roles and classifies every route in
 `server-rust/src/http/routes.rs`.
 
@@ -20,6 +20,11 @@ Where it lives:
   route needs an Admin until someone opens it there.
 - `api/users.rs`: the Admin-only account endpoints.
 - `ws/hid.rs`: a Viewer's input frames are dropped.
+- Web UI: `roleAtom` (`web/src/jotai/account.ts`) is filled by the desktop page
+  from `GET /api/auth/account`; the menu, the input handlers and the Settings
+  pages follow it (`web/src/lib/role.ts`). The Accounts page is
+  `settings/users/`. The page only hides what the server would refuse; the
+  server decides.
 
 ## Why
 
@@ -142,10 +147,19 @@ Admin-only access to `gateway/ws` decides who can start the agent.
 - `auth/password.rs`: independent accounts, last-Admin rule, role kept across
   a password change, a file from before roles.
 
-Not yet covered: the Viewer's dropped input frames on `/api/ws`, and the web UI.
+- `web/src/lib/role.test.ts`: role order and parsing. The translation tests
+  cover the new strings in every language.
+
+Not yet covered: the Viewer's dropped input frames on `/api/ws`, and the
+Accounts page itself (checked by hand against a mock API in the browser pane,
+as admin, operator and viewer).
 
 ## Open
 
-- Web UI: a user-management page, role-aware menus, translations in every
-  language file.
+- The Image menu still offers upload and delete to an Operator; the server
+  answers 403. The same goes for the Screen menu entries an Operator cannot
+  use. Hide them, or split the menu.
+- A Viewer has no Screen menu, so cannot change the video mode, which is a
+  setting of the page, not of the device.
 - `docs/reference/api.md` and `security-model.md` still describe one account.
+- The mock API of `web/scripts/ui-check` answers as an Admin only.

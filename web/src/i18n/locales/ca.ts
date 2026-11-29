@@ -902,6 +902,29 @@ const ca = {
           '8': '8 - Tot'
         }
       },
+      users: {
+        title: 'Comptes',
+        existing: 'Comptes existents',
+        newTitle: 'Compte nou',
+        role: 'Rol',
+        roleHelp: 'Els espectadors miren la pantalla. Els operadors també fan servir la màquina objectiu. Els administradors també canvien el dispositiu i gestionen els comptes.',
+        roles: {
+          viewer: 'Espectador',
+          operator: 'Operador',
+          admin: 'Administrador'
+        },
+        you: 'Aquest ets tu',
+        add: 'Afegeix un compte',
+        added: 'Compte afegit',
+        roleChanged: 'Rol canviat. El compte ha de tornar a iniciar la sessió.',
+        reset: 'Restableix la contrasenya',
+        resetTitle: 'Restableix la contrasenya de {{username}}',
+        resetHelp: "Es tanca la sessió del compte i fa servir la contrasenya nova a partir d'ara.",
+        newPassword: 'Contrasenya nova',
+        resetDone: 'Contrasenya canviada',
+        deleteTitle: 'Vols suprimir {{username}}?',
+        deleted: 'Compte suprimit'
+      },
       user: {
         title: 'Usuari'
       },
@@ -1345,7 +1368,8 @@ const ca = {
       toggle: 'Pantalla completa'
     },
     menu: {
-      collapse: 'Amaga menú'
+      collapse: 'Amaga menú',
+      viewOnly: 'Només visualització'
     }
   }
 };

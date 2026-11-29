@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import { Button } from 'antd';
+import { useAtomValue } from 'jotai';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
 import * as api from '@/api/auth.ts';
+import { roleAtLeast } from '@/lib/role.ts';
+import { roleAtom } from '@/jotai/account.ts';
 import { useSettingsLoad } from '@/hooks/useSettingsLoad.ts';
 import { PageHeader } from '@/components/page-header.tsx';
 import { InfoRow, SectionDivider, SettingRow, SettingSection } from '@/components/setting-rows.tsx';
@@ -20,6 +23,7 @@ export const Account = ({ setIsLocked }: Props) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
+  const isAdmin = roleAtLeast(useAtomValue(roleAtom), 'admin');
   const [username, setUsername] = useState('');
 
   useSettingsLoad(api.getAccount, (rsp) => setUsername(rsp.data.username));
@@ -51,11 +55,15 @@ export const Account = ({ setIsLocked }: Props) => {
           <TotpEnrollment setIsLocked={setIsLocked} />
         </SettingSection>
 
-        <SectionDivider />
+        {isAdmin && (
+          <>
+            <SectionDivider />
 
-        <SettingSection title={t('settings.account.session.title')}>
-          <SessionSettings />
-        </SettingSection>
+            <SettingSection title={t('settings.account.session.title')}>
+              <SessionSettings />
+            </SettingSection>
+          </>
+        )}
 
         <SectionDivider />
 

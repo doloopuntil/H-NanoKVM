@@ -858,6 +858,29 @@ const zh_tw = {
           '8': '8 - 全部'
         }
       },
+      users: {
+        title: '帳號',
+        existing: '現有帳號',
+        newTitle: '新帳號',
+        role: '角色',
+        roleHelp: '檢視者只能觀看畫面。操作員還可以使用目標主機。管理員還可以變更裝置並管理帳號。',
+        roles: {
+          viewer: '檢視者',
+          operator: '操作員',
+          admin: '管理員'
+        },
+        you: '這是你',
+        add: '新增帳號',
+        added: '已新增帳號',
+        roleChanged: '角色已變更。該帳號需要重新登入。',
+        reset: '重設密碼',
+        resetTitle: '重設 {{username}} 的密碼',
+        resetHelp: '該帳號將被登出，並從現在起使用新密碼。',
+        newPassword: '新密碼',
+        resetDone: '密碼已變更',
+        deleteTitle: '刪除 {{username}}？',
+        deleted: '已刪除帳號'
+      },
       user: {
         title: '使用者'
       },
@@ -1276,7 +1299,8 @@ const zh_tw = {
       toggle: '進入全螢幕模式'
     },
     menu: {
-      collapse: '收起選單'
+      collapse: '收起選單',
+      viewOnly: '僅檢視'
     }
   }
 };

@@ -34,6 +34,7 @@ const SETTINGS_PAGES = [
   [null, 'Device'],
   ['User', 'Account'],
   ['User', 'Preferences'],
+  ['User', 'Accounts'],
   ['Network', 'IP & DNS'],
   ['Network', 'Services'],
   ['Network', 'Firewall'],

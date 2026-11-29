@@ -898,6 +898,29 @@ const pt_br = {
           '8': '8 - Tudo'
         }
       },
+      users: {
+        title: 'Contas',
+        existing: 'Contas existentes',
+        newTitle: 'Nova conta',
+        role: 'Função',
+        roleHelp: 'Espectadores assistem à tela. Operadores também usam a máquina de destino. Administradores também alteram o dispositivo e gerenciam as contas.',
+        roles: {
+          viewer: 'Espectador',
+          operator: 'Operador',
+          admin: 'Administrador'
+        },
+        you: 'Este é você',
+        add: 'Adicionar conta',
+        added: 'Conta adicionada',
+        roleChanged: 'Função alterada. A conta precisa entrar novamente.',
+        reset: 'Redefinir senha',
+        resetTitle: 'Redefinir a senha de {{username}}',
+        resetHelp: 'A conta é desconectada e passa a usar a nova senha.',
+        newPassword: 'Nova senha',
+        resetDone: 'Senha alterada',
+        deleteTitle: 'Excluir {{username}}?',
+        deleted: 'Conta excluída'
+      },
       user: {
         title: 'Usuário'
       },
@@ -1339,7 +1362,8 @@ const pt_br = {
       toggle: 'Alternar tela cheia'
     },
     menu: {
-      collapse: 'Recolher menu'
+      collapse: 'Recolher menu',
+      viewOnly: 'Somente visualização'
     }
   }
 };

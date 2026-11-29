@@ -46,3 +46,23 @@ export function changePassword(
 export function isPasswordUpdated() {
   return http.get('/api/auth/password');
 }
+
+export function listUsers() {
+  return http.get('/api/auth/users');
+}
+
+export function createUser(username: string, password: string, role: string) {
+  return http.post('/api/auth/users', { username, password, role });
+}
+
+export function setUserRole(username: string, role: string) {
+  return http.post(`/api/auth/users/${encodeURIComponent(username)}/role`, { role });
+}
+
+export function resetUserPassword(username: string, password: string) {
+  return http.post(`/api/auth/users/${encodeURIComponent(username)}/password`, { password });
+}
+
+export function deleteUser(username: string) {
+  return http.delete(`/api/auth/users/${encodeURIComponent(username)}`);
+}

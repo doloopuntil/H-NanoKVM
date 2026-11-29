@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Splitter } from 'antd';
-import { useAtom, useAtomValue } from 'jotai';
+import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { useTranslation } from 'react-i18next';
 
+import * as authApi from '@/api/auth.ts';
 import * as storage from '@/lib/localstorage.ts';
+import { isRole, roleAtLeast } from '@/lib/role.ts';
 import { client } from '@/lib/websocket.ts';
+import { roleAtom, usernameAtom } from '@/jotai/account.ts';
 import { picoclawChatOpenAtom } from '@/jotai/picoclaw.ts';
 import { resolutionAtom, videoModeAtom } from '@/jotai/screen.ts';
 import { useIsDesktopLayout } from '@/hooks/useResponsiveLayout.ts';
@@ -53,6 +56,30 @@ export const Desktop = () => {
   const [videoMode, setVideoMode] = useAtom(videoModeAtom);
   const [resolution, setResolution] = useAtom(resolutionAtom);
   const isPicoclawChatOpen = useAtomValue(picoclawChatOpenAtom);
+  const [role, setRole] = useAtom(roleAtom);
+  const setUsername = useSetAtom(usernameAtom);
+  const canControl = roleAtLeast(role, 'operator');
+  const isAdmin = roleAtLeast(role, 'admin');
+
+  // The menu and the input handlers wait for the role, so nothing appears and then goes away.
+  // A failed answer leaves the least a role can do; the server refuses the rest anyway.
+  useEffect(() => {
+    let cancelled = false;
+    authApi
+      .getAccount()
+      .then((rsp) => {
+        if (cancelled) return;
+        setRole(rsp.code === 0 && isRole(rsp.data?.role) ? rsp.data.role : 'viewer');
+        setUsername(rsp.data?.username ?? '');
+      })
+      .catch((err) => {
+        console.log(err);
+        if (!cancelled) setRole('viewer');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [setRole, setUsername]);
 
   useEffect(() => {
     client.connect();
@@ -79,9 +106,9 @@ export const Desktop = () => {
       <Head title={t('head.desktop')} />
 
       {isDesktopLayout && <Notification />}
-      <TlsConfirm />
+      {isAdmin && <TlsConfirm />}
 
-      {videoMode && resolution && (
+      {role && videoMode && resolution && (
         <div className="relative flex size-full min-h-0 min-w-0">
           <Menu />
           <div className="size-full min-h-0 min-w-0">
@@ -105,24 +132,28 @@ export const Desktop = () => {
                 max="45%"
                 resizable={isDesktopLayout && isPicoclawChatOpen}
               >
-                {isDesktopLayout && isPicoclawChatOpen ? <PicoclawSidebar /> : null}
+                {isAdmin && isDesktopLayout && isPicoclawChatOpen ? <PicoclawSidebar /> : null}
               </Splitter.Panel>
             </Splitter>
           </div>
-          <ActionOverlay />
-          <Mouse />
-          <Keyboard />
-          <MobileLocalKeyboard />
+          {isAdmin && <ActionOverlay />}
+          {canControl && (
+            <>
+              <Mouse />
+              <Keyboard />
+              <MobileLocalKeyboard />
+            </>
+          )}
         </div>
       )}
 
-      {!isDesktopLayout && isPicoclawChatOpen ? (
+      {isAdmin && !isDesktopLayout && isPicoclawChatOpen ? (
         <div className="fixed inset-x-0 top-14 bottom-0 z-980 overflow-hidden bg-[#0d0d0f] shadow-2xl">
           <PicoclawSidebar />
         </div>
       ) : null}
 
-      <VirtualKeyboard />
+      {canControl && <VirtualKeyboard />}
     </div>
   );
 };

@@ -889,6 +889,29 @@ const vi = {
           '8': '8 - Tất cả'
         }
       },
+      users: {
+        title: 'Tài khoản',
+        existing: 'Tài khoản hiện có',
+        newTitle: 'Tài khoản mới',
+        role: 'Vai trò',
+        roleHelp: 'Người xem chỉ xem màn hình. Người vận hành còn dùng máy đích. Quản trị viên còn thay đổi thiết bị và quản lý tài khoản.',
+        roles: {
+          viewer: 'Người xem',
+          operator: 'Người vận hành',
+          admin: 'Quản trị viên'
+        },
+        you: 'Đây là bạn',
+        add: 'Thêm tài khoản',
+        added: 'Đã thêm tài khoản',
+        roleChanged: 'Đã đổi vai trò. Tài khoản phải đăng nhập lại.',
+        reset: 'Đặt lại mật khẩu',
+        resetTitle: 'Đặt lại mật khẩu cho {{username}}',
+        resetHelp: 'Tài khoản sẽ bị đăng xuất và dùng mật khẩu mới từ bây giờ.',
+        newPassword: 'Mật khẩu mới',
+        resetDone: 'Đã đổi mật khẩu',
+        deleteTitle: 'Xóa {{username}}?',
+        deleted: 'Đã xóa tài khoản'
+      },
       user: {
         title: 'Người dùng'
       },
@@ -1327,7 +1350,8 @@ const vi = {
       toggle: 'Chuyển đổi toàn màn hình'
     },
     menu: {
-      collapse: 'Thu gọn menu'
+      collapse: 'Thu gọn menu',
+      viewOnly: 'Chỉ xem'
     }
   }
 };

@@ -905,6 +905,29 @@ const nl = {
           '8': '8 - Alles'
         }
       },
+      users: {
+        title: 'Accounts',
+        existing: 'Bestaande accounts',
+        newTitle: 'Nieuw account',
+        role: 'Rol',
+        roleHelp: 'Kijkers bekijken het scherm. Operators gebruiken ook de doelmachine. Beheerders wijzigen ook het apparaat en beheren accounts.',
+        roles: {
+          viewer: 'Kijker',
+          operator: 'Operator',
+          admin: 'Beheerder'
+        },
+        you: 'Dit ben jij',
+        add: 'Account toevoegen',
+        added: 'Account toegevoegd',
+        roleChanged: 'Rol gewijzigd. Het account moet opnieuw inloggen.',
+        reset: 'Wachtwoord opnieuw instellen',
+        resetTitle: 'Wachtwoord van {{username}} opnieuw instellen',
+        resetHelp: 'Het account wordt uitgelogd en gebruikt vanaf nu het nieuwe wachtwoord.',
+        newPassword: 'Nieuw wachtwoord',
+        resetDone: 'Wachtwoord gewijzigd',
+        deleteTitle: '{{username}} verwijderen?',
+        deleted: 'Account verwijderd'
+      },
       user: {
         title: 'Gebruiker'
       },
@@ -1346,7 +1369,8 @@ const nl = {
       toggle: 'Volledig scherm schakelen'
     },
     menu: {
-      collapse: 'Menu samenvouwen'
+      collapse: 'Menu samenvouwen',
+      viewOnly: 'Alleen bekijken'
     }
   }
 };

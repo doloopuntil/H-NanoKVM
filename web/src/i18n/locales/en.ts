@@ -887,6 +887,29 @@ const en = {
           '8': '8 - All'
         }
       },
+      users: {
+        title: 'Accounts',
+        existing: 'Existing accounts',
+        newTitle: 'New account',
+        role: 'Role',
+        roleHelp: 'Viewers watch the screen. Operators also use the target machine. Administrators also change the device and manage accounts.',
+        roles: {
+          viewer: 'Viewer',
+          operator: 'Operator',
+          admin: 'Administrator'
+        },
+        you: 'This is you',
+        add: 'Add account',
+        added: 'Account added',
+        roleChanged: 'Role changed. The account has to sign in again.',
+        reset: 'Reset password',
+        resetTitle: 'Reset password for {{username}}',
+        resetHelp: 'The account is signed out and uses the new password from now on.',
+        newPassword: 'New password',
+        resetDone: 'Password changed',
+        deleteTitle: 'Delete {{username}}?',
+        deleted: 'Account deleted'
+      },
       user: {
         title: 'User'
       },
@@ -1324,7 +1347,8 @@ const en = {
       toggle: 'Toggle full screen'
     },
     menu: {
-      collapse: 'Collapse menu'
+      collapse: 'Collapse menu',
+      viewOnly: 'View only'
     }
   }
 };

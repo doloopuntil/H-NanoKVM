@@ -904,6 +904,29 @@ const es = {
           '8': '8 - Todo'
         }
       },
+      users: {
+        title: 'Cuentas',
+        existing: 'Cuentas existentes',
+        newTitle: 'Cuenta nueva',
+        role: 'Rol',
+        roleHelp: 'Los espectadores miran la pantalla. Los operadores también usan la máquina de destino. Los administradores también cambian el dispositivo y gestionan las cuentas.',
+        roles: {
+          viewer: 'Espectador',
+          operator: 'Operador',
+          admin: 'Administrador'
+        },
+        you: 'Eres tú',
+        add: 'Añadir cuenta',
+        added: 'Cuenta añadida',
+        roleChanged: 'Rol cambiado. La cuenta tiene que iniciar sesión de nuevo.',
+        reset: 'Restablecer contraseña',
+        resetTitle: 'Restablecer la contraseña de {{username}}',
+        resetHelp: 'Se cierra la sesión de la cuenta y desde ahora usa la contraseña nueva.',
+        newPassword: 'Contraseña nueva',
+        resetDone: 'Contraseña cambiada',
+        deleteTitle: '¿Eliminar {{username}}?',
+        deleted: 'Cuenta eliminada'
+      },
       user: {
         title: 'Usuario'
       },
@@ -1348,7 +1371,8 @@ const es = {
       toggle: 'Activar/Desactivar pantalla completa'
     },
     menu: {
-      collapse: 'Colapsar menú'
+      collapse: 'Colapsar menú',
+      viewOnly: 'Solo visualización'
     }
   }
 };

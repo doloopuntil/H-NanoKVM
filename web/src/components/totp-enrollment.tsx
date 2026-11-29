@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { Alert, Button, Input, Modal, Spin, Switch, Tag, type InputRef } from 'antd';
+import { useAtomValue } from 'jotai';
 import { useTranslation } from 'react-i18next';
 
 import * as api from '@/api/auth-totp.ts';
 import type { TotpStatus } from '@/api/auth-totp.ts';
 import { toast } from '@/lib/feedback.ts';
+import { roleAtLeast } from '@/lib/role.ts';
+import { roleAtom } from '@/jotai/account.ts';
 import { useSettingsLoad } from '@/hooks/useSettingsLoad.ts';
 import { SettingRow } from '@/components/setting-rows.tsx';
 
@@ -45,6 +48,8 @@ type Props = {
 
 export const TotpEnrollment = ({ setIsLocked, onEnrolled }: Props) => {
   const { t } = useTranslation();
+  // the policy covers every account, so only an administrator sets it
+  const isAdmin = roleAtLeast(useAtomValue(roleAtom), 'admin');
 
   const [status, setStatus] = useState<TotpStatus | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -342,18 +347,20 @@ export const TotpEnrollment = ({ setIsLocked, onEnrolled }: Props) => {
         />
       </SettingRow>
 
-      <SettingRow
-        label={t('settings.account.totp.requireTitle')}
-        description={t('settings.account.totp.requireDescription')}
-        isSwitch
-      >
-        <Switch
-          checked={!!status?.required}
-          disabled={!isEnabled}
-          loading={isSavingRequired}
-          onChange={changeRequired}
-        />
-      </SettingRow>
+      {isAdmin && (
+        <SettingRow
+          label={t('settings.account.totp.requireTitle')}
+          description={t('settings.account.totp.requireDescription')}
+          isSwitch
+        >
+          <Switch
+            checked={!!status?.required}
+            disabled={!isEnabled}
+            loading={isSavingRequired}
+            onChange={changeRequired}
+          />
+        </SettingRow>
+      )}
 
       <SettingRow
         label={t('settings.account.totp.regenerate')}

@@ -906,6 +906,29 @@ const fr = {
           '8': '8 - Tout'
         }
       },
+      users: {
+        title: 'Comptes',
+        existing: 'Comptes existants',
+        newTitle: 'Nouveau compte',
+        role: 'Rôle',
+        roleHelp: "Les observateurs regardent l'écran. Les opérateurs utilisent aussi la machine cible. Les administrateurs modifient aussi l'appareil et gèrent les comptes.",
+        roles: {
+          viewer: 'Observateur',
+          operator: 'Opérateur',
+          admin: 'Administrateur'
+        },
+        you: "C'est vous",
+        add: 'Ajouter un compte',
+        added: 'Compte ajouté',
+        roleChanged: 'Rôle modifié. Le compte doit se reconnecter.',
+        reset: 'Réinitialiser le mot de passe',
+        resetTitle: 'Réinitialiser le mot de passe de {{username}}',
+        resetHelp: 'Le compte est déconnecté et utilise le nouveau mot de passe à partir de maintenant.',
+        newPassword: 'Nouveau mot de passe',
+        resetDone: 'Mot de passe modifié',
+        deleteTitle: 'Supprimer {{username}}?',
+        deleted: 'Compte supprimé'
+      },
       user: {
         title: 'Utilisateur'
       },
@@ -1352,7 +1375,8 @@ const fr = {
       toggle: 'Basculer vers le plein écran'
     },
     menu: {
-      collapse: 'Réduire le menu'
+      collapse: 'Réduire le menu',
+      viewOnly: 'Lecture seule'
     }
   }
 };

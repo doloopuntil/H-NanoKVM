@@ -31,7 +31,12 @@ export const answers = {
   // sign-in, boot and menu bar
   '/api/auth/setup': { required: false },
   '/api/auth/password': { isUpdated: true },
-  '/api/auth/account': { username: 'admin' },
+  '/api/auth/account': { username: 'admin', role: 'admin' },
+  '/api/auth/users': [
+    { username: 'admin', role: 'admin', totpEnabled: true },
+    { username: 'driver', role: 'operator', totpEnabled: false },
+    { username: 'watcher', role: 'viewer', totpEnabled: false }
+  ],
   '/api/application/version': { current: '2.1.0', latest: '2.1.0' },
   '/api/application/current-version': { current: '2.1.0' },
   '/api/vm/info': {

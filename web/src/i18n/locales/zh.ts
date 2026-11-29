@@ -856,6 +856,29 @@ const zh = {
           '8': '8 - 全部'
         }
       },
+      users: {
+        title: '账户',
+        existing: '现有账户',
+        newTitle: '新账户',
+        role: '角色',
+        roleHelp: '查看者只能观看屏幕。操作员还可以使用目标主机。管理员还可以更改设备并管理账户。',
+        roles: {
+          viewer: '查看者',
+          operator: '操作员',
+          admin: '管理员'
+        },
+        you: '这是你',
+        add: '添加账户',
+        added: '账户已添加',
+        roleChanged: '角色已更改。该账户需要重新登录。',
+        reset: '重置密码',
+        resetTitle: '重置 {{username}} 的密码',
+        resetHelp: '该账户将被登出，并从现在起使用新密码。',
+        newPassword: '新密码',
+        resetDone: '密码已更改',
+        deleteTitle: '删除 {{username}}？',
+        deleted: '账户已删除'
+      },
       user: {
         title: '用户'
       },
@@ -1274,7 +1297,8 @@ const zh = {
       toggle: '切换全屏'
     },
     menu: {
-      collapse: '收起'
+      collapse: '收起',
+      viewOnly: '仅查看'
     }
   }
 };

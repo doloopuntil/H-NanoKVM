@@ -892,6 +892,29 @@ const cz = {
           '8': '8 - Vše'
         }
       },
+      users: {
+        title: 'Účty',
+        existing: 'Existující účty',
+        newTitle: 'Nový účet',
+        role: 'Role',
+        roleHelp: 'Diváci sledují obrazovku. Operátoři také ovládají cílový počítač. Správci také mění zařízení a spravují účty.',
+        roles: {
+          viewer: 'Divák',
+          operator: 'Operátor',
+          admin: 'Správce'
+        },
+        you: 'To jste vy',
+        add: 'Přidat účet',
+        added: 'Účet přidán',
+        roleChanged: 'Role byla změněna. Účet se musí znovu přihlásit.',
+        reset: 'Resetovat heslo',
+        resetTitle: 'Resetovat heslo pro {{username}}',
+        resetHelp: 'Účet bude odhlášen a od teď používá nové heslo.',
+        newPassword: 'Nové heslo',
+        resetDone: 'Heslo změněno',
+        deleteTitle: 'Smazat {{username}}?',
+        deleted: 'Účet smazán'
+      },
       user: {
         title: 'Uživatel'
       },
@@ -1332,7 +1355,8 @@ const cz = {
       toggle: 'Přepnout na celou obrazovku'
     },
     menu: {
-      collapse: 'Sbalit nabídku'
+      collapse: 'Sbalit nabídku',
+      viewOnly: 'Pouze zobrazení'
     }
   }
 };

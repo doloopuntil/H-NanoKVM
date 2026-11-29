@@ -899,6 +899,29 @@ const se = {
           '8': '8 - Alla'
         }
       },
+      users: {
+        title: 'Konton',
+        existing: 'Befintliga konton',
+        newTitle: 'Nytt konto',
+        role: 'Roll',
+        roleHelp: 'Tittare ser skärmen. Operatörer använder också målmaskinen. Administratörer ändrar också enheten och hanterar konton.',
+        roles: {
+          viewer: 'Tittare',
+          operator: 'Operatör',
+          admin: 'Administratör'
+        },
+        you: 'Det här är du',
+        add: 'Lägg till konto',
+        added: 'Konto tillagt',
+        roleChanged: 'Rollen har ändrats. Kontot måste logga in igen.',
+        reset: 'Återställ lösenord',
+        resetTitle: 'Återställ lösenordet för {{username}}',
+        resetHelp: 'Kontot loggas ut och använder det nya lösenordet från och med nu.',
+        newPassword: 'Nytt lösenord',
+        resetDone: 'Lösenordet har ändrats',
+        deleteTitle: 'Ta bort {{username}}?',
+        deleted: 'Konto borttaget'
+      },
       user: {
         title: 'Användare'
       },
@@ -1337,7 +1360,8 @@ const se = {
       toggle: 'Växla fullskärm'
     },
     menu: {
-      collapse: 'Fäll ihop menyn'
+      collapse: 'Fäll ihop menyn',
+      viewOnly: 'Endast visning'
     }
   }
 };

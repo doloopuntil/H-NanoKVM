@@ -4,8 +4,11 @@ import clsx from 'clsx';
 import { useAtomValue } from 'jotai';
 import { GripVerticalIcon } from 'lucide-react';
 import Draggable, { DraggableData, DraggableEvent } from 'react-draggable';
+import { useTranslation } from 'react-i18next';
 
 import { HNANOKVM_MARK_SRC, HNANOKVM_NAME, HNANOKVM_SHORT_NAME } from '@/lib/hnanokvm.ts';
+import { roleAtLeast } from '@/lib/role.ts';
+import { roleAtom } from '@/jotai/account.ts';
 import { keyboardLedStatusVisibleAtom, menuDisabledItemsAtom } from '@/jotai/settings.ts';
 import { useMenuBounds } from '@/hooks/useMenuBounds.ts';
 import { useMenuVisibility } from '@/hooks/useMenuVisibility.ts';
@@ -29,6 +32,11 @@ import { Wol } from './wol';
 export const Menu = () => {
   const nodeRef = useRef<HTMLDivElement | null>(null);
   const isDesktopLayout = useIsDesktopLayout();
+
+  const { t } = useTranslation();
+  const role = useAtomValue(roleAtom);
+  const canControl = roleAtLeast(role, 'operator');
+  const isAdmin = roleAtLeast(role, 'admin');
 
   const menuDisabledItems = useAtomValue(menuDisabledItemsAtom);
   const isKeyboardLedStatusVisible = useAtomValue(keyboardLedStatusVisibleAtom);
@@ -115,29 +123,37 @@ export const Menu = () => {
               </div>
               <Divider orientation="vertical" />
 
-              <Screen />
-              <LocalKeyboardButton />
-              <Keyboard />
-              <Mouse />
+              {canControl ? (
+                <>
+                  <Screen />
+                  <LocalKeyboardButton />
+                  <Keyboard />
+                  <Mouse />
+                </>
+              ) : (
+                <span className="px-2 text-sm whitespace-nowrap text-neutral-400 select-none">
+                  {t('menu.viewOnly')}
+                </span>
+              )}
               <Divider orientation="vertical" />
 
-              {isEnabled('image') && <Image />}
-              {isEnabled('terminal') && <Terminal />}
-              {isEnabled('script') && <Script />}
-              {isEnabled('wol') && <Wol />}
+              {canControl && isEnabled('image') && <Image />}
+              {isAdmin && isEnabled('terminal') && <Terminal />}
+              {isAdmin && isEnabled('script') && <Script />}
+              {canControl && isEnabled('wol') && <Wol />}
 
-              {['image', 'script', 'terminal', 'wol'].some(isEnabled) && (
+              {canControl && ['image', 'script', 'terminal', 'wol'].some(isEnabled) && (
                 <Divider orientation="vertical" />
               )}
 
-              {isEnabled('picoclaw') && (
+              {isAdmin && isEnabled('picoclaw') && (
                 <>
                   <Picoclaw />
                   <Divider orientation="vertical" />
                 </>
               )}
 
-              {isEnabled('power') && (
+              {canControl && isEnabled('power') && (
                 <>
                   <Power />
                   <Divider orientation="vertical" />
