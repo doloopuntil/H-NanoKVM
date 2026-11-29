@@ -22,7 +22,8 @@ HNANOKVM_SOPH_MEDIA_OSDRV_PATCHES = \
 	vpu-block-lock-sleeps jpeg-huffman-tables-without-vmalloc \
 	jpeg-load-tables-only-when-they-change vc-remove-only-what-was-registered \
 	fix-bugs-clang-reports sys-cache-ops-in-buffers venc-source-formats \
-	sys-buffer-bounds vi-drop-frames-that-fail-the-csi-checks base-eth-mac-record
+	sys-buffer-bounds vi-drop-frames-that-fail-the-csi-checks base-eth-mac-record \
+	vpss-bt709-channel-output
 
 # Build order follows KBUILD_EXTRA_SYMBOLS: each directory links against the ones before it.
 HNANOKVM_SOPH_MEDIA_DIRS = sys base cif vcodec jpeg cvi_vc_drv vi vpss dwa rgn vo
