@@ -44,6 +44,8 @@ const H264_IDR_SECONDS: u32 = 10;
 const H264_IDR_MIN_GAP_MS: u64 = 500;
 const FRESH_FRAME_DISCARD_COUNT: u8 = 5;
 const READ_LOCK_MS: u64 = 1000;
+/// How long after an H.264 read the NV21 output stays limited-range BT.709 for video.
+const VIDEO_QUIET_MS: u64 = 2000;
 const DEINIT_JOIN_MS: u64 = 2000;
 const HW_FILE: &str = "/etc/kvm/hw";
 
@@ -101,6 +103,7 @@ struct Vi {
     /// The input size the camera started with (the width/height files it read).
     cam_input: Option<(u16, u16)>,
     frame_undetect_count: u8,
+    last_video_read_ms: Option<u64>,
     sample: Vec<u8>,
     sample_raw_size: usize,
     h264: H264,
@@ -172,6 +175,7 @@ impl<P: Platform> Engine<P> {
                 auto_res: None,
                 cam_input: None,
                 frame_undetect_count: 0,
+                last_video_read_ms: None,
                 sample: vec![0; FRAME_SAMPLE_SIZE],
                 sample_raw_size: 0,
                 h264: H264::default(),
@@ -670,6 +674,21 @@ impl<P: Platform> Engine<P> {
         if vi.reinit {
             self.p.cam_mirror_flip();
             vi.reinit = false;
+        }
+        // JPEG decoders read full-range BT.601, the H.264 encoder limited BT.709: the NV21
+        // output is JFIF while only MJPEG reads it. A switch drops the queued frames; the
+        // one in flight is skipped.
+        let now = self.p.now_ms();
+        if kind == VENC_H264 {
+            vi.last_video_read_ms = Some(now);
+        }
+        let video_active = vi
+            .last_video_read_ms
+            .is_some_and(|t| now.saturating_sub(t) < VIDEO_QUIET_MS);
+        if self.p.cam_set_jfif(kind == VENC_MJPEG && !video_active) > 0
+            && self.s.fresh_frames.load(Acquire) == 0
+        {
+            self.s.fresh_frames.store(1, Release);
         }
         let (mut fw, mut fh, mut size) = self.p.frame_read()?;
         // Drop the frames queued while HDMI was idle, all in this read: each used to cost

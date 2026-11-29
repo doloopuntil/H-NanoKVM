@@ -66,6 +66,8 @@ pub trait Platform: Send + Sync + 'static {
     fn cam_restart(&self, w: u16, h: u16);
     fn cam_set_size(&self, w: u16, h: u16) -> bool;
     fn cam_mirror_flip(&self);
+    /// NV21 output colour: JFIF for MJPEG, limited BT.709 for video; 1 when it switched.
+    fn cam_set_jfif(&self, jfif: bool) -> i32;
     fn cam_close(&self);
     fn mmf_is_init(&self) -> bool;
     fn mmf_deinit(&self, force: bool);

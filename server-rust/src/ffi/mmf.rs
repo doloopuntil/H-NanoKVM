@@ -27,6 +27,7 @@ mod linked {
         pub fn mmf_del_vi_channel(ch: c_int) -> c_int;
         pub fn mmf_vi_chn_is_open(ch: c_int) -> bool;
         pub fn mmf_vi_aligned_width(ch: c_int) -> c_int;
+        pub fn mmf_vi_chn_set_jfif(ch: c_int, jfif: c_int) -> c_int;
         pub fn mmf_set_vi_hmirror(ch: c_int, en: bool);
         pub fn mmf_set_vi_vflip(ch: c_int, en: bool);
         pub fn mmf_vi_frame_pop(
@@ -96,6 +97,9 @@ impl Mmf for LinkedMmf {
     }
     fn vi_aligned_width(&mut self, ch: i32) -> i32 {
         unsafe { linked::mmf_vi_aligned_width(ch) }
+    }
+    fn vi_chn_set_jfif(&mut self, ch: i32, jfif: bool) -> i32 {
+        unsafe { linked::mmf_vi_chn_set_jfif(ch, jfif.into()) }
     }
     fn set_vi_hmirror(&mut self, ch: i32, en: bool) {
         unsafe { linked::mmf_set_vi_hmirror(ch, en) }
@@ -211,6 +215,9 @@ impl Mmf for LinkedMmf {
         false
     }
     fn vi_aligned_width(&mut self, _: i32) -> i32 {
+        0
+    }
+    fn vi_chn_set_jfif(&mut self, _: i32, _: bool) -> i32 {
         0
     }
     fn set_vi_hmirror(&mut self, _: i32, _: bool) {}

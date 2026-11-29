@@ -759,6 +759,10 @@ impl Platform for TestPlatform {
         self.w().trace("cam mirror_flip".to_string());
     }
 
+    fn cam_set_jfif(&self, _jfif: bool) -> i32 {
+        0
+    }
+
     fn cam_close(&self) {
         let mut w = self.w();
         w.trace("cam close".to_string());

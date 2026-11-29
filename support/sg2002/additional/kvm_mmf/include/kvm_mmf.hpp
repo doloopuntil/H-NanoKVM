@@ -44,6 +44,9 @@ int mmf_del_vi_channel(int ch);
 int mmf_del_vi_channel_all(void);
 bool mmf_vi_chn_is_open(int ch);
 int mmf_vi_aligned_width(int ch);
+// Switch the channel between JFIF (full-range BT.601, for MJPEG) and limited-range BT.709 (video).
+// 1: switched; 0: nothing to do; -1: error.
+int mmf_vi_chn_set_jfif(int ch, int jfif);
 void mmf_set_vi_hmirror(int ch, bool en);
 void mmf_set_vi_vflip(int ch, bool en);
 

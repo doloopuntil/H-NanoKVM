@@ -62,6 +62,8 @@ pub trait Mmf {
     fn del_vi_channel(&mut self, ch: i32) -> i32;
     fn vi_chn_is_open(&mut self, ch: i32) -> bool;
     fn vi_aligned_width(&mut self, ch: i32) -> i32;
+    /// `mmf_vi_chn_set_jfif`: 1 switched, 0 nothing to do, -1 error.
+    fn vi_chn_set_jfif(&mut self, ch: i32, jfif: bool) -> i32;
     fn set_vi_hmirror(&mut self, ch: i32, en: bool);
     fn set_vi_vflip(&mut self, ch: i32, en: bool);
     fn vi_frame_pop(&mut self, ch: i32) -> Result<ViFrame, i32>;
@@ -239,6 +241,15 @@ impl<M: Mmf> Media<M> {
         // SAFETY: the mapping covers the leased frame's `size` bytes (the read checked the
         // length) and stays valid until the next read or release, which need &mut self.
         Some(unsafe { std::slice::from_raw_parts(ptr, self.frame.size) })
+    }
+
+    /// Puts the NV21 channel in JFIF (full-range BT.601) for MJPEG or in limited-range
+    /// BT.709 for video; 1 when it switched, which drops the frames queued so far.
+    pub fn cam_set_jfif(&mut self, jfif: bool) -> i32 {
+        match &self.cam {
+            Some(cam) if cam.ch >= 0 => self.mmf.vi_chn_set_jfif(cam.ch, jfif),
+            _ => 0,
+        }
     }
 
     pub fn frame_release(&mut self) {

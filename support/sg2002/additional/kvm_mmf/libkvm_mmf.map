@@ -28,6 +28,7 @@
 		mmf_venc_request_idr;
 		mmf_vi_aligned_width;
 		mmf_vi_chn_is_open;
+		mmf_vi_chn_set_jfif;
 		mmf_vi_deinit;
 		mmf_vi_frame_free;
 		mmf_vi_frame_map;

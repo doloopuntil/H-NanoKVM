@@ -24,6 +24,7 @@
 #include "cvi_sns_ctrl.h"
 #include "cvi_sys.h"
 #include <linux/sys_uapi.h>
+#include <linux/vpss_uapi.h>
 #include "sample_comm.h"
 #include "kvm_mmf.hpp"
 
@@ -1277,6 +1278,63 @@ int mmf_get_vi_unused_channel(void) {
 	return _vi_get_unused_ch();
 }
 
+/*
+ * Colour (from NanoKVM-OS, Gleb Pesin). The HDMI receiver sends limited-range
+ * BT.709 YCbCr. VPSS converts its input to RGB with the group matrix and every
+ * YUV channel back with the channel's: by default full-range BT.601 both ways,
+ * so YUV passed through unchanged, but JPEG, which decoders read as full-range
+ * BT.601 (JFIF), came out pale: black at 16, white at 235. With the receiver's
+ * matrix at the input the group works in true RGB; a channel in
+ * VIDEO_FORMAT_LINEAR_BT709 (osdrv patch vpss-bt709-channel-output) converts
+ * back to limited-range BT.709 for the video encoders, one in LINEAR to JFIF.
+ * A kernel without that patch keeps the default matrices.
+ */
+extern "C" CVI_S32 vpss_set_grp_csc(CVI_S32 fd, const struct vpss_grp_csc_cfg *cfg);
+static bool _mmf_vpss_true_rgb = true;
+
+static CVI_S32 _mmf_vpss_set_source_colour(VPSS_GRP grp, bool bt709)
+{
+	// 10-bit fractions, bit 13 the sign. BT.709 limited: 1.1644 (Y - 16)
+	// + 1.7927 (Cr - 128); - 0.2132 (Cb - 128) - 0.5329 (Cr - 128);
+	// + 2.1124 (Cb - 128). The default, full-range BT.601, is the matrix
+	// the kernel sets when it creates the group.
+	const uint16_t neg = 1 << 13;
+	const uint16_t limited709[3][3] = {{1192, 0, 1836}, {1192, (uint16_t)(neg | 218), (uint16_t)(neg | 546)}, {1192, 2163, 0}};
+	const uint16_t full601[3][3] = {{1024, 0, 1436}, {1024, (uint16_t)(neg | 352), (uint16_t)(neg | 731)}, {1024, 1815, 0}};
+	struct vpss_grp_csc_cfg cfg = {};
+	cfg.VpssGrp = grp;
+	for (int i = 0; i < PROC_AMP_MAX; ++i) cfg.proc_amp[i] = 50; // neutral
+	memcpy(cfg.coef, bt709 ? limited709 : full601, sizeof(cfg.coef));
+	cfg.sub[0] = bt709 ? 16 : 0;
+	cfg.sub[1] = cfg.sub[2] = 128;
+	const CVI_S32 fd = CVI_VPSS_GetChnFd(grp, 0);
+	const CVI_S32 result = fd < 0 ? fd : vpss_set_grp_csc(fd, &cfg);
+	if (result != CVI_SUCCESS)
+		SAMPLE_PRT("VPSS group %d input colour matrix not set\n", grp);
+	return result;
+}
+
+// Whether the kernel knows VIDEO_FORMAT_LINEAR_BT709: its /proc/cvitek/vpss
+// names a channel in it "BT709" (an older one says "UNKNOWN"). Asked once,
+// after a channel has been set to it.
+static bool _mmf_vpss_bt709_supported(void)
+{
+	static int supported = -1;
+	if (supported < 0) {
+		supported = 0;
+		FILE *proc = fopen("/proc/cvitek/vpss", "r");
+		char line[256];
+		while (proc && fgets(line, sizeof(line), proc))
+			if (strstr(line, "BT709")) { supported = 1; break; }
+		if (proc) fclose(proc);
+		if (!supported) {
+			SAMPLE_PRT("kernel without BT.709 VPSS output: default colour matrices\n");
+			_mmf_vpss_true_rgb = false;
+		}
+	}
+	return supported;
+}
+
 static CVI_S32 _mmf_vpss_chn_init(VPSS_GRP VpssGrp, VPSS_CHN VpssChn, int width, int height, PIXEL_FORMAT_E format, int fps, int depth, bool mirror, bool flip, int fit)
 {
 #if 1
@@ -1366,10 +1424,28 @@ static CVI_S32 _mmf_vpss_chn_init(VPSS_GRP VpssGrp, VPSS_CHN VpssChn, int width,
 		}
 	}
 
+	// The video encoders read the receiver's limited BT.709; mmf_vi_chn_set_jfif
+	// switches the channel to JFIF while only MJPEG reads it.
+	if (_mmf_vpss_true_rgb)
+		chn_attr.enVideoFormat = VIDEO_FORMAT_LINEAR_BT709;
+
 	s32Ret = CVI_VPSS_SetChnAttr(VpssGrp, VpssChn, &chn_attr);
 	if (s32Ret != CVI_SUCCESS) {
 		SAMPLE_PRT("CVI_VPSS_SetChnAttr failed with %#x\n", s32Ret);
 		return CVI_FAILURE;
+	}
+	if (chn_attr.enVideoFormat == VIDEO_FORMAT_LINEAR_BT709 && !_mmf_vpss_bt709_supported()) {
+		// A kernel without the BT.709 channel output: back to the default
+		// matrices, so the video keeps its colours.
+		s32Ret = _mmf_vpss_set_source_colour(VpssGrp, false);
+		if (s32Ret != CVI_SUCCESS)
+			return s32Ret;
+		chn_attr.enVideoFormat = VIDEO_FORMAT_LINEAR;
+		s32Ret = CVI_VPSS_SetChnAttr(VpssGrp, VpssChn, &chn_attr);
+		if (s32Ret != CVI_SUCCESS) {
+			SAMPLE_PRT("CVI_VPSS_SetChnAttr failed with %#x\n", s32Ret);
+			return s32Ret;
+		}
 	}
 
 	s32Ret = CVI_VPSS_EnableChn(VpssGrp, VpssChn);
@@ -1450,6 +1526,11 @@ static CVI_S32 _mmf_vpss_init_new(VPSS_GRP VpssGrp, CVI_U32 width, CVI_U32 heigh
 	if (s32Ret != CVI_SUCCESS) {
 		SAMPLE_PRT("CVI_VPSS_ResetGrp(grp:%d) failed with %#x!%d\n", VpssGrp, s32Ret, CVI_ERR_VPSS_ILLEGAL_PARAM);
 		return CVI_FAILURE;
+	}
+	s32Ret = _mmf_vpss_set_source_colour(VpssGrp, _mmf_vpss_true_rgb);
+	if (s32Ret != CVI_SUCCESS) {
+		CVI_VPSS_DestroyGrp(VpssGrp);
+		return s32Ret;
 	}
 
 	s32Ret = CVI_VPSS_StartGrp(VpssGrp);
@@ -1657,6 +1738,22 @@ bool mmf_vi_chn_is_open(int ch) {
 	}
 
 	return priv.vi_chn_is_inited[ch];
+}
+
+// The NV21 output feeds the H.264 encoder (limited-range BT.709) and MJPEG, which
+// JPEG decoders read as full-range BT.601. The engine switches it to JFIF while
+// only MJPEG reads it. A new matrix makes the driver drop the frames the channel
+// has queued. 1: switched; 0: nothing to do (already so, a kernel without the
+// BT.709 output); -1: error.
+int mmf_vi_chn_set_jfif(int ch, int jfif) {
+	if (!_mmf_vpss_true_rgb) return 0;
+	if (ch < 0 || ch >= MMF_VI_MAX_CHN || !priv.vi_chn_is_inited[ch]) return -1;
+	VPSS_CHN_ATTR_S attr;
+	if (CVI_VPSS_GetChnAttr(0, ch, &attr) != CVI_SUCCESS) return -1;
+	const VIDEO_FORMAT_E want = jfif ? VIDEO_FORMAT_LINEAR : VIDEO_FORMAT_LINEAR_BT709;
+	if (attr.enVideoFormat == want) return 0;
+	attr.enVideoFormat = want;
+	return CVI_VPSS_SetChnAttr(0, ch, &attr) == CVI_SUCCESS ? 1 : -1;
 }
 
 int mmf_vi_aligned_width(int ch) {

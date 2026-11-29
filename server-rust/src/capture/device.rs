@@ -311,6 +311,10 @@ impl Platform for Device {
         lock(&self.media).cam_mirror_flip()
     }
 
+    fn cam_set_jfif(&self, jfif: bool) -> i32 {
+        lock(&self.media).cam_set_jfif(jfif)
+    }
+
     fn cam_close(&self) {
         lock(&self.media).cam_close()
     }

@@ -167,6 +167,9 @@ impl Mmf for Fake {
         self.out(format!("mmf vi_aligned_width {ch} -> {}", self.align));
         self.align
     }
+    fn vi_chn_set_jfif(&mut self, _: i32, _: bool) -> i32 {
+        0
+    }
     fn set_vi_hmirror(&mut self, ch: i32, en: bool) {
         self.out(format!("mmf set_vi_hmirror {ch} {}", u8::from(en)));
     }
