@@ -1,6 +1,6 @@
 ---
 status: current
-applies-to: system 1.0.0 / app 3.0.0 (Linux 6.18)
+applies-to: system 1.0.0 / app 1.0.0 (Linux 6.18)
 last-checked: 2026-11-26
 source: .github/workflows/build.yml
 ---

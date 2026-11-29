@@ -1,6 +1,6 @@
 # H-NanoKVM documentation
 
-Current for **system 0.4.0 / application 2.1.0**. Every current page starts with
+Current for **system 1.0.0 / application 1.0.0**. Every current page starts with
 a small header: `status`, the release it `applies-to`, and when it was
 `last-checked`. Pages in `archive/` are historical records and are not
 maintained.
@@ -51,8 +51,8 @@ For people running the device.
 ## Releases
 
 - [Changelog](../CHANGELOG.md): the list of release pages
-- [System 1.0.0 / application 3.0.0, Linux 6.18](releases/1.0.0.md) (unreleased)
-- [System 0.4.0 / application 2.1.0](releases/0.4.0.md) (unreleased)
+- [System 1.0.0 / application 1.0.0, Linux 6.18](releases/1.0.0.md) (unreleased)
+- [System 0.4.0 / application 2.1.0](releases/0.4.0.md) (never published; included in 1.0.0)
 - [RC12: application 2.0.42 / system 0.3.0-raw.12](releases/rc12-2.0.42-raw.12.md)
   and its [key transition](releases/2.0.42-key-transition.md)
 - [RC11: application 2.0.40 / system 0.3.0-raw.10](releases/rc11-2.0.40-raw.10.md)

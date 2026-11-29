@@ -4,7 +4,7 @@
 #
 ################################################################################
 
-HNANOKVM_KVMAPP_VERSION = 3.0.0
+HNANOKVM_KVMAPP_VERSION = 1.0.0
 HNANOKVM_KVMAPP_SOURCE_DIR ?= \
 	$(abspath $(BR2_EXTERNAL_HNANOKVM_PATH)/../../build/kvmapp-rust/kvmapp)
 HNANOKVM_KVMAPP_SITE = $(HNANOKVM_KVMAPP_SOURCE_DIR)

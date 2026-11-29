@@ -1,6 +1,6 @@
 ---
 status: current
-applies-to: app 2.1.0
+applies-to: app 1.0.0
 last-checked: 2026-11-01
 ---
 

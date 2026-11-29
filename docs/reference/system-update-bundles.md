@@ -185,7 +185,7 @@ contains:
 - `target`: hardware/build target, currently `sg2002-hnanokvm-sd`.
 - `base_version`: base image marker expected before update.
 - `kernel_version`: kernel version expected after update.
-- `required_app_version`: minimum application version, currently `2.0.42`.
+- `required_app_version`: minimum application version, currently `1.0.0`.
 - `required_free_bytes`: required free space on `/data`.
 - `requires_reboot`: whether the update must reboot.
 - `operations`: fixed backend operation list.

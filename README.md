@@ -17,7 +17,7 @@ updates, and a locked-down default configuration. It builds on
 
 > [!NOTE]
 > This is beta firmware. The current version is **system 1.0.0 with
-> application 3.0.0**. It is not published as a release yet: build the SD image
+> application 1.0.0**. It is not published as a release yet: build the SD image
 > in CI and flash it ([Install](docs/guide/install.md)). Online update channels
 > for 1.0.0 are still to be set up.
 

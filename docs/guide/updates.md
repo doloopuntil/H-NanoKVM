@@ -1,6 +1,6 @@
 ---
 status: current
-applies-to: system 0.4.0 / app 2.1.0
+applies-to: system 1.0.0 / app 1.0.0
 last-checked: 2026-10-28
 ---
 
@@ -139,7 +139,7 @@ recover by itself from a device that cannot boot at all; reflash the card then.
 
 Use an application update for anything inside `/kvmapp`. Use a system update, or
 a fresh SD card, only when the base system changes. A system bundle can require a
-minimum application version (RC12's required app 2.0.42), so install the
+minimum application version, so install the
 application update first when both are offered.
 
 ## For maintainers
