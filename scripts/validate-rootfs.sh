@@ -74,6 +74,13 @@ else
 	fail "could not read the Avahi configuration"
 fi
 
+# The init scripts configure eth0 and wlan0; the Buildroot 2026.11 eudev renames them (enx<mac>) unless this rule is masked
+if dump /etc/udev/rules.d/80-net-name-slot.rules netname.rules; then
+	! grep -q '^[^#]' "$TMP_DIR/netname.rules" || fail "the interface naming rule mask has rules in it"
+else
+	fail "interface names are not pinned: /etc/udev/rules.d/80-net-name-slot.rules is missing"
+fi
+
 # T-Head code generation: musl uses the extensions
 if dump /usr/lib/libc.so libc.so; then
 	readelf -A "$TMP_DIR/libc.so" 2>/dev/null | grep -Fq xtheadmempair || fail "libc.so is not built for the T-Head extensions"

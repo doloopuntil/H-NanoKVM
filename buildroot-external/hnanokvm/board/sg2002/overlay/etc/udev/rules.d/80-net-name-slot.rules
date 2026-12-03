@@ -1,0 +1,1 @@
+# Masks eudev's rules of the same name: interfaces keep kernel names (eth0, wlan0), which the init scripts use.
