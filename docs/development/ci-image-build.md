@@ -64,7 +64,7 @@ the tarball (buildroot.org publishes it in the `.sign` file) and the SHA-256 of 
 we patch. The workflow, `make buildroot-bootstrap` and the build scripts read it. `make
 buildroot-source` unpacks the tarball, applies `buildroot-external/hnanokvm/buildroot-patches/<series>/*.patch`
 and writes `build/buildroot/buildroot-<version>-patched`. The series is the release without
-`-rcN` or a point release, so `2026.11-rc2`, `2026.11` and `2026.11.1` share
+`-rcN` or a point release, so `2026.11-rc3`, `2026.11` and `2026.11.1` share
 `buildroot-patches/2026.11`. The only patch is `0001-hostapd-disable-11be.patch`: upstream builds
 802.11be, which the access point does not use. Per-package patches for versions Buildroot
 builds (BusyBox, Linux, U-Boot, OpenSBI) are under `board/sg2002/patches` and are not part of

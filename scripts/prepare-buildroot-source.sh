@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 . "$ROOT/scripts/buildroot-pin.sh"
 VERSION=$BUILDROOT_VERSION
-# 2026.11-rc2, 2026.11 and 2026.11.1 share one patch series
+# 2026.11-rc3, 2026.11 and 2026.11.1 share one patch series
 SERIES="$(printf '%s' "$VERSION" | sed -E 's/-rc[0-9]+$//; s/^([0-9]+\.[0-9]+)\..*/\1/')"
 ARCHIVE="${BUILDROOT_ARCHIVE:-$ROOT/build/downloads/buildroot-${VERSION}.tar.xz}"
 PROBE_ROOT="${HNANOKVM_BUILDROOT_ROOT:-$ROOT/build/buildroot}"
