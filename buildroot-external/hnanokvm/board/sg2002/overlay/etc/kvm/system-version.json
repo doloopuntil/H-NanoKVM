@@ -2,5 +2,5 @@
   "version": "1.0.0",
   "target": "sg2002-hnanokvm-sd",
   "base_version": "Buildroot 2026.11 port",
-  "kernel_version": "6.18.65"
+  "kernel_version": "6.18.66"
 }

@@ -1,7 +1,7 @@
 ---
 status: current
 applies-to: system 1.0.0 / app 1.0.0 (Linux 6.18)
-last-checked: 2026-11-29
+last-checked: 2026-12-04
 source: .github/workflows/build.yml
 ---
 
@@ -39,7 +39,7 @@ number as its last part (run 3 is `1.0.3`), so each build is newer than the one 
 `scripts/fetch-licheerv-external.sh`), builds:
 
 - the musl toolchain and the userland;
-- Linux 6.18.65 with licheerv's patch series and our board patches 0001-0007, configured from
+- Linux 6.18.66 with licheerv's patch series and our board patches 0001-0007, configured from
   `board/sg2002/linux-6.18/nanokvm_defconfig` plus `nanokvm.fragment`, and the
   `sg2002-nanokvm-lite.dts` device tree;
   Moving to a newer 6.18.x means the version in the defconfig, the two hash directories under
@@ -105,7 +105,7 @@ comes from its stock image.
   release string and patches 0001-0007, `DEVMEM` off, signed modules only, lockdown and the memory-safety
   options in the kernel `.config`, a signature on every `.ko`, no `devmem` in BusyBox, U-Boot's `BOOTDELAY=0` and its TRNG seed options,
   the 11 modules in
-  `/lib/modules/6.18.65/extra`, Buildroot's `libstdc++` and `libgcc_s` in `/usr/lib` and no
+  `/lib/modules/6.18.66/extra`, Buildroot's `libstdc++` and `libgcc_s` in `/usr/lib` and no
   GCC runtime, OpenCV or `libgomp` in `dl_lib`, a `libsys.so` that maps through
   `/dev/cvi-sys` and not `/dev/mem`, the `sg2002-hnanokvm-sd` target and
   kernel version in `system-version.json`, `scripts/validate-nanokvm-rootfs.sh`, and
@@ -126,7 +126,7 @@ The workflow runs in the `hnanokvm-image-build` concurrency group
 | Content | 5.10 pipeline | 6.18 pipeline |
 | --- | --- | --- |
 | Toolchain for kernel and modules | `sophgo/host-tools` GCC | Buildroot's own musl GCC |
-| Kernel | vendor 5.10 rehydrated to 5.10.265 from `git.kernel.org` stable | Linux 6.18.65 from kernel.org through Buildroot, licheerv patches plus 0001-0007 |
+| Kernel | vendor 5.10 rehydrated to 5.10.265 from `git.kernel.org` stable | Linux 6.18.66 from kernel.org through Buildroot, licheerv patches plus 0001-0007 |
 | Kernel modules | 57 in-tree, external and media modules into the `/mnt/system/ko` skeleton | built in except the 11 media modules (`hnanokvm-soph-media`) and the Wi-Fi/BT modules |
 | FSBL, OpenSBI, U-Boot | vendor SDK stock build (U-Boot 2021.10) | FSBL from `sophgo/fsbl`, OpenSBI 1.8.1 and U-Boot 2025.10 from Buildroot |
 | Boot payload | `boot.sd` | `boot.scr` and the verified FIT `boot.itb` |
@@ -152,7 +152,7 @@ Every external source the 6.18 build fetches, all pinned to a commit or a releas
 | External source | What it provides |
 | --- | --- |
 | `buildroot.org` | The Buildroot release, and through it the cross-compiler (GCC 15.3, musl 1.2.6) that builds the whole image, native code included, and the Linux 6.18 source from kernel.org |
-| `doloopuntil/buildroot-external-licheervnano` | The licheerv patch series and board files for Linux 6.18: a fork of `lone0/buildroot-external-licheervnano` whose patches apply to 6.18.29 and 6.18.65 |
+| `doloopuntil/buildroot-external-licheervnano` | The licheerv patch series and board files for Linux 6.18: a fork of `lone0/buildroot-external-licheervnano` whose patches apply to 6.18.29, 6.18.65 and 6.18.66 |
 | `sophgo/fsbl` | The FSBL source |
 | `sophgo/osdrv` and `sophgo/cvi_mpi` (one dated release) | The media kernel modules and the middleware libraries; one release for both keeps the user/kernel structs consistent |
 | `sophgo/SensorSupportList` | The sensor list the middleware build needs |

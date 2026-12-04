@@ -1,7 +1,7 @@
 ---
 status: current
 applies-to: system-update metadata format 2
-last-checked: 2026-11-29
+last-checked: 2026-12-04
 ---
 
 # System-update bundles and channels
@@ -217,7 +217,7 @@ Create the bundle:
 
 ```sh
 BASE_VERSION=Buildroot-2026.11-port \
-KERNEL_VERSION=6.18.65 \
+KERNEL_VERSION=6.18.66 \
 make system-update-bundle SYSTEM_UPDATE_VERSION=0.1.0
 ```
 

@@ -32,7 +32,7 @@ jobs:
     env:
       RUN_ROOT: ${{ github.workspace }}/build/image-run
       EXPECTED_SYSTEM_VERSION: 1.0.0
-      EXPECTED_KERNEL_RELEASE: 6.18.65
+      EXPECTED_KERNEL_RELEASE: 6.18.66
       HNANOKVM_KVMAPP_SOURCE_DIR: ${{ github.workspace }}/build/kvmapp-rust/kvmapp
     steps:
       - name: Checkout

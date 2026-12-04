@@ -8,7 +8,7 @@ const sysVersion = {
   version: '0.4.0',
   target: 'sg2002',
   baseVersion: 'buildroot-2026.02',
-  kernelVersion: '6.18.65',
+  kernelVersion: '6.18.66',
   rootfsVersion: '0.4.0',
   model: 'NanoKVM',
   hardwareVersion: 'PCIE',
