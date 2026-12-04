@@ -91,7 +91,7 @@ rerun mostly compiles from cache. The vendor SDK is not built: nothing in the 6.
 comes from its stock image.
 
 - **`build-image`**: runs `scripts/build-buildroot-image.sh toolchain` first, which
-  configures Buildroot and builds only its cross-compiler (GCC 14.4, pinned in the defconfig) and musl 1.2.6. That one
+  configures Buildroot and builds only its cross-compiler (GCC 15.3, Buildroot's default) and musl 1.2.6. That one
   toolchain then builds the Sophgo middleware (`scripts/build-sdk-middleware.sh`), and, after
   `scripts/stage-sg2002-sdk.sh` has staged its headers and sample code, `libkvm_mmf.so` with
   plain CMake
@@ -130,7 +130,7 @@ The workflow runs in the `hnanokvm-image-build` concurrency group
 | Kernel modules | 57 in-tree, external and media modules into the `/mnt/system/ko` skeleton | built in except the 11 media modules (`hnanokvm-soph-media`) and the Wi-Fi/BT modules |
 | FSBL, OpenSBI, U-Boot | vendor SDK stock build (U-Boot 2021.10) | FSBL from `sophgo/fsbl`, OpenSBI 1.8.1 and U-Boot 2025.10 from Buildroot |
 | Boot payload | `boot.sd` | `boot.scr` and the verified FIT `boot.itb` |
-| Media middleware and `libkvm` | `build-native-libkvm`, T-Head GCC 10.2 | Buildroot's GCC 14.4, in the `build-image` job |
+| Media middleware and `libkvm` | `build-native-libkvm`, T-Head GCC 10.2 | Buildroot's GCC 15.3, in the `build-image` job |
 | GCC runtime | `vendor-sdk-stock` | Buildroot's, in `/usr/lib` |
 | `libsns_lt6911.so` | `vendor-sdk-stock` | not shipped: nothing loads it |
 
@@ -151,7 +151,7 @@ Every external source the 6.18 build fetches, all pinned to a commit or a releas
 
 | External source | What it provides |
 | --- | --- |
-| `buildroot.org` | The Buildroot release, and through it the cross-compiler (GCC 14.4, musl 1.2.6) that builds the whole image, native code included, and the Linux 6.18 source from kernel.org |
+| `buildroot.org` | The Buildroot release, and through it the cross-compiler (GCC 15.3, musl 1.2.6) that builds the whole image, native code included, and the Linux 6.18 source from kernel.org |
 | `doloopuntil/buildroot-external-licheervnano` | The licheerv patch series and board files for Linux 6.18: a fork of `lone0/buildroot-external-licheervnano` whose patches apply to 6.18.29 and 6.18.65 |
 | `sophgo/fsbl` | The FSBL source |
 | `sophgo/osdrv` and `sophgo/cvi_mpi` (one dated release) | The media kernel modules and the middleware libraries; one release for both keeps the user/kernel structs consistent |
