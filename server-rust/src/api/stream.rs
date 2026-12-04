@@ -943,6 +943,7 @@ async fn run_h264_source() {
     loop {
         interval.tick().await;
         if H264_SOURCE.client_count() == 0 {
+            capture::video_stopped();
             return;
         }
 
@@ -954,9 +955,13 @@ async fn run_h264_source() {
         match h264_direct_producer_action(screen.mode, h264_capture_disabled()) {
             H264DirectProducerAction::StopDisabled => {
                 update_h264_capture_status(primary_h264_mode(), -8);
+                capture::video_stopped();
                 return;
             }
-            H264DirectProducerAction::WaitForH264Mode => continue,
+            H264DirectProducerAction::WaitForH264Mode => {
+                capture::video_stopped();
+                continue;
+            }
             H264DirectProducerAction::Capture => {}
         }
         if !H264_DIRECT_FIRST_READ_LOGGED.swap(true, Ordering::Relaxed) {

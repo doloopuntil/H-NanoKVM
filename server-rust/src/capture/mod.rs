@@ -88,6 +88,13 @@ pub fn read_h264(
     })
 }
 
+/// The H.264 reader has stopped, so MJPEG gets its own colour range at once.
+pub fn video_stopped() {
+    if let Ok(c) = capture() {
+        c.engine.video_stopped();
+    }
+}
+
 pub fn set_frame_detect(frames: u8) -> Result<()> {
     with(|e| e.set_frame_detect(frames))
 }

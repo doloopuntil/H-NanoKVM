@@ -74,6 +74,7 @@ pub(super) struct Shared {
     pub stream_stop: AtomicBool,
     pub h264_fps: AtomicU8,
     pub keyframe_requested: AtomicBool,
+    pub video_stopped: AtomicBool,
     pub capture_enabled: AtomicBool,
     pub signal_active: AtomicBool,
     pub stop_threads: AtomicBool,
@@ -416,6 +417,11 @@ impl<P: Platform> Engine<P> {
         self.s.keyframe_requested.store(true, Relaxed);
     }
 
+    /// The H.264 reader has stopped: the next MJPEG read need not wait out `VIDEO_QUIET_MS`.
+    pub fn video_stopped(&self) {
+        self.s.video_stopped.store(true, Relaxed);
+    }
+
     pub fn set_frame_detect(&self, frames: u8) {
         self.s.frame_detect.store(frames.min(100), Relaxed);
         self.s.stream_stop.store(false, Relaxed);
@@ -679,6 +685,9 @@ impl<P: Platform> Engine<P> {
         // output is JFIF while only MJPEG reads it. A switch drops the queued frames; the
         // one in flight is skipped.
         let now = self.p.now_ms();
+        if self.s.video_stopped.swap(false, Relaxed) {
+            vi.last_video_read_ms = None;
+        }
         if kind == VENC_H264 {
             vi.last_video_read_ms = Some(now);
         }
