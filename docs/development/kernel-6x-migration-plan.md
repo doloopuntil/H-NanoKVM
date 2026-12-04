@@ -1,7 +1,7 @@
 ---
-status: plan (Phases 0 to 2 done on the Lite: 6.18 boots, media modules load, HDMI capture streams; the musl/T-Head userland part is on main)
+status: Phases 0 to 7 done and on main (the 6.18 line). Open, in this order: the 24 h soak, first setup approved by the user key, the power-cut durability test
 applies-to: the last 5.10 system -> system 1.0.0 on Linux 6.18
-last-checked: 2026-11-06 (Phase 2 on the Lite: 11 media modules, MJPEG, WebRTC and Direct H.264)
+last-checked: 2026-12-04
 ---
 
 # Plan: migrate from the vendor 5.10 kernel to mainline 6.18
@@ -16,7 +16,7 @@ Evidence tags used throughout:
 - **[I]** inferred from names, docs or behaviour; plausible but not proven.
 - **[U]** unverified; needs the device (the Lite) or more reading.
 
-Nothing here has been run on hardware.
+Sections 1 to 6 were written before the hardware work; the notes under each phase in section 7 record what was run on the Lite.
 
 ## 1. Decisions already made
 
@@ -1670,9 +1670,13 @@ boot, reboot restarts on both clock profiles, MJPEG and H.264 show a picture. Le
    `0x1605` (LT6911C).
 3. Update channels: decided 2026-11-28. The server reads the releases of
    `doloopuntil/H-NanoKVM` and trusts only `hnanokvm-release-001` (woffko's keys are gone);
-   `release.yml` signs and publishes system and application updates (2026-11-29; an
-   application update may require a minimum system version). Open: the first release.
-4. Open the pull request from `kernel-6x-migration` to `main`.
+   `release.yml` signs and publishes system and application updates (an application update may
+   require a minimum system version). Done: application 1.0.0 to 1.0.4 (2026-11-29 to
+   2026-12-04; updates installed on the Lite with the virtual disk on and off) and system
+   1.0.16 with the `hnanokvm-system-stable` channel (2026-12-04). Open: a system update installed
+   from the channel on a device.
+4. Done: the work is on `main`, which is the 6.18 line since 2026-11-27 (no pull request was
+   needed).
 
 Never build the FSBL with `SWITCH_32K_XTAL`: with the RTC on XTAL32K (`RTC_CTRL0` bit 10) a
 reboot powers the Lite off (`a23f4ca4`).

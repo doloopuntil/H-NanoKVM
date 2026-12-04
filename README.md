@@ -16,13 +16,12 @@ updates, and a locked-down default configuration. It builds on
 [woffko/Hardened_NanoKVM](https://github.com/woffko/Hardened_NanoKVM).
 
 > [!NOTE]
-> This is beta firmware. The current version is **system 1.0.0 with
-> application 1.0.0**. The application is published as the release
-> [`hnanokvm-app-1.0.0`](https://github.com/doloopuntil/H-NanoKVM/releases/tag/hnanokvm-app-1.0.0);
-> the system is not yet. Build the SD image in CI and flash it
-> ([Install](docs/guide/install.md)). A device already on 1.0.0 updates from this
-> repository's releases ([Updates](docs/guide/updates.md)); one on an older system or on
-> another firmware has to be flashed once.
+> This is beta firmware. The current versions are **application 1.0.4 and system 1.0.16**,
+> published as [releases of this repository](https://github.com/doloopuntil/H-NanoKVM/releases).
+> The releases carry updates only, not an SD image: build the image in CI and flash it
+> ([Install](docs/guide/install.md)). A device on a 6.18 image of this project updates from
+> **Settings > System > Updates** ([Updates](docs/guide/updates.md)); one on an older system or
+> on another firmware has to be flashed once.
 
 ## Coming from sipeed/NanoKVM
 
@@ -67,8 +66,8 @@ Not carried over: the Go server, multiple user accounts, upstream's OTA servers
 
 ## Install and update
 
-1. Build the image with the [CI image build](docs/development/ci-image-build.md). No
-   system release is published yet.
+1. Build the image with the [CI image build](docs/development/ci-image-build.md). The
+   releases hold update archives, not an SD image.
 2. Flash it to a microSD card: [Install](docs/guide/install.md).
 3. Open the device in a browser and create the account.
 

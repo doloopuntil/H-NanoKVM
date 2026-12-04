@@ -1,7 +1,7 @@
 ---
 status: current
 applies-to: system 1.0.0 / app 1.0.0
-last-checked: 2026-11-29
+last-checked: 2026-12-04
 ---
 
 # Updates
@@ -14,10 +14,9 @@ partitions and can leave a device that does not boot.
 > The update channels are the releases of
 > [doloopuntil/H-NanoKVM](https://github.com/doloopuntil/H-NanoKVM/releases), signed with
 > this project's release key; the devices trust no other key (woffko's channels and keys
-> are not read any more). Until the first release is published, **Check** finds
-> nothing: install by flashing an SD card ([Install](install.md)) or by uploading a bundle
-> (**Local updates**, below). Application 1.0.0 is published (release `hnanokvm-app-1.0.0`);
-> no system update is yet, so **Check** finds nothing under System. A device still on woffko's
+> are not read any more). Application 1.0.4 and system 1.0.16 are published. Releases hold
+> update archives, not an SD image: install by flashing a card ([Install](install.md)) or
+> by uploading a bundle (**Local updates**, below). A device still on woffko's
 > firmware or on a system before this one cannot read these channels and has to be flashed
 > ([System-update bundles](../reference/system-update-bundles.md#channels) has the publishing side).
 
