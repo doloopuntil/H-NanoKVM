@@ -16,11 +16,10 @@ without the seeds.
 From NanoKVM-OS (platform/uboot/0010-rng-cv181x-trng.patch, commit 4d625675),
 where it was checked on a NanoKVM PCIe. Adapted to this tree: the node goes
 into sg2002-licheerv-nano-b.dts, which has no -u-boot.dtsi here, and the
-Kconfig entry and the includes of board.c follow v2025.10 with the licheerv
+Kconfig entry and the includes of board.c follow v2026.10 with the licheerv
 patches.
 ---
 diff --git a/arch/riscv/dts/sg2002-licheerv-nano-b.dts b/arch/riscv/dts/sg2002-licheerv-nano-b.dts
-index 4dee967..cbd15e7 100644
 --- a/arch/riscv/dts/sg2002-licheerv-nano-b.dts
 +++ b/arch/riscv/dts/sg2002-licheerv-nano-b.dts
 @@ -30,6 +30,17 @@
@@ -42,7 +41,6 @@ index 4dee967..cbd15e7 100644
  
  &osc {
 diff --git a/board/sophgo/licheerv_nano/board.c b/board/sophgo/licheerv_nano/board.c
-index 415c2fc..01a6aad 100644
 --- a/board/sophgo/licheerv_nano/board.c
 +++ b/board/sophgo/licheerv_nano/board.c
 @@ -3,8 +3,12 @@
@@ -90,12 +88,11 @@ index 415c2fc..01a6aad 100644
 +}
 +#endif
 diff --git a/drivers/rng/Kconfig b/drivers/rng/Kconfig
-index b35d8c6..8e59a12 100644
 --- a/drivers/rng/Kconfig
 +++ b/drivers/rng/Kconfig
-@@ -23,6 +23,13 @@ config RNG_MESON
+@@ -30,6 +30,13 @@ config RNG_MPFS
  	  Enable support for hardware random number generator
- 	  of Amlogic Meson SoCs.
+ 	  of Microchip's PolarFire SoCs.
  
 +config RNG_CV181X
 +	bool "CV181x (SG2002) true random number generator"
@@ -108,7 +105,6 @@ index b35d8c6..8e59a12 100644
  	bool "Sandbox random number generator"
  	depends on SANDBOX
 diff --git a/drivers/rng/Makefile b/drivers/rng/Makefile
-index 30c5827..86a8ea2 100644
 --- a/drivers/rng/Makefile
 +++ b/drivers/rng/Makefile
 @@ -4,6 +4,7 @@
@@ -117,11 +113,10 @@ index 30c5827..86a8ea2 100644
  obj-$(CONFIG_$(PHASE_)DM_RNG) += rng-uclass.o
 +obj-$(CONFIG_RNG_CV181X) += cv181x_trng.o
  obj-$(CONFIG_RNG_MESON) += meson-rng.o
+ obj-$(CONFIG_RNG_MPFS) += mpfs_rng.o
  obj-$(CONFIG_RNG_SANDBOX) += sandbox_rng.o
- obj-$(CONFIG_RNG_MSM) += msm_rng.o
 diff --git a/drivers/rng/cv181x_trng.c b/drivers/rng/cv181x_trng.c
 new file mode 100644
-index 0000000..3372121
 --- /dev/null
 +++ b/drivers/rng/cv181x_trng.c
 @@ -0,0 +1,153 @@
