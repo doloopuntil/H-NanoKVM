@@ -6,7 +6,7 @@
 
 # The osdrv release the middleware headers come from (SOPHGO_OSDRV_SHA in build.yml);
 # the middleware's ioctl ABI depends on it.
-HNANOKVM_SOPH_MEDIA_VERSION = 1b3a49649d18488ecf54fb4fcb6c27599e433fdc
+HNANOKVM_SOPH_MEDIA_VERSION = e3622ff59a71faf2c43c390921fb5544303111d1
 HNANOKVM_SOPH_MEDIA_SITE = https://github.com/sophgo/osdrv.git
 HNANOKVM_SOPH_MEDIA_SITE_METHOD = git
 HNANOKVM_SOPH_MEDIA_LICENSE = GPL-2.0
@@ -38,7 +38,7 @@ HNANOKVM_SOPH_MEDIA_MODULE_MAKE_OPTS = \
 define HNANOKVM_SOPH_MEDIA_APPLY_OSDRV_PATCHES
 	$(foreach p,$(HNANOKVM_SOPH_MEDIA_OSDRV_PATCHES), \
 		patch -d $(@D) -p1 --forward --fuzz=0 \
-			-i $(HNANOKVM_SOPH_MEDIA_PATCH_DIR)/sophgo-osdrv-1b3a496-$(p).patch$(sep))
+			-i $(HNANOKVM_SOPH_MEDIA_PATCH_DIR)/sophgo-osdrv-e3622ff-$(p).patch$(sep))
 	mkdir -p $(@D)/interdrv/include/compat
 	cp -a $(HNANOKVM_SOPH_MEDIA_PKGDIR)/include/. $(@D)/interdrv/include/compat/
 	touch $(@D)/interdrv/Module.symvers \

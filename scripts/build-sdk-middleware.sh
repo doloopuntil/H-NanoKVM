@@ -51,7 +51,7 @@ cp -r "$MW/include" "$MW_INC"
 rm -rf "$MW_INC/linux"
 SYS_INC=$MW/modules/sys/include
 BIN_INC=$MW/modules/bin/include
-ISP_INC=$MW/modules/isp/include/cv181x
+ISP_INC=$MW/include/isp/cv181x
 VI_INC=$MW/modules/vi/include
 VPSS_INC=$MW/modules/vpss/include
 VO_INC=$MW/modules/vo/include

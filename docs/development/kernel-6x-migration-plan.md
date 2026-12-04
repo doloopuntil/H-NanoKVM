@@ -280,9 +280,9 @@ records a hardware run on 2026-06-02; the TPU DT patch still says unverified).
 
 | Item | Pin |
 | --- | --- |
-| osdrv | `1b3a49649d18488ecf54fb4fcb6c27599e433fdc` (2026.08.24 weekly release) |
-| cvi_mpi | `693a72a1d52f2e08ea767e0a72905e81f10572a5` |
-| Sensor list | `e2824e1d07f516c41238e123fefbab71a34843bc` |
+| osdrv | `e3622ff59a71faf2c43c390921fb5544303111d1` (2026.10.28 weekly release) |
+| cvi_mpi | `923e41a3e1801573c74c27d9717f7eaf24babfa2` (2026.10.28 weekly release) |
+| Sensor list | `b77f304241ed7ec920eeca3fe9a3c0ffd59009a0` (sg200x-dev, 2026.10.28 weekly release) |
 | Vendor SDK (Hardened) | `d88d58feca49ef15f4cc7bd1f27dbf17dc25f85e` (sipeed/LicheeRV-Nano-Build) |
 | FSBL (licheerv) | `d4003f15b35d43ad4842f427050ab2bba0114fa5` (same repo, different commit; re-check the two Hardened FSBL patches apply) |
 | Linux | 6.18.29 |

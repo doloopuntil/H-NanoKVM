@@ -568,7 +568,7 @@ index 75e1428..89e6449 100644
  		struct cvi_csi_status	sts_csi;
  		struct cvi_lvds_status	sts_lvds;
 diff --git a/interdrv/cvi_vc_drv/cvi_vc_drv.c b/interdrv/cvi_vc_drv/cvi_vc_drv.c
-index 30530c8..d21a105 100644
+index 69a0134..316f851 100644
 --- a/interdrv/cvi_vc_drv/cvi_vc_drv.c
 +++ b/interdrv/cvi_vc_drv/cvi_vc_drv.c
 @@ -1,4 +1,7 @@
@@ -577,9 +577,9 @@ index 30530c8..d21a105 100644
 +#include <linux/of.h>
 +#include <linux/platform_device.h>
  #include <linux/slab.h>
+ #include <linux/rwsem.h>
  #include <base_cb.h>
- #include <base_ctx.h>
-@@ -1357,7 +1360,7 @@ static int cvi_vc_drv_register_cdev(struct cvi_vc_drv_device *vdev)
+@@ -1400,7 +1403,7 @@ static int cvi_vc_drv_register_cdev(struct cvi_vc_drv_device *vdev)
  	int err = 0;
  	int i = 0;
  
@@ -588,7 +588,7 @@ index 30530c8..d21a105 100644
  	if (IS_ERR(vdev->cvi_vc_class)) {
  		pr_err("create class failed\n");
  		return PTR_ERR(vdev->cvi_vc_class);
-@@ -1662,7 +1665,7 @@ ERROR_PROBE_DEVICE:
+@@ -1706,7 +1709,7 @@ ERROR_PROBE_DEVICE:
  	return err;
  }
  
@@ -597,7 +597,7 @@ index 30530c8..d21a105 100644
  {
  	struct cvi_vc_drv_device *vdev = platform_get_drvdata(pdev);
  
-@@ -1697,7 +1700,7 @@ static int cvi_vc_drv_remove(struct platform_device *pdev)
+@@ -1741,7 +1744,7 @@ static int cvi_vc_drv_remove(struct platform_device *pdev)
  	}
  #endif
  	class_destroy(vdev->cvi_vc_class);
@@ -1462,10 +1462,10 @@ index 9c48fb9..ff583b2 100644
  #if (KERNEL_VERSION(5, 10, 0) <= LINUX_VERSION_CODE)
  static const struct proc_ops _vi_proc_fops = {
 diff --git a/interdrv/vi/chip/cv181x/vi.c b/interdrv/vi/chip/cv181x/vi.c
-index 79a2982..2349e1b 100644
+index 3cebea7..8d47c45 100644
 --- a/interdrv/vi/chip/cv181x/vi.c
 +++ b/interdrv/vi/chip/cv181x/vi.c
-@@ -81,7 +81,7 @@ struct cvi_gdc_mesh g_vi_mesh[VI_MAX_CHN_NUM];
+@@ -85,7 +85,7 @@ struct cvi_gdc_mesh g_vi_mesh[VI_MAX_CHN_NUM];
  #if (KERNEL_VERSION(4, 15, 0) <= LINUX_VERSION_CODE)
  static void legacy_timer_emu_func(struct timer_list *t)
  {
@@ -1474,7 +1474,7 @@ index 79a2982..2349e1b 100644
  
  	lt->function(lt->data);
  }
-@@ -2154,11 +2154,11 @@ void usr_pic_time_remove(void)
+@@ -2158,11 +2158,11 @@ void usr_pic_time_remove(void)
  {
  #if (KERNEL_VERSION(4, 15, 0) <= LINUX_VERSION_CODE)
  	if (timer_pending(&usr_pic_timer.t)) {
@@ -1488,7 +1488,7 @@ index 79a2982..2349e1b 100644
  		init_timer(&usr_pic_timer);
  #endif
  	}
-@@ -4643,7 +4643,7 @@ int vi_create_thread(struct cvi_vi_dev *vdev, enum E_VI_TH th_id)
+@@ -4647,7 +4647,7 @@ int vi_create_thread(struct cvi_vi_dev *vdev, enum E_VI_TH th_id)
  		return -1;
  	}
  
@@ -1497,7 +1497,7 @@ index 79a2982..2349e1b 100644
  
  	if (vdev->vi_th[th_id].w_thread == NULL) {
  		switch (th_id) {
-@@ -4679,7 +4679,7 @@ int vi_create_thread(struct cvi_vi_dev *vdev, enum E_VI_TH th_id)
+@@ -4683,7 +4683,7 @@ int vi_create_thread(struct cvi_vi_dev *vdev, enum E_VI_TH th_id)
  			return -1;
  		}
  
@@ -1506,7 +1506,7 @@ index 79a2982..2349e1b 100644
  
  		vdev->vi_th[th_id].flag = 0;
  		atomic_set(&vdev->vi_th[th_id].thread_exit, 0);
-@@ -5128,7 +5128,8 @@ static int ai_isp_resolve_cfg(struct cvi_vi_dev *vdev, ai_isp_cfg_t cfg)
+@@ -5132,7 +5132,8 @@ static int ai_isp_resolve_cfg(struct cvi_vi_dev *vdev, ai_isp_cfg_t cfg)
  			}
  
  			if (cfg.param_size == sizeof(ai_isp_bnr_cfg_t)) {
@@ -1818,10 +1818,10 @@ index 165a425..e5ff14b 100644
  
  static CVI_U32 sclr_test_init(void)
 diff --git a/interdrv/vpss/chip/cv181x/vpss_core.c b/interdrv/vpss/chip/cv181x/vpss_core.c
-index a716fa4..8a19a43 100644
+index 2e220e9..0ef20b8 100644
 --- a/interdrv/vpss/chip/cv181x/vpss_core.c
 +++ b/interdrv/vpss/chip/cv181x/vpss_core.c
-@@ -1709,13 +1709,13 @@ err_irq:
+@@ -1720,13 +1720,13 @@ err_irq:
   * bmd_remove - device remove method.
   * @pdev: Pointer of platform device.
   */
@@ -1837,7 +1837,7 @@ index a716fa4..8a19a43 100644
  	}
  
  	/* scaler rm cb */
-@@ -1726,7 +1726,7 @@ static int cvi_vpss_remove(struct platform_device *pdev)
+@@ -1737,7 +1737,7 @@ static int cvi_vpss_remove(struct platform_device *pdev)
  	dev = dev_get_drvdata(&pdev->dev);
  	if (!dev) {
  		dev_err(&pdev->dev, "Can not get cvi_vpss drvdata");
@@ -1846,7 +1846,7 @@ index a716fa4..8a19a43 100644
  	}
  
  #if defined(CONFIG_SCLR_TEST)
-@@ -1740,7 +1740,7 @@ static int cvi_vpss_remove(struct platform_device *pdev)
+@@ -1751,7 +1751,7 @@ static int cvi_vpss_remove(struct platform_device *pdev)
  	misc_deregister(&dev->miscdev);
  	dev_set_drvdata(&pdev->dev, NULL);
  
@@ -1895,10 +1895,10 @@ index 1fa3795..d258c9d 100644
  #include <stdio.h>
  #include <string.h>
 diff --git a/interdrv/vpss/common/vpss.c b/interdrv/vpss/common/vpss.c
-index bfdf73b..9c961f0 100644
+index afee933..27b92c2 100644
 --- a/interdrv/vpss/common/vpss.c
 +++ b/interdrv/vpss/common/vpss.c
-@@ -5146,7 +5146,7 @@ static void vpss_start_handler(void)
+@@ -5147,7 +5147,7 @@ static void vpss_start_handler(void)
  	char thread_name[32];
  
  	// Same as sched_set_fifo in linux 5.x
@@ -1907,7 +1907,7 @@ index bfdf73b..9c961f0 100644
  
  	for (u8VpssDev = 0; u8VpssDev < VPSS_IP_NUM; u8VpssDev++) {
  		handler_ctx[u8VpssDev].u8VpssDev = u8VpssDev;
-@@ -5169,7 +5169,7 @@ static void vpss_start_handler(void)
+@@ -5170,7 +5170,7 @@ static void vpss_start_handler(void)
  			pr_err("failed to create vpss kthread, u8VpssDev=%d\n", u8VpssDev);
  		}
  

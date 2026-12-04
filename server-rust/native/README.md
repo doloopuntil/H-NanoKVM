@@ -138,7 +138,7 @@ that the source libraries kept every symbol MaixCDK's prebuilts exported; with t
 prebuilts gone from git and only source builds in the image, that check went too.
 The libraries, the headers and sample code `libkvm_mmf.so` compiles against,
 the sensor list (`sophgo/SensorSupportList`) and every video kernel module come
-from one Sophgo release (2026-08-24: `cvi_mpi` 693a72a, `osdrv` 1b3a496), so
+from one Sophgo release (2026-10-28: `cvi_mpi` 923e41a, `osdrv` e3622ff), so
 user space and the drivers agree on every shared struct. Our changes on top:
 - `libvi` never starts the VI debug thread, which ran `system("cat /proc/...")`
   on VI errors, and `libsys` maps media buffers through `/dev/cvi-sys` instead of
@@ -148,7 +148,7 @@ user space and the drivers agree on every shared struct. Our changes on top:
   on the LT6911 YUV bypass pipe, the `soph_sys` media-memory allocator that
   replaces ION, an `mmap` on `/dev/cvi-sys` limited to its buffers, video encoder
   packets kept in that carveout, and the 5.10.265 build fixes
-  (`buildroot-external/hnanokvm/board/sg2002/kernel/patches/sophgo-osdrv-1b3a496-*.patch`).
+  (`buildroot-external/hnanokvm/board/sg2002/kernel/patches/sophgo-osdrv-e3622ff-*.patch`).
 
 ## dl_lib's prebuilt middleware: removed
 

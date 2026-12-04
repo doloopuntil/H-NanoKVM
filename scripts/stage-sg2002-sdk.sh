@@ -33,7 +33,7 @@ mkdir -p "$OUT/include/isp/cv181x" "$OUT/uapi/linux" "$OUT/sample" "$OUT/modules
 cp -r "$MPI/include/." "$OUT/include/"
 # cvi_mpi's own uapi copy (cv180x cvi_defines.h): <linux/...> must come from osdrv.
 rm -rf "$OUT/include/linux"
-cp "$MPI"/modules/isp/include/cv181x/*.h "$OUT/include/isp/cv181x/"
+test -f "$OUT/include/isp/cv181x/cvi_comm_isp.h"
 cp "$UAPI"/common/uapi/linux/*.h "$UAPI"/chip/cv181x/uapi/linux/*.h "$OUT/uapi/linux/"
 grep -q "define MO_TBL_SIZE 2048" "$OUT/uapi/linux/vi_uapi.h"
 cp -r "$MPI/sample/common" "$OUT/sample/common"

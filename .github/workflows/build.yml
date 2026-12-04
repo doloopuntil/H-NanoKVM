@@ -14,11 +14,11 @@ env:
   RUST_VERSION: "1.99.0"
   # sophgo/fsbl sg200x-dev, weekly release 2026-11-06.
   SOPHGO_FSBL_SHA: 5a80c127cf614dea7f534d5b5352886a1c720d37
-  # One Sophgo weekly release (2026-08-24) for every video kernel module and middleware library,
+  # One Sophgo weekly release (2026-10-28) for every video kernel module and middleware library,
   # and the sensor list (enum and names) that release's sample code reads.
-  SOPHGO_OSDRV_SHA: 1b3a49649d18488ecf54fb4fcb6c27599e433fdc
-  SOPHGO_CVI_MPI_SHA: 693a72a1d52f2e08ea767e0a72905e81f10572a5
-  SOPHGO_SENSOR_LIST_SHA: e2824e1d07f516c41238e123fefbab71a34843bc
+  SOPHGO_OSDRV_SHA: e3622ff59a71faf2c43c390921fb5544303111d1
+  SOPHGO_CVI_MPI_SHA: 923e41a3e1801573c74c27d9717f7eaf24babfa2
+  SOPHGO_SENSOR_LIST_SHA: b77f304241ed7ec920eeca3fe9a3c0ffd59009a0
   LICHEERV_EXTERNAL_SHA: 1e7b8dd2e6a034c7f282b66470c5d064e53b3ac8
 
 jobs:

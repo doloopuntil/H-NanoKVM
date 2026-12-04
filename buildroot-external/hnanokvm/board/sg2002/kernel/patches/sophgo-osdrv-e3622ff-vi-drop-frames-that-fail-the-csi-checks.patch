@@ -73,12 +73,15 @@ H-NanoKVM: the same changes. Two added blocks are placed by hand: NanoKVM-OS's
 0001 makes cvi_isp_buf_queue() and _vi_postraw_ctrl_setup() static, so their
 context does not match upstream osdrv or this tree.
 
+H-NanoKVM, osdrv 2026.10.28: upstream made the 30-error limit a module
+parameter (vi_err_retry_max). The limit stays removed here, so it has no effect.
+
 ---
 diff --git a/interdrv/vi/chip/cv181x/vi.c b/interdrv/vi/chip/cv181x/vi.c
-index 2009c67..c29c087 100644
+index 8087e11..1e0ce1e 100644
 --- a/interdrv/vi/chip/cv181x/vi.c
 +++ b/interdrv/vi/chip/cv181x/vi.c
-@@ -261,6 +261,46 @@ void pre_raw_num_enq(struct _isp_sof_raw_num_q *q, struct _isp_raw_num_n *n)
+@@ -265,6 +265,46 @@ void pre_raw_num_enq(struct _isp_sof_raw_num_q *q, struct _isp_raw_num_n *n)
  	spin_unlock_irqrestore(&raw_num_lock, flags);
  }
  
@@ -125,7 +128,7 @@ index 2009c67..c29c087 100644
  void cvi_isp_buf_queue(struct cvi_vi_dev *vdev, struct cvi_isp_buf *b)
  {
  	unsigned long flags;
-@@ -2302,6 +2342,7 @@ static void _isp_yuv_bypass_buf_enq(struct cvi_vi_dev *vdev, const enum cvi_isp_
+@@ -2306,6 +2346,7 @@ static void _isp_yuv_bypass_buf_enq(struct cvi_vi_dev *vdev, const enum cvi_isp_
  		vi_pr(VI_WARN, "no buffer\n");
  		return;
  	}
@@ -133,7 +136,7 @@ index 2009c67..c29c087 100644
  
  	vi_pr(VI_DBG, "update yuv bypass outbuf: 0x%llx raw_%d chn_num(%d)\n",
  			b->buf.planes[0].addr, raw_num, buf_chn);
-@@ -2369,7 +2410,9 @@ static void _isp_yuv_bypass_buf_enq(struct cvi_vi_dev *vdev, const enum cvi_isp_
+@@ -2373,7 +2414,9 @@ static void _isp_yuv_bypass_buf_enq(struct cvi_vi_dev *vdev, const enum cvi_isp_
  	}
  }
  
@@ -144,7 +147,7 @@ index 2009c67..c29c087 100644
  {
  	struct isp_ctx *ctx = &vdev->ctx;
  	u8 buf_chn;
-@@ -2382,6 +2425,13 @@ static int _isp_yuv_bypass_trigger(struct cvi_vi_dev *vdev, const enum cvi_isp_r
+@@ -2386,6 +2429,13 @@ static int _isp_yuv_bypass_trigger(struct cvi_vi_dev *vdev, const enum cvi_isp_r
  			return -1;
  		}
  		buf_chn = (raw_num == ISP_PRERAW_A) ? hw_chn_num : vdev->ctx.rawb_chnstr_num + hw_chn_num;
@@ -158,7 +161,7 @@ index 2009c67..c29c087 100644
  
  		_isp_yuv_bypass_buf_enq(vdev, raw_num, buf_chn);
  		isp_pre_trig(ctx, raw_num, hw_chn_num);
-@@ -2389,6 +2439,22 @@ static int _isp_yuv_bypass_trigger(struct cvi_vi_dev *vdev, const enum cvi_isp_r
+@@ -2393,6 +2443,22 @@ static int _isp_yuv_bypass_trigger(struct cvi_vi_dev *vdev, const enum cvi_isp_r
  	return 0;
  }
  
@@ -181,7 +184,7 @@ index 2009c67..c29c087 100644
  void _vi_postraw_ctrl_setup(struct cvi_vi_dev *vdev)
  {
  	struct isp_ctx *ctx = &vdev->ctx;
-@@ -3192,6 +3258,16 @@ int vi_stop_streaming(struct cvi_vi_dev *vdev)
+@@ -3196,6 +3262,16 @@ int vi_stop_streaming(struct cvi_vi_dev *vdev)
  		INIT_LIST_HEAD(&vdev->qbuf_list[i]);
  		spin_unlock_irqrestore(&vdev->qbuf_lock, flags);
  	}
@@ -198,7 +201,7 @@ index 2009c67..c29c087 100644
  
  	spin_lock_irqsave(&dq_lock, flags);
  	while (!list_empty(&dqbuf_q.list)) {
-@@ -6957,6 +7033,68 @@ static void _vi_show_debug_info(void)
+@@ -6961,6 +7037,68 @@ static void _vi_show_debug_info(void)
  	gOverflowInfo = NULL;
  }
  
@@ -267,21 +270,21 @@ index 2009c67..c29c087 100644
  static void _vi_err_retrig_preraw(struct cvi_vi_dev *vdev, const enum cvi_isp_raw err_raw_num)
  {
  	struct isp_ctx *ctx = &vdev->ctx;
-@@ -6970,10 +7108,9 @@ static void _vi_err_retrig_preraw(struct cvi_vi_dev *vdev, const enum cvi_isp_ra
+@@ -6974,10 +7112,9 @@ static void _vi_err_retrig_preraw(struct cvi_vi_dev *vdev, const enum cvi_isp_ra
  		if (!ctx->isp_pipe_enable[wait_fe])
  			continue;
  
--		if (vdev->isp_err_times[wait_fe]++ > 30) {
+-		if (vdev->isp_err_times[wait_fe]++ > vi_err_retry_max) {
 -			vi_pr(VI_ERR, "raw_%d too much errors happened\n", wait_fe);
 -			continue;
 -		}
-+		/* The vendor stopped retriggering here for good past 30 errors;
-+		 * _vi_err_handler backs off before the retrigger instead. */
++		/* Past 30 errors the vendor stopped retriggering for good; _vi_err_handler
++		 * backs off instead, counting from 30 (vi_err_retry_max does nothing). */
 +		vdev->isp_err_times[wait_fe]++;
  
  		vi_pr(VI_WARN, "fe_%d isp_pre_trig retry %d times\n", wait_fe, vdev->isp_err_times[wait_fe]);
  
-@@ -6984,7 +7121,8 @@ static void _vi_err_retrig_preraw(struct cvi_vi_dev *vdev, const enum cvi_isp_ra
+@@ -6988,7 +7125,8 @@ static void _vi_err_retrig_preraw(struct cvi_vi_dev *vdev, const enum cvi_isp_ra
  			for (fe_chn = ISP_FE_CH0; fe_chn < fe_max; fe_chn++) {
  				u8 buf_chn = (wait_fe == ISP_PRERAW_A) ? fe_chn : vdev->ctx.rawb_chnstr_num + fe_chn;
  
@@ -291,7 +294,7 @@ index 2009c67..c29c087 100644
  					vdev->qbuf_num[buf_chn]++;
  
  				if (cvi_isp_rdy_buf_empty(vdev, buf_chn)) {
-@@ -6992,7 +7130,7 @@ static void _vi_err_retrig_preraw(struct cvi_vi_dev *vdev, const enum cvi_isp_ra
+@@ -6996,7 +7134,7 @@ static void _vi_err_retrig_preraw(struct cvi_vi_dev *vdev, const enum cvi_isp_ra
  					continue;
  				}
  
@@ -300,7 +303,7 @@ index 2009c67..c29c087 100644
  			}
  		} else { //rgb sensor
  			wait_fe = (ctx->isp_pipe_cfg[wait_fe].is_mux
-@@ -7013,6 +7151,8 @@ void _vi_err_handler(struct cvi_vi_dev *vdev, const enum cvi_isp_raw err_raw_num
+@@ -7017,6 +7155,8 @@ void _vi_err_handler(struct cvi_vi_dev *vdev, const enum cvi_isp_raw err_raw_num
  	struct isp_ctx *ctx = &vdev->ctx;
  	uintptr_t tnr = ctx->phys_regs[ISP_BLK_ID_TNR];
  	u8 wait_fe = ISP_PRERAW_A, count = 10;
@@ -309,7 +312,7 @@ index 2009c67..c29c087 100644
  
  	//Stop pre/postraw trigger go
  	atomic_set(&vdev->isp_err_handle_flag, 1);
-@@ -7091,12 +7231,15 @@ void _vi_err_handler(struct cvi_vi_dev *vdev, const enum cvi_isp_raw err_raw_num
+@@ -7095,12 +7235,15 @@ void _vi_err_handler(struct cvi_vi_dev *vdev, const enum cvi_isp_raw err_raw_num
  		} else {
  			vi_pr(VI_ERR, "isp status post(%d)\n", atomic_read(&vdev->postraw_state));
  		}
@@ -326,7 +329,7 @@ index 2009c67..c29c087 100644
  
  	//step 4 : isp sw reset and vip reset pull up
  	isp_frm_err_handler(ctx, err_raw_num, 4);
-@@ -7117,8 +7260,11 @@ void _vi_err_handler(struct cvi_vi_dev *vdev, const enum cvi_isp_raw err_raw_num
+@@ -7121,8 +7264,11 @@ void _vi_err_handler(struct cvi_vi_dev *vdev, const enum cvi_isp_raw err_raw_num
  	isp_frm_err_handler(ctx, err_raw_num, 5);
  
  	//step 6 : wait ISP idle
@@ -339,7 +342,7 @@ index 2009c67..c29c087 100644
  
  	//step 7 : reset sw state to idle
  	if (_is_be_post_online(ctx)) {
-@@ -7159,6 +7305,10 @@ void _vi_err_handler(struct cvi_vi_dev *vdev, const enum cvi_isp_raw err_raw_num
+@@ -7163,6 +7309,10 @@ void _vi_err_handler(struct cvi_vi_dev *vdev, const enum cvi_isp_raw err_raw_num
  	//step 10 : show overflow info
  	_vi_show_debug_info();
  
@@ -350,7 +353,7 @@ index 2009c67..c29c087 100644
  	//Let postraw trigger go
  	atomic_set(&vdev->isp_err_handle_flag, 0);
  
-@@ -7166,8 +7316,28 @@ void _vi_err_handler(struct cvi_vi_dev *vdev, const enum cvi_isp_raw err_raw_num
+@@ -7170,8 +7320,28 @@ void _vi_err_handler(struct cvi_vi_dev *vdev, const enum cvi_isp_raw err_raw_num
  		_postraw_clear_inbuf(vdev);
  	}
  
@@ -379,7 +382,7 @@ index 2009c67..c29c087 100644
  }
  
  static int _vi_err_handler_thread(void *arg)
-@@ -7202,6 +7372,7 @@ static int _vi_err_handler_thread(void *arg)
+@@ -7206,6 +7376,7 @@ static int _vi_err_handler_thread(void *arg)
  
  static inline void vi_err_wake_up_th(struct cvi_vi_dev *vdev, enum cvi_isp_raw err_raw)
  {
@@ -387,7 +390,7 @@ index 2009c67..c29c087 100644
  	if (atomic_read(&vdev->isp_err_handle_flag) == 1) {
  		vi_pr(VI_WARN, "work on err_handler\n");
  		if (vdev->vi_th[E_VI_TH_ERR_HANDLER].flag != err_raw + 1) {
-@@ -7214,6 +7385,7 @@ static inline void vi_err_wake_up_th(struct cvi_vi_dev *vdev, enum cvi_isp_raw e
+@@ -7218,6 +7389,7 @@ static inline void vi_err_wake_up_th(struct cvi_vi_dev *vdev, enum cvi_isp_raw e
  	//Stop pre/postraw trigger go
  	atomic_set(&vdev->isp_err_handle_flag, 1);
  
@@ -395,7 +398,7 @@ index 2009c67..c29c087 100644
  	vdev->vi_th[E_VI_TH_ERR_HANDLER].flag = err_raw + 1;
  
  	wake_up(&vdev->vi_th[E_VI_TH_ERR_HANDLER].wq);
-@@ -7776,13 +7948,37 @@ static void _isp_yuv_bypass_handler(struct cvi_vi_dev *vdev, const enum cvi_isp_
+@@ -7780,13 +7952,37 @@ static void _isp_yuv_bypass_handler(struct cvi_vi_dev *vdev, const enum cvi_isp_
  
  	atomic_set(&vdev->pre_fe_state[raw_num][hw_chn_num], ISP_PRERAW_IDLE);
  
