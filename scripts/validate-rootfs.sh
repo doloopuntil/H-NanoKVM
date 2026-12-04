@@ -62,7 +62,7 @@ for path in /etc/ssl/certs/ca-certificates.crt /usr/lib/libz.so.1 /usr/sbin/sshd
 done
 for path in /usr/bin/python /usr/bin/python3 /usr/bin/ffmpeg /usr/bin/ffprobe /usr/sbin/dnsmasq \
 	/etc/init.d/S80dnsmasq /kvmapp/system/init.d/S80dnsmasq /kvmapp/server/dl_lib/libz.so \
-	/kvmapp/.files-list.before /usr/lib/libstdc++.so.6.0.33-gdb.py /mnt/system/ko /dev/mem; do
+	/kvmapp/.files-list.before /usr/lib/libstdc++.so.6.0.33-gdb.py /usr/lib/libstdc++.so.6.0.34-gdb.py /mnt/system/ko /dev/mem; do
 	! exists "$path" || fail "forbidden $path"
 done
 
