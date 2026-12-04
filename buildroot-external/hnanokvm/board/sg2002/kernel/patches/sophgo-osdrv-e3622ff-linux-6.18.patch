@@ -984,19 +984,6 @@ index 7b462ee..5754e28 100644
  #include <stdint.h>
  #include <stdio.h>
  #include <string.h>
-diff --git a/interdrv/dwa/chip/cv181x/ldc_test.c b/interdrv/dwa/chip/cv181x/ldc_test.c
-index d58da8b..00c8a92 100644
---- a/interdrv/dwa/chip/cv181x/ldc_test.c
-+++ b/interdrv/dwa/chip/cv181x/ldc_test.c
-@@ -275,7 +275,7 @@ static int ldc_test_proc_show(struct seq_file *m, void *v)
- 
- static int ldc_test_proc_open(struct inode *inode, struct file *file)
- {
--	return single_open(file, ldc_test_proc_show, PDE_DATA(inode));
-+	return single_open(file, ldc_test_proc_show, pde_data(inode));
- }
- 
- static ssize_t ldc_test_proc_write(struct file *file, const char __user *user_buf, size_t count, loff_t *ppos)
 diff --git a/interdrv/dwa/chip/cv181x/ldc_test.h b/interdrv/dwa/chip/cv181x/ldc_test.h
 index 58fd813..081a570 100644
 --- a/interdrv/dwa/chip/cv181x/ldc_test.h
@@ -1082,26 +1069,6 @@ index 380d195..087124f 100644
  }
  
  static const struct of_device_id cvi_dwa_dt_match[] = {
-diff --git a/interdrv/dwa/common/reg.c b/interdrv/dwa/common/reg.c
-index 64b2210..70ac252 100644
---- a/interdrv/dwa/common/reg.c
-+++ b/interdrv/dwa/common/reg.c
-@@ -1,13 +1,13 @@
- #ifdef ENV_CVITEST
- #include <common.h>
--#include <stdbool.h>
-+#include <linux/types.h>
- #include <stdlib.h>
- #include <string.h>
- #include "system_common.h"
- #include "timer.h"
- #elif defined(ENV_EMU)
- #include <stdlib.h>
--#include <stdbool.h>
-+#include <linux/types.h>
- #include <stdint.h>
- #include <stdio.h>
- #include <string.h>
 diff --git a/interdrv/include/common/kapi/base_ctx.h b/interdrv/include/common/kapi/base_ctx.h
 index b85cc42..91066e3 100644
 --- a/interdrv/include/common/kapi/base_ctx.h

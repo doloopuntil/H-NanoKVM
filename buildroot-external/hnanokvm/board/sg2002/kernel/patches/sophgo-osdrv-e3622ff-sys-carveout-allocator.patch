@@ -48,24 +48,6 @@ index 23d5c39..2e43e4c 100644
  #endif
  /************************************************************************/
  /* COMMON REGISTERS                                                     */
-diff --git a/interdrv/fast_image/fast_image.c b/interdrv/fast_image/fast_image.c
-index bde324e..5eb8dbf 100644
---- a/interdrv/fast_image/fast_image.c
-+++ b/interdrv/fast_image/fast_image.c
-@@ -24,8 +24,11 @@
- #include <linux/interrupt.h>
- #include <linux/delay.h>
- #include <linux/of_device.h>
--#include "ion/ion.h"
--#include "ion/cvitek/cvitek_ion_alloc.h"
-+#include <linux/device.h>
-+#include <linux/dma-direction.h>
-+#include <linux/miscdevice.h>
-+#include <linux/mutex.h>
-+#include <linux/sched.h>
- #include "sys.h"
- #include "rtos_cmdqu.h"
- #include "fast_image.h"
 diff --git a/interdrv/include/common/kapi/sys_k.h b/interdrv/include/common/kapi/sys_k.h
 index af5ca37..c598c77 100644
 --- a/interdrv/include/common/kapi/sys_k.h
