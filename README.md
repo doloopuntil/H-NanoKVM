@@ -32,6 +32,7 @@ updates, and a locked-down default configuration. It builds on
 | How it is built | Vendor build | Whole SD image rebuilt from source in GitHub Actions |
 | First sign-in | `admin`/`admin` | You create the account on first boot; no default password, no reset |
 | Sign-in security | Password | Argon2id, CSRF and origin checks, lockout, optional TOTP two-factor |
+| User accounts | Several accounts with a catalog of per-account permissions | Several accounts with three fixed roles: viewer (watch only), operator (use the target), admin (everything else) |
 | Firewall | Not managed | Managed modes, local-only by default |
 | Updates | Application OTA | Signed application and system updates from this repository's releases, one release key |
 | Remote access | Tailscale | Tailscale and WireGuard |
@@ -44,8 +45,10 @@ Wake-on-LAN, the serial terminal, scripts, the OLED and Wi-Fi. Many recent
 sipeed/NanoKVM improvements are ported, including zero-copy H.264 capture,
 read-only image mounts and HDMI idle handling.
 
-Not carried over: the Go server, multiple user accounts, upstream's OTA servers
-(updates come from GitHub releases), and the factory default credentials.
+Not carried over: the Go server, upstream's per-permission account model (replaced by
+the three roles above, see [Restricted accounts](docs/development/user-roles-proposal.md)),
+upstream's OTA servers (updates come from GitHub releases), and the factory default
+credentials.
 
 ## Features
 
