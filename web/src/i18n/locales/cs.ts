@@ -1140,7 +1140,7 @@ const cz = {
         }
       },
       account: {
-        title: 'Účet',
+        title: 'Profil',
         webAccount: 'Název webového účtu',
         password: 'Heslo',
         passwordDesc: 'Změnit heslo používané k přihlášení do webového rozhraní',

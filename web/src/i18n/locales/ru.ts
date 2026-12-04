@@ -1148,7 +1148,7 @@ const ru = {
         }
       },
       account: {
-        title: 'Аккаунт',
+        title: 'Профиль',
         webAccount: 'Имя веб-аккаунта',
         password: 'Пароль',
         passwordDesc: 'Изменить пароль для входа в веб-интерфейс',

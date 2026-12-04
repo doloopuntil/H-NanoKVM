@@ -1146,7 +1146,7 @@ const pt_br = {
         }
       },
       account: {
-        title: 'Conta',
+        title: 'Perfil',
         webAccount: 'Nome da conta web',
         password: 'Senha',
         passwordDesc: 'Altere a senha usada para entrar na interface web',

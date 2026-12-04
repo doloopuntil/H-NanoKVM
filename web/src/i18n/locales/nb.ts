@@ -1146,7 +1146,7 @@ const nb = {
         }
       },
       account: {
-        title: 'Konto',
+        title: 'Profil',
         webAccount: 'Navn på webkonto',
         password: 'Passord',
         passwordDesc: 'Endre passordet som brukes til å logge inn på webgrensesnittet',

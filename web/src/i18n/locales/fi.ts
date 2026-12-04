@@ -1147,7 +1147,7 @@ const fi = {
         }
       },
       account: {
-        title: 'Tili',
+        title: 'Profiili',
         webAccount: 'Verkkotilin nimi',
         password: 'Salasana',
         passwordDesc: 'Vaihda salasana, jolla kirjaudutaan verkkokäyttöliittymään',

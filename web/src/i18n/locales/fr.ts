@@ -1157,7 +1157,7 @@ const fr = {
         }
       },
       account: {
-        title: 'Compte',
+        title: 'Profil',
         webAccount: 'Nom du compte Web',
         password: 'Mot de passe',
         passwordDesc: "Modifier le mot de passe utilisé pour se connecter à l'interface web",

@@ -1145,7 +1145,7 @@ const se = {
         }
       },
       account: {
-        title: 'Konto',
+        title: 'Profil',
         webAccount: 'Webbkontonamn',
         password: 'Lösenord',
         passwordDesc: 'Ändra lösenordet som används för att logga in i webbgränssnittet',

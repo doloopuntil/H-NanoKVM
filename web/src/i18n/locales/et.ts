@@ -1132,7 +1132,7 @@ const et = {
         }
       },
       account: {
-        title: 'Konto',
+        title: 'Profiil',
         webAccount: 'Veebikonto nimi',
         password: 'Parool',
         passwordDesc: 'Muuda parooli, millega veebiliidesesse sisse logitakse',

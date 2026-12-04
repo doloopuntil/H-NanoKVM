@@ -1091,7 +1091,7 @@ const zh = {
         }
       },
       account: {
-        title: '帐号',
+        title: '个人资料',
         webAccount: '网页帐号',
         password: '密码',
         passwordDesc: '更改登录网页界面所用的密码',

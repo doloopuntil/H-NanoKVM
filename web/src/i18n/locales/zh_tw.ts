@@ -1093,7 +1093,7 @@ const zh_tw = {
         }
       },
       account: {
-        title: '帳號',
+        title: '個人資料',
         webAccount: '網頁帳號',
         password: '密碼',
         passwordDesc: '變更登入網頁介面所用的密碼',

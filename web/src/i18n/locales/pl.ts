@@ -1148,7 +1148,7 @@ const pl = {
         }
       },
       account: {
-        title: 'Konto',
+        title: 'Profil',
         webAccount: 'Nazwa konta web',
         password: 'Hasło',
         passwordDesc: 'Zmień hasło używane do logowania do interfejsu webowego',

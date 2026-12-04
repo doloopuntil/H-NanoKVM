@@ -1143,7 +1143,7 @@ const tr = {
         }
       },
       account: {
-        title: 'Hesap',
+        title: 'Profil',
         webAccount: 'Web hesap adı',
         password: 'Şifre',
         passwordDesc: 'Web arayüzüne giriş yaparken kullanılan şifreyi değiştir',

@@ -1132,7 +1132,7 @@ const en = {
         }
       },
       account: {
-        title: 'Account',
+        title: 'Profile',
         webAccount: 'Web account name',
         password: 'Password',
         passwordDesc: 'Change the password used to log in to the web interface',

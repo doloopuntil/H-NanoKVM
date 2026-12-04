@@ -1124,7 +1124,7 @@ const ko = {
         }
       },
       account: {
-        title: '계정',
+        title: '프로필',
         webAccount: '웹 계정',
         password: '비밀번호',
         passwordDesc: '웹 인터페이스에 로그인할 때 사용하는 비밀번호를 변경합니다',

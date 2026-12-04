@@ -1152,7 +1152,7 @@ const es = {
         }
       },
       account: {
-        title: 'Cuenta',
+        title: 'Perfil',
         webAccount: 'Nombre de la cuenta web',
         password: 'Contraseña',
         passwordDesc: 'Cambia la contraseña que se usa para iniciar sesión en la interfaz web',

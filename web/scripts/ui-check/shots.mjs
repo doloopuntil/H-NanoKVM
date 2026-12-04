@@ -32,7 +32,7 @@ const LAYOUTS = {
 const SETTINGS_PAGES = [
   [null, 'About'],
   [null, 'Device'],
-  ['User', 'Account'],
+  ['User', 'Profile'],
   ['User', 'Preferences'],
   ['User', 'Accounts'],
   ['Network', 'IP & DNS'],

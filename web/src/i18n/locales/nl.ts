@@ -1153,7 +1153,7 @@ const nl = {
         }
       },
       account: {
-        title: 'Account',
+        title: 'Profiel',
         webAccount: 'Webaccountnaam',
         password: 'Wachtwoord',
         passwordDesc: 'Wijzig het wachtwoord waarmee u zich aanmeldt bij de webinterface',

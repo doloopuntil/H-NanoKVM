@@ -1150,7 +1150,7 @@ const ca = {
         }
       },
       account: {
-        title: 'Compte',
+        title: 'Perfil',
         webAccount: 'Nom del compte web',
         password: 'Contrasenya',
         passwordDesc: "Canvia la contrasenya que s'usa per iniciar sessió a la interfície web",

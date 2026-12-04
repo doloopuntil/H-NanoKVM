@@ -1147,7 +1147,7 @@ const id = {
         }
       },
       account: {
-        title: 'Akun',
+        title: 'Profil',
         webAccount: 'Nama akun web',
         password: 'Kata sandi',
         passwordDesc: 'Ubah kata sandi yang digunakan untuk masuk ke antarmuka web',

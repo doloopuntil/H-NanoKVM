@@ -1136,7 +1136,7 @@ const vi = {
         }
       },
       account: {
-        title: 'Tài khoản',
+        title: 'Hồ sơ',
         webAccount: 'Tên tài khoản web',
         password: 'Mật khẩu',
         passwordDesc: 'Đổi mật khẩu dùng để đăng nhập vào giao diện web',

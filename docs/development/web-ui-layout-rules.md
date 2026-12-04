@@ -47,6 +47,9 @@ and the dialog and toast helpers in `web/src/lib/feedback.ts`.
    The computer being controlled is the host and NanoKVM is the device, so no
    label calls NanoKVM a host: Device name, not Hostname. A section title never
    repeats the label of its first row.
+6a. A subpage's title reads as a suffix of its group's name: User > Profile,
+   Preferences, Accounts; System > Time, Updates. Two titles in one group are
+   never near-duplicates of each other.
 
 ## Rows and fields
 

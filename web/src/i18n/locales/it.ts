@@ -1155,7 +1155,7 @@ const it = {
         }
       },
       account: {
-        title: 'Account',
+        title: 'Profilo',
         webAccount: 'Nome account web',
         password: 'Password',
         passwordDesc: "Cambia la password usata per accedere all'interfaccia web",

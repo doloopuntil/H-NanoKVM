@@ -1,7 +1,7 @@
 ---
 status: current
 applies-to: system 1.0.0 / app 1.0.0
-last-checked: 2026-11-15
+last-checked: 2026-12-04
 ---
 
 # Sign-in and two-factor
@@ -16,7 +16,7 @@ sign-in is on ([SSH keys](#ssh-keys)).
 There is no reset through the web UI or the API. If you lose the password,
 reflash the SD card ([Install](install.md)).
 
-Change the password in **Settings > User > Account**. You need the current password,
+Change the password in **Settings > User > Profile**. You need the current password,
 and every other session is signed out.
 
 ## What protects a session
@@ -25,7 +25,7 @@ and every other session is signed out.
 - Sessions are bound to a CSRF token and checked against the request's
   `Origin`. WebSockets check their `Origin` too.
 - Five wrong passwords from one address lock that address out for ten minutes.
-- **Settings > User > Account > Session > Log out when the browser closes**, on by
+- **Settings > User > Profile > Session > Log out when the browser closes**, on by
   default, keeps the sign-in out of the browser's saved cookies, so it ends when
   you quit the browser; a browser set to restore its last session may keep it.
   **Lock session when inactive** is separate and also applies: it signs you out
@@ -39,7 +39,7 @@ An authenticator app can add a six-digit code to the web sign-in. SSH does not a
 for the code; instead, while two-factor sign-in is on, SSH accepts keys only
 ([SSH keys](#ssh-keys)). Register a key before you turn it on if you use SSH.
 
-1. Open **Settings > User > Account > Two-factor authentication** and turn it on.
+1. Open **Settings > User > Profile > Two-factor authentication** and turn it on.
 2. Enter your password, scan the QR code with the authenticator app and enter a
    code to confirm. The second factor becomes active only after that code is
    accepted, so a wrongly set up app cannot lock you out.

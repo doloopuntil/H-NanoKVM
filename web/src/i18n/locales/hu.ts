@@ -1155,7 +1155,7 @@ const hu = {
         }
       },
       account: {
-        title: 'Fiók',
+        title: 'Profil',
         webAccount: 'Webes fiók neve',
         password: 'Jelszó',
         passwordDesc: 'A webes felületre való bejelentkezéshez használt jelszó módosítása',

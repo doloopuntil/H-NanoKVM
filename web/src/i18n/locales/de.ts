@@ -1160,7 +1160,7 @@ const de = {
         }
       },
       account: {
-        title: 'Konto',
+        title: 'Profil',
         webAccount: 'Name des Webkontos',
         password: 'Passwort',
         passwordDesc: 'Das Passwort ändern, mit dem Sie sich an der Weboberfläche anmelden',

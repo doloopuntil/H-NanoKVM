@@ -1146,7 +1146,7 @@ const ja = {
         }
       },
       account: {
-        title: 'アカウント',
+        title: 'プロフィール',
         webAccount: 'ウェブアカウント名',
         password: 'パスワード',
         passwordDesc: 'ウェブインターフェースへのログインに使うパスワードを変更します',

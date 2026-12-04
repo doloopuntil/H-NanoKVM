@@ -1143,7 +1143,7 @@ const da = {
         }
       },
       account: {
-        title: 'Konto',
+        title: 'Profil',
         webAccount: 'Navn på webkonto',
         password: 'Adgangskode',
         passwordDesc: 'Skift den adgangskode, der bruges til at logge ind på webgrænsefladen',

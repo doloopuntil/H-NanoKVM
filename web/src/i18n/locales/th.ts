@@ -1122,7 +1122,7 @@ const th = {
         }
       },
       account: {
-        title: 'บัญชี',
+        title: 'โปรไฟล์',
         webAccount: 'ชื่อผู้ใช้',
         password: 'รหัสผ่าน',
         passwordDesc: 'เปลี่ยนรหัสผ่านที่ใช้เข้าสู่ระบบเว็บอินเทอร์เฟซ',
