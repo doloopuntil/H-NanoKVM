@@ -46,7 +46,7 @@ number as its last part (run 3 is `1.0.3`), so each build is newer than the one 
   `board/sg2002/patches`, `EXPECTED_KERNEL_RELEASE` in the workflow and the build script, and a
   check that every patch still applies, including licheerv's, which come from our fork;
 - the 11 Sophgo media modules (`hnanokvm-soph-media`, `sophgo/osdrv` at `SOPHGO_OSDRV_SHA`);
-- OpenSBI 1.8.1 (licheerv's reset driver with our warm-reset patch), U-Boot 2026.10, and the
+- OpenSBI 1.9 (licheerv's reset driver with our warm-reset patch), U-Boot 2026.10, and the
   FSBL from `sophgo/fsbl` (branch `sg200x-dev`, pinned as `SOPHGO_FSBL_SHA`), packed into
   `fip.std.bin` and `fip.od.bin` (`hnanokvm-sg2002-fip`; `fip.bin` is a copy of the standard
   one);
@@ -128,7 +128,7 @@ The workflow runs in the `hnanokvm-image-build` concurrency group
 | Toolchain for kernel and modules | `sophgo/host-tools` GCC | Buildroot's own musl GCC |
 | Kernel | vendor 5.10 rehydrated to 5.10.265 from `git.kernel.org` stable | Linux 6.18.66 from kernel.org through Buildroot, licheerv patches plus 0001-0007 |
 | Kernel modules | 57 in-tree, external and media modules into the `/mnt/system/ko` skeleton | built in except the 11 media modules (`hnanokvm-soph-media`) and the Wi-Fi/BT modules |
-| FSBL, OpenSBI, U-Boot | vendor SDK stock build (U-Boot 2021.10) | FSBL from `sophgo/fsbl`, OpenSBI 1.8.1 and U-Boot 2026.10 from Buildroot |
+| FSBL, OpenSBI, U-Boot | vendor SDK stock build (U-Boot 2021.10) | FSBL from `sophgo/fsbl`, OpenSBI 1.9 and U-Boot 2026.10 from Buildroot |
 | Boot payload | `boot.sd` | `boot.scr` and the verified FIT `boot.itb` |
 | Media middleware and `libkvm` | `build-native-libkvm`, T-Head GCC 10.2 | Buildroot's GCC 15.3, in the `build-image` job |
 | GCC runtime | `vendor-sdk-stock` | Buildroot's, in `/usr/lib` |

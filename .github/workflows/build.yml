@@ -19,7 +19,7 @@ env:
   SOPHGO_OSDRV_SHA: e3622ff59a71faf2c43c390921fb5544303111d1
   SOPHGO_CVI_MPI_SHA: 923e41a3e1801573c74c27d9717f7eaf24babfa2
   SOPHGO_SENSOR_LIST_SHA: b77f304241ed7ec920eeca3fe9a3c0ffd59009a0
-  LICHEERV_EXTERNAL_SHA: 1e7b8dd2e6a034c7f282b66470c5d064e53b3ac8
+  LICHEERV_EXTERNAL_SHA: 4e845728b275a0ed96d1b720219db6149194468c
 
 jobs:
   # Buildroot's toolchain is built first: the same GCC and musl build the Sophgo middleware and

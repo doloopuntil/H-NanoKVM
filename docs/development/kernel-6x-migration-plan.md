@@ -288,7 +288,7 @@ records a hardware run on 2026-06-02; the TPU DT patch still says unverified).
 | Linux | 6.18.29 |
 | U-Boot / OpenSBI | 2025.10 / 1.8.1 |
 | varyhin/licheervnano | `3bf6e4d22956d8d36644abac4b514d68ef8f0e81` |
-| doloopuntil/buildroot-external-licheervnano (fork of lone0's) | `1e7b8dd2e6a034c7f282b66470c5d064e53b3ac8` (branch `dmac-compatible-in-board-dts`; lone0's `019ffc86` was HEAD on 2026-11-05) |
+| doloopuntil/buildroot-external-licheervnano (fork of lone0's) | `4e845728b275a0ed96d1b720219db6149194468c` (branch `opensbi-1.9`, on top of `1e7b8dd2` from `dmac-compatible-in-board-dts`; lone0's `019ffc86` was HEAD on 2026-11-05) |
 
 osdrv and cvi_mpi must stay on the same Sophgo release; the ioctl ABI between
 them is what keeps the prebuilt closed libraries working.
