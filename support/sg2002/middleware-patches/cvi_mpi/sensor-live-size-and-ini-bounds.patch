@@ -2,7 +2,7 @@ diff --git a/sample/common/sample_common_sensor.c b/sample/common/sample_common_
 index 41e1e87..73e2b9b 100644
 --- a/sample/common/sample_common_sensor.c
 +++ b/sample/common/sample_common_sensor.c
-@@ -253,7 +253,6 @@ CVI_S32 SAMPLE_COMM_SNS_GetSize(SAMPLE_SNS_TYPE_E enMode, PIC_SIZE_E *penSize)
+@@ -254,7 +254,6 @@ CVI_S32 SAMPLE_COMM_SNS_GetSize(SAMPLE_SNS_TYPE_E enMode, PIC_SIZE_E *penSize)
  	case VIVO_MM308M2_2M_25FPS_8BIT:
  	case IMGDS_MIS2008_MIPI_2M_1080P_30FPS_12BIT:
  	case IMGDS_MIS2008_1L_MIPI_2M_1080P_30FPS_12BIT:
@@ -10,7 +10,7 @@ index 41e1e87..73e2b9b 100644
  	case LONTIUM_LT7911_2M_60FPS_8BIT:
  	case CVSENS_CV2002_MIPI_2M_1080P_30FPS_10BIT:
  	case CVSENS_CV2002_MIPI_2M_1080P_30FPS_WDR2TO1:
-@@ -263,6 +262,9 @@ CVI_S32 SAMPLE_COMM_SNS_GetSize(SAMPLE_SNS_TYPE_E enMode, PIC_SIZE_E *penSize)
+@@ -264,6 +263,9 @@ CVI_S32 SAMPLE_COMM_SNS_GetSize(SAMPLE_SNS_TYPE_E enMode, PIC_SIZE_E *penSize)
  	case CVSENS_CV2003_1L_SLAVE1_MIPI_2M_1080P_30FPS_10BIT:
  		*penSize = PIC_1080P;
  		break;
@@ -20,7 +20,7 @@ index 41e1e87..73e2b9b 100644
  	case GCORE_GC4023_MIPI_4M_30FPS_10BIT:
  	case GCORE_GC4653_MIPI_4M_30FPS_10BIT:
  	case GCORE_GC4653_SLAVE_MIPI_4M_30FPS_10BIT:
-@@ -407,6 +409,26 @@ CVI_S32 SAMPLE_COMM_SNS_GetSize(SAMPLE_SNS_TYPE_E enMode, PIC_SIZE_E *penSize)
+@@ -409,6 +411,26 @@ CVI_S32 SAMPLE_COMM_SNS_GetSize(SAMPLE_SNS_TYPE_E enMode, PIC_SIZE_E *penSize)
  /*
   * Brief: get picture size(w*h), according enPicSize
   */
@@ -47,7 +47,7 @@ index 41e1e87..73e2b9b 100644
  CVI_S32 SAMPLE_COMM_SNS_GetPicSize(PIC_SIZE_E enPicSize, SIZE_S *pstSize)
  {
  	switch (enPicSize) {
-@@ -568,6 +590,15 @@ CVI_S32 SAMPLE_COMM_SNS_GetPicSize(PIC_SIZE_E enPicSize, SIZE_S *pstSize)
+@@ -570,6 +592,15 @@ CVI_S32 SAMPLE_COMM_SNS_GetPicSize(PIC_SIZE_E enPicSize, SIZE_S *pstSize)
  		pstSize->u32Width = 1024;
  		pstSize->u32Height = 1280;
  		break;
@@ -63,7 +63,7 @@ index 41e1e87..73e2b9b 100644
  	default:
  		return CVI_FAILURE;
  	}
-@@ -1947,6 +1978,10 @@ static int parse_lane_id(CVI_S16 *LaneId, const char *value)
+@@ -1960,6 +1991,10 @@ static int parse_lane_id(CVI_S16 *LaneId, const char *value)
  				SAMPLE_PRT("lane_id parse error, is the format correct?\n");
  				return -1;
  			}
@@ -74,7 +74,7 @@ index 41e1e87..73e2b9b 100644
  			memset(buf, 0, sizeof(buf));
  			memcpy(buf, &value[offset], k - offset);
  			buf[k-offset] = '\0';
-@@ -1978,6 +2013,10 @@ static int parse_pn_swap(CVI_S8 *PNSwap, const char *value)
+@@ -1991,6 +2026,10 @@ static int parse_pn_swap(CVI_S8 *PNSwap, const char *value)
  				SAMPLE_PRT("lane_id parse error, is the format correct?\n");
  				return -1;
  			}
