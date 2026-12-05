@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  RUST_VERSION: "1.99.0"
+  RUST_VERSION: "1.100.1"
   # sophgo/fsbl sg200x-dev, weekly release 2026-11-06.
   SOPHGO_FSBL_SHA: 5a80c127cf614dea7f534d5b5352886a1c720d37
   # One Sophgo weekly release (2026-10-28) for every video kernel module and middleware library,

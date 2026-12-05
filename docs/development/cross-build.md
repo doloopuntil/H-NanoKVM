@@ -34,7 +34,7 @@ loads `libkvm_mmf` at run time.
 
 ## Toolchain
 
-CI pins Rust `1.99.0` (`RUST_VERSION` in `.github/workflows/build.yml`);
+CI pins Rust `1.100.1` (`RUST_VERSION` in `.github/workflows/build.yml`);
 use the same version locally. The link step uses the position-independent C
 runtime objects (`Scrt1.o`, `crtbeginS.o`, `crtendS.o`) because newer Rust no
 longer links with the non-PIC `crt1.o`.
@@ -92,7 +92,7 @@ This matches CI closely and needs no RISC-V toolchain on the host:
 2. Build a clean tree, not the working copy, in a scratch directory:
    `git archive HEAD server-rust kvmapp/version | tar -x -C <scratch>`.
 3. In a `rust:1-trixie` container with `clang`, `lld` and `gcc-riscv64-linux-gnu` installed,
-   `rustup default 1.99.0 && rustup target add riscv64gc-unknown-linux-musl`,
+   `rustup default 1.100.1 && rustup target add riscv64gc-unknown-linux-musl`,
    set `CARGO_TARGET_RISCV64GC_UNKNOWN_LINUX_MUSL_LINKER=ld.lld`, and run
    `server-rust/scripts/build-linked-libkvm.sh`.
 4. Put `CARGO_TARGET_DIR` on a Docker volume rather than a bind mount; a
