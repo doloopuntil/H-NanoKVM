@@ -119,6 +119,9 @@ Admin-only access to `gateway/ws` decides who can start the agent.
   Changing a role, deleting an account or resetting its password revokes that
   account's sessions, which also ends its WebSocket, streams and terminal. The
   user signs in again under the new role.
+- **A reset asks for the admin's own password.** `POST /api/auth/users/{name}/password`
+  takes `adminPassword`, checked with the same rate limit as a password change, so a
+  stolen admin session alone cannot take over another account.
 - **The root password belongs to Admins.** Changing your own password changes
   the root password only for an Admin. A reset by another Admin never does.
   SSH keeps accepting passwords unless some Admin has two-factor auth or a key

@@ -911,6 +911,7 @@ const cz = {
         resetTitle: 'Resetovat heslo pro {{username}}',
         resetHelp: 'Účet bude odhlášen a od teď používá nové heslo.',
         newPassword: 'Nové heslo',
+        yourPassword: 'Vaše heslo',
         resetDone: 'Heslo změněno',
         deleteTitle: 'Smazat {{username}}?',
         deleted: 'Účet smazán'

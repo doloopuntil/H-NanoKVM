@@ -927,6 +927,7 @@ const de = {
         resetTitle: 'Passwort für {{username}} zurücksetzen',
         resetHelp: 'Das Konto wird abgemeldet und verwendet ab jetzt das neue Passwort.',
         newPassword: 'Neues Passwort',
+        yourPassword: 'Ihr Passwort',
         resetDone: 'Passwort geändert',
         deleteTitle: '{{username}} löschen?',
         deleted: 'Konto gelöscht'

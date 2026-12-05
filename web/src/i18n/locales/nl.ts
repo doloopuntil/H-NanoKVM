@@ -924,6 +924,7 @@ const nl = {
         resetTitle: 'Wachtwoord van {{username}} opnieuw instellen',
         resetHelp: 'Het account wordt uitgelogd en gebruikt vanaf nu het nieuwe wachtwoord.',
         newPassword: 'Nieuw wachtwoord',
+        yourPassword: 'Uw wachtwoord',
         resetDone: 'Wachtwoord gewijzigd',
         deleteTitle: '{{username}} verwijderen?',
         deleted: 'Account verwijderd'

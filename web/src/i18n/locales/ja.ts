@@ -917,6 +917,7 @@ const ja = {
         resetTitle: '{{username}} のパスワードをリセット',
         resetHelp: 'アカウントはサインアウトされ、以降は新しいパスワードを使います。',
         newPassword: '新しいパスワード',
+        yourPassword: 'あなたのパスワード',
         resetDone: 'パスワードを変更しました',
         deleteTitle: '{{username}} を削除しますか？',
         deleted: 'アカウントを削除しました'

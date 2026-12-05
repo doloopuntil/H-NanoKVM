@@ -915,6 +915,7 @@ const tr = {
         resetTitle: '{{username}} için parolayı sıfırla',
         resetHelp: 'Hesabın oturumu kapatılır ve bundan sonra yeni parolayı kullanır.',
         newPassword: 'Yeni parola',
+        yourPassword: 'Parolanız',
         resetDone: 'Parola değiştirildi',
         deleteTitle: '{{username}} silinsin mi?',
         deleted: 'Hesap silindi'

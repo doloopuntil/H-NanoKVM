@@ -31,6 +31,7 @@ export const Users = () => {
   const [isAdding, setIsAdding] = useState(false);
   const [resetUser, setResetUser] = useState<string | null>(null);
   const [resetPassword, setResetPassword] = useState('');
+  const [adminPassword, setAdminPassword] = useState('');
   const [isResetting, setIsResetting] = useState(false);
 
   const { status, reload } = useSettingsLoadState(api.listUsers, (rsp) =>
@@ -65,12 +66,13 @@ export const Users = () => {
   function closeReset() {
     setResetUser(null);
     setResetPassword('');
+    setAdminPassword('');
   }
 
   function reset() {
     if (!resetUser) return;
     setIsResetting(true);
-    attempt(() => api.resetUserPassword(resetUser, resetPassword))
+    attempt(() => api.resetUserPassword(resetUser, resetPassword, adminPassword))
       .then((rsp) => {
         if (!rsp) return;
         toast.success(t('settings.users.resetDone'));
@@ -178,7 +180,7 @@ export const Users = () => {
         title={t('settings.users.resetTitle', { username: resetUser ?? '' })}
         okText={t('settings.users.reset')}
         cancelText={t('common.cancel')}
-        okButtonProps={{ disabled: !resetPassword, loading: isResetting }}
+        okButtonProps={{ disabled: !resetPassword || !adminPassword, loading: isResetting }}
         centered
         destroyOnHidden
         onOk={reset}
@@ -190,6 +192,13 @@ export const Users = () => {
           placeholder={t('settings.users.newPassword')}
           autoComplete="new-password"
           onChange={(e) => setResetPassword(e.target.value)}
+        />
+        <Input.Password
+          className="mt-3"
+          value={adminPassword}
+          placeholder={t('settings.users.yourPassword')}
+          autoComplete="current-password"
+          onChange={(e) => setAdminPassword(e.target.value)}
           onPressEnter={reset}
         />
       </Modal>

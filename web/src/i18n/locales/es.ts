@@ -923,6 +923,7 @@ const es = {
         resetTitle: 'Restablecer la contraseña de {{username}}',
         resetHelp: 'Se cierra la sesión de la cuenta y desde ahora usa la contraseña nueva.',
         newPassword: 'Contraseña nueva',
+        yourPassword: 'Tu contraseña',
         resetDone: 'Contraseña cambiada',
         deleteTitle: '¿Eliminar {{username}}?',
         deleted: 'Cuenta eliminada'

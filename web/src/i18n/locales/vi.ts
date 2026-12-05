@@ -908,6 +908,7 @@ const vi = {
         resetTitle: 'Đặt lại mật khẩu cho {{username}}',
         resetHelp: 'Tài khoản sẽ bị đăng xuất và dùng mật khẩu mới từ bây giờ.',
         newPassword: 'Mật khẩu mới',
+        yourPassword: 'Mật khẩu của bạn',
         resetDone: 'Đã đổi mật khẩu',
         deleteTitle: 'Xóa {{username}}?',
         deleted: 'Đã xóa tài khoản'

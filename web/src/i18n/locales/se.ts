@@ -918,6 +918,7 @@ const se = {
         resetTitle: 'Återställ lösenordet för {{username}}',
         resetHelp: 'Kontot loggas ut och använder det nya lösenordet från och med nu.',
         newPassword: 'Nytt lösenord',
+        yourPassword: 'Ditt lösenord',
         resetDone: 'Lösenordet har ändrats',
         deleteTitle: 'Ta bort {{username}}?',
         deleted: 'Konto borttaget'

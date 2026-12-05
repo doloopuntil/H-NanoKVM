@@ -875,6 +875,7 @@ const zh = {
         resetTitle: '重置 {{username}} 的密码',
         resetHelp: '该账户将被登出，并从现在起使用新密码。',
         newPassword: '新密码',
+        yourPassword: '你的密码',
         resetDone: '密码已更改',
         deleteTitle: '删除 {{username}}？',
         deleted: '账户已删除'

@@ -906,6 +906,7 @@ const en = {
         resetTitle: 'Reset password for {{username}}',
         resetHelp: 'The account is signed out and uses the new password from now on.',
         newPassword: 'New password',
+        yourPassword: 'Your password',
         resetDone: 'Password changed',
         deleteTitle: 'Delete {{username}}?',
         deleted: 'Account deleted'

@@ -9,12 +9,13 @@ use serde::{Deserialize, Serialize};
 
 use crate::{
     AppError, Result,
+    api::account::verify_password_limited,
     auth::{
         password::{Account, MAX_PASSWORD_BYTES},
         role::Role,
     },
     error::ApiResponse,
-    http::middleware::CurrentSession,
+    http::{middleware::CurrentSession, proxy::ClientInfo},
     state::AppState,
     system::audit,
 };
@@ -52,6 +53,9 @@ pub struct SetRoleReq {
 #[derive(Debug, Deserialize)]
 pub struct ResetPasswordReq {
     pub password: String,
+    /// The signed-in administrator's own password.
+    #[serde(rename = "adminPassword")]
+    pub admin_password: String,
 }
 
 fn parse_role(value: &str) -> Result<Role> {
@@ -121,14 +125,23 @@ pub async fn delete_user(
     Ok(Json(ApiResponse::<()>::ok_empty()))
 }
 
-/// Sets another account's password. It never touches the root password, which
+/// Sets another account's password after the administrator re-enters their own. It never touches the root password, which
 /// belongs to the account that changes it for itself.
 pub async fn reset_password(
     State(state): State<AppState>,
     Extension(CurrentSession(session)): Extension<CurrentSession>,
     Path(username): Path<String>,
+    client: ClientInfo,
     Json(req): Json<ResetPasswordReq>,
 ) -> Result<impl IntoResponse> {
+    // A stolen session alone must not be able to take over another account.
+    verify_password_limited(
+        &state,
+        &client.source_ip(),
+        &session.username,
+        &req.admin_password,
+    )
+    .await?;
     if req.password.len() > MAX_PASSWORD_BYTES {
         return Err(AppError::BadRequest("password too long".to_string()));
     }

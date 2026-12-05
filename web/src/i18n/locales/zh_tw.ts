@@ -877,6 +877,7 @@ const zh_tw = {
         resetTitle: '重設 {{username}} 的密碼',
         resetHelp: '該帳號將被登出，並從現在起使用新密碼。',
         newPassword: '新密碼',
+        yourPassword: '你的密碼',
         resetDone: '密碼已變更',
         deleteTitle: '刪除 {{username}}？',
         deleted: '已刪除帳號'

@@ -59,8 +59,11 @@ export function setUserRole(username: string, role: string) {
   return http.post(`/api/auth/users/${encodeURIComponent(username)}/role`, { role });
 }
 
-export function resetUserPassword(username: string, password: string) {
-  return http.post(`/api/auth/users/${encodeURIComponent(username)}/password`, { password });
+export function resetUserPassword(username: string, password: string, adminPassword: string) {
+  return http.post(`/api/auth/users/${encodeURIComponent(username)}/password`, {
+    password,
+    adminPassword
+  });
 }
 
 export function deleteUser(username: string) {

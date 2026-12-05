@@ -919,6 +919,7 @@ const fi = {
         resetTitle: 'Nollaa käyttäjän {{username}} salasana',
         resetHelp: 'Tili kirjataan ulos ja se käyttää tästä lähtien uutta salasanaa.',
         newPassword: 'Uusi salasana',
+        yourPassword: 'Salasanasi',
         resetDone: 'Salasana vaihdettu',
         deleteTitle: 'Poistetaanko {{username}}?',
         deleted: 'Tili poistettu'

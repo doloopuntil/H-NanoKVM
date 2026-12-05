@@ -916,6 +916,7 @@ const da = {
         resetTitle: 'Nulstil adgangskode for {{username}}',
         resetHelp: 'Kontoen bliver logget ud og bruger den nye adgangskode fra nu af.',
         newPassword: 'Ny adgangskode',
+        yourPassword: 'Din adgangskode',
         resetDone: 'Adgangskode ændret',
         deleteTitle: 'Slet {{username}}?',
         deleted: 'Konto slettet'

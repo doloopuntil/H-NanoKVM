@@ -539,6 +539,9 @@ mod tests {
                 .header(header::CONTENT_TYPE, "application/json")
                 .body(Body::from(body))
                 .unwrap();
+            let mut req = req;
+            req.extensions_mut()
+                .insert(ConnectInfo(ClientAddr("192.0.2.10:50000".parse().unwrap())));
             let rsp = routes::build(state.clone()).oneshot(req).await.unwrap();
             let status = rsp.status();
             let bytes = to_bytes(rsp.into_body(), usize::MAX).await.unwrap();
@@ -660,10 +663,21 @@ mod tests {
                 &admin,
                 Method::POST,
                 "/api/auth/users/driver/password",
-                r#"{"password":"a brand new password"}"#,
+                r#"{"password":"a brand new password","adminPassword":"wrong"}"#,
             )
             .await;
-            assert_eq!(reset.0, StatusCode::OK, "{reset:?}");
+            assert!(reset.1.contains("invalid username or password"), "{reset:?}");
+            assert!(state.sessions.validate(&driver.token).await.is_some());
+
+            let reset = call(
+                &state,
+                &admin,
+                Method::POST,
+                "/api/auth/users/driver/password",
+                r#"{"password":"a brand new password","adminPassword":"correct horse battery"}"#,
+            )
+            .await;
+            assert!(reset.1.contains("\"code\":0"), "{reset:?}");
             assert!(state.sessions.validate(&driver.token).await.is_none());
             assert!(
                 state
