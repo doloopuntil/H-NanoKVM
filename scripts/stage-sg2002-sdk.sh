@@ -47,7 +47,10 @@ cp "$MIDDLEWARE"/lib{sys,venc,vdec,vi,vpss,vo,gdc,rgn,ini}.so "$OUT/lib/"
 # The LT6911 capture size comes from the server (our patch to sample_common_sensor.c). Sensor
 # names come from sensor_list.c, indexed by its own enum: the sample code must not carry a table.
 grep -q kvm_read_dimension "$OUT/sample/common/sample_common_sensor.c"
-! grep -q "snsr_type_name\[SAMPLE_SNS_TYPE_BUTT\] =" "$OUT/sample/common/sample_common_sensor.c"
+if grep -q "snsr_type_name\[SAMPLE_SNS_TYPE_BUTT\] =" "$OUT/sample/common/sample_common_sensor.c"; then
+	echo "sample_common_sensor.c carries its own sensor name table" >&2
+	exit 1
+fi
 # Sophgo's name table has drifted from its enum before: check LT6911's slot.
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT

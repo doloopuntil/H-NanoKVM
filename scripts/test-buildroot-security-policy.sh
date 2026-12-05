@@ -85,7 +85,10 @@ test "$(openssl pkey -pubin \
 	d1a65994c27f460155f388d0a20c5d16fb379ee175b1629ae33bd12be96192e4
 test "$(grep -v '^#' "$ROOT/kvmapp/system/keys/update-key-policy")" = hnanokvm-release-001
 test ! -e "$ROOT/kvmapp/system/keys/system-update-signing.pub.pem"
-! find "$ROOT/kvmapp" -type f -exec grep -Il -m 1 -- 'BEGIN .*PRIVATE KEY' {} + | grep -q .
+if find "$ROOT/kvmapp" -type f -exec grep -Il -m 1 -- 'BEGIN .*PRIVATE KEY' {} + | grep -q .; then
+	echo "kvmapp holds a private key" >&2
+	exit 1
+fi
 test -f "$PATCH_ROOT/busybox/1.38.0/0012-CVE-2026-38753-fix-awk-sub-use-after-free.patch"
 test -f "$PATCH_ROOT/busybox/1.38.0/0013-CVE-2026-38755-limit-ash-function-recursion.patch"
 test -f "$PATCH_ROOT/busybox/1.38.0/0014-CVE-2026-38754-clear-stale-ifs-regions.patch"

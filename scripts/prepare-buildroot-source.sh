@@ -66,7 +66,10 @@ done
 # Upstream carries these fixed releases itself.
 grep -q '^OPENSSH_VERSION_MAJOR = 10.6$' "$SOURCE/package/openssh/openssh.mk"
 grep -q '^HOSTAPD_VERSION = 2.12$' "$SOURCE/package/hostapd/hostapd.mk"
-! grep -q 'CONFIG_IEEE80211BE' "$SOURCE/package/hostapd/hostapd.mk"
+if grep -q 'CONFIG_IEEE80211BE' "$SOURCE/package/hostapd/hostapd.mk"; then
+	echo "hostapd still builds 802.11be" >&2
+	exit 1
+fi
 
 if [ -e "$SOURCE/dl" ]; then
 	echo "unexpected dl entry in pristine Buildroot source" >&2
