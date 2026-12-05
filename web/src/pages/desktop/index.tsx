@@ -1,15 +1,18 @@
 import { useEffect, useState } from 'react';
+import i18n from '@/i18n';
 import { Splitter } from 'antd';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { useTranslation } from 'react-i18next';
 
 import * as authApi from '@/api/auth.ts';
 import * as storage from '@/lib/localstorage.ts';
+import { loadForAccount } from '@/lib/preferences.ts';
 import { isRole, roleAtLeast } from '@/lib/role.ts';
 import { client } from '@/lib/websocket.ts';
 import { roleAtom, usernameAtom } from '@/jotai/account.ts';
 import { picoclawChatOpenAtom } from '@/jotai/picoclaw.ts';
 import { resolutionAtom, videoModeAtom } from '@/jotai/screen.ts';
+import { layoutModeAtom } from '@/jotai/settings.ts';
 import { useIsDesktopLayout } from '@/hooks/useResponsiveLayout.ts';
 import { Head } from '@/components/head.tsx';
 
@@ -58,6 +61,7 @@ export const Desktop = () => {
   const isPicoclawChatOpen = useAtomValue(picoclawChatOpenAtom);
   const [role, setRole] = useAtom(roleAtom);
   const setUsername = useSetAtom(usernameAtom);
+  const setLayoutMode = useSetAtom(layoutModeAtom);
   const canControl = roleAtLeast(role, 'operator');
   const isAdmin = roleAtLeast(role, 'admin');
 
@@ -67,9 +71,16 @@ export const Desktop = () => {
     let cancelled = false;
     authApi
       .getAccount()
-      .then((rsp) => {
+      .then(async (rsp) => {
         if (cancelled) return;
-        setRole(rsp.code === 0 && isRole(rsp.data?.role) ? rsp.data.role : 'viewer');
+        const known = rsp.code === 0 && isRole(rsp.data?.role);
+        // The account's preferences go in before the menu mounts, which reads them.
+        const prefs = known ? await loadForAccount() : null;
+        if (cancelled) return;
+        if (prefs?.language && i18n.language !== prefs.language)
+          i18n.changeLanguage(prefs.language);
+        if (prefs?.layoutMode) setLayoutMode(prefs.layoutMode);
+        setRole(known ? rsp.data.role : 'viewer');
         setUsername(rsp.data?.username ?? '');
       })
       .catch((err) => {
@@ -79,7 +90,7 @@ export const Desktop = () => {
     return () => {
       cancelled = true;
     };
-  }, [setRole, setUsername]);
+  }, [setRole, setUsername, setLayoutMode]);
 
   useEffect(() => {
     client.connect();

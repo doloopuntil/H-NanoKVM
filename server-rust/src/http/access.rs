@@ -28,6 +28,7 @@ pub fn required_role(method: &Method, path: &str) -> Role {
             Role::Viewer
         }
         "/api/auth/password" if get || post => Role::Viewer,
+        "/api/auth/preferences" if get || post => Role::Viewer,
 
         // The picture, and what the page needs to draw it.
         "/api/stream/mjpeg" | "/api/stream/h264" | "/api/stream/h264/direct" if get => Role::Viewer,
@@ -157,6 +158,8 @@ mod tests {
             (Method::GET, "/api/auth/account"),
             (Method::POST, "/api/auth/logout"),
             (Method::POST, "/api/auth/password"),
+            (Method::GET, "/api/auth/preferences"),
+            (Method::POST, "/api/auth/preferences"),
             (Method::GET, "/api/auth/totp"),
             (Method::DELETE, "/api/auth/totp"),
             (Method::POST, "/api/auth/totp/enroll"),

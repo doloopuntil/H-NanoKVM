@@ -18,6 +18,7 @@ import * as downloadApi from '@/api/download.ts';
 import * as vmApi from '@/api/vm.ts';
 import { attempt, confirm } from '@/lib/feedback.ts';
 import * as ls from '@/lib/localstorage.ts';
+import { savePreferences } from '@/lib/preferences.ts';
 import { roleAtLeast, type Role } from '@/lib/role.ts';
 import { roleAtom } from '@/jotai/account.ts';
 import { menuDisabledItemsAtom } from '@/jotai/settings.ts';
@@ -87,6 +88,7 @@ export const MenuIcons = () => {
   function saveItems(newItems: string[]) {
     setMenuDisabledItems(newItems);
     ls.setMenuDisabledItems(newItems);
+    savePreferences();
   }
 
   function setItemVisible(key: string, visible: boolean) {

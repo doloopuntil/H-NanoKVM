@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import languages from '@/i18n/languages.ts';
 import { setLanguage } from '@/lib/localstorage.ts';
+import { savePreferences } from '@/lib/preferences.ts';
 import { SettingRow } from '@/components/setting-rows.tsx';
 
 export const Language = () => {
@@ -18,6 +19,7 @@ export const Language = () => {
 
     i18n.changeLanguage(value);
     setLanguage(value);
+    savePreferences();
   }
 
   return (

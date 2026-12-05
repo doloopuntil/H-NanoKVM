@@ -13,6 +13,7 @@ pub mod network;
 pub mod picoclaw;
 mod picoclaw_policy;
 pub mod picoclaw_sessions;
+pub mod preferences;
 pub mod script;
 pub mod ssh_keys;
 pub mod storage;

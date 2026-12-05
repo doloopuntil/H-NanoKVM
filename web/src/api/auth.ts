@@ -69,3 +69,11 @@ export function resetUserPassword(username: string, password: string, adminPassw
 export function deleteUser(username: string) {
   return http.delete(`/api/auth/users/${encodeURIComponent(username)}`);
 }
+
+export function getPreferences() {
+  return http.get('/api/auth/preferences');
+}
+
+export function setPreferences(preferences: object) {
+  return http.post('/api/auth/preferences', preferences);
+}

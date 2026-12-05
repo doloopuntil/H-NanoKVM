@@ -3,6 +3,7 @@ import { useAtom } from 'jotai';
 import { useTranslation } from 'react-i18next';
 
 import * as storage from '@/lib/localstorage.ts';
+import { savePreferences } from '@/lib/preferences.ts';
 import { keyboardLedStatusVisibleAtom } from '@/jotai/settings.ts';
 import { SettingRow } from '@/components/setting-rows.tsx';
 
@@ -13,6 +14,7 @@ export const KeyboardLedStatusSetting = () => {
   function update(nextVisible: boolean) {
     setVisible(nextVisible);
     storage.setKeyboardLedStatusVisible(nextVisible);
+    savePreferences();
   }
 
   return (

@@ -666,7 +666,10 @@ mod tests {
                 r#"{"password":"a brand new password","adminPassword":"wrong"}"#,
             )
             .await;
-            assert!(reset.1.contains("invalid username or password"), "{reset:?}");
+            assert!(
+                reset.1.contains("invalid username or password"),
+                "{reset:?}"
+            );
             assert!(state.sessions.validate(&driver.token).await.is_some());
 
             let reset = call(

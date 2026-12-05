@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import * as storage from '@/lib/localstorage.ts';
 import type { LayoutMode as LayoutModeValue } from '@/lib/localstorage.ts';
+import { savePreferences } from '@/lib/preferences.ts';
 import { layoutModeAtom } from '@/jotai/settings.ts';
 import { SettingRow } from '@/components/setting-rows.tsx';
 
@@ -21,6 +22,7 @@ export const LayoutMode = () => {
 
     setLayoutMode(mode);
     storage.setLayoutMode(mode);
+    savePreferences();
   }
 
   return (

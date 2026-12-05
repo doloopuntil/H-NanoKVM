@@ -14,7 +14,7 @@ use subtle::ConstantTimeEq;
 
 use crate::{
     AppError, Result,
-    auth::{role::Role, token::random_bytes},
+    auth::{preferences::Preferences, role::Role, token::random_bytes},
     fsutil::write_0600_atomic,
 };
 
@@ -59,6 +59,8 @@ pub struct Account {
     pub role: Role,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub totp: Option<TotpConfig>,
+    #[serde(default, skip_serializing_if = "Preferences::is_empty")]
+    pub preferences: Preferences,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -136,6 +138,7 @@ impl AccountStore {
                 password: hash,
                 role: Role::Admin,
                 totp: None,
+                preferences: Preferences::default(),
             }),
         }
         self.store(&users)
@@ -152,6 +155,7 @@ impl AccountStore {
             password: hash,
             role: Role::Admin,
             totp: None,
+            preferences: Preferences::default(),
         }])?;
         Ok(true)
     }
@@ -178,6 +182,7 @@ impl AccountStore {
             password: hash,
             role,
             totp: None,
+            preferences: Preferences::default(),
         });
         self.store(&users)
     }
@@ -203,6 +208,19 @@ impl AccountStore {
         }
         require_admin(&users)?;
         self.store(&users)
+    }
+
+    pub fn preferences(&self, username: &str) -> Result<Preferences> {
+        Ok(self
+            .find(username)?
+            .map(|account| account.preferences)
+            .unwrap_or_default())
+    }
+
+    /// Replaces the account's whole set of preferences.
+    pub fn set_preferences(&self, username: &str, preferences: Preferences) -> Result<()> {
+        preferences.validate()?;
+        self.update(username, |account| account.preferences = preferences)
     }
 
     /// Whether any Admin has two-factor auth, which decides if SSH may still
@@ -480,6 +498,7 @@ mod tests {
                 password: hash,
                 role: Role::Admin,
                 totp: None,
+                preferences: Preferences::default(),
             }])
             .unwrap();
         assert!(store.verify("operator", password).unwrap());
@@ -539,6 +558,7 @@ mod tests {
                 password: "not a password hash".to_string(),
                 role: Role::Admin,
                 totp: None,
+                preferences: Preferences::default(),
             }])
             .unwrap();
         // An unusable stored hash is an error for its own account only.
@@ -790,5 +810,33 @@ mod tests {
         assert!(!store.seed_legacy_default_account().unwrap());
         assert!(store.verify("admin", "admin").unwrap());
         assert!(!store.verify("admin", "wrong").unwrap());
+    }
+
+    #[test]
+    fn preferences_belong_to_their_account_and_survive_a_password_change() {
+        let dir = tempfile::tempdir().unwrap();
+        let store = AccountStore::new(dir.path().join("pwd"));
+        store.set_account("owner", "correct horse battery").unwrap();
+        store
+            .create_user("watcher", "correct horse battery", Role::Viewer)
+            .unwrap();
+        let german = Preferences {
+            language: Some("de".into()),
+            ..Default::default()
+        };
+        store.set_preferences("owner", german.clone()).unwrap();
+
+        assert_eq!(store.preferences("owner").unwrap(), german);
+        assert!(store.preferences("watcher").unwrap().is_empty());
+        store
+            .set_password("owner", "another long password")
+            .unwrap();
+        assert_eq!(store.preferences("owner").unwrap(), german);
+        let bad = Preferences {
+            layout_mode: Some("wide".into()),
+            ..Default::default()
+        };
+        assert!(store.set_preferences("owner", bad).is_err());
+        assert_eq!(store.preferences("owner").unwrap(), german);
     }
 }

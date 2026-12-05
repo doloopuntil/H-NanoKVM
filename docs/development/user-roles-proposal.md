@@ -119,6 +119,11 @@ Admin-only access to `gateway/ws` decides who can start the agent.
   Changing a role, deleting an account or resetting its password revokes that
   account's sessions, which also ends its WebSocket, streams and terminal. The
   user signs in again under the new role.
+- **Display preferences belong to the account.** Language, layout, menu mode, the
+  keyboard indicators and the menu icons are kept in the account file
+  (`GET`/`POST /api/auth/preferences`, any role) and applied after sign-in, so they
+  follow the account to any browser. A new account starts from the browser's values.
+  The page title, the terminal and remote download stay device-wide.
 - **A reset asks for the admin's own password.** `POST /api/auth/users/{name}/password`
   takes `adminPassword`, checked with the same rate limit as a password change, so a
   stolen admin session alone cannot take over another account.

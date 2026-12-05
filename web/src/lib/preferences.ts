@@ -1,0 +1,54 @@
+import * as api from '@/api/auth.ts';
+import * as ls from '@/lib/localstorage.ts';
+import { isEmpty, type Preferences } from '@/lib/preferences-model.ts';
+
+// What this browser has now. Choices never made stay out, so they do not become the account's.
+export function readLocal(): Preferences {
+  return {
+    language: ls.getLanguage() ?? undefined,
+    layoutMode: ls.getLayoutMode(),
+    menuDisplayMode: ls.getMenuDisplayMode(),
+    keyboardLedStatus: ls.getKeyboardLedStatusVisible(),
+    menuDisabledItems: ls.hasMenuDisabledItems() ? ls.getMenuDisabledItems() : undefined
+  };
+}
+
+export function writeLocal(prefs: Preferences) {
+  if (prefs.language) ls.setLanguage(prefs.language);
+  if (prefs.layoutMode) ls.setLayoutMode(prefs.layoutMode);
+  if (prefs.menuDisplayMode) ls.setMenuDisplayMode(prefs.menuDisplayMode);
+  if (prefs.keyboardLedStatus !== undefined)
+    ls.setKeyboardLedStatusVisible(prefs.keyboardLedStatus);
+  if (prefs.menuDisabledItems) ls.setMenuDisabledItems(prefs.menuDisabledItems);
+}
+
+// After sign-in: the account's saved preferences win. An account with none yet takes this
+// browser's, so nobody starts over.
+export async function loadForAccount(): Promise<Preferences | null> {
+  try {
+    const rsp = await api.getPreferences();
+    if (rsp.code !== 0) return null;
+
+    const saved = (rsp.data ?? {}) as Preferences;
+    if (isEmpty(saved)) {
+      await api.setPreferences(readLocal());
+      return null;
+    }
+
+    writeLocal(saved);
+    return saved;
+  } catch (err) {
+    console.log(err);
+    return null;
+  }
+}
+
+let timer: ReturnType<typeof setTimeout> | undefined;
+
+// Call after a preference changed in this browser. A burst of changes becomes one request.
+export function savePreferences() {
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    api.setPreferences(readLocal()).catch((err) => console.log(err));
+  }, 500);
+}

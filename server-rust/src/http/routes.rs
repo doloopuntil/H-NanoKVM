@@ -9,9 +9,9 @@ use tower_http::{services::ServeDir, trace::TraceLayer};
 use crate::{
     api::{
         account, account_totp, application, autostart, compatibility, cpu_clock, download, hid,
-        https_cert, monitor, network, picoclaw, script, ssh_keys, storage, stream, system_firewall,
-        system_log, system_time, system_update, tailscale, tls_switch, trusted_proxies, upload,
-        users, vm, watchdog, webrtc_stream, wireguard,
+        https_cert, monitor, network, picoclaw, preferences, script, ssh_keys, storage, stream,
+        system_firewall, system_log, system_time, system_update, tailscale, tls_switch,
+        trusted_proxies, upload, users, vm, watchdog, webrtc_stream, wireguard,
     },
     http::middleware::{conceal_internal_errors, picoclaw_internal, protected},
     security::headers::security_headers,
@@ -33,6 +33,10 @@ pub fn build(state: AppState) -> Router {
             post(users::reset_password),
         )
         .route("/api/auth/account", get(account::get_account))
+        .route(
+            "/api/auth/preferences",
+            get(preferences::get_preferences).post(preferences::set_preferences),
+        )
         .route(
             "/api/auth/password",
             get(account::is_password_updated).post(account::change_password),
