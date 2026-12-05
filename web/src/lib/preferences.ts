@@ -1,6 +1,8 @@
 import * as api from '@/api/auth.ts';
+import { getCsrfToken } from '@/lib/cookie.ts';
 import * as ls from '@/lib/localstorage.ts';
 import { isEmpty, type Preferences } from '@/lib/preferences-model.ts';
+import { getBaseUrl } from '@/lib/service.ts';
 
 // What this browser has now. Choices never made stay out, so they do not become the account's.
 export function readLocal(): Preferences {
@@ -43,12 +45,44 @@ export async function loadForAccount(): Promise<Preferences | null> {
   }
 }
 
+const DELAY_MS = 500;
+
 let timer: ReturnType<typeof setTimeout> | undefined;
+let pending = false;
 
 // Call after a preference changed in this browser. A burst of changes becomes one request.
 export function savePreferences() {
   clearTimeout(timer);
+  pending = true;
   timer = setTimeout(() => {
+    pending = false;
     api.setPreferences(readLocal()).catch((err) => console.log(err));
-  }, 500);
+  }, DELAY_MS);
+}
+
+// A page that is closing cannot wait for the timer, and an axios request would be cut off.
+// `keepalive` lets the browser finish a fetch after the page is gone.
+function flush() {
+  if (!pending) return;
+  clearTimeout(timer);
+  pending = false;
+
+  const csrfToken = getCsrfToken();
+  fetch(`${getBaseUrl('http')}/api/auth/preferences`, {
+    method: 'POST',
+    keepalive: true,
+    credentials: 'include',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(csrfToken ? { 'x-csrf-token': csrfToken } : {})
+    },
+    body: JSON.stringify(readLocal())
+  }).catch((err) => console.log(err));
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('pagehide', flush);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flush();
+  });
 }
