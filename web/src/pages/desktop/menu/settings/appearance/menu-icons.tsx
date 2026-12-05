@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Switch } from 'antd';
-import { useAtom } from 'jotai';
+import { useAtom, useAtomValue } from 'jotai';
 import {
   BotIcon,
   DiscIcon,
@@ -18,14 +18,32 @@ import * as downloadApi from '@/api/download.ts';
 import * as vmApi from '@/api/vm.ts';
 import { attempt, confirm } from '@/lib/feedback.ts';
 import * as ls from '@/lib/localstorage.ts';
+import { roleAtLeast, type Role } from '@/lib/role.ts';
+import { roleAtom } from '@/jotai/account.ts';
 import { menuDisabledItemsAtom } from '@/jotai/settings.ts';
 import { useSettingsLoad } from '@/hooks/useSettingsLoad.ts';
 import { SettingRow, SettingSection } from '@/components/setting-rows.tsx';
 
 import { RemoteDownloadEnable } from './remote-download-enable.tsx';
 
+// The role an icon needs: the menu hides the others, so there is nothing to switch.
+const ICON_ROLE: Record<string, Role> = {
+  image: 'operator',
+  wol: 'operator',
+  power: 'operator',
+  remoteDownload: 'admin',
+  terminal: 'admin',
+  script: 'admin',
+  picoclaw: 'admin'
+};
+
+// What a role that may not read the setting gets instead of asking the device.
+const noSetting = () => Promise.resolve({ code: 0, msg: '', data: {} });
+
 export const MenuIcons = () => {
   const { t } = useTranslation();
+  const role = useAtomValue(roleAtom);
+  const isAdmin = roleAtLeast(role, 'admin');
 
   const [menuDisabledItems, setMenuDisabledItems] = useAtom(menuDisabledItemsAtom);
   const [isTerminalLoading, setIsTerminalLoading] = useState(false);
@@ -33,7 +51,7 @@ export const MenuIcons = () => {
   const [isRemoteDownloadLoading, setIsRemoteDownloadLoading] = useState(false);
   const [isRemoteDownloadDialogOpen, setIsRemoteDownloadDialogOpen] = useState(false);
 
-  const items = [
+  const allItems = [
     { key: 'image', icon: <DiscIcon size={16} /> },
     {
       key: 'remoteDownload',
@@ -49,14 +67,16 @@ export const MenuIcons = () => {
     { key: 'collapse', icon: <XIcon size={16} />, label: 'menu.collapse' }
   ];
 
-  const isTerminalReady = useSettingsLoad(vmApi.getTerminalEnabled, (rsp) => {
+  const items = allItems.filter((item) => roleAtLeast(role, ICON_ROLE[item.key] ?? 'viewer'));
+
+  const isTerminalReady = useSettingsLoad(isAdmin ? vmApi.getTerminalEnabled : noSetting, (rsp) => {
     if (typeof rsp.data?.enabled === 'boolean') {
       setItemVisible('terminal', rsp.data.enabled);
     }
   });
 
   const isRemoteDownloadReady = useSettingsLoad(
-    downloadApi.getRemoteImageDownloadEnabled,
+    isAdmin ? downloadApi.getRemoteImageDownloadEnabled : noSetting,
     (rsp) => {
       if (typeof rsp.data?.remoteEnabled === 'boolean') {
         setIsRemoteDownloadEnabled(rsp.data.remoteEnabled);
