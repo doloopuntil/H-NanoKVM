@@ -24,7 +24,7 @@ use tokio::{
 use tokio_rustls::{
     TlsAcceptor,
     rustls::{
-        CipherSuite, ServerConfig,
+        CipherSuite, NamedGroup, ServerConfig,
         crypto::{CryptoProvider, ring},
         pki_types::{CertificateDer, PrivateKeyDer, pem::PemObject},
         server::{ClientHello, ResolvesServerCert},
@@ -166,17 +166,36 @@ pub fn install_crypto_provider() {
 
 /// ring's provider with ChaCha20-Poly1305 first: the C906 has no AES instructions,
 /// and ChaCha20 seals video several times faster there than AES-GCM. On the device the
-/// TLS 1.3 ChaCha20-Poly1305 records use the XTheadVector code.
+/// TLS 1.3 ChaCha20-Poly1305 records use the XTheadVector code. X25519 stays the first
+/// key exchange: rustls 0.23.48 puts P-384 first, which costs a handshake much more here.
 fn crypto_provider() -> CryptoProvider {
-    let mut provider = ring::default_provider();
+    let mut provider = ring_provider();
     provider
         .cipher_suites
         .sort_by_key(|suite| !is_chacha20(suite.suite()));
+    provider
+        .kx_groups
+        .sort_by_key(|group| kx_group_rank(group.name()));
     #[cfg(hnk_xtheadvector)]
     for suite in &mut provider.cipher_suites {
         *suite = super::vector_aead::wrap(*suite);
     }
     provider
+}
+
+/// rustls deprecates the ring provider as it has no post-quantum groups; there is no
+/// aws-lc-rs build for the C906.
+#[allow(deprecated)]
+fn ring_provider() -> CryptoProvider {
+    ring::default_provider()
+}
+
+fn kx_group_rank(group: NamedGroup) -> u8 {
+    match group {
+        NamedGroup::X25519 => 0,
+        NamedGroup::secp256r1 => 1,
+        _ => 2,
+    }
 }
 
 fn is_chacha20(suite: CipherSuite) -> bool {
@@ -560,7 +579,7 @@ mod tests {
             roots.add(der.unwrap()).unwrap();
         }
         // The client lists its suites in the given order, AES first by default.
-        let mut provider = ring::default_provider();
+        let mut provider = ring_provider();
         provider
             .cipher_suites
             .retain(|suite| client_suites.contains(&suite.suite()));
@@ -586,6 +605,13 @@ mod tests {
             .unwrap();
         server.await.unwrap();
         tls.get_ref().1.negotiated_cipher_suite().unwrap().suite()
+    }
+
+    #[test]
+    fn x25519_is_the_first_key_exchange() {
+        let provider = crypto_provider();
+        assert_eq!(provider.kx_groups[0].name(), NamedGroup::X25519);
+        assert_eq!(provider.kx_groups[1].name(), NamedGroup::secp256r1);
     }
 
     #[tokio::test]
