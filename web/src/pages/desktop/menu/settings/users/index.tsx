@@ -9,6 +9,7 @@ import { isRole, ROLES, type Role } from '@/lib/role.ts';
 import { usernameAtom } from '@/jotai/account.ts';
 import { usePopconfirmColor } from '@/hooks/usePopconfirmColor.ts';
 import { useSettingsLoadState } from '@/hooks/useSettingsLoad.ts';
+import { LabelTip } from '@/components/label-tip.tsx';
 import { PageHeader } from '@/components/page-header.tsx';
 import { PasswordDialog, type PasswordForm } from '@/components/password-dialog.tsx';
 import { confirmOkProps } from '@/components/popconfirm-ok.ts';
@@ -151,7 +152,9 @@ export const Users = () => {
             />
           </SettingRow>
 
-          <SettingRow label={t('settings.users.role')} description={t('settings.users.roleHelp')}>
+          <SettingRow
+            label={<LabelTip text={t('settings.users.role')} tip={t('settings.users.roleHelp')} />}
+          >
             <Select
               className="w-full sm:w-48"
               value={newRole}
