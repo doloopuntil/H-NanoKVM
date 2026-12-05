@@ -2,10 +2,10 @@ diff --git a/interdrv/Makefile.interdrv.param b/interdrv/Makefile.interdrv.param
 index 40db130..1100948 100644
 --- a/interdrv/Makefile.interdrv.param
 +++ b/interdrv/Makefile.interdrv.param
-@@ -7,3 +7,6 @@ ccflags-y += -D__CV180X__
+@@ -5,3 +5,6 @@ ccflags-y += -D__CV181X__
+ ifeq ("$(CVIARCH)", "CV180X")
+ ccflags-y += -D__CV180X__
  endif
- # 5.10.265 minmax.h trips -Wtype-limits inside kernel headers.
- ccflags-y += -Wno-type-limits
 +# Linux 6.18: no-op stubs for vendor-kernel headers; 6.8+ turns on -Wmissing-prototypes.
 +ccflags-y += -I$(src)/../include/compat
 +ccflags-y += -Wno-missing-prototypes -Wno-missing-declarations

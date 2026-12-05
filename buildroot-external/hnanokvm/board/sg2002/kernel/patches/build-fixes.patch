@@ -2,15 +2,13 @@ diff --git a/interdrv/Makefile.interdrv.param b/interdrv/Makefile.interdrv.param
 index ae95fb2..40db130 100644
 --- a/interdrv/Makefile.interdrv.param
 +++ b/interdrv/Makefile.interdrv.param
-@@ -4,4 +4,6 @@ ccflags-y += -D__CV181X__
+@@ -4,4 +4,4 @@ ccflags-y += -D__CV181X__
  endif
  ifeq ("$(CVIARCH)", "CV180X")
  ccflags-y += -D__CV180X__
 -endif
 \ No newline at end of file
 +endif
-+# 5.10.265 minmax.h trips -Wtype-limits inside kernel headers.
-+ccflags-y += -Wno-type-limits
 diff --git a/interdrv/cif/chip/cv181x/cif.c b/interdrv/cif/chip/cv181x/cif.c
 index 2e14aa5..0269fe6 100644
 --- a/interdrv/cif/chip/cv181x/cif.c
