@@ -11,19 +11,8 @@ HNANOKVM_SOPH_MEDIA_SITE = https://github.com/sophgo/osdrv.git
 HNANOKVM_SOPH_MEDIA_SITE_METHOD = git
 HNANOKVM_SOPH_MEDIA_LICENSE = GPL-2.0
 
-# The osdrv patches in build order: the base fixes, the 6.18 port, then
-# media buffers mapped through /dev/cvi-sys instead of /dev/mem. sys-cache-ops-in-buffers
-# limits the cache ioctls to the same buffers.
+# The osdrv patches, in the order of the series file in PATCH_DIR.
 HNANOKVM_SOPH_MEDIA_PATCH_DIR = $(BR2_EXTERNAL_HNANOKVM_PATH)/board/sg2002/kernel/patches
-HNANOKVM_SOPH_MEDIA_OSDRV_PATCHES = \
-	soph-module-names build-fixes lt-int \
-	vi-log-level vi-dci-yuv-bypass sys-carveout-allocator venc-fixes linux-6.18 \
-	sys-mmap vc-packets-in-carveout vc-timed-locks jpeg-wait-by-interrupt \
-	vpu-block-lock-sleeps jpeg-huffman-tables-without-vmalloc \
-	jpeg-load-tables-only-when-they-change vc-remove-only-what-was-registered \
-	fix-bugs-clang-reports sys-cache-ops-in-buffers venc-source-formats \
-	sys-buffer-bounds vi-drop-frames-that-fail-the-csi-checks base-eth-mac-record \
-	vpss-bt709-channel-output
 
 # Build order follows KBUILD_EXTRA_SYMBOLS: each directory links against the ones before it.
 HNANOKVM_SOPH_MEDIA_DIRS = sys base cif vcodec jpeg cvi_vc_drv vi vpss dwa rgn vo
@@ -36,9 +25,9 @@ HNANOKVM_SOPH_MEDIA_MODULE_MAKE_OPTS = \
 # (GPL-2.0, LicheeRV-Nano-Build linux_5.10/drivers/pinctrl/cvitek) and a no-op
 # streamline_annotate.h.
 define HNANOKVM_SOPH_MEDIA_APPLY_OSDRV_PATCHES
-	$(foreach p,$(HNANOKVM_SOPH_MEDIA_OSDRV_PATCHES), \
-		patch -d $(@D) -p1 --forward --fuzz=0 \
-			-i $(HNANOKVM_SOPH_MEDIA_PATCH_DIR)/sophgo-osdrv-e3622ff-$(p).patch$(sep))
+	for p in $$(grep -Ev '^(#|$$)' $(HNANOKVM_SOPH_MEDIA_PATCH_DIR)/series); do \
+		patch -d $(@D) -p1 --forward --fuzz=0 -i $(HNANOKVM_SOPH_MEDIA_PATCH_DIR)/$$p || exit 1; \
+	done
 	mkdir -p $(@D)/interdrv/include/compat
 	cp -a $(HNANOKVM_SOPH_MEDIA_PKGDIR)/include/. $(@D)/interdrv/include/compat/
 	touch $(@D)/interdrv/Module.symvers \

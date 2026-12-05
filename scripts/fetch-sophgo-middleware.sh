@@ -36,22 +36,23 @@ sparse_fetch "$DEST/osdrv-uapi" https://github.com/sophgo/osdrv.git \
 sparse_fetch "$DEST/sensor-list" https://github.com/sophgo/SensorSupportList.git \
 	"$SOPHGO_SENSOR_LIST_SHA" /common/
 
-# Each patch is followed by a check that it changed what it should.
-apply() {
-	patch -d "$DEST/cvi_mpi" -p1 --forward --fuzz=0 <"$PATCHES/$1"
+# Each directory's patches apply in the order of its series file.
+apply_series() {
+	dir=$1
+	for patch in $(grep -Ev '^(#|$)' "$PATCHES/$dir/series"); do
+		patch -d "$DEST/$dir" -p1 --forward --fuzz=0 <"$PATCHES/$dir/$patch"
+	done
 }
-apply cvi-mpi-923e41a-no-vi-dbg-thread.patch
-! grep -q vi_dbg_handler "$DEST/cvi_mpi/modules/vi/src/cvi_vi.c"
-apply cvi-mpi-923e41a-map-through-cvi-sys.patch
-! grep -q '"/dev/mem"' "$DEST/cvi_mpi/modules/sys/src/devmem.c"
-apply cvi-mpi-923e41a-venc-persistent-pack-mappings.patch
-grep -q VENC_MAP_WINDOWS "$DEST/cvi_mpi/modules/venc/src/cvi_venc.c"
-apply cvi-mpi-923e41a-no-devmem-commands.patch
-! grep -q 'system("devmem' "$DEST/cvi_mpi/modules/sys/src/cvi_sys.c"
-apply cvi-mpi-923e41a-sensor-live-size-and-ini-bounds.patch
-grep -q kvm_read_dimension "$DEST/cvi_mpi/sample/common/sample_common_sensor.c"
-apply cvi-mpi-923e41a-video-format-bt709.patch
-grep -q VIDEO_FORMAT_LINEAR_BT709 "$DEST/cvi_mpi/include/linux/cvi_comm_video.h"
-# The same enum value in the uapi headers libkvm_mmf compiles against.
-patch -d "$DEST/osdrv-uapi" -p1 --forward --fuzz=0 <"$PATCHES/osdrv-uapi-e3622ff-video-format-bt709.patch"
-grep -q VIDEO_FORMAT_LINEAR_BT709 "$DEST/osdrv-uapi/interdrv/include/common/uapi/linux/cvi_comm_video.h"
+apply_series cvi_mpi
+apply_series osdrv-uapi
+
+# What the patches must have changed (`!` alone would not stop `set -e`).
+has() { grep -q "$1" "$2" || { echo "patch check failed: $2 lacks $1" >&2; exit 1; }; }
+lacks() { ! grep -q "$1" "$2" || { echo "patch check failed: $2 still has $1" >&2; exit 1; }; }
+lacks vi_dbg_handler "$DEST/cvi_mpi/modules/vi/src/cvi_vi.c"
+lacks '"/dev/mem"' "$DEST/cvi_mpi/modules/sys/src/devmem.c"
+has VENC_MAP_WINDOWS "$DEST/cvi_mpi/modules/venc/src/cvi_venc.c"
+lacks 'system("devmem' "$DEST/cvi_mpi/modules/sys/src/cvi_sys.c"
+has kvm_read_dimension "$DEST/cvi_mpi/sample/common/sample_common_sensor.c"
+has VIDEO_FORMAT_LINEAR_BT709 "$DEST/cvi_mpi/include/linux/cvi_comm_video.h"
+has VIDEO_FORMAT_LINEAR_BT709 "$DEST/osdrv-uapi/interdrv/include/common/uapi/linux/cvi_comm_video.h"

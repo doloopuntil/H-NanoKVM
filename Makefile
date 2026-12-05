@@ -13,7 +13,7 @@ SYSTEM_UPDATE_PAYLOAD ?= build/system-update-payload
 SYSTEM_UPDATE_OUT ?= build/system-updates
 SYSTEM_UPDATE_TAG ?= hnanokvm-system-$(SYSTEM_UPDATE_VERSION)
 
-.PHONY: help rust-app web-app rust-kvmapp buildroot-bootstrap buildroot-source buildroot-configure buildroot-rootfs system-update-bundle system-update-metadata test-system-update-v2 test-buildroot-security-policy all clean
+.PHONY: help rust-app web-app rust-kvmapp buildroot-bootstrap buildroot-source buildroot-configure buildroot-rootfs system-update-bundle system-update-metadata test-system-update-v2 test-buildroot-security-policy test-patch-series all clean
 
 # Default target
 all: rust-kvmapp
@@ -83,6 +83,9 @@ test-system-update-v2:
 
 test-buildroot-security-policy:
 	@scripts/test-buildroot-security-policy.sh
+
+test-patch-series:
+	@scripts/test-patch-series.sh
 
 # Clean build artifacts
 clean:

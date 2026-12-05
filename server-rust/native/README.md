@@ -148,7 +148,7 @@ user space and the drivers agree on every shared struct. Our changes on top:
   on the LT6911 YUV bypass pipe, the `soph_sys` media-memory allocator that
   replaces ION, an `mmap` on `/dev/cvi-sys` limited to its buffers, video encoder
   packets kept in that carveout, and the 5.10.265 build fixes
-  (`buildroot-external/hnanokvm/board/sg2002/kernel/patches/sophgo-osdrv-e3622ff-*.patch`).
+  (`buildroot-external/hnanokvm/board/sg2002/kernel/patches/`, in the order of its `series` file).
 
 ## dl_lib's prebuilt middleware: removed
 

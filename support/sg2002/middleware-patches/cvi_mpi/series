@@ -1,0 +1,7 @@
+# Applied in this order to sophgo/cvi_mpi at SOPHGO_CVI_MPI_SHA (scripts/fetch-sophgo-middleware.sh).
+no-vi-dbg-thread.patch
+map-through-cvi-sys.patch
+venc-persistent-pack-mappings.patch
+no-devmem-commands.patch
+sensor-live-size-and-ini-bounds.patch
+video-format-bt709.patch

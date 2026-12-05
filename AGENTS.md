@@ -59,6 +59,8 @@ Details and known failures: [docs/development/testing.md](docs/development/testi
   the middleware are built from source. Change the workflow
   only with a real CI run to prove it
   ([docs/development/ci-image-build.md](docs/development/ci-image-build.md)).
+- **Patches** for pinned sources (osdrv, cvi_mpi, uapi headers) carry no commit hash in their
+  names; each directory's `series` file gives the order. `scripts/test-patch-series.sh` checks them.
 - **Update channels** are the releases of `doloopuntil/H-NanoKVM`, signed with
   `hnanokvm-release-001`, the only key in `kvmapp/system/keys/`. Never commit a private key;
   `.github/workflows/release.yml` signs with the `UPDATE_SIGNING_KEY` secret.

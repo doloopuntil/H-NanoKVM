@@ -1,0 +1,26 @@
+# Applied in this order to sophgo/osdrv at HNANOKVM_SOPH_MEDIA_VERSION (hnanokvm-soph-media.mk):
+# the base fixes, the 6.18 port, then media buffers mapped through /dev/cvi-sys instead of
+# /dev/mem. sys-cache-ops-in-buffers limits the cache ioctls to the same buffers.
+soph-module-names.patch
+build-fixes.patch
+lt-int.patch
+vi-log-level.patch
+vi-dci-yuv-bypass.patch
+sys-carveout-allocator.patch
+venc-fixes.patch
+linux-6.18.patch
+sys-mmap.patch
+vc-packets-in-carveout.patch
+vc-timed-locks.patch
+jpeg-wait-by-interrupt.patch
+vpu-block-lock-sleeps.patch
+jpeg-huffman-tables-without-vmalloc.patch
+jpeg-load-tables-only-when-they-change.patch
+vc-remove-only-what-was-registered.patch
+fix-bugs-clang-reports.patch
+sys-cache-ops-in-buffers.patch
+venc-source-formats.patch
+sys-buffer-bounds.patch
+vi-drop-frames-that-fail-the-csi-checks.patch
+base-eth-mac-record.patch
+vpss-bt709-channel-output.patch

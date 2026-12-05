@@ -4,7 +4,7 @@
   with the LT6911 HDMI bridge started without the ISP. The server links its C API
   (`include/kvm_mmf.hpp`; `libkvm_mmf.map` lists the exports); HDMI detection, the LT6911,
   the camera and the encoder calls are in the server (`server-rust/src/capture`).
-- `middleware-patches`: patches to `sophgo/cvi_mpi`, applied in the workflow's order; one
+- `middleware-patches`: patches to `sophgo/cvi_mpi`, applied in the order of each `series` file; one
   gives `sample_common_sensor.c` the live LT6911 capture size and bounded INI parsing.
 
 `libkvm_mmf.so` is a plain CMake target (`CMakeLists.txt`, toolchain file

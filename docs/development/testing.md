@@ -1,7 +1,7 @@
 ---
 status: current
 applies-to: system 1.0.0 / app 1.0.0
-last-checked: 2026-11-18
+last-checked: 2026-12-05
 ---
 
 # Testing
@@ -29,12 +29,14 @@ Clippy is clean; `-D warnings` makes any new warning an error locally (CI does n
 ```sh
 node scripts/test-wifi-provisioning-result.cjs
 node scripts/test-web-input-hygiene.cjs
+sh scripts/test-patch-series.sh
 ```
 
 The first runs the real handler of the AP setup page against synthetic responses: only
 `code: 0` is success, every other code, a missing response or a failed request is a
 failure. It needs the web dependencies (or `--typescript-module`). The second runs the real keymap, wheel, IME-gate and HID-socket modules against stubs
-([web input hygiene](web-input-hygiene.md)). None touches a device.
+([web input hygiene](web-input-hygiene.md)). The third checks that every osdrv and cvi_mpi patch
+is listed once in its `series` file and that no patch name carries a commit hash. None touches a device.
 
 The front panel (OLED, button, Wi-Fi setup) is checked by `cargo test`: the goldens in
 `server-rust/tests/front_panel` were recorded from the C++ `kvm_system` it replaced, and the

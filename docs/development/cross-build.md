@@ -1,7 +1,7 @@
 ---
 status: current
 applies-to: system 1.0.0 / app 1.0.0
-last-checked: 2026-11-24
+last-checked: 2026-12-05
 ---
 
 # Build and deploy the server
@@ -158,8 +158,8 @@ keep the Buildroot output on a Docker volume, not a bind mount):
 2. Fetch the sources the job fetches, at the SHAs in the workflow's `env`:
    `sophgo/cvi_mpi`, `sophgo/osdrv` (`interdrv/include`) and
    `sophgo/SensorSupportList` (`common`).
-   Apply the patches in `support/sg2002/middleware-patches/` to cvi_mpi, in the order
-   the workflow applies them.
+   `scripts/fetch-sophgo-middleware.sh` does this and applies the patches in
+   `support/sg2002/middleware-patches/`, in the order of each directory's `series` file.
 3. Build the middleware, stage the SDK directory, then build and check the
    library:
 
