@@ -21,7 +21,7 @@
 
 		fdt {
 			description = "Device tree";
-			data = /incbin/("sg2002-nanokvm-lite.dtb");
+			data = /incbin/("sg2002-nanokvm.dtb");
 			type = "flat_dt";
 			arch = "riscv";
 			compression = "none";

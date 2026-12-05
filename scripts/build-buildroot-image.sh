@@ -81,7 +81,7 @@ build_stage() {
 		"$ROOT/scripts/build-buildroot-rootfs.sh"
 
 	IMAGES="$OUTPUT_DIR/images"
-	for file in rootfs.ext4 Image sg2002-nanokvm-lite.dtb fip.bin fip.std.bin fip.od.bin; do
+	for file in rootfs.ext4 Image sg2002-nanokvm.dtb fip.bin fip.std.bin fip.od.bin; do
 		[ -f "$IMAGES/$file" ] || die "missing build output: $IMAGES/$file"
 	done
 	# post-image.sh runs these in the assemble stage
@@ -139,7 +139,7 @@ build_stage() {
 	for module in aic8800_bsp aic8800_fdrv; do
 		grep -q " $module.ko\$" "$REPORT_DIR/wifi-modules.txt" || die "rootfs lacks $module.ko"
 	done
-	grep -aq 'mmc-pwrseq-simple' "$IMAGES/sg2002-nanokvm-lite.dtb" || die "DTB lacks the Wi-Fi pwrseq"
+	grep -aq 'mmc-pwrseq-simple' "$IMAGES/sg2002-nanokvm.dtb" || die "DTB lacks the Wi-Fi pwrseq"
 	for file in /etc/modprobe.d/aic8800.conf /lib/firmware/regulatory.db /lib/firmware/regulatory.db.p7s; do
 		debugfs -R "stat $file" "$ROOTFS" 2>/dev/null | grep -q "Type: regular" || die "rootfs lacks $file"
 	done

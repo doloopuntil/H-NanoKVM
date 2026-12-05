@@ -41,7 +41,7 @@ number as its last part (run 3 is `1.0.3`), so each build is newer than the one 
 - the musl toolchain and the userland;
 - Linux 6.18.66 with licheerv's patch series and our board patches, configured from
   `board/sg2002/linux-6.18/nanokvm_defconfig` plus `nanokvm.fragment`, and the
-  `sg2002-nanokvm-lite.dts` device tree;
+  `sg2002-nanokvm.dts` device tree;
   Moving to a newer 6.18.x means the version in the defconfig, the two hash directories under
   `board/sg2002/patches`, `EXPECTED_KERNEL_RELEASE` in the workflow and the build script, and a
   check that every patch still applies, including licheerv's, which come from our fork;

@@ -882,7 +882,7 @@ guard counter resets; `dmesg` clean of unexpected warnings.
   `fsbl/` is identical at our pin and at licheerv's `d4003f1`. Not used:
   licheerv's `fsbl-sg200x`, `fip-sg200x`, `licheervnano-firmware` (varyhin).
 - `board/sg2002/linux-6.18/`: `nanokvm.fragment` (everything built in; the test
-  rootfs has no 6.18 modules), `sg2002-nanokvm-lite.dts` (written on
+  rootfs has no 6.18 modules), `sg2002-nanokvm.dts` (written on
   `sg2002.dtsi`, not on licheerv's E board: their audio, SD1 I2C muxing and RTOS
   region do not fit), `extlinux.conf`, `genimage-boot.cfg`, `post-image.sh`.
   I2C4 (HDMI bridge) is on `PIN_PWR_WAKEUP0`/`PIN_PWR_BUTTON1` function 5 (vendor
@@ -1014,7 +1014,7 @@ frame reaches user space.
   `vo` ignores display GPIO numbers. Unchecked `mutex_lock_interruptible` calls
   (which went on without the lock after a signal) are now `mutex_lock`. The
   ION-based `dwa` self-test is not built.
-- DT (`sg2002-nanokvm-lite.dts`): the RTC-domain GPIO bank (`gpio@5021000`,
+- DT (`sg2002-nanokvm.dts`): the RTC-domain GPIO bank (`gpio@5021000`,
   `porte`, IRQ 70), the carveout as a mapped, size-only `reserved-memory`
   node (75 MiB, option (a) of 6.1; the kernel picks the address), and the media nodes with mainline
   clock IDs. The CSI PHY resets are local defines (bits 70 to 73; mainline's

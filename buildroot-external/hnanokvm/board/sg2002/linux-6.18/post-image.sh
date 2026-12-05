@@ -41,7 +41,7 @@ lz4) "$HOST_DIR/bin/lz4" -9 -c "$BINARIES_DIR/Image" > "$FIT_DIR/Image.fit" ;;
 lzma) "$HOST_DIR/bin/xz" --format=lzma -9 -c "$BINARIES_DIR/Image" > "$FIT_DIR/Image.fit" ;;
 *) echo "unknown kernel compression: $KERNEL_COMPRESSION" >&2; exit 1 ;;
 esac
-cp "$BINARIES_DIR/sg2002-nanokvm-lite.dtb" "$FIT_DIR/"
+cp "$BINARIES_DIR/sg2002-nanokvm.dtb" "$FIT_DIR/"
 sed "s/@KERNEL_COMPRESSION@/$KERNEL_COMPRESSION/" "$BOARD_DIR/boot.its" > "$FIT_DIR/boot.its"
 (cd "$FIT_DIR" && "$HOST_DIR/bin/mkimage" -f boot.its "$INPUT/boot.itb")
 "$HOST_DIR/bin/mkimage" -A riscv -O linux -T script -C none -d "$BOARD_DIR/boot.cmd" "$INPUT/boot.scr"

@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: (GPL-2.0 OR MIT)
 /*
- * NanoKVM Lite: LicheeRV Nano E (SG2002, 100M Ethernet, no Wi-Fi) with the
- * HDMI-to-CSI board. Pin setup follows the vendor U-Boot cvi_board_init.c.
+ * NanoKVM Lite, Full (Cube) and PCIe: SG2002 with the HDMI-to-CSI board, 100M
+ * Ethernet and, on the Full and PCIe, the OLED, ATX lines and AIC8800 Wi-Fi.
+ * One tree serves all three; the server detects the board at boot. Pin setup
+ * follows the vendor U-Boot cvi_board_init.c and, for the Full and PCIe
+ * (untested), NanoKVM-OS.
  */
 
 /dts-v1/;
@@ -18,8 +21,8 @@
 #define RST_CSIPHY1RST_APB	73
 
 / {
-	model = "Sipeed NanoKVM Lite";
-	compatible = "sipeed,nanokvm-lite", "sipeed,licheerv-nano-e",
+	model = "Sipeed NanoKVM";
+	compatible = "sipeed,nanokvm", "sipeed,licheerv-nano-e",
 		     "sipeed,licheerv-nano", "sophgo,sg2002";
 
 	aliases {
