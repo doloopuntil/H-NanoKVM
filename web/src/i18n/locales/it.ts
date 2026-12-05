@@ -910,7 +910,7 @@ const it = {
         existing: 'Account esistenti',
         newTitle: 'Nuovo account',
         role: 'Ruolo',
-        roleHelp: 'Gli spettatori guardano lo schermo. Gli operatori usano anche la macchina di destinazione. Gli amministratori modificano anche il dispositivo e gestiscono gli account.',
+        roleHelp: 'Gli spettatori guardano lo schermo. Gli operatori controllano anche la macchina di destinazione. Gli amministratori modificano anche il dispositivo e gestiscono gli account.',
         roles: {
           viewer: 'Spettatore',
           operator: 'Operatore',

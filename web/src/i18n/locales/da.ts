@@ -902,7 +902,7 @@ const da = {
         existing: 'Eksisterende konti',
         newTitle: 'Ny konto',
         role: 'Rolle',
-        roleHelp: 'Seere ser skærmen. Operatører bruger også målmaskinen. Administratorer ændrer også enheden og administrerer konti.',
+        roleHelp: 'Seere ser skærmen. Operatører styrer også målmaskinen. Administratorer ændrer også enheden og administrerer konti.',
         roles: {
           viewer: 'Seer',
           operator: 'Operatør',

@@ -905,7 +905,7 @@ const fi = {
         existing: 'Olemassa olevat tilit',
         newTitle: 'Uusi tili',
         role: 'Rooli',
-        roleHelp: 'Katselijat katsovat näyttöä. Operaattorit käyttävät myös kohdekonetta. Ylläpitäjät muuttavat myös laitetta ja hallitsevat tilejä.',
+        roleHelp: 'Katselijat katsovat näyttöä. Operaattorit ohjaavat myös kohdekonetta. Ylläpitäjät muuttavat myös laitetta ja hallitsevat tilejä.',
         roles: {
           viewer: 'Katselija',
           operator: 'Operaattori',

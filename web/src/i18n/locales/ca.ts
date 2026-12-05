@@ -907,7 +907,7 @@ const ca = {
         existing: 'Comptes existents',
         newTitle: 'Compte nou',
         role: 'Rol',
-        roleHelp: 'Els espectadors miren la pantalla. Els operadors també fan servir la màquina objectiu. Els administradors també canvien el dispositiu i gestionen els comptes.',
+        roleHelp: 'Els espectadors miren la pantalla. Els operadors també controlen la màquina objectiu. Els administradors també canvien el dispositiu i gestionen els comptes.',
         roles: {
           viewer: 'Espectador',
           operator: 'Operador',

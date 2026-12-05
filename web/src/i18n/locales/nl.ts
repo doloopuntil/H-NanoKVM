@@ -910,7 +910,7 @@ const nl = {
         existing: 'Bestaande accounts',
         newTitle: 'Nieuw account',
         role: 'Rol',
-        roleHelp: 'Kijkers bekijken het scherm. Operators gebruiken ook de doelmachine. Beheerders wijzigen ook het apparaat en beheren accounts.',
+        roleHelp: 'Kijkers bekijken het scherm. Operators besturen ook de doelmachine. Beheerders wijzigen ook het apparaat en beheren accounts.',
         roles: {
           viewer: 'Kijker',
           operator: 'Operator',

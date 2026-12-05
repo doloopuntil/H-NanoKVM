@@ -904,7 +904,7 @@ const se = {
         existing: 'Befintliga konton',
         newTitle: 'Nytt konto',
         role: 'Roll',
-        roleHelp: 'Tittare ser skärmen. Operatörer använder också målmaskinen. Administratörer ändrar också enheten och hanterar konton.',
+        roleHelp: 'Tittare ser skärmen. Operatörer styr också målmaskinen. Administratörer ändrar också enheten och hanterar konton.',
         roles: {
           viewer: 'Tittare',
           operator: 'Operatör',

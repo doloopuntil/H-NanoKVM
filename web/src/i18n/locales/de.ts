@@ -913,7 +913,7 @@ const de = {
         existing: 'Vorhandene Konten',
         newTitle: 'Neues Konto',
         role: 'Rolle',
-        roleHelp: 'Betrachter sehen den Bildschirm. Bediener nutzen zusätzlich den Zielrechner. Administratoren ändern zusätzlich das Gerät und verwalten die Konten.',
+        roleHelp: 'Betrachter sehen den Bildschirm. Bediener steuern zusätzlich den Zielrechner. Administratoren ändern zusätzlich das Gerät und verwalten die Konten.',
         roles: {
           viewer: 'Betrachter',
           operator: 'Bediener',

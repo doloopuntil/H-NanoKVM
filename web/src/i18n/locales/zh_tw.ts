@@ -863,7 +863,7 @@ const zh_tw = {
         existing: '現有帳號',
         newTitle: '新帳號',
         role: '角色',
-        roleHelp: '檢視者只能觀看畫面。操作員還可以使用目標主機。管理員還可以變更裝置並管理帳號。',
+        roleHelp: '檢視者只能觀看畫面。操作員還可以控制目標主機。管理員還可以變更裝置並管理帳號。',
         roles: {
           viewer: '檢視者',
           operator: '操作員',

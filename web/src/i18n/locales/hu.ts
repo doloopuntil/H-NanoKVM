@@ -909,7 +909,7 @@ const hu = {
         existing: 'Meglévő fiókok',
         newTitle: 'Új fiók',
         role: 'Szerepkör',
-        roleHelp: 'A megfigyelők nézik a képernyőt. Az operátorok a célgépet is használják. A rendszergazdák az eszközt is módosítják, és kezelik a fiókokat.',
+        roleHelp: 'A megfigyelők nézik a képernyőt. Az operátorok a célgépet is vezérlik. A rendszergazdák az eszközt is módosítják, és kezelik a fiókokat.',
         roles: {
           viewer: 'Megfigyelő',
           operator: 'Operátor',

@@ -892,7 +892,7 @@ const et = {
         existing: 'Olemasolevad kontod',
         newTitle: 'Uus konto',
         role: 'Roll',
-        roleHelp: 'Vaatajad vaatavad ekraani. Operaatorid kasutavad ka sihtarvutit. Administraatorid muudavad ka seadet ja haldavad kontosid.',
+        roleHelp: 'Vaatajad vaatavad ekraani. Operaatorid juhivad ka sihtarvutit. Administraatorid muudavad ka seadet ja haldavad kontosid.',
         roles: {
           viewer: 'Vaataja',
           operator: 'Operaator',

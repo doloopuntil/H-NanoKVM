@@ -909,7 +909,7 @@ const es = {
         existing: 'Cuentas existentes',
         newTitle: 'Cuenta nueva',
         role: 'Rol',
-        roleHelp: 'Los espectadores miran la pantalla. Los operadores también usan la máquina de destino. Los administradores también cambian el dispositivo y gestionan las cuentas.',
+        roleHelp: 'Los espectadores miran la pantalla. Los operadores también controlan la máquina de destino. Los administradores también cambian el dispositivo y gestionan las cuentas.',
         roles: {
           viewer: 'Espectador',
           operator: 'Operador',

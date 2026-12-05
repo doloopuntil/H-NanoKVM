@@ -894,7 +894,7 @@ const vi = {
         existing: 'Tài khoản hiện có',
         newTitle: 'Tài khoản mới',
         role: 'Vai trò',
-        roleHelp: 'Người xem chỉ xem màn hình. Người vận hành còn dùng máy đích. Quản trị viên còn thay đổi thiết bị và quản lý tài khoản.',
+        roleHelp: 'Người xem chỉ xem màn hình. Người vận hành còn điều khiển máy đích. Quản trị viên còn thay đổi thiết bị và quản lý tài khoản.',
         roles: {
           viewer: 'Người xem',
           operator: 'Người vận hành',

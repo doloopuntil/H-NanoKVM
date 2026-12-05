@@ -187,6 +187,7 @@ and the dialog and toast helpers in `web/src/lib/feedback.ts`.
     Captions, tooltips, toasts and field errors are one sentence without a
     final full stop. Dialogs, banners and step lists stay multi-sentence with
     full stops.
+    The role explanation on the Accounts page is a three-sentence tooltip, the one exception.
 29. Menu paths read "Settings > Device > Virtual disk".
 30. Every new or changed English string needs all 25 languages. Every language
     is one file in `web/src/i18n/locales/`, with the keys in the order of

@@ -892,7 +892,7 @@ const en = {
         existing: 'Existing accounts',
         newTitle: 'New account',
         role: 'Role',
-        roleHelp: 'Viewers watch the screen. Operators also use the target machine. Administrators also change the device and manage accounts.',
+        roleHelp: 'Viewers watch the screen. Operators also control the target machine. Administrators also change the device and manage accounts.',
         roles: {
           viewer: 'Viewer',
           operator: 'Operator',

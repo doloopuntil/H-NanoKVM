@@ -902,7 +902,7 @@ const pl = {
         existing: 'Istniejące konta',
         newTitle: 'Nowe konto',
         role: 'Rola',
-        roleHelp: 'Obserwatorzy oglądają ekran. Operatorzy używają też maszyny docelowej. Administratorzy zmieniają też urządzenie i zarządzają kontami.',
+        roleHelp: 'Obserwatorzy oglądają ekran. Operatorzy sterują też maszyną docelową. Administratorzy zmieniają też urządzenie i zarządzają kontami.',
         roles: {
           viewer: 'Obserwator',
           operator: 'Operator',
