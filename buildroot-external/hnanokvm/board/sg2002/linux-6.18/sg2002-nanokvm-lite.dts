@@ -255,6 +255,14 @@
 		};
 	};
 
+	/* PCIe HDMI bridge reset: ADC1 as XGPIOB3, line "hdmi-reset" (inferred from NanoKVM-OS) */
+	hdmi_reset_cfg: hdmi-reset-cfg {
+		hdmi-reset-pins {
+			pinmux = <PINMUX(PIN_ADC1, 3)>;
+			power-source = <1800>;
+		};
+	};
+
 	/* A22 OLED reset, A23 power key, A24 power LED, A25 reset key, A26 Wi-Fi enable */
 	kvm_gpio_cfg: kvm-gpio-cfg {
 		kvm-gpio-pins {
@@ -271,6 +279,11 @@
 &gpio0 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&kvm_gpio_cfg>;
+};
+
+&gpio1 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&hdmi_reset_cfg>;
 };
 
 &porta {

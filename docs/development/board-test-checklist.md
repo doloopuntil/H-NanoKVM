@@ -1,7 +1,7 @@
 ---
 status: current
 applies-to: system 1.0.0 / app 1.0.0 (Linux 6.18)
-last-checked: 2026-11-11
+last-checked: 2026-12-05
 ---
 
 # Board test checklist (Linux 6.18)
@@ -46,7 +46,9 @@ with or without PoE, and the HDMI bridge (`cat /etc/kvm/hdmi_version`).
     reset work from the web UI, and the power state shows. There is no HDD LED.
 12. **HDMI idle timeout.** Set the idle timeout in Settings, close every viewer and wait
     for it: the HDMI bridge stops. Open the stream again: the picture returns within a
-    few seconds. Then switch HDMI off and on from the UI.
+    few seconds. Then switch HDMI off and on from the UI. The device tree sets the reset pad
+    (ADC1 as GPIO B3) from NanoKVM-OS's PCIe profile, untested on the board: if the bridge
+    never leaves reset, check `/sys/kernel/debug/gpio` for `hdmi-reset` and the pad's mux.
 13. **Wi-Fi (if fitted).** `ip link show wlan0` lists the interface, the Wi-Fi settings
     page appears, and the board joins a network and is reachable over it. Access-point
     setup mode (user key long press) brings up the setup network.

@@ -1,7 +1,7 @@
 ---
 status: current
 applies-to: system 1.0.0 / app 1.0.0 (Linux 6.18)
-last-checked: 2026-11-29
+last-checked: 2026-12-05
 source: constants in server-rust/src and kvmapp/system/init.d
 ---
 
@@ -101,7 +101,7 @@ run. `/sys/kernel/debug/gpio` lists every line with its name, owner and level.
 | --- | --- | --- |
 | `atx-power`, `atx-reset` | server, output driven low | ATX power and reset buttons; a press drives the line high for about a second. |
 | `atx-power-led` | server, input | ATX power LED. |
-| `hdmi-reset` | server (consumer `libkvm`), output high | HDMI bridge reset (PCIe board only). |
+| `hdmi-reset` | server (consumer `libkvm`), output high | HDMI bridge reset (PCIe board only). The device tree muxes the ADC1 pad as this GPIO on every board; the pad is only wired on the PCIe. |
 | `oled-reset` | device tree hog, output high | Keeps the OLED out of reset. |
 | `wifi-enable` | `mmc-pwrseq-simple` (`sdhci1`), active low | AIC8800 Wi-Fi reset; the MMC core releases it before scanning for the card. |
 | `hdmi-bridge-int` | kernel (`cif`), interrupt | LT6911 interrupt on a mode change; edges are counted in `/proc/lt_int`. |
