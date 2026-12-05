@@ -64,6 +64,15 @@ export const Menu = () => {
     return !menuDisabledItems.includes(item);
   }
 
+  // what is on the bar for this role: a section with nothing in it has no divider either
+  const showImage = canControl && isEnabled('image');
+  const showTerminal = isAdmin && isEnabled('terminal');
+  const showScript = isAdmin && isEnabled('script');
+  const showWol = canControl && isEnabled('wol');
+  const showPicoclaw = isAdmin && isEnabled('picoclaw');
+  const showPower = canControl && isEnabled('power');
+  const showTools = showImage || showTerminal || showScript || showWol;
+
   return (
     <Draggable
       nodeRef={nodeRef}
@@ -137,23 +146,21 @@ export const Menu = () => {
               )}
               <Divider orientation="vertical" />
 
-              {canControl && isEnabled('image') && <Image />}
-              {isAdmin && isEnabled('terminal') && <Terminal />}
-              {isAdmin && isEnabled('script') && <Script />}
-              {canControl && isEnabled('wol') && <Wol />}
+              {showImage && <Image />}
+              {showTerminal && <Terminal />}
+              {showScript && <Script />}
+              {showWol && <Wol />}
 
-              {canControl && ['image', 'script', 'terminal', 'wol'].some(isEnabled) && (
-                <Divider orientation="vertical" />
-              )}
+              {showTools && <Divider orientation="vertical" />}
 
-              {isAdmin && isEnabled('picoclaw') && (
+              {showPicoclaw && (
                 <>
                   <Picoclaw />
                   <Divider orientation="vertical" />
                 </>
               )}
 
-              {canControl && isEnabled('power') && (
+              {showPower && (
                 <>
                   <Power />
                   <Divider orientation="vertical" />
