@@ -1,6 +1,6 @@
 From: Daniele Masato <daniele.masato@pm.me>
 Date: Fri, 13 Nov 2026 20:53:24 +0100
-Subject: [PATCH 16/16] riscv: errata: thead: the C906 is not affected by
+Subject: [PATCH] riscv: errata: thead: the C906 is not affected by
  GhostWrite
 
 The GhostWrite probe cannot tell T-Head cores apart, because target-c9xx

@@ -1,6 +1,6 @@
 From: Gleb Pesin <dormancygrace@gmail.com>
 Date: Mon, 2 Nov 2026 17:00:24 +0200
-Subject: [PATCH 10/16] riscv: switch XTheadVector state before restoring the
+Subject: [PATCH] riscv: switch XTheadVector state before restoring the
  next FCSR
 
 On the C906 (XTheadVector) the vector fixed-point fields VXRM and VXSAT are

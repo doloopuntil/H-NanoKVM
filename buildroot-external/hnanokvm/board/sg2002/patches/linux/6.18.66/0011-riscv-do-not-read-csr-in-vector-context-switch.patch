@@ -1,6 +1,6 @@
 From: Andy Chiu <tchiu@tenstorrent.com>
 Date: Mon, 5 Oct 2026 19:02:55 -0600
-Subject: [PATCH 11/16] riscv: do not read csr in vector context switch
+Subject: [PATCH] riscv: do not read csr in vector context switch
 
 CSR operation can be costly as it may introduces serialization. Instead
 of reading from sstatus.vs to the detect voluntary context switch in

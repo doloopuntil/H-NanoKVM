@@ -1,6 +1,6 @@
 From: Gleb Pesin <dormancygrace@gmail.com>
 Date: Mon, 2 Nov 2026 14:19:45 +0200
-Subject: [PATCH 13/16] crypto: riscv - XTheadVector ChaCha for the T-Head C906
+Subject: [PATCH] crypto: riscv - XTheadVector ChaCha for the T-Head C906
 
 ChaCha for lib/crypto on cores with XTheadVector (RVV 0.7.1, VLEN >= 128),
 such as the C906 of the SG2002. Five 64-byte blocks per group: four in vector
@@ -13,7 +13,7 @@ so the toolchain needs no XTheadVector support.
 
 CRYPTO_LIB_CHACHA_ARCH now also defaults to y with RISCV_ISA_XTHEADVECTOR; the
 Zvkb backend keeps its previous conditions. Messages shorter than 129 bytes
-stay generic. Requires the xtheadvector status fixes (0034, 0035).
+stay generic. Requires the xtheadvector status fixes (0009, 0010).
 ---
  lib/crypto/Kconfig                            |   1 +
  lib/crypto/Makefile                           |   7 +-

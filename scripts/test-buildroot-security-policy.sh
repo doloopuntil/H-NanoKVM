@@ -89,6 +89,7 @@ test ! -e "$ROOT/kvmapp/system/keys/system-update-signing.pub.pem"
 test -f "$PATCH_ROOT/busybox/1.38.0/0012-CVE-2026-38753-fix-awk-sub-use-after-free.patch"
 test -f "$PATCH_ROOT/busybox/1.38.0/0013-CVE-2026-38755-limit-ash-function-recursion.patch"
 test -f "$PATCH_ROOT/busybox/1.38.0/0014-CVE-2026-38754-clear-stale-ifs-regions.patch"
+test -f "$PATCH_ROOT/busybox/1.38.0/0015-CVE-2026-88833-udhcpc-udhcpc6-recheck-the-minimum-length.patch"
 
 for patch in "$ROOT"/buildroot-external/hnanokvm/buildroot-patches/*/*.patch; do
 	verify_prepare_hash "$patch"

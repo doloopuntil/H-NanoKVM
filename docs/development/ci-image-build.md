@@ -39,7 +39,7 @@ number as its last part (run 3 is `1.0.3`), so each build is newer than the one 
 `scripts/fetch-licheerv-external.sh`), builds:
 
 - the musl toolchain and the userland;
-- Linux 6.18.66 with licheerv's patch series and our board patches 0001-0007, configured from
+- Linux 6.18.66 with licheerv's patch series and our board patches, configured from
   `board/sg2002/linux-6.18/nanokvm_defconfig` plus `nanokvm.fragment`, and the
   `sg2002-nanokvm-lite.dts` device tree;
   Moving to a newer 6.18.x means the version in the defconfig, the two hash directories under
@@ -102,7 +102,7 @@ comes from its stock image.
   headers from the sysroot of Buildroot's compiler, the same musl it runs on. The job then runs
   `scripts/build-buildroot-image.sh build` in the same output directory: Buildroot without
   the post-image step, followed by checks on the result (the kernel
-  release string and patches 0001-0007, `DEVMEM` off, signed modules only, lockdown and the memory-safety
+  release string and that every board patch was applied, `DEVMEM` off, signed modules only, lockdown and the memory-safety
   options in the kernel `.config`, a signature on every `.ko`, no `devmem` in BusyBox, U-Boot's `BOOTDELAY=0` and its TRNG seed options,
   the 11 modules in
   `/lib/modules/6.18.66/extra`, Buildroot's `libstdc++` and `libgcc_s` in `/usr/lib` and no
@@ -126,7 +126,7 @@ The workflow runs in the `hnanokvm-image-build` concurrency group
 | Content | 5.10 pipeline | 6.18 pipeline |
 | --- | --- | --- |
 | Toolchain for kernel and modules | `sophgo/host-tools` GCC | Buildroot's own musl GCC |
-| Kernel | vendor 5.10 rehydrated to 5.10.265 from `git.kernel.org` stable | Linux 6.18.66 from kernel.org through Buildroot, licheerv patches plus 0001-0007 |
+| Kernel | vendor 5.10 rehydrated to 5.10.265 from `git.kernel.org` stable | Linux 6.18.66 from kernel.org through Buildroot, licheerv patches plus ours |
 | Kernel modules | 57 in-tree, external and media modules into the `/mnt/system/ko` skeleton | built in except the 11 media modules (`hnanokvm-soph-media`) and the Wi-Fi/BT modules |
 | FSBL, OpenSBI, U-Boot | vendor SDK stock build (U-Boot 2021.10) | FSBL from `sophgo/fsbl`, OpenSBI 1.9 and U-Boot 2026.10 from Buildroot |
 | Boot payload | `boot.sd` | `boot.scr` and the verified FIT `boot.itb` |

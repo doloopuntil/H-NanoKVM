@@ -1,6 +1,6 @@
 From: Andy Chiu <tchiu@tenstorrent.com>
 Date: Mon, 5 Oct 2026 19:02:54 -0600
-Subject: [PATCH 18/21] riscv: introduce assembly version of jump table
+Subject: [PATCH] riscv: introduce assembly version of jump table
 
 This is the introductary patch for us to call the user copy that
 supports fast unaligned access after the runtime detection.

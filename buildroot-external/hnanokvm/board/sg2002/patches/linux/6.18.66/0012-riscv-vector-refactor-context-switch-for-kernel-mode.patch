@@ -1,6 +1,6 @@
 From: Andy Chiu <tchiu@tenstorrent.com>
 Date: Mon, 5 Oct 2026 19:02:55 -0600
-Subject: [PATCH 12/16] riscv: vector: refactor context switch for kernel-mode
+Subject: [PATCH] riscv: vector: refactor context switch for kernel-mode
  vector
 
 When context switching out a thread in preemptible kernel-mode vector,

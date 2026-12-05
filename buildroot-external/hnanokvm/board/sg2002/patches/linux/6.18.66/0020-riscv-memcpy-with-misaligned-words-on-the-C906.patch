@@ -1,6 +1,6 @@
 From: Gleb Pesin <dormancygrace@gmail.com>
 Date: Mon, 2 Nov 2026 17:00:24 +0200
-Subject: [PATCH 20/21] riscv: memcpy with misaligned words on the C906
+Subject: [PATCH] riscv: memcpy with misaligned words on the C906
 
 The assembly memcpy copies byte by byte below 128 bytes and whenever the
 source and the destination differ in alignment. The C906 does misaligned
@@ -11,7 +11,7 @@ head that aligns the destination; aligned copies of 128 bytes or more
 keep the assembly loop (__memcpy_asm), and so do the early-boot (PI)
 aliases.
 
-No runtime misalignment probe check: the platform contract is 0052's
+No runtime misalignment probe check: the platform contract is 0021's
 (SG2002/C906 with native misaligned access enabled by the firmware before
 Linux starts), so the copy is safe before the probe has run.
 ---
@@ -96,7 +96,7 @@ index 000000000..8e24cf9d6
 + * stores would cost more. Copies of 128 bytes or more between two 8-byte
 + * aligned buffers keep the assembly loop, which is faster there.
 + *
-+ * Platform contract, as 0052: NanoKVM only, for the SG2002/C906 with native
++ * Platform contract, as 0021: NanoKVM only, for the SG2002/C906 with native
 + * misaligned scalar access enabled by the firmware before Linux starts. No
 + * boot-probe check: once the probe has run it is a nop either way, and the
 + * copy is safe before it.

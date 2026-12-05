@@ -1,6 +1,6 @@
 From: Gleb Pesin <dormancygrace@gmail.com>
 Date: Mon, 9 Nov 2026 19:35:10 +0200
-Subject: [PATCH 14/16] crypto: riscv - XTheadVector Poly1305 for the T-Head
+Subject: [PATCH] crypto: riscv - XTheadVector Poly1305 for the T-Head
  C906
 
 The C906 multiplies operands below 2^32 at one per cycle, pipelined, but a
@@ -27,8 +27,8 @@ Everything else, including the padded last block, goes to the Cryptogams
 function. The glue converts the Cryptogams state (h0, h1, h2; r0, r1, s1)
 to 26-bit limbs and back, after folding h2 as poly1305_emit does. The
 scalar part splits blocks with misaligned word loads, which T-Head cores do
-in hardware: this is the platform contract of the C906 memcpy (0045) and
-memmove (0052).
+in hardware: this is the platform contract of the C906 memcpy (0020) and
+memmove (0021).
 
 Device (SG2002, firmware/cpu/go-crypto-c906/linux-test/poly1305_xtv_test.c):
 the module agrees with the loaded Cryptogams libpoly1305 in 20000 random

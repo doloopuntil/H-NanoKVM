@@ -1,6 +1,6 @@
 From: Gleb Pesin <dormancygrace@gmail.com>
 Date: Tue, 10 Nov 2026 15:23:29 +0200
-Subject: [PATCH 15/16] crypto: riscv - XTheadVector ChaCha from four blocks,
+Subject: [PATCH] crypto: riscv - XTheadVector ChaCha from four blocks,
  short remainders generic
 
 Measured on the SG2002 (T-Head C906), chacha20 through the kernel API: a

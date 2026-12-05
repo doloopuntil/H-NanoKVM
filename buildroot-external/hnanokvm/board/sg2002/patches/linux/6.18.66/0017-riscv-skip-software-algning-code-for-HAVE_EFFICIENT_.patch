@@ -1,6 +1,6 @@
 From: Andy Chiu <tchiu@tenstorrent.com>
 Date: Tue, 1 Sep 2026 14:23:32 -0500
-Subject: [PATCH 17/21] riscv: skip software algning code for
+Subject: [PATCH] riscv: skip software algning code for
  HAVE_EFFICIENT_UNALIGNED_ACCESS
 
 We can jump straight into the copy loop if the kernel is compiled for a

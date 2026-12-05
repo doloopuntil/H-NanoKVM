@@ -1,4 +1,5 @@
-mmc: cv1800b: set up the SD clock and PHY like the vendor U-Boot
+From: Hardened NanoKVM maintainers <noreply@example.invalid>
+Subject: [PATCH] mmc: cv1800b: set up the SD clock and PHY like the vendor U-Boot
 
 On the NanoKVM Lite the card does not initialise with the PHY state the boot
 ROM leaves behind. Set the default-speed PHY registers after the controller

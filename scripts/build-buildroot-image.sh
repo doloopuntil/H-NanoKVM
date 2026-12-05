@@ -19,10 +19,10 @@ BOARD_DIR="$ROOT/buildroot-external/hnanokvm/board/sg2002/linux-6.18"
 EXPECTED_KERNEL_RELEASE="${EXPECTED_KERNEL_RELEASE:-6.18.66}"
 EXPECTED_TARGET="${EXPECTED_SYSTEM_TARGET:-sg2002-hnanokvm-sd}"
 MEDIA_MODULES="soph_sys soph_base soph_mipi_rx soph_vi soph_vpss soph_dwa soph_vo soph_rgn soph_vcodec soph_jpeg soph_vc_driver"
-KERNEL_PATCHES="0003-riscv-mm-reserve-the-DTB-before-reserved-memory.patch
-0004-pinctrl-sophgo-cv18xx-allow-plain-functions-on-dual-mux-pins.patch
-0005-pinctrl-sophgo-cv18xx-support-bias-disable.patch
-0006-rtc-cv1800-expose-info-and-reason-registers-as-nvmem.patch
+# Every board patch of this kernel version, and three of licheerv's that the image depends on.
+BOARD_PATCH_DIR="$ROOT/buildroot-external/hnanokvm/board/sg2002/patches/linux/$EXPECTED_KERNEL_RELEASE"
+[ -d "$BOARD_PATCH_DIR" ] || { echo "error: no kernel patches in $BOARD_PATCH_DIR" >&2; exit 1; }
+KERNEL_PATCHES="$(cd "$BOARD_PATCH_DIR" && ls -- *.patch)
 0024-usb-dwc2-gadget-read-DTXFSTS-by-endpoint-index.patch
 0025-usb-dwc2-use-DMA-on-Sophgo-CV18xx.patch
 0026-soc-sophgo-cv1800-rtcsys-restart-through-the-rtc-warm-reset.patch"
@@ -205,7 +205,7 @@ assemble_stage() {
 	sha256sum "$IMAGES/hnanokvm-system.img" "$IMAGES/boot.vfat" "$IMAGES/rootfs.ext4" \
 		"$IMAGES/boot-input/boot.itb" > "$REPORT_DIR/sha256.txt"
 	cat > "$REPORT_DIR/summary.md" <<EOF
-- target **$EXPECTED_TARGET**, kernel **Linux $EXPECTED_KERNEL_RELEASE**, kernel patches 0001-0007 applied
+- target **$EXPECTED_TARGET**, kernel **Linux $EXPECTED_KERNEL_RELEASE**, $(printf '%s\n' "$KERNEL_PATCHES" | wc -l) kernel patches applied
 - boot partition: FIPs, boot.scr, boot.itb (lz4 kernel, DTB, recovery initramfs)
 - media modules in /lib/modules/$EXPECTED_KERNEL_RELEASE/extra: **$(echo $MEDIA_MODULES | wc -w)**
 - rootfs validation: **pass**

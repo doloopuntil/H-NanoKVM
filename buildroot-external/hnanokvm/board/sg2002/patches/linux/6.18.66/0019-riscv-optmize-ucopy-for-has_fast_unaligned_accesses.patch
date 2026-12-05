@@ -1,6 +1,6 @@
 From: Andy Chiu <tchiu@tenstorrent.com>
 Date: Mon, 5 Oct 2026 19:02:55 -0600
-Subject: [PATCH 19/21] riscv: optmize ucopy for has_fast_unaligned_accesses
+Subject: [PATCH] riscv: optmize ucopy for has_fast_unaligned_accesses
 
 Skipping the software aligning code increases the ucopy bandwidth by up
 to 11.4%. Commit b94cec5761d2 ("riscv: skip software algning code for

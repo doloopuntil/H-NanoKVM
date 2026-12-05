@@ -1,6 +1,6 @@
 From: Gleb Pesin <dormancygrace@gmail.com>
 Date: Mon, 2 Nov 2026 17:00:24 +0200
-Subject: [PATCH 21/21] riscv: optimize NanoKVM scalar memmove for C906
+Subject: [PATCH] riscv: optimize NanoKVM scalar memmove for C906
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -13,7 +13,7 @@ implementation serves the kernel and early-boot PI aliases.
 
 Platform contract: this NanoKVM-only patch requires SG2002/C906 with native
 misaligned scalar accesses enabled by platform firmware, including early boot.
-Like the memcpy of patch 0045, it does not consult the runtime misalignment
+Like the memcpy of patch 0020, it does not consult the runtime misalignment
 probe. Do not reuse this implementation on another RISC-V target
 without a safe dispatch/fallback or independent hardware qualification.
 
