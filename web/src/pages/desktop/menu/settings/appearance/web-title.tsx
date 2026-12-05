@@ -10,6 +10,7 @@ import { roleAtLeast } from '@/lib/role.ts';
 import { roleAtom } from '@/jotai/account.ts';
 import { webTitleAtom } from '@/jotai/settings.ts';
 import { useSettingsLoad } from '@/hooks/useSettingsLoad.ts';
+import { LabelTip } from '@/components/label-tip.tsx';
 import { SettingRow } from '@/components/setting-rows.tsx';
 
 export const WebTitle = () => {
@@ -36,7 +37,12 @@ export const WebTitle = () => {
 
   return (
     <SettingRow
-      label={t('settings.appearance.webTitle')}
+      label={
+        <LabelTip
+          text={t('settings.appearance.webTitle')}
+          tip={t('settings.appearance.deviceWide')}
+        />
+      }
       description={t('settings.appearance.webTitleDesc')}
       inline
     >

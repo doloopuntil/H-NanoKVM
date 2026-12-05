@@ -391,6 +391,7 @@ const vi = {
         languageDesc: 'Chọn ngôn ngữ cho giao diện',
         webTitle: 'Tiêu đề trang web',
         webTitleDesc: 'Tùy chỉnh tiêu đề trang web',
+        deviceWide: 'Áp dụng cho toàn bộ thiết bị, không chỉ tài khoản của bạn',
         layoutMode: 'Bố cục giao diện',
         layoutModeDesc: 'Dùng bố cục điện thoại/cảm ứng trong trình duyệt này',
         layoutAuto: 'Tự động',

@@ -400,6 +400,7 @@ const fr = {
         languageDesc: "Sélectionnez la langue de l'interface",
         webTitle: 'Titre web',
         webTitleDesc: 'Personnaliser le titre de la page Web',
+        deviceWide: 'S\'applique à tout l\'appareil, pas seulement à votre compte',
         layoutMode: "Disposition de l'interface",
         layoutModeDesc: 'Utiliser la disposition téléphone/tactile dans ce navigateur',
         layoutAuto: 'Auto',

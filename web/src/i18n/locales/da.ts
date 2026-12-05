@@ -395,6 +395,7 @@ const da = {
         languageDesc: 'Vælg sproget til grænsefladen',
         webTitle: 'Webtitel',
         webTitleDesc: 'Tilpas websidens titel',
+        deviceWide: 'Gælder for hele enheden, ikke kun din konto',
         layoutMode: 'Grænsefladelayout',
         layoutModeDesc: 'Brug telefon-/touchlayout i denne browser',
         layoutAuto: 'Automatisk',

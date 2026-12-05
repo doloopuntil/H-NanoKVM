@@ -23,6 +23,7 @@ import { roleAtLeast, type Role } from '@/lib/role.ts';
 import { roleAtom } from '@/jotai/account.ts';
 import { menuDisabledItemsAtom } from '@/jotai/settings.ts';
 import { useSettingsLoad } from '@/hooks/useSettingsLoad.ts';
+import { LabelTip } from '@/components/label-tip.tsx';
 import { SettingRow, SettingSection } from '@/components/setting-rows.tsx';
 
 import { RemoteDownloadEnable } from './remote-download-enable.tsx';
@@ -57,9 +58,10 @@ export const MenuIcons = () => {
     {
       key: 'remoteDownload',
       icon: <DownloadIcon size={16} />,
-      label: 'settings.appearance.menuBar.remoteDownload'
+      label: 'settings.appearance.menuBar.remoteDownload',
+      deviceWide: true
     },
-    { key: 'terminal', icon: <SquareTerminalIcon size={16} /> },
+    { key: 'terminal', icon: <SquareTerminalIcon size={16} />, deviceWide: true },
     { key: 'script', icon: <FileJsonIcon size={16} /> },
     { key: 'wol', icon: <NetworkIcon size={16} /> },
     { key: 'picoclaw', icon: <BotIcon size={16} /> },
@@ -67,6 +69,9 @@ export const MenuIcons = () => {
     { key: 'fullscreen', icon: <MaximizeIcon size={16} />, label: 'fullscreen.toggle' },
     { key: 'collapse', icon: <XIcon size={16} />, label: 'menu.collapse' }
   ];
+
+  const itemLabel = (item: { key: string; label?: string }) =>
+    item.label ? t(item.label) : t(`${item.key}.title`);
 
   const items = allItems.filter((item) => roleAtLeast(role, ICON_ROLE[item.key] ?? 'viewer'));
 
@@ -190,7 +195,11 @@ export const MenuIcons = () => {
               <span className="flex min-w-0 items-center gap-2">
                 <span className="shrink-0 text-neutral-400">{item.icon}</span>
                 <span className="min-w-0 wrap-break-word">
-                  {item.label ? t(item.label) : t(`${item.key}.title`)}
+                  {item.deviceWide ? (
+                    <LabelTip text={itemLabel(item)} tip={t('settings.appearance.deviceWide')} />
+                  ) : (
+                    itemLabel(item)
+                  )}
                 </span>
               </span>
             }

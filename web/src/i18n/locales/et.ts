@@ -390,6 +390,7 @@ const et = {
         languageDesc: 'Vali kasutajaliidese keel',
         webTitle: 'Veebi pealkiri',
         webTitleDesc: 'Kohanda veebilehe pealkirja',
+        deviceWide: 'Kehtib kogu seadmele, mitte ainult sinu kontole',
         layoutMode: 'Liidese paigutus',
         layoutModeDesc: 'Kasuta selles brauseris telefoni-/puutepaigutust',
         layoutAuto: 'Automaatne',

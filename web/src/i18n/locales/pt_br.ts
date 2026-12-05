@@ -397,6 +397,7 @@ const pt_br = {
         languageDesc: 'Selecione o idioma da interface',
         webTitle: 'Título da web',
         webTitleDesc: 'Personalizar o título da página web',
+        deviceWide: 'Vale para todo o dispositivo, não só para a sua conta',
         layoutMode: 'Layout da interface',
         layoutModeDesc: 'Usar o layout de celular/toque neste navegador',
         layoutAuto: 'Automático',

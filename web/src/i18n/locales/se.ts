@@ -396,6 +396,7 @@ const se = {
         languageDesc: 'Välj språk för gränssnittet',
         webTitle: 'Webbtitel',
         webTitleDesc: 'Anpassa webbsidans titel',
+        deviceWide: 'Gäller hela enheten, inte bara ditt konto',
         layoutMode: 'Gränssnittslayout',
         layoutModeDesc: 'Använd telefon-/touchlayout i den här webbläsaren',
         layoutAuto: 'Automatiskt',

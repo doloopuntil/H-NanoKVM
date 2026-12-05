@@ -398,6 +398,7 @@ const nb = {
         languageDesc: 'Velg språket for grensesnittet',
         webTitle: 'Netttittel',
         webTitleDesc: 'Tilpass nettsidetittelen',
+        deviceWide: 'Gjelder hele enheten, ikke bare kontoen din',
         layoutMode: 'Grensesnittoppsett',
         layoutModeDesc: 'Bruk telefon-/berøringsoppsett i denne nettleseren',
         layoutAuto: 'Automatisk',

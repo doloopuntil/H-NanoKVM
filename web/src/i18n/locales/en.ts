@@ -393,6 +393,7 @@ const en = {
         languageDesc: 'Select the language for the interface',
         webTitle: 'Web title',
         webTitleDesc: 'Customize the web page title',
+        deviceWide: 'Applies to the whole device, not only your account',
         layoutMode: 'Interface layout',
         layoutModeDesc: 'Use the phone/touch layout in this browser',
         layoutAuto: 'Auto',

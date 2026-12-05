@@ -401,6 +401,7 @@ const nl = {
         languageDesc: 'Selecteer de taal voor de interface',
         webTitle: 'Webtitel',
         webTitleDesc: 'Pas de titel van de webpagina aan',
+        deviceWide: 'Geldt voor het hele apparaat, niet alleen voor uw account',
         layoutMode: 'Interface-indeling',
         layoutModeDesc: 'Gebruik de telefoon-/touch-indeling in deze browser',
         layoutAuto: 'Automatisch',

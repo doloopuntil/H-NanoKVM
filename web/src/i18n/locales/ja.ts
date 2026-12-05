@@ -399,6 +399,7 @@ const ja = {
         languageDesc: 'インターフェース言語の選択',
         webTitle: 'ウェブページタイトル',
         webTitleDesc: 'ウェブページタイトルのカスタマイズ',
+        deviceWide: 'アカウントだけでなく、デバイス全体に適用されます',
         layoutMode: 'インターフェースのレイアウト',
         layoutModeDesc: 'このブラウザーでスマートフォン/タッチ用レイアウトを使用します',
         layoutAuto: '自動',

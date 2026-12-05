@@ -399,6 +399,7 @@ const es = {
         languageDesc: 'Seleccionar el idioma de la interfaz',
         webTitle: 'Título web',
         webTitleDesc: 'Personaliza el título de la página web',
+        deviceWide: 'Se aplica a todo el dispositivo, no solo a tu cuenta',
         layoutMode: 'Diseño de la interfaz',
         layoutModeDesc: 'Usar el diseño de móvil/táctil en este navegador',
         layoutAuto: 'Automático',

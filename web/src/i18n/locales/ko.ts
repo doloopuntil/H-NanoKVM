@@ -391,6 +391,7 @@ const ko = {
         languageDesc: '인터페이스 언어를 선택하세요',
         webTitle: '웹 제목',
         webTitleDesc: '웹 페이지 제목 사용자 지정',
+        deviceWide: '내 계정만이 아니라 장치 전체에 적용됩니다',
         layoutMode: '인터페이스 레이아웃',
         layoutModeDesc: '이 브라우저에서 휴대폰/터치 레이아웃 사용',
         layoutAuto: '자동',

@@ -394,6 +394,7 @@ const cz = {
         languageDesc: 'Vyberte jazyk rozhraní',
         webTitle: 'Název webu',
         webTitleDesc: 'Přizpůsobte název webové stránky',
+        deviceWide: 'Platí pro celé zařízení, ne jen pro váš účet',
         layoutMode: 'Rozvržení rozhraní',
         layoutModeDesc: 'Použít v tomto prohlížeči rozvržení pro telefon/dotykové ovládání',
         layoutAuto: 'Automaticky',

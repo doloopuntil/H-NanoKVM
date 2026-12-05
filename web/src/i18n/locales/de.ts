@@ -401,6 +401,7 @@ const de = {
         languageDesc: 'Wählen Sie die Sprache für die Benutzeroberfläche aus',
         webTitle: 'Webtitel',
         webTitleDesc: 'Passen Sie den Web-Seite Titel an',
+        deviceWide: 'Gilt für das ganze Gerät, nicht nur für Ihr Konto',
         layoutMode: 'Oberflächenlayout',
         layoutModeDesc: 'Smartphone-/Touch-Layout in diesem Browser verwenden',
         layoutAuto: 'Automatisch',

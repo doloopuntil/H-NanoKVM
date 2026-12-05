@@ -397,6 +397,7 @@ const id = {
         languageDesc: 'Pilih bahasa untuk antarmuka',
         webTitle: 'Judul web',
         webTitleDesc: 'Menyesuaikan judul halaman web',
+        deviceWide: 'Berlaku untuk seluruh perangkat, bukan hanya akun Anda',
         layoutMode: 'Tata letak antarmuka',
         layoutModeDesc: 'Gunakan tata letak ponsel/sentuh di browser ini',
         layoutAuto: 'Otomatis',

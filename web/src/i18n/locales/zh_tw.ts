@@ -378,6 +378,7 @@ const zh_tw = {
         languageDesc: '選擇介面語言',
         webTitle: '網頁標題',
         webTitleDesc: '自訂網頁標題',
+        deviceWide: '適用於整個裝置，而不只是你的帳號',
         layoutMode: '介面佈局',
         layoutModeDesc: '在此瀏覽器中使用手機/觸控佈局',
         layoutAuto: '自動',

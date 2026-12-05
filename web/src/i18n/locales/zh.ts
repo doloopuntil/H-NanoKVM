@@ -377,6 +377,7 @@ const zh = {
         languageDesc: '选择界面语言',
         webTitle: '网页标题',
         webTitleDesc: '自定义网站页面标题',
+        deviceWide: '适用于整个设备，而不只是你的账户',
         layoutMode: '界面布局',
         layoutModeDesc: '在此浏览器中使用手机/触控布局',
         layoutAuto: '自动',

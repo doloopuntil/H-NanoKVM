@@ -399,6 +399,7 @@ const pl = {
         languageDesc: 'Wybierz język interfejsu',
         webTitle: 'Tytuł strony internetowej',
         webTitleDesc: 'Dostosuj tytuł strony internetowej',
+        deviceWide: 'Dotyczy całego urządzenia, a nie tylko Twojego konta',
         layoutMode: 'Układ interfejsu',
         layoutModeDesc: 'Użyj układu dla telefonu/dotykowego w tej przeglądarce',
         layoutAuto: 'Automatycznie',

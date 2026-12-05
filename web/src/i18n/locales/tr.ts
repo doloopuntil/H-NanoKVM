@@ -394,6 +394,7 @@ const tr = {
         languageDesc: 'Arayüz için dili seçin',
         webTitle: 'Site başlığı',
         webTitleDesc: 'Görünen site başlığını güncelleyin',
+        deviceWide: 'Yalnızca hesabınız için değil, tüm cihaz için geçerlidir',
         layoutMode: 'Arayüz yerleşimi',
         layoutModeDesc: 'Bu tarayıcıda telefon/dokunmatik yerleşimi kullan',
         layoutAuto: 'Otomatik',

@@ -399,6 +399,7 @@ const hu = {
         languageDesc: 'Válassza ki a felület nyelvét',
         webTitle: 'Webcím',
         webTitleDesc: 'A weboldal címének testreszabása',
+        deviceWide: 'Az egész eszközre vonatkozik, nem csak az Ön fiókjára',
         layoutMode: 'Felület elrendezése',
         layoutModeDesc: 'Telefonos/érintéses elrendezés használata ebben a böngészőben',
         layoutAuto: 'Automatikus',

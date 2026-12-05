@@ -396,6 +396,7 @@ const ca = {
         languageDesc: "Selecciona l'idioma per a la interfície",
         webTitle: 'Títol web',
         webTitleDesc: 'Personalitza el títol de la pàgina',
+        deviceWide: 'S\'aplica a tot el dispositiu, no només al teu compte',
         layoutMode: 'Disseny de la interfície',
         layoutModeDesc: 'Utilitza el disseny de mòbil/tàctil en aquest navegador',
         layoutAuto: 'Automàtic',

@@ -400,6 +400,7 @@ const fi = {
         languageDesc: 'Valitse käyttöliittymän kieli',
         webTitle: 'Verkkosivun otsikko',
         webTitleDesc: 'Mukauta verkkosivun otsikkoa',
+        deviceWide: 'Koskee koko laitetta, ei vain tiliäsi',
         layoutMode: 'Käyttöliittymän asettelu',
         layoutModeDesc: 'Käytä tässä selaimessa puhelin-/kosketusasettelua',
         layoutAuto: 'Automaattinen',
