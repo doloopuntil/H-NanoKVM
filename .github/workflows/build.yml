@@ -36,7 +36,7 @@ jobs:
       HNANOKVM_KVMAPP_SOURCE_DIR: ${{ github.workspace }}/build/kvmapp-rust/kvmapp
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # kvmapp/version is the one place of the application version, scripts/buildroot-pin.sh
       # the one place of the Buildroot version.
@@ -62,7 +62,7 @@ jobs:
           corepack enable
 
       - name: Cache Buildroot source download
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: build/downloads
           key: buildroot-${{ env.BUILDROOT_VERSION }}
@@ -70,14 +70,14 @@ jobs:
       # Restored here and saved at the end even when the build fails, so a rerun downloads and
       # compiles mostly from cache.
       - name: Restore the Buildroot package downloads
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: build/buildroot-package-dl-cache
           key: buildroot-dl-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: buildroot-dl-
 
       - name: Restore the Buildroot compiler cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ~/.buildroot-ccache
           key: buildroot-ccache-${{ github.run_id }}-${{ github.run_attempt }}
@@ -161,7 +161,7 @@ jobs:
           (cd "$RUN_ROOT/sd-image" && sha256sum hnanokvm-system.img.xz > SHA256SUMS)
 
       - name: Upload the system-update archive
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: hnanokvm-system-update
           path: build/image-run/system-update/**
@@ -169,7 +169,7 @@ jobs:
           if-no-files-found: error
 
       - name: Upload the application update
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: hnanokvm-application-update
           path: build/application-update/**
@@ -177,7 +177,7 @@ jobs:
           if-no-files-found: error
 
       - name: Upload the SD image and reports
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: hnanokvm-system-image
           path: |
@@ -188,7 +188,7 @@ jobs:
 
       - name: Upload Buildroot logs on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: buildroot-diagnostics
           path: |
@@ -202,14 +202,14 @@ jobs:
 
       - name: Save the Buildroot compiler cache
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: ~/.buildroot-ccache
           key: buildroot-ccache-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Save the Buildroot package downloads
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: build/buildroot-package-dl-cache
           key: buildroot-dl-${{ github.run_id }}-${{ github.run_attempt }}
