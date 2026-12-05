@@ -16,7 +16,6 @@ const et = {
       desktop: 'Kaugtöölaud',
       login: 'Sisselogimine',
       firstSetup: 'Esmane seadistus',
-      changePassword: 'Muuda parooli',
       terminal: 'Terminal',
       wifi: 'Wi-Fi'
     },

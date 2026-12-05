@@ -16,7 +16,6 @@ const tr = {
       desktop: 'Uzak masaüstü',
       login: 'Giriş',
       firstSetup: 'İlk kurulum',
-      changePassword: 'Şifreyi değiştir',
       terminal: 'Uçbirim',
       wifi: 'Wi-Fi'
     },

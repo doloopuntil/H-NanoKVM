@@ -16,7 +16,6 @@ const ja = {
       desktop: 'リモートデスクトップ',
       login: 'ログイン',
       firstSetup: '初回設定',
-      changePassword: 'パスワード変更',
       terminal: 'ターミナル',
       wifi: 'Wi-Fi'
     },

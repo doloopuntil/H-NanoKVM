@@ -16,7 +16,6 @@ const hu = {
       desktop: 'Távoli asztal',
       login: 'Bejelentkezés',
       firstSetup: 'Első beállítás',
-      changePassword: 'Jelszó megváltoztatása',
       terminal: 'Terminál',
       wifi: 'Wi-Fi'
     },

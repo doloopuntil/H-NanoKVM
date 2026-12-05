@@ -16,7 +16,6 @@ const es = {
       desktop: 'Escritorio remoto',
       login: 'Inicio de sesión',
       firstSetup: 'Primera configuración',
-      changePassword: 'Cambiar contraseña',
       terminal: 'Consola',
       wifi: 'Wi-Fi'
     },

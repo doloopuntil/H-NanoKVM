@@ -16,7 +16,6 @@ const de = {
       desktop: 'Entfernter Desktop',
       login: 'Anmelden',
       firstSetup: 'Ersteinrichtung',
-      changePassword: 'Passwort ändern',
       terminal: 'Terminal',
       wifi: 'Wi-Fi'
     },

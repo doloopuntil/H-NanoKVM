@@ -16,7 +16,6 @@ const id = {
       desktop: 'Desktop jarak jauh',
       login: 'Masuk',
       firstSetup: 'Penyiapan pertama',
-      changePassword: 'Ubah sandi',
       terminal: 'Terminal',
       wifi: 'Wi-Fi'
     },

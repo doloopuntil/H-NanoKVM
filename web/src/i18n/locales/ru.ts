@@ -16,7 +16,6 @@ const ru = {
       desktop: 'Удаленный рабочий стол',
       login: 'Войти',
       firstSetup: 'Первичная настройка',
-      changePassword: 'Изменить пароль',
       terminal: 'Терминал',
       wifi: 'Wi-Fi'
     },

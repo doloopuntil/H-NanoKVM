@@ -16,7 +16,6 @@ const nb = {
       desktop: 'Eksternt skrivebord',
       login: 'Logg inn',
       firstSetup: 'Første oppsett',
-      changePassword: 'Endre passord',
       terminal: 'Terminal',
       wifi: 'Wi-Fi'
     },

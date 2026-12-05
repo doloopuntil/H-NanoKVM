@@ -16,7 +16,6 @@ const vi = {
       desktop: 'Màn hình từ xa',
       login: 'Đăng nhập',
       firstSetup: 'Thiết lập lần đầu',
-      changePassword: 'Đổi mật khẩu',
       terminal: 'Terminal',
       wifi: 'Wi-Fi'
     },

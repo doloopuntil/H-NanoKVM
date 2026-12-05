@@ -16,7 +16,6 @@ const da = {
       desktop: 'Fjernskrivebord',
       login: 'Log ind',
       firstSetup: 'Første opsætning',
-      changePassword: 'Skift adgangskode',
       terminal: 'Terminal',
       wifi: 'Wi-Fi'
     },

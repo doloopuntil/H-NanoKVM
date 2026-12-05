@@ -16,7 +16,6 @@ const ca = {
       desktop: 'Escriptori remot',
       login: 'Inici de sessió',
       firstSetup: 'Configuració inicial',
-      changePassword: 'Canviar contrasenya',
       terminal: 'Terminal',
       wifi: 'Wi-Fi'
     },

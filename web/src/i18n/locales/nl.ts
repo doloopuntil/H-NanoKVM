@@ -16,7 +16,6 @@ const nl = {
       desktop: 'Extern bureaublad',
       login: 'Inloggen',
       firstSetup: 'Eerste installatie',
-      changePassword: 'Wachtwoord wijzigen',
       terminal: 'Terminal',
       wifi: 'Wi-Fi'
     },

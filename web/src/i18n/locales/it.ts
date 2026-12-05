@@ -16,7 +16,6 @@ const it = {
       desktop: 'Desktop remoto',
       login: 'Accesso',
       firstSetup: 'Prima configurazione',
-      changePassword: 'Cambia password',
       terminal: 'Terminale',
       wifi: 'Wi-Fi'
     },

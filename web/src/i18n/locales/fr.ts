@@ -16,7 +16,6 @@ const fr = {
       desktop: 'Bureau à distance',
       login: 'Connexion',
       firstSetup: 'Première configuration',
-      changePassword: 'Changer le mot de passe',
       terminal: 'Terminal',
       wifi: 'Wi-Fi'
     },

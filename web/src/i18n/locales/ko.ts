@@ -16,7 +16,6 @@ const ko = {
       desktop: '원격 데스크톱',
       login: '로그인',
       firstSetup: '첫 설정',
-      changePassword: '비밀번호 변경',
       terminal: '터미널',
       wifi: 'Wi-Fi'
     },

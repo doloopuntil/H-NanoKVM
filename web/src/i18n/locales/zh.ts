@@ -16,7 +16,6 @@ const zh = {
       desktop: '远程桌面',
       login: '登录',
       firstSetup: '首次设置',
-      changePassword: '修改密码',
       terminal: '终端',
       wifi: 'Wi-Fi'
     },

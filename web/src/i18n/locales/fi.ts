@@ -16,7 +16,6 @@ const fi = {
       desktop: 'Etätyöpöytä',
       login: 'Kirjautuminen',
       firstSetup: 'Ensiasetus',
-      changePassword: 'Vaihda salasana',
       terminal: 'Pääte',
       wifi: 'Wi-Fi'
     },

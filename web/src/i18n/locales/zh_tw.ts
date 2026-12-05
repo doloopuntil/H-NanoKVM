@@ -16,7 +16,6 @@ const zh_tw = {
       desktop: '遠端桌面',
       login: '登入',
       firstSetup: '首次設定',
-      changePassword: '更改密碼',
       terminal: '終端機',
       wifi: 'Wi-Fi'
     },

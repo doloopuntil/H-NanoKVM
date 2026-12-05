@@ -16,7 +16,6 @@ const uk = {
       desktop: 'Віддалений робочий стіл',
       login: 'Вхід',
       firstSetup: 'Перше налаштування',
-      changePassword: 'Змінити пароль',
       terminal: 'Термінал',
       wifi: 'Wi-Fi'
     },

@@ -16,7 +16,6 @@ const se = {
       desktop: 'Fjärrskrivbord',
       login: 'Logga in',
       firstSetup: 'Första konfiguration',
-      changePassword: 'Byt lösenord',
       terminal: 'Terminal',
       wifi: 'Wi-Fi'
     },

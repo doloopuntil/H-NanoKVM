@@ -16,7 +16,6 @@ const cz = {
       desktop: 'Vzdálená plocha',
       login: 'Přihlášení',
       firstSetup: 'První nastavení',
-      changePassword: 'Změna hesla',
       terminal: 'Terminál',
       wifi: 'Wi-Fi'
     },

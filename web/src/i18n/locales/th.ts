@@ -16,7 +16,6 @@ const th = {
       desktop: 'เดสก์ท็อประยะไกล',
       login: 'เข้าสู่ระบบ',
       firstSetup: 'ตั้งค่าครั้งแรก',
-      changePassword: 'เปลี่ยนรหัสผ่าน',
       terminal: 'Terminal',
       wifi: 'Wi-Fi'
     },

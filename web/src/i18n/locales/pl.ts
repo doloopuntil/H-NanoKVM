@@ -16,7 +16,6 @@ const pl = {
       desktop: 'Zdalny pulpit',
       login: 'Logowanie',
       firstSetup: 'Pierwsza konfiguracja',
-      changePassword: 'Zmień hasło',
       terminal: 'Terminal',
       wifi: 'Wi-Fi'
     },

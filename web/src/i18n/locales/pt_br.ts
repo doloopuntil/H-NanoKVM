@@ -16,7 +16,6 @@ const pt_br = {
       desktop: 'Área de trabalho remota',
       login: 'Login',
       firstSetup: 'Primeira configuração',
-      changePassword: 'Mudar senha',
       terminal: 'Terminal',
       wifi: 'Wi-Fi'
     },
