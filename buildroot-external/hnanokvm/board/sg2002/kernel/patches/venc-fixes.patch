@@ -2,7 +2,7 @@ diff --git a/interdrv/cvi_vc_drv/cvi_vc_drv.c b/interdrv/cvi_vc_drv/cvi_vc_drv.c
 index f870ef4..30530c8 100644
 --- a/interdrv/cvi_vc_drv/cvi_vc_drv.c
 +++ b/interdrv/cvi_vc_drv/cvi_vc_drv.c
-@@ -217,7 +217,7 @@ static long cvi_vc_drv_venc_ioctl(struct file *filp, u_int cmd, u_long arg)
+@@ -254,7 +254,7 @@ static long cvi_vc_drv_venc_ioctl(struct file *filp, u_int cmd, u_long arg)
  		if (s32Ret != CVI_SUCCESS) {
  #if (KERNEL_VERSION(5, 10, 0) <= LINUX_VERSION_CODE)
  			if (stStream.pstPack) {
@@ -11,7 +11,7 @@ index f870ef4..30530c8 100644
  				stStream.pstPack = NULL;
  			}
  #endif
-@@ -232,7 +232,7 @@ static long cvi_vc_drv_venc_ioctl(struct file *filp, u_int cmd, u_long arg)
+@@ -269,7 +269,7 @@ static long cvi_vc_drv_venc_ioctl(struct file *filp, u_int cmd, u_long arg)
  					 stStream.u32PackCount) != 0) {
  
  				if (stStream.pstPack) {
@@ -20,7 +20,7 @@ index f870ef4..30530c8 100644
  					stStream.pstPack = NULL;
  				}
  
-@@ -241,7 +241,7 @@ static long cvi_vc_drv_venc_ioctl(struct file *filp, u_int cmd, u_long arg)
+@@ -278,7 +278,7 @@ static long cvi_vc_drv_venc_ioctl(struct file *filp, u_int cmd, u_long arg)
  			}
  
  			if (stStream.pstPack) {

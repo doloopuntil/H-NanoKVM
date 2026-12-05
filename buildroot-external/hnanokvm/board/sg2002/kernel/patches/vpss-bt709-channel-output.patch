@@ -27,7 +27,7 @@ diff --git a/interdrv/vpss/common/cvi_vip_vpss_proc.c b/interdrv/vpss/common/cvi
 index 093c64a..09cc7d5 100644
 --- a/interdrv/vpss/common/cvi_vip_vpss_proc.c
 +++ b/interdrv/vpss/common/cvi_vip_vpss_proc.c
-@@ -341,7 +341,9 @@ static int vpss_ctx_proc_show(struct seq_file *m, void *v)
+@@ -340,7 +340,9 @@ static int vpss_ctx_proc_show(struct seq_file *m, void *v)
  					pVpssCtx[i]->stChnCfgs[j].stChnAttr.u32Height,
  					c,
  					(pVpssCtx[i]->stChnCfgs[j].stChnAttr.enVideoFormat
