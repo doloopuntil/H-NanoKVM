@@ -50,7 +50,8 @@ Details and known failures: [docs/development/testing.md](docs/development/testi
   [docs/development/web-ui-layout-rules.md](docs/development/web-ui-layout-rules.md).
 - **Tailwind 4 and antd share cascade layers**
   (`@layer theme, base, antd, components, utilities` in `web/src/assets/styles/index.css`;
-  antd joins through `StyleProvider layer` in `main.tsx`). Preflight is on and
+  antd joins through `StyleProvider layer` in `main.tsx`, and the static `message`, `notification` and
+  `Modal.confirm` through `holderRender` there; one outside the layer beats every utility). Preflight is on and
   cannot restyle antd; utilities override antd without `!`, which only beats inline
   styles. Keep that order. Style antd's inner parts through its `styles` prop where antd names them.
 - **Image workflow**: do not reintroduce downloads of published Hardened

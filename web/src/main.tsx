@@ -27,8 +27,17 @@ const renderApp = () => {
     }
   };
 
-  // static message/Modal.confirm render outside the provider tree
-  ConfigProvider.config({ theme: themeConfig });
+  // static message/notification/Modal.confirm render outside the provider tree. Without the
+  // layer, the styles they add would sit outside every cascade layer and beat Tailwind's
+  // utilities, turning the grey links blue.
+  ConfigProvider.config({
+    theme: themeConfig,
+    holderRender: (children) => (
+      <StyleProvider layer>
+        <ConfigProvider theme={themeConfig}>{children}</ConfigProvider>
+      </StyleProvider>
+    )
+  });
 
   return ReactDOM.createRoot(document.getElementById('root')!).render(
     <React.StrictMode>
