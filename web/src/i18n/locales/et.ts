@@ -905,8 +905,8 @@ const et = {
         reset: 'Lähtesta parool',
         resetTitle: 'Lähtesta kasutaja {{username}} parool',
         resetHelp: 'Konto logitakse välja ja see kasutab nüüdsest uut parooli.',
-        newPassword: 'Uus parool',
         yourPassword: 'Sinu parool',
+        wrongPassword: 'Sinu parool on vale',
         resetDone: 'Parool muudetud',
         deleteTitle: 'Kas kustutada {{username}}?',
         deleted: 'Konto kustutatud'

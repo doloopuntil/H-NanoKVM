@@ -922,8 +922,8 @@ const hu = {
         reset: 'Jelszó visszaállítása',
         resetTitle: '{{username}} jelszavának visszaállítása',
         resetHelp: 'A fiók ki lesz jelentkeztetve, és mostantól az új jelszót használja.',
-        newPassword: 'Új jelszó',
         yourPassword: 'Az Ön jelszava',
+        wrongPassword: 'Az Ön jelszava helytelen',
         resetDone: 'Jelszó megváltoztatva',
         deleteTitle: 'Törli a következőt: {{username}}?',
         deleted: 'Fiók törölve'

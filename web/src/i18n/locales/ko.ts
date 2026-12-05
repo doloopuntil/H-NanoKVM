@@ -901,8 +901,8 @@ const ko = {
         reset: '비밀번호 재설정',
         resetTitle: '{{username}}의 비밀번호 재설정',
         resetHelp: '계정이 로그아웃되고 지금부터 새 비밀번호를 사용합니다.',
-        newPassword: '새 비밀번호',
         yourPassword: '내 비밀번호',
+        wrongPassword: '내 비밀번호가 올바르지 않습니다',
         resetDone: '비밀번호를 변경했습니다',
         deleteTitle: '{{username}}을 삭제하시겠습니까?',
         deleted: '계정을 삭제했습니다'

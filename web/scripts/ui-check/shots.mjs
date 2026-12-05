@@ -127,7 +127,6 @@ async function signIn(layout) {
         overrides: { '/api/auth/setup': { required: true } }
       }
     ],
-    ['password', { url: '/#/auth/password' }],
     ['totp', { url: '/#/auth/totp' }]
   ];
   for (const [name, options] of pages) {

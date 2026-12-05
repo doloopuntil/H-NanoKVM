@@ -924,8 +924,8 @@ const fr = {
         reset: 'Réinitialiser le mot de passe',
         resetTitle: 'Réinitialiser le mot de passe de {{username}}',
         resetHelp: 'Le compte est déconnecté et utilise le nouveau mot de passe à partir de maintenant.',
-        newPassword: 'Nouveau mot de passe',
         yourPassword: 'Votre mot de passe',
+        wrongPassword: 'Votre mot de passe est incorrect',
         resetDone: 'Mot de passe modifié',
         deleteTitle: 'Supprimer {{username}}?',
         deleted: 'Compte supprimé'

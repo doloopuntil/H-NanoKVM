@@ -923,8 +923,8 @@ const it = {
         reset: 'Reimposta password',
         resetTitle: 'Reimposta la password di {{username}}',
         resetHelp: "L'account viene disconnesso e usa la nuova password da ora in poi.",
-        newPassword: 'Nuova password',
         yourPassword: 'La tua password',
+        wrongPassword: 'La tua password non è corretta',
         resetDone: 'Password modificata',
         deleteTitle: 'Eliminare {{username}}?',
         deleted: 'Account eliminato'

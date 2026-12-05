@@ -918,8 +918,8 @@ const ru = {
         reset: 'Сбросить пароль',
         resetTitle: 'Сбросить пароль для {{username}}',
         resetHelp: 'Учётная запись выйдет из системы и с этого момента использует новый пароль.',
-        newPassword: 'Новый пароль',
         yourPassword: 'Ваш пароль',
+        wrongPassword: 'Ваш пароль неверен',
         resetDone: 'Пароль изменён',
         deleteTitle: 'Удалить {{username}}?',
         deleted: 'Учётная запись удалена'

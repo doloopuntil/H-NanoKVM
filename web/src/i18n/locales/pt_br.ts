@@ -916,8 +916,8 @@ const pt_br = {
         reset: 'Redefinir senha',
         resetTitle: 'Redefinir a senha de {{username}}',
         resetHelp: 'A conta é desconectada e passa a usar a nova senha.',
-        newPassword: 'Nova senha',
         yourPassword: 'Sua senha',
+        wrongPassword: 'Sua senha está incorreta',
         resetDone: 'Senha alterada',
         deleteTitle: 'Excluir {{username}}?',
         deleted: 'Conta excluída'

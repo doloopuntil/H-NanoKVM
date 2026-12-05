@@ -919,8 +919,8 @@ const uk = {
         reset: 'Скинути пароль',
         resetTitle: 'Скинути пароль для {{username}}',
         resetHelp: 'Обліковий запис вийде із системи й надалі використовуватиме новий пароль.',
-        newPassword: 'Новий пароль',
         yourPassword: 'Ваш пароль',
+        wrongPassword: 'Ваш пароль неправильний',
         resetDone: 'Пароль змінено',
         deleteTitle: 'Видалити {{username}}?',
         deleted: 'Обліковий запис видалено'

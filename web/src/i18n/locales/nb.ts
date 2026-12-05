@@ -917,8 +917,8 @@ const nb = {
         reset: 'Tilbakestill passord',
         resetTitle: 'Tilbakestill passord for {{username}}',
         resetHelp: 'Kontoen blir logget ut og bruker det nye passordet fra nå av.',
-        newPassword: 'Nytt passord',
         yourPassword: 'Passordet ditt',
+        wrongPassword: 'Passordet ditt er feil',
         resetDone: 'Passordet er endret',
         deleteTitle: 'Slette {{username}}?',
         deleted: 'Konto slettet'

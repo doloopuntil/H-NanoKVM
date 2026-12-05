@@ -917,8 +917,8 @@ const id = {
         reset: 'Atur ulang kata sandi',
         resetTitle: 'Atur ulang kata sandi untuk {{username}}',
         resetHelp: 'Akun dikeluarkan dan memakai kata sandi baru mulai sekarang.',
-        newPassword: 'Kata sandi baru',
         yourPassword: 'Kata sandi Anda',
+        wrongPassword: 'Kata sandi Anda salah',
         resetDone: 'Kata sandi diubah',
         deleteTitle: 'Hapus {{username}}?',
         deleted: 'Akun dihapus'

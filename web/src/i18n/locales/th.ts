@@ -901,8 +901,8 @@ const th = {
         reset: 'รีเซ็ตรหัสผ่าน',
         resetTitle: 'รีเซ็ตรหัสผ่านของ {{username}}',
         resetHelp: 'บัญชีจะถูกออกจากระบบและใช้รหัสผ่านใหม่ตั้งแต่นี้ไป',
-        newPassword: 'รหัสผ่านใหม่',
         yourPassword: 'รหัสผ่านของคุณ',
+        wrongPassword: 'รหัสผ่านของคุณไม่ถูกต้อง',
         resetDone: 'เปลี่ยนรหัสผ่านแล้ว',
         deleteTitle: 'ลบ {{username}} หรือไม่',
         deleted: 'ลบบัญชีแล้ว'

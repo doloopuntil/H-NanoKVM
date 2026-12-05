@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { Button } from 'antd';
 import { useAtomValue } from 'jotai';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
 
 import * as api from '@/api/auth.ts';
 import { roleAtLeast } from '@/lib/role.ts';
 import { roleAtom } from '@/jotai/account.ts';
 import { useSettingsLoad } from '@/hooks/useSettingsLoad.ts';
+import { ChangePasswordDialog } from '@/components/change-password-dialog.tsx';
 import { PageHeader } from '@/components/page-header.tsx';
 import { InfoRow, SectionDivider, SettingRow, SettingSection } from '@/components/setting-rows.tsx';
 import { TotpEnrollment } from '@/components/totp-enrollment.tsx';
@@ -21,16 +21,12 @@ type Props = {
 
 export const Account = ({ setIsLocked }: Props) => {
   const { t } = useTranslation();
-  const navigate = useNavigate();
 
   const isAdmin = roleAtLeast(useAtomValue(roleAtom), 'admin');
   const [username, setUsername] = useState('');
+  const [isChanging, setIsChanging] = useState(false);
 
   useSettingsLoad(api.getAccount, (rsp) => setUsername(rsp.data.username));
-
-  function changePassword() {
-    navigate('/auth/password');
-  }
 
   return (
     <>
@@ -45,7 +41,7 @@ export const Account = ({ setIsLocked }: Props) => {
             description={t('settings.account.passwordDesc')}
             inline
           >
-            <Button onClick={changePassword}>{t('settings.account.updateBtn')}</Button>
+            <Button onClick={() => setIsChanging(true)}>{t('settings.account.updateBtn')}</Button>
           </SettingRow>
         </SettingSection>
 
@@ -71,6 +67,8 @@ export const Account = ({ setIsLocked }: Props) => {
           <Logout />
         </div>
       </div>
+
+      <ChangePasswordDialog open={isChanging} onClose={() => setIsChanging(false)} />
     </>
   );
 };

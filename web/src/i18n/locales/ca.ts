@@ -920,8 +920,8 @@ const ca = {
         reset: 'Restableix la contrasenya',
         resetTitle: 'Restableix la contrasenya de {{username}}',
         resetHelp: "Es tanca la sessió del compte i fa servir la contrasenya nova a partir d'ara.",
-        newPassword: 'Contrasenya nova',
         yourPassword: 'La teva contrasenya',
+        wrongPassword: 'La teva contrasenya no és correcta',
         resetDone: 'Contrasenya canviada',
         deleteTitle: 'Vols suprimir {{username}}?',
         deleted: 'Compte suprimit'

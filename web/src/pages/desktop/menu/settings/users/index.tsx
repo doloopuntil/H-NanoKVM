@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Input, Modal, Popconfirm, Select } from 'antd';
+import { Button, Input, Popconfirm, Select } from 'antd';
 import { useAtomValue } from 'jotai';
 import { useTranslation } from 'react-i18next';
 
@@ -10,6 +10,7 @@ import { usernameAtom } from '@/jotai/account.ts';
 import { usePopconfirmColor } from '@/hooks/usePopconfirmColor.ts';
 import { useSettingsLoadState } from '@/hooks/useSettingsLoad.ts';
 import { PageHeader } from '@/components/page-header.tsx';
+import { PasswordDialog, type PasswordForm } from '@/components/password-dialog.tsx';
 import { confirmOkProps } from '@/components/popconfirm-ok.ts';
 import { SectionDivider, SettingRow, SettingSection } from '@/components/setting-rows.tsx';
 
@@ -30,9 +31,6 @@ export const Users = () => {
   const [newRole, setNewRole] = useState<Role>('operator');
   const [isAdding, setIsAdding] = useState(false);
   const [resetUser, setResetUser] = useState<string | null>(null);
-  const [resetPassword, setResetPassword] = useState('');
-  const [adminPassword, setAdminPassword] = useState('');
-  const [isResetting, setIsResetting] = useState(false);
 
   const { status, reload } = useSettingsLoadState(api.listUsers, (rsp) =>
     setUsers((rsp.data as User[]).filter((user) => isRole(user.role)).map((user) => ({ ...user })))
@@ -63,22 +61,22 @@ export const Users = () => {
     });
   }
 
-  function closeReset() {
-    setResetUser(null);
-    setResetPassword('');
-    setAdminPassword('');
-  }
-
-  function reset() {
-    if (!resetUser) return;
-    setIsResetting(true);
-    attempt(() => api.resetUserPassword(resetUser, resetPassword, adminPassword))
-      .then((rsp) => {
-        if (!rsp) return;
+  async function reset({ verify, password }: PasswordForm) {
+    if (!resetUser) return null;
+    try {
+      const rsp = await api.resetUserPassword(resetUser, password, verify);
+      if (rsp.code === 0) {
         toast.success(t('settings.users.resetDone'));
-        closeReset();
-      })
-      .finally(() => setIsResetting(false));
+        setResetUser(null);
+        return null;
+      }
+      if (rsp.code === -2) return t('settings.users.wrongPassword');
+      if (rsp.code === -1 && rsp.msg) return rsp.msg as string;
+    } catch (err: any) {
+      const detail = err?.response?.data?.msg;
+      if (typeof detail === 'string' && detail) return detail;
+    }
+    return t('common.actionFailed');
   }
 
   function remove(username: string) {
@@ -175,33 +173,15 @@ export const Users = () => {
         </SettingSection>
       </div>
 
-      <Modal
+      <PasswordDialog
         open={resetUser !== null}
         title={t('settings.users.resetTitle', { username: resetUser ?? '' })}
         okText={t('settings.users.reset')}
-        cancelText={t('common.cancel')}
-        okButtonProps={{ disabled: !resetPassword || !adminPassword, loading: isResetting }}
-        centered
-        destroyOnHidden
-        onOk={reset}
-        onCancel={closeReset}
-      >
-        <p className="mb-3 text-sm text-neutral-400">{t('settings.users.resetHelp')}</p>
-        <Input.Password
-          value={resetPassword}
-          placeholder={t('settings.users.newPassword')}
-          autoComplete="new-password"
-          onChange={(e) => setResetPassword(e.target.value)}
-        />
-        <Input.Password
-          className="mt-3"
-          value={adminPassword}
-          placeholder={t('settings.users.yourPassword')}
-          autoComplete="current-password"
-          onChange={(e) => setAdminPassword(e.target.value)}
-          onPressEnter={reset}
-        />
-      </Modal>
+        verifyPlaceholder={t('settings.users.yourPassword')}
+        help={t('settings.users.resetHelp')}
+        onSubmit={reset}
+        onClose={() => setResetUser(null)}
+      />
     </>
   );
 };
