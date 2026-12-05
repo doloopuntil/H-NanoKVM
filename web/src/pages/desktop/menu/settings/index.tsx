@@ -63,11 +63,9 @@ export const Settings = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isLocked, setIsLocked] = useState(false);
   const isAdmin = roleAtLeast(useAtomValue(roleAtom), 'admin');
-  // the pages below the user group are the ones every role has
-  const firstTab = isAdmin ? 'about' : 'user.account';
-  const [currentTab, setCurrentTab] = useState(firstTab);
+  const [currentTab, setCurrentTab] = useState('about');
   // the groups open on the desktop; they start closed
-  const [openGroups, setOpenGroups] = useState<string[]>(isAdmin ? [] : ['user']);
+  const [openGroups, setOpenGroups] = useState<string[]>([]);
   const scrollViewportRef = useRef<HTMLDivElement>(null);
   const isTouchLayout = useIsTouchLayout();
 
@@ -170,17 +168,20 @@ export const Settings = () => {
       ]
     }
   ];
-  // everyone has the user group; the rest changes the device
-  const tabs = isAdmin ? allTabs : allTabs.filter((tab) => tab.id === 'user');
+  // everyone has About and the user group; the rest changes the device
+  const tabs = isAdmin ? allTabs : allTabs.filter((tab) => ['about', 'user'].includes(tab.id));
 
   const pages = tabs.flatMap((tab) => tab.children ?? [tab]);
   const currentGroup = tabs.find((tab) => tab.children?.some((child) => child.id === currentTab));
 
   useEffect(() => {
+    // only an administrator has the Updates page the badge points to
     const skip = ls.getSkipUpdate();
-    if (!skip) {
+    if (isAdmin && !skip) {
       checkForUpdates();
     }
+    // the role is known when the settings open
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -229,7 +230,7 @@ export const Settings = () => {
   function finishClose() {
     setIsKeyboardEnable(true);
     setIsModalOpen(false);
-    setCurrentTab(firstTab);
+    setCurrentTab('about');
     setSubmenuOpenCount((count) => Math.max(0, count - 1));
   }
 

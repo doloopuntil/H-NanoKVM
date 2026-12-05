@@ -1,10 +1,13 @@
 import { useState } from 'react';
+import { useAtomValue } from 'jotai';
 import { EthernetPortIcon, WifiIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { getSystemVersion } from '@/api/application.ts';
 import * as api from '@/api/vm.ts';
+import { roleAtLeast } from '@/lib/role.ts';
 import { formatUptime } from '@/lib/uptime.ts';
+import { roleAtom } from '@/jotai/account.ts';
 import { useSettingsLoad } from '@/hooks/useSettingsLoad.ts';
 import { LabelTip } from '@/components/label-tip.tsx';
 import { InfoRow, SettingSection } from '@/components/setting-rows.tsx';
@@ -28,6 +31,7 @@ type Info = {
 
 export const Information = () => {
   const { t } = useTranslation();
+  const isAdmin = roleAtLeast(useAtomValue(roleAtom), 'admin');
 
   const [information, setInformation] = useState<Info>();
   const [systemVersion, setSystemVersion] = useState<string>();
@@ -39,7 +43,11 @@ export const Information = () => {
 
   // where the setting behind a row lives, as a menu path
   const path = (...pages: string[]) => [t('settings.title'), ...pages].join(' > ');
-  const tip = (key: string, ...pages: string[]) => t(key, { path: path(...pages) });
+  // the tips point to pages only an administrator has, so the other roles get none
+  const tip = (key: string, ...pages: string[]) =>
+    isAdmin ? t(key, { path: path(...pages) }) : undefined;
+  const label = (text: string, tipText?: string) =>
+    tipText ? <LabelTip text={text} tip={tipText} /> : text;
   const updatesPath = [t('settings.system.title'), t('settings.update.title')];
 
   return (
@@ -49,31 +57,27 @@ export const Information = () => {
 
         {isMdnsOn && !!information?.mdns && (
           <InfoRow
-            label={
-              <LabelTip
-                text={t('settings.about.mdns')}
-                tip={tip(
-                  'settings.about.toggleIn',
-                  t('settings.networking.title'),
-                  t('settings.system.sections.services')
-                )}
-              />
-            }
+            label={label(
+              t('settings.about.mdns'),
+              tip(
+                'settings.about.toggleIn',
+                t('settings.networking.title'),
+                t('settings.system.sections.services')
+              )
+            )}
             value={information.mdns}
           />
         )}
 
         <InfoRow
-          label={
-            <LabelTip
-              text={t('settings.about.ip')}
-              tip={tip(
-                'settings.about.changeIn',
-                t('settings.networking.title'),
-                t('settings.network.title')
-              )}
-            />
-          }
+          label={label(
+            t('settings.about.ip'),
+            tip(
+              'settings.about.changeIn',
+              t('settings.networking.title'),
+              t('settings.network.title')
+            )
+          )}
           value={
             information?.ips && information.ips.length > 0 ? (
               <div className="flex min-w-0 flex-col gap-1">
@@ -95,22 +99,18 @@ export const Information = () => {
         />
 
         <InfoRow
-          label={
-            <LabelTip
-              text={t('settings.about.application')}
-              tip={tip('settings.about.updateIn', ...updatesPath)}
-            />
-          }
+          label={label(
+            t('settings.about.application'),
+            tip('settings.about.updateIn', ...updatesPath)
+          )}
           value={information?.application}
         />
 
         <InfoRow
-          label={
-            <LabelTip
-              text={t('settings.update.system.systemVersion')}
-              tip={tip('settings.about.updateIn', ...updatesPath)}
-            />
-          }
+          label={label(
+            t('settings.update.system.systemVersion'),
+            tip('settings.about.updateIn', ...updatesPath)
+          )}
           value={systemVersion}
         />
 

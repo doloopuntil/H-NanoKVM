@@ -73,7 +73,7 @@ access point), `/api/network/wifi/verify`.
 | `GET` and `POST /api/auth/users`, `DELETE /api/auth/users/{username}`, `POST .../role`, `POST .../password` | Admin | Account management. |
 | `/api/stream/mjpeg`, `h264`, `h264/direct` | Viewer | The picture. |
 | `/api/ws` | Viewer | Needs a per-message check, see below. |
-| `/api/vm/info`, `hardware`, `monitor`, `reboot-pending`; `GET` of `hostname`, `web-title`, `oled`; `/api/application/version`; `/api/system-update/version` | Viewer | The UI needs these to render. |
+| `/api/vm/info`, `hardware`, `monitor`, `reboot-pending`; `GET` of `hostname`, `mdns`, `web-title`, `oled`; `/api/application/version`; `/api/system-update/version` | Viewer | The UI needs these to render. |
 | `/api/vm/session-lock/touch` | Viewer | Idle keep-alive. |
 | `POST /api/hid/paste`, `reset`, `mode`; `GET /api/hid/mode`, `leds`, `shortcuts` | Operator | `reset` clears stuck keys. |
 | `/api/vm/mouse-jiggler` (GET, POST, trailing-slash POST) | Operator | Keeps the target awake. |

@@ -39,6 +39,7 @@ pub fn required_role(method: &Method, path: &str) -> Role {
         | "/api/vm/monitor"
         | "/api/vm/reboot-pending"
         | "/api/vm/hostname"
+        | "/api/vm/mdns"
         | "/api/vm/web-title"
         | "/api/vm/oled"
         | "/api/vm/gpio"
@@ -104,6 +105,8 @@ mod tests {
     fn a_route_opened_for_one_method_stays_closed_for_the_others() {
         assert_eq!(role(Method::GET, "/api/vm/hostname"), Role::Viewer);
         assert_eq!(role(Method::POST, "/api/vm/hostname"), Role::Admin);
+        assert_eq!(role(Method::GET, "/api/vm/mdns"), Role::Viewer);
+        assert_eq!(role(Method::POST, "/api/vm/mdns"), Role::Admin);
         assert_eq!(role(Method::GET, "/api/vm/gpio"), Role::Viewer);
         assert_eq!(role(Method::POST, "/api/vm/gpio"), Role::Operator);
         assert_eq!(role(Method::DELETE, "/api/vm/gpio"), Role::Admin);
