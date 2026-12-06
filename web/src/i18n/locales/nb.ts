@@ -51,9 +51,7 @@ const nb = {
       tips: {
         noPasswordReset:
           'Dette imaget støtter ikke passordtilbakestilling med BOOT-knappen. Hvis passordet mistes, skriv SD-kortet på nytt og opprett en ny konto.',
-        change1: 'Merk at denne handlingen endrer følgende passord:',
-        change2: 'Passord for webinnlogging',
-        change3: 'Systemets root-passord for SSH-innlogging'
+        change: 'Dette endrer passordet for webinnlogging og root-passordet for SSH-innlogging'
       },
       placeholderCurrentPassword: 'Nåværende passord',
       placeholderNewPassword: 'Nytt passord',
@@ -1187,7 +1185,7 @@ const nb = {
           passwordPlaceholder: 'Nåværende passord',
           enrollFailed: 'Kunne ikke starte oppsettet',
           invalidCode: 'Koden stemmer ikke. Prøv den neste.',
-          scan: 'Skann dette med autentiseringsappen din.',
+          scan: 'Skann denne QR-koden med autentiseringsappen din',
           manualEntry: 'Eller skriv inn denne nøkkelen manuelt:',
           codePlaceholder: 'Skriv inn den 6-sifrede koden for å bekrefte',
           confirm: 'Bekreft',
@@ -1212,7 +1210,7 @@ const nb = {
           copyFailed: 'Kunne ikke kopiere. Marker kodene og kopier dem manuelt.',
           requireTitle: 'Krev tofaktorautentisering',
           requireDescription:
-            'Hindrer at tofaktorautentisering deaktiveres, og en konto uten den må sette den opp før enheten kan brukes',
+            'En konto uten tofaktorautentisering må sette den opp før enheten kan brukes',
           requireFailed: 'Kunne ikke endre kravet',
           requiredTitle: 'Tofaktorautentisering er påkrevd',
           requiredDescription:

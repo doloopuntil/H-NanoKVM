@@ -49,9 +49,7 @@ const fi = {
       tips: {
         noPasswordReset:
           'Tämä image ei tue salasanan palautusta BOOT-painikkeella. Jos salasana katoaa, kirjoita SD-kortti uudelleen ja luo uusi tili.',
-        change1: 'Huomaa, että tämä toiminto muuttaa seuraavat salasanat:',
-        change2: 'Verkkokirjautumisen salasana',
-        change3: 'Järjestelmän root-salasana SSH-kirjautumiseen'
+        change: 'Tämä muuttaa verkkokirjautumisen salasanan ja root-salasanan SSH-kirjautumiseen'
       },
       placeholderCurrentPassword: 'Nykyinen salasana',
       placeholderNewPassword: 'Uusi salasana',
@@ -1188,7 +1186,7 @@ const fi = {
           passwordPlaceholder: 'Nykyinen salasana',
           enrollFailed: 'Käyttöönoton aloittaminen epäonnistui',
           invalidCode: 'Koodi ei täsmää. Kokeile seuraavaa.',
-          scan: 'Skannaa tämä todennussovelluksella.',
+          scan: 'Skannaa tämä QR-koodi todennussovelluksella',
           manualEntry: 'Tai anna tämä avain käsin:',
           codePlaceholder: 'Vahvista antamalla 6-numeroinen koodi',
           confirm: 'Vahvista',
@@ -1212,7 +1210,7 @@ const fi = {
           copyFailed: 'Kopiointi epäonnistui. Valitse koodit ja kopioi ne käsin.',
           requireTitle: 'Vaadi kaksivaiheinen tunnistautuminen',
           requireDescription:
-            'Estää kaksivaiheisen tunnistautumisen poistamisen käytöstä, ja tilin, jolla sitä ei ole, on otettava se käyttöön ennen laitteen käyttöä',
+            'Tilin, jolla ei ole kaksivaiheista tunnistautumista, on otettava se käyttöön ennen laitteen käyttöä',
           requireFailed: 'Vaatimuksen muuttaminen epäonnistui',
           requiredTitle: 'Kaksivaiheinen tunnistautuminen vaaditaan',
           requiredDescription:

@@ -47,9 +47,7 @@ const zh = {
       tips: {
         noPasswordReset:
           '此镜像不支持通过 BOOT 按钮重置密码。如果密码丢失，请重新写入 SD 卡并创建新账户。',
-        change1: '请注意，此操作将同时更新以下密码：',
-        change2: '网页的登录密码',
-        change3: '用于 SSH 登录的系统 root 用户密码'
+        change: '这将更改网页登录密码和用于 SSH 登录的 root 密码'
       },
       placeholderCurrentPassword: '当前密码',
       placeholderNewPassword: '新密码',
@@ -1130,7 +1128,7 @@ const zh = {
           passwordPlaceholder: '当前密码',
           enrollFailed: '无法开始设置',
           invalidCode: '验证码不匹配，请尝试下一个。',
-          scan: '请用验证器应用扫描此二维码。',
+          scan: '请用验证器应用扫描此二维码',
           manualEntry: '或手动输入此密钥：',
           codePlaceholder: '输入 6 位验证码以确认',
           confirm: '确认',
@@ -1151,7 +1149,7 @@ const zh = {
           download: '下载',
           copyFailed: '无法复制。请选中备份码后手动复制。',
           requireTitle: '强制两步验证',
-          requireDescription: '禁止停用两步验证，未设置的账号必须先设置才能使用设备',
+          requireDescription: '未设置两步验证的账号必须先设置才能使用设备',
           requireFailed: '无法更改该要求',
           requiredTitle: '需要两步验证',
           requiredDescription: '此设备要求第二重验证，但您的账号尚未设置。请立即设置以继续。'

@@ -48,9 +48,7 @@ const ja = {
       tips: {
         noPasswordReset:
           'このイメージは BOOT ボタンによるパスワードリセットに対応していません。パスワードを失った場合は SD カードを書き直して新しいアカウントを作成してください。',
-        change1: 'この操作により、以下のパスワードも更新されることに注意してください：',
-        change2: 'ウェブログインパスワード',
-        change3: 'SSH ログイン用のシステム root パスワード'
+        change: 'ウェブログインパスワードと、SSH ログイン用の root パスワードが変更されます'
       },
       placeholderCurrentPassword: '現在のパスワード',
       placeholderNewPassword: '新しいパスワード',
@@ -1187,7 +1185,7 @@ const ja = {
           passwordPlaceholder: '現在のパスワード',
           enrollFailed: '設定を開始できませんでした',
           invalidCode: 'コードが一致しません。次のコードをお試しください。',
-          scan: '認証アプリでこれをスキャンしてください。',
+          scan: '認証アプリでこの QR コードをスキャンしてください',
           manualEntry: 'または、このキーを手動で入力してください:',
           codePlaceholder: '確認のため 6 桁のコードを入力',
           confirm: '確認',
@@ -1212,7 +1210,7 @@ const ja = {
           copyFailed: 'コピーできませんでした。コードを選択して手動でコピーしてください。',
           requireTitle: '二要素認証を必須にする',
           requireDescription:
-            '二要素認証を無効にできないようにし、設定していないアカウントはデバイスを使用する前に設定する必要があります',
+            '二要素認証を設定していないアカウントは、デバイスを使用する前に設定する必要があります',
           requireFailed: '要件を変更できませんでした',
           requiredTitle: '二要素認証が必要です',
           requiredDescription:

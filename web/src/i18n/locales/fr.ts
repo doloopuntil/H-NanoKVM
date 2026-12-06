@@ -51,9 +51,7 @@ const fr = {
       tips: {
         noPasswordReset:
           'Cette image ne permet pas de réinitialiser le mot de passe avec le bouton BOOT. Si le mot de passe est perdu, réécrivez la carte SD et créez un nouveau compte.',
-        change1: 'Veuillez noter que cette action modifiera les mots de passe suivants :',
-        change2: 'Mot de passe de connexion Web',
-        change3: 'Mot de passe racine du système pour la connexion SSH'
+        change: 'Cela modifiera le mot de passe de connexion Web et le mot de passe root pour la connexion SSH'
       },
       placeholderCurrentPassword: 'Mot de passe actuel',
       placeholderNewPassword: 'Nouveau mot de passe',
@@ -1200,7 +1198,7 @@ const fr = {
           passwordPlaceholder: 'Mot de passe actuel',
           enrollFailed: 'Impossible de démarrer la configuration',
           invalidCode: 'Ce code ne correspond pas. Essayez le suivant.',
-          scan: "Scannez ceci avec votre application d'authentification.",
+          scan: "Scannez ce code QR avec votre application d'authentification",
           manualEntry: 'Ou saisissez cette clé manuellement :',
           codePlaceholder: 'Saisissez le code à 6 chiffres pour confirmer',
           confirm: 'Confirmer',
@@ -1225,7 +1223,7 @@ const fr = {
           copyFailed: 'Copie impossible. Sélectionnez les codes et copiez-les manuellement.',
           requireTitle: "Exiger l'authentification à deux facteurs",
           requireDescription:
-            "Empêche la désactivation de l'authentification à deux facteurs, et un compte qui n'en dispose pas doit la configurer avant d'utiliser l'appareil",
+            "Un compte sans authentification à deux facteurs doit la configurer avant d'utiliser l'appareil",
           requireFailed: "Impossible de modifier l'exigence",
           requiredTitle: "L'authentification à deux facteurs est requise",
           requiredDescription:

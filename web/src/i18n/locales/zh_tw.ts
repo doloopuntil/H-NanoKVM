@@ -47,9 +47,7 @@ const zh_tw = {
       tips: {
         noPasswordReset:
           '此映像檔不支援透過 BOOT 按鈕重設密碼。如果密碼遺失，請重新寫入 SD 卡並建立新帳戶。',
-        change1: '請注意，此操作將同時更新下列密碼：',
-        change2: '網頁登入密碼',
-        change3: '用於 SSH 登入的系統 root 密碼'
+        change: '這將變更網頁登入密碼和用於 SSH 登入的 root 密碼'
       },
       placeholderCurrentPassword: '目前密碼',
       placeholderNewPassword: '新密碼',
@@ -1132,7 +1130,7 @@ const zh_tw = {
           passwordPlaceholder: '目前密碼',
           enrollFailed: '無法開始設定',
           invalidCode: '驗證碼不相符，請試試下一個。',
-          scan: '請用驗證器 App 掃描此 QR Code。',
+          scan: '請用驗證器 App 掃描此 QR Code',
           manualEntry: '或手動輸入此金鑰：',
           codePlaceholder: '輸入 6 位數驗證碼以確認',
           confirm: '確認',
@@ -1153,7 +1151,7 @@ const zh_tw = {
           download: '下載',
           copyFailed: '無法複製。請選取備用碼後手動複製。',
           requireTitle: '強制兩步驟驗證',
-          requireDescription: '禁止停用兩步驟驗證，尚未設定的帳號必須先設定才能使用裝置',
+          requireDescription: '尚未設定兩步驟驗證的帳號必須先設定才能使用裝置',
           requireFailed: '無法變更該要求',
           requiredTitle: '需要兩步驟驗證',
           requiredDescription: '此裝置要求第二重驗證，但您的帳號尚未設定。請立即設定以繼續。'

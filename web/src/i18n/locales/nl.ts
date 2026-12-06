@@ -51,9 +51,7 @@ const nl = {
       tips: {
         noPasswordReset:
           'Deze image ondersteunt geen wachtwoordreset via de BOOT-knop. Als het wachtwoord verloren gaat, schrijf de SD-kaart opnieuw en maak een nieuw account.',
-        change1: 'Houd er rekening mee dat deze actie de volgende wachtwoorden zal wijzigen:',
-        change2: 'Web login wachtwoord',
-        change3: 'Systeem root-wachtwoord voor SSH-inlog'
+        change: 'Dit wijzigt het wachtwoord voor webinloggen en het root-wachtwoord voor SSH-inloggen'
       },
       placeholderCurrentPassword: 'Huidig wachtwoord',
       placeholderNewPassword: 'Nieuw wachtwoord',
@@ -1195,7 +1193,7 @@ const nl = {
           passwordPlaceholder: 'Huidig wachtwoord',
           enrollFailed: 'Instellen kon niet worden gestart',
           invalidCode: 'Die code komt niet overeen. Probeer de volgende.',
-          scan: 'Scan dit met uw authenticator-app.',
+          scan: 'Scan deze QR-code met uw authenticator-app',
           manualEntry: 'Of voer deze sleutel handmatig in:',
           codePlaceholder: 'Voer de 6-cijferige code in om te bevestigen',
           confirm: 'Bevestigen',
@@ -1220,7 +1218,7 @@ const nl = {
           copyFailed: 'Kopiëren is mislukt. Selecteer de codes en kopieer ze handmatig.',
           requireTitle: 'Tweefactorauthenticatie verplicht stellen',
           requireDescription:
-            'Voorkomt dat tweefactorauthenticatie wordt uitgeschakeld, en een account zonder tweefactorauthenticatie moet die instellen voordat het apparaat wordt gebruikt',
+            'Een account zonder tweefactorauthenticatie moet die instellen voordat het apparaat wordt gebruikt',
           requireFailed: 'De vereiste kon niet worden gewijzigd',
           requiredTitle: 'Tweefactorauthenticatie is vereist',
           requiredDescription:

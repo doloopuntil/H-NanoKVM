@@ -49,9 +49,7 @@ const vi = {
       tips: {
         noPasswordReset:
           'Image này không hỗ trợ đặt lại mật khẩu bằng nút BOOT. Nếu mất mật khẩu, hãy ghi lại thẻ SD và tạo tài khoản mới.',
-        change1: 'Lưu ý rằng thao tác này sẽ thay đổi các mật khẩu sau:',
-        change2: 'Mật khẩu đăng nhập web',
-        change3: 'Mật khẩu root hệ thống để đăng nhập SSH'
+        change: 'Thao tác này sẽ thay đổi mật khẩu đăng nhập web và mật khẩu root để đăng nhập SSH'
       },
       placeholderCurrentPassword: 'Mật khẩu hiện tại',
       placeholderNewPassword: 'Mật khẩu mới',
@@ -1177,7 +1175,7 @@ const vi = {
           passwordPlaceholder: 'Mật khẩu hiện tại',
           enrollFailed: 'Không thể bắt đầu thiết lập',
           invalidCode: 'Mã này không khớp. Hãy thử mã tiếp theo.',
-          scan: 'Quét mã này bằng ứng dụng xác thực của bạn.',
+          scan: 'Quét mã QR này bằng ứng dụng xác thực của bạn',
           manualEntry: 'Hoặc nhập khóa này thủ công:',
           codePlaceholder: 'Nhập mã 6 chữ số để xác nhận',
           confirm: 'Xác nhận',
@@ -1201,7 +1199,7 @@ const vi = {
           copyFailed: 'Không thể sao chép. Hãy chọn các mã và sao chép thủ công.',
           requireTitle: 'Bắt buộc xác thực hai yếu tố',
           requireDescription:
-            'Ngăn tắt xác thực hai yếu tố, và tài khoản chưa có phải thiết lập trước khi dùng thiết bị',
+            'Tài khoản chưa có xác thực hai yếu tố phải thiết lập trước khi dùng thiết bị',
           requireFailed: 'Không thể thay đổi yêu cầu',
           requiredTitle: 'Cần xác thực hai yếu tố',
           requiredDescription:

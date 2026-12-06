@@ -49,9 +49,7 @@ const en = {
       tips: {
         noPasswordReset:
           'This image does not support password reset from the BOOT button. If the password is lost, reflash the SD card and create a new account.',
-        change1: 'Please note that this action will change the following passwords:',
-        change2: 'Web login password',
-        change3: 'System root password for SSH login'
+        change: 'This will change the web login password and the root password for SSH login'
       },
       placeholderCurrentPassword: 'Current password',
       placeholderNewPassword: 'New password',
@@ -1174,7 +1172,7 @@ const en = {
           passwordPlaceholder: 'Current password',
           enrollFailed: 'Could not start enrolment',
           invalidCode: 'That code does not match. Try the next one.',
-          scan: 'Scan this with your authenticator app.',
+          scan: 'Scan this QR code with your authenticator app',
           manualEntry: 'Or enter this key manually:',
           codePlaceholder: 'Enter the 6-digit code to confirm',
           confirm: 'Confirm',
@@ -1198,7 +1196,7 @@ const en = {
           copyFailed: 'Could not copy. Select the codes and copy them manually.',
           requireTitle: 'Require two-factor authentication',
           requireDescription:
-            'Prevent disabling two-factor authentication, and an account without it must set it up before using the device',
+            'An account without two-factor authentication must set it up before using the device',
           requireFailed: 'Could not change the requirement',
           requiredTitle: 'Two-factor authentication is required',
           requiredDescription:

@@ -50,9 +50,7 @@ const pl = {
       tips: {
         noPasswordReset:
           'Ten obraz nie obsługuje resetu hasła przyciskiem BOOT. Jeśli hasło zostanie utracone, zapisz ponownie kartę SD i utwórz nowe konto.',
-        change1: 'Pamiętaj, że ta operacja zmieni następujące hasła:',
-        change2: 'Hasło logowania web',
-        change3: 'Hasło roota systemu do logowania przez SSH'
+        change: 'Zmieni to hasło logowania web oraz hasło roota do logowania przez SSH'
       },
       placeholderCurrentPassword: 'Obecne hasło',
       placeholderNewPassword: 'Nowe hasło',
@@ -1189,7 +1187,7 @@ const pl = {
           passwordPlaceholder: 'Obecne hasło',
           enrollFailed: 'Nie udało się rozpocząć konfiguracji',
           invalidCode: 'Ten kod nie pasuje. Spróbuj następnego.',
-          scan: 'Zeskanuj to aplikacją uwierzytelniającą.',
+          scan: 'Zeskanuj ten kod QR aplikacją uwierzytelniającą',
           manualEntry: 'Lub wpisz ten klucz ręcznie:',
           codePlaceholder: 'Wpisz 6-cyfrowy kod, aby potwierdzić',
           confirm: 'Potwierdź',
@@ -1214,7 +1212,7 @@ const pl = {
           copyFailed: 'Nie udało się skopiować. Zaznacz kody i skopiuj je ręcznie.',
           requireTitle: 'Wymagaj uwierzytelniania dwuskładnikowego',
           requireDescription:
-            'Zapobiega wyłączeniu uwierzytelniania dwuskładnikowego, a konto bez niego musi je skonfigurować przed użyciem urządzenia',
+            'Konto bez uwierzytelniania dwuskładnikowego musi je skonfigurować przed użyciem urządzenia',
           requireFailed: 'Nie udało się zmienić wymagania',
           requiredTitle: 'Wymagane jest uwierzytelnianie dwuskładnikowe',
           requiredDescription:

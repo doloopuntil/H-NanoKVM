@@ -51,9 +51,7 @@ const es = {
       tips: {
         noPasswordReset:
           'Esta imagen no permite restablecer la contraseña con el botón BOOT. Si se pierde la contraseña, vuelve a grabar la tarjeta SD y crea una cuenta nueva.',
-        change1: 'Ten en cuenta que esta acción cambiará las siguientes contraseñas:',
-        change2: 'Contraseña de acceso web',
-        change3: 'Contraseña root del sistema para el acceso por SSH'
+        change: 'Esto cambiará la contraseña de acceso web y la contraseña root para el acceso por SSH'
       },
       placeholderCurrentPassword: 'Contraseña actual',
       placeholderNewPassword: 'Contraseña nueva',
@@ -1195,7 +1193,7 @@ const es = {
           passwordPlaceholder: 'Contraseña actual',
           enrollFailed: 'No se pudo iniciar la configuración',
           invalidCode: 'Ese código no coincide. Prueba con el siguiente.',
-          scan: 'Escanea esto con tu aplicación de autenticación.',
+          scan: 'Escanea este código QR con tu aplicación de autenticación',
           manualEntry: 'O introduce esta clave manualmente:',
           codePlaceholder: 'Introduce el código de 6 dígitos para confirmar',
           confirm: 'Confirmar',
@@ -1220,7 +1218,7 @@ const es = {
           copyFailed: 'No se pudo copiar. Selecciona los códigos y cópialos manualmente.',
           requireTitle: 'Exigir autenticación en dos pasos',
           requireDescription:
-            'Impide desactivar la autenticación en dos pasos, y una cuenta que no la tenga deberá configurarla antes de usar el dispositivo',
+            'Una cuenta sin autenticación en dos pasos deberá configurarla antes de usar el dispositivo',
           requireFailed: 'No se pudo cambiar el requisito',
           requiredTitle: 'Se requiere autenticación en dos pasos',
           requiredDescription:

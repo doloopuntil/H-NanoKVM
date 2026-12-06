@@ -51,9 +51,7 @@ const it = {
       tips: {
         noPasswordReset:
           'Questa immagine non supporta il reset della password dal pulsante BOOT. Se la password viene persa, riscrivi la scheda SD e crea un nuovo account.',
-        change1: 'Tieni presente che questa azione modificherà le seguenti password:',
-        change2: 'Password di accesso web',
-        change3: "Password root di sistema per l'accesso SSH"
+        change: "Questo modificherà la password di accesso web e la password root per l'accesso SSH"
       },
       placeholderCurrentPassword: 'Password attuale',
       placeholderNewPassword: 'Nuova password',
@@ -1198,7 +1196,7 @@ const it = {
           passwordPlaceholder: 'Password attuale',
           enrollFailed: 'Impossibile avviare la configurazione',
           invalidCode: 'Questo codice non corrisponde. Prova con il successivo.',
-          scan: 'Scansiona questo codice con la tua app di autenticazione.',
+          scan: 'Scansiona questo codice QR con la tua app di autenticazione',
           manualEntry: 'Oppure inserisci questa chiave manualmente:',
           codePlaceholder: 'Inserisci il codice a 6 cifre per confermare',
           confirm: 'Conferma',
@@ -1223,7 +1221,7 @@ const it = {
           copyFailed: 'Impossibile copiare. Seleziona i codici e copiali manualmente.',
           requireTitle: "Richiedi l'autenticazione a due fattori",
           requireDescription:
-            "Impedisce di disattivare l'autenticazione a due fattori e un account che non la ha deve configurarla prima di usare il dispositivo",
+            'Un account senza autenticazione a due fattori deve configurarla prima di usare il dispositivo',
           requireFailed: 'Impossibile modificare il requisito',
           requiredTitle: "L'autenticazione a due fattori è obbligatoria",
           requiredDescription:

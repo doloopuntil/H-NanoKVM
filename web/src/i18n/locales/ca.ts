@@ -50,9 +50,7 @@ const ca = {
       tips: {
         noPasswordReset:
           'Aquesta imatge no admet restablir la contrasenya amb el botó BOOT. Si es perd la contrasenya, torna a gravar la targeta SD i crea un compte nou.',
-        change1: 'Aquesta acció canviarà les següents contrasenyes:',
-        change2: "Contrasenya d'inici de sessió web",
-        change3: "Contrasenya root del sistema per a l'inici de sessió SSH"
+        change: "Això canviarà la contrasenya d'inici de sessió web i la contrasenya root per a l'inici de sessió SSH"
       },
       placeholderCurrentPassword: 'Contrasenya actual',
       placeholderNewPassword: 'Contrasenya nova',
@@ -1193,7 +1191,7 @@ const ca = {
           passwordPlaceholder: 'Contrasenya actual',
           enrollFailed: "No s'ha pogut iniciar la configuració",
           invalidCode: 'Aquest codi no coincideix. Prova el següent.',
-          scan: "Escaneja-ho amb l'aplicació d'autenticació.",
+          scan: "Escaneja aquest codi QR amb l'aplicació d'autenticació",
           manualEntry: 'O introdueix aquesta clau manualment:',
           codePlaceholder: 'Introdueix el codi de 6 dígits per confirmar',
           confirm: 'Confirma',
@@ -1218,7 +1216,7 @@ const ca = {
           copyFailed: "No s'ha pogut copiar. Selecciona els codis i copia'ls manualment.",
           requireTitle: "Exigeix l'autenticació de dos factors",
           requireDescription:
-            "Impedeix desactivar l'autenticació de dos factors, i un compte que no la tingui l'haurà de configurar abans d'utilitzar el dispositiu",
+            "Un compte sense autenticació de dos factors l'haurà de configurar abans d'utilitzar el dispositiu",
           requireFailed: "No s'ha pogut canviar l'exigència",
           requiredTitle: "Cal l'autenticació de dos factors",
           requiredDescription:

@@ -49,9 +49,7 @@ const tr = {
       tips: {
         noPasswordReset:
           'Bu imajı BOOT düğmesinden parola sıfırlamayı desteklemez. Parola kaybolursa SD kartı yeniden yazın ve yeni hesap oluşturun.',
-        change1: 'Bu işlem şu şifreleri değiştiricektir:',
-        change2: 'Arayüz giriş şifresi',
-        change3: 'SSH girişi için root sistem şifresi'
+        change: 'Bu işlem arayüz giriş şifresini ve SSH girişi için root şifresini değiştirecektir'
       },
       placeholderCurrentPassword: 'Mevcut şifre',
       placeholderNewPassword: 'Yeni şifre',
@@ -1185,7 +1183,7 @@ const tr = {
           passwordPlaceholder: 'Mevcut şifre',
           enrollFailed: 'Kurulum başlatılamadı',
           invalidCode: 'Bu kod eşleşmiyor. Bir sonrakini deneyin.',
-          scan: 'Bunu kimlik doğrulama uygulamanızla tarayın.',
+          scan: 'Bu QR kodunu kimlik doğrulama uygulamanızla tarayın',
           manualEntry: 'Veya bu anahtarı elle girin:',
           codePlaceholder: 'Onaylamak için 6 haneli kodu girin',
           confirm: 'Onayla',
@@ -1209,7 +1207,7 @@ const tr = {
           copyFailed: 'Kopyalanamadı. Kodları seçip elle kopyalayın.',
           requireTitle: 'İki adımlı doğrulamayı zorunlu kıl',
           requireDescription:
-            'İki adımlı doğrulamanın devre dışı bırakılmasını engeller ve bu özelliği olmayan bir hesabın cihazı kullanmadan önce kurması gerekir',
+            'İki adımlı doğrulaması olmayan bir hesabın cihazı kullanmadan önce kurması gerekir',
           requireFailed: 'Gereksinim değiştirilemedi',
           requiredTitle: 'İki adımlı doğrulama gerekli',
           requiredDescription:

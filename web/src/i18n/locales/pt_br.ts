@@ -49,9 +49,7 @@ const pt_br = {
       tips: {
         noPasswordReset:
           'Esta imagem não permite redefinir a senha pelo botão BOOT. Se a senha for perdida, regrave o cartão SD e crie uma nova conta.',
-        change1: 'Por favor, note que esta ação irá alterar as seguintes senhas:',
-        change2: 'Senha de login da Web',
-        change3: 'Senha root do sistema para login SSH'
+        change: 'Isso alterará a senha de login da Web e a senha root para login SSH'
       },
       placeholderCurrentPassword: 'Senha atual',
       placeholderNewPassword: 'Nova senha',
@@ -1187,7 +1185,7 @@ const pt_br = {
           passwordPlaceholder: 'Senha atual',
           enrollFailed: 'Não foi possível iniciar a configuração',
           invalidCode: 'Esse código não confere. Tente o próximo.',
-          scan: 'Escaneie isto com o seu app autenticador.',
+          scan: 'Escaneie este código QR com o seu app autenticador',
           manualEntry: 'Ou digite esta chave manualmente:',
           codePlaceholder: 'Digite o código de 6 dígitos para confirmar',
           confirm: 'Confirmar',
@@ -1212,7 +1210,7 @@ const pt_br = {
           copyFailed: 'Não foi possível copiar. Selecione os códigos e copie-os manualmente.',
           requireTitle: 'Exigir autenticação em duas etapas',
           requireDescription:
-            'Impede a desativação da autenticação em duas etapas, e uma conta sem ela precisa configurá-la antes de usar o dispositivo',
+            'Uma conta sem autenticação em duas etapas precisa configurá-la antes de usar o dispositivo',
           requireFailed: 'Não foi possível alterar a exigência',
           requiredTitle: 'A autenticação em duas etapas é obrigatória',
           requiredDescription:

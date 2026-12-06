@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
-import { Alert, Button, Input, Modal, Spin, Switch, Tag, type InputRef } from 'antd';
+import { Alert, Button, Input, Modal, Switch, Tag, type InputRef } from 'antd';
 import { useAtomValue } from 'jotai';
 import { useTranslation } from 'react-i18next';
 
@@ -52,7 +52,6 @@ export const TotpEnrollment = ({ setIsLocked, onEnrolled }: Props) => {
   const isAdmin = roleAtLeast(useAtomValue(roleAtom), 'admin');
 
   const [status, setStatus] = useState<TotpStatus | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
   const [isBusy, setIsBusy] = useState(false);
 
   const [secret, setSecret] = useState('');
@@ -71,6 +70,7 @@ export const TotpEnrollment = ({ setIsLocked, onEnrolled }: Props) => {
   const [enrolmentNeedsAck, setEnrolmentNeedsAck] = useState(false);
   const codesRef = useRef<HTMLDivElement>(null);
   const enrolPasswordRef = useRef<InputRef>(null);
+  const enrolCodeRef = useRef<InputRef>(null);
   const regeneratePasswordRef = useRef<InputRef>(null);
   const disablePasswordRef = useRef<InputRef>(null);
 
@@ -90,7 +90,6 @@ export const TotpEnrollment = ({ setIsLocked, onEnrolled }: Props) => {
   }, [isEnrolling, backupCodes.length, setIsLocked]);
 
   function refresh() {
-    setIsLoading(true);
     api
       .getStatus()
       .then((rsp) => {
@@ -98,8 +97,7 @@ export const TotpEnrollment = ({ setIsLocked, onEnrolled }: Props) => {
           setStatus(rsp.data as TotpStatus);
         }
       })
-      .catch((err) => console.log(err))
-      .finally(() => setIsLoading(false));
+      .catch((err) => console.log(err));
   }
 
   function startEnrollment() {
@@ -244,76 +242,6 @@ export const TotpEnrollment = ({ setIsLocked, onEnrolled }: Props) => {
     return typeof detail === 'string' && detail ? detail : fallback;
   }
 
-  // Backup codes are shown exactly once; only hashes are kept server-side.
-  if (backupCodes.length > 0) {
-    return (
-      <div ref={codesRef} className="flex flex-col gap-3">
-        <Alert
-          type="warning"
-          showIcon
-          title={
-            <div>
-              <div className="font-medium">{t('settings.account.totp.backupTitle')}</div>
-              <div>{t('settings.account.totp.backupDescription')}</div>
-            </div>
-          }
-        />
-        <div className="grid grid-cols-3 gap-2 rounded-sm bg-neutral-800 p-3 text-center font-mono text-sm">
-          {backupCodes.map((backupCode) => (
-            <span key={backupCode}>{backupCode}</span>
-          ))}
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button onClick={copyBackupCodes}>{t('settings.account.totp.copy')}</Button>
-          <Button onClick={downloadBackupCodes}>{t('settings.account.totp.download')}</Button>
-          <Button type="primary" onClick={acknowledgeBackupCodes}>
-            {t('settings.account.totp.savedThem')}
-          </Button>
-        </div>
-      </div>
-    );
-  }
-
-  if (isLoading) {
-    return (
-      <div className="flex justify-center py-4">
-        <Spin />
-      </div>
-    );
-  }
-
-  if (isEnrolling) {
-    return (
-      <div className="flex flex-col gap-3">
-        <span className="text-sm text-neutral-400">{t('settings.account.totp.scan')}</span>
-        <div className="flex justify-center rounded-sm bg-white p-3">
-          <img
-            src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(qrSvg)}`}
-            alt=""
-            className="size-[180px]"
-          />
-        </div>
-        <span className="text-xs text-neutral-500">{t('settings.account.totp.manualEntry')}</span>
-        <code className="rounded-sm bg-neutral-800 p-2 text-xs break-all">{secret}</code>
-
-        <Input
-          value={code}
-          onChange={(e) => setCode(e.target.value)}
-          onPressEnter={confirmEnrollment}
-          placeholder={t('settings.account.totp.codePlaceholder')}
-          inputMode="numeric"
-          autoComplete="one-time-code"
-        />
-        <div className="flex gap-2">
-          <Button type="primary" loading={isBusy} onClick={confirmEnrollment}>
-            {t('settings.account.totp.confirm')}
-          </Button>
-          <Button onClick={cancelEnrollment}>{t('common.cancel')}</Button>
-        </div>
-      </div>
-    );
-  }
-
   const isEnabled = !!status?.enabled;
 
   return (
@@ -381,6 +309,71 @@ export const TotpEnrollment = ({ setIsLocked, onEnrolled }: Props) => {
       {isEnabled && status?.backupCodesRemaining === 0 && (
         <Alert type="warning" showIcon title={t('settings.account.totp.noBackupCodes')} />
       )}
+
+      <Modal
+        open={isEnrolling}
+        centered
+        afterOpenChange={(open) => focusWhenOpen(enrolCodeRef, open)}
+        title={t('settings.account.totp.enableTitle')}
+        okText={t('settings.account.totp.confirm')}
+        cancelText={t('common.cancel')}
+        okButtonProps={{ loading: isBusy, disabled: !code.trim() }}
+        mask={{ closable: false }}
+        onOk={confirmEnrollment}
+        onCancel={cancelEnrollment}
+      >
+        <div className="flex flex-col gap-3 py-2">
+          <span className="text-sm text-neutral-400">{t('settings.account.totp.scan')}</span>
+          <div className="flex justify-center rounded-sm bg-white p-3">
+            <img
+              src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(qrSvg)}`}
+              alt=""
+              className="size-[180px]"
+            />
+          </div>
+          <span className="text-sm text-neutral-500">{t('settings.account.totp.manualEntry')}</span>
+          <code className="rounded-sm bg-neutral-800 p-2 text-base break-all">{secret}</code>
+          <Input
+            ref={enrolCodeRef}
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
+            onPressEnter={confirmEnrollment}
+            placeholder={t('settings.account.totp.codePlaceholder')}
+            inputMode="numeric"
+            autoComplete="one-time-code"
+          />
+        </div>
+      </Modal>
+
+      {/* Backup codes are shown exactly once; only hashes are kept server-side. */}
+      <Modal
+        open={backupCodes.length > 0}
+        centered
+        closable={false}
+        keyboard={false}
+        mask={{ closable: false }}
+        title={t('settings.account.totp.backupTitle')}
+        footer={[
+          <Button key="copy" onClick={copyBackupCodes}>
+            {t('settings.account.totp.copy')}
+          </Button>,
+          <Button key="download" onClick={downloadBackupCodes}>
+            {t('settings.account.totp.download')}
+          </Button>,
+          <Button key="saved" type="primary" onClick={acknowledgeBackupCodes}>
+            {t('settings.account.totp.savedThem')}
+          </Button>
+        ]}
+      >
+        <div ref={codesRef} className="flex flex-col gap-3 py-2">
+          <Alert type="warning" showIcon title={t('settings.account.totp.backupDescription')} />
+          <div className="grid grid-cols-3 gap-2 rounded-sm bg-neutral-800 p-3 text-center font-mono text-sm">
+            {backupCodes.map((backupCode) => (
+              <span key={backupCode}>{backupCode}</span>
+            ))}
+          </div>
+        </div>
+      </Modal>
 
       <Modal
         open={isStartingEnrolment}

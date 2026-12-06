@@ -68,23 +68,10 @@ export const ChangePasswordDialog = ({ open, onClose }: Props) => {
       title={t('auth.changePassword')}
       okText={t('auth.changePassword')}
       verifyPlaceholder={t('auth.placeholderCurrentPassword')}
-      help={isAdmin ? <AdminHelp /> : undefined}
+      help={isAdmin ? t('auth.tips.change') : undefined}
       withCode={totpEnabled}
       onSubmit={submit}
       onClose={onClose}
     />
-  );
-};
-
-const AdminHelp = () => {
-  const { t } = useTranslation();
-  return (
-    <>
-      {t('auth.tips.change1')}
-      <ul className="mt-1 list-disc pl-6">
-        <li>{t('auth.tips.change2')}</li>
-        <li>{t('auth.tips.change3')}</li>
-      </ul>
-    </>
   );
 };

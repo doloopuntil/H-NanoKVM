@@ -49,9 +49,7 @@ const id = {
       tips: {
         noPasswordReset:
           'Image ini tidak mendukung reset kata sandi dari tombol BOOT. Jika kata sandi hilang, tulis ulang kartu SD dan buat akun baru.',
-        change1: 'Perhatikan bahwa tindakan ini akan mengubah kata sandi berikut:',
-        change2: 'Kata sandi login web',
-        change3: 'Kata sandi root sistem untuk login SSH'
+        change: 'Ini akan mengubah kata sandi login web dan kata sandi root untuk login SSH'
       },
       placeholderCurrentPassword: 'Kata sandi saat ini',
       placeholderNewPassword: 'Kata sandi baru',
@@ -1188,7 +1186,7 @@ const id = {
           passwordPlaceholder: 'Kata sandi saat ini',
           enrollFailed: 'Tidak dapat memulai penyiapan',
           invalidCode: 'Kode itu tidak cocok. Coba kode berikutnya.',
-          scan: 'Pindai ini dengan aplikasi autentikator Anda.',
+          scan: 'Pindai kode QR ini dengan aplikasi autentikator Anda',
           manualEntry: 'Atau masukkan kunci ini secara manual:',
           codePlaceholder: 'Masukkan kode 6 digit untuk konfirmasi',
           confirm: 'Konfirmasi',
@@ -1212,7 +1210,7 @@ const id = {
           copyFailed: 'Tidak dapat menyalin. Pilih kode lalu salin secara manual.',
           requireTitle: 'Wajibkan autentikasi dua faktor',
           requireDescription:
-            'Mencegah autentikasi dua faktor dinonaktifkan, dan akun yang belum memilikinya harus menyiapkannya sebelum menggunakan perangkat',
+            'Akun tanpa autentikasi dua faktor harus menyiapkannya sebelum menggunakan perangkat',
           requireFailed: 'Tidak dapat mengubah persyaratan',
           requiredTitle: 'Autentikasi dua faktor diwajibkan',
           requiredDescription:

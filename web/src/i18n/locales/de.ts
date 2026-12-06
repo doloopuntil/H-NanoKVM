@@ -50,9 +50,7 @@ const de = {
       tips: {
         noPasswordReset:
           'Dieses Image unterstützt keinen Passwort-Reset über die BOOT-Taste. Wenn das Passwort verloren geht, schreiben Sie die SD-Karte neu und erstellen Sie ein neues Konto.',
-        change1: 'Bitte beachten Sie, dass diese Aktion folgende Passwörter ändert:',
-        change2: 'Web Anmelde-Passwort',
-        change3: 'System-Root-Passwort für die SSH-Anmeldung'
+        change: 'Dies ändert das Passwort für die Web-Anmeldung und das Root-Passwort für die SSH-Anmeldung'
       },
       placeholderCurrentPassword: 'Aktuelles Passwort',
       placeholderNewPassword: 'Neues Passwort',
@@ -1203,7 +1201,7 @@ const de = {
           passwordPlaceholder: 'Aktuelles Passwort',
           enrollFailed: 'Die Einrichtung konnte nicht gestartet werden',
           invalidCode: 'Dieser Code stimmt nicht überein. Versuche den nächsten.',
-          scan: 'Scannen Sie dies mit Ihrer Authenticator-App.',
+          scan: 'Scannen Sie diesen QR-Code mit Ihrer Authenticator-App',
           manualEntry: 'Oder geben Sie diesen Schlüssel manuell ein:',
           codePlaceholder: 'Geben Sie den 6-stelligen Code zur Bestätigung ein',
           confirm: 'Bestätigen',
@@ -1228,7 +1226,7 @@ const de = {
           copyFailed: 'Kopieren nicht möglich. Markiere die Codes und kopiere sie manuell.',
           requireTitle: 'Zwei-Faktor-Authentifizierung erzwingen',
           requireDescription:
-            'Verhindert das Deaktivieren der Zwei-Faktor-Authentifizierung, und ein Konto ohne sie muss sie einrichten, bevor es das Gerät nutzen kann',
+            'Ein Konto ohne Zwei-Faktor-Authentifizierung muss sie einrichten, bevor es das Gerät nutzen kann',
           requireFailed: 'Die Anforderung konnte nicht geändert werden',
           requiredTitle: 'Zwei-Faktor-Authentifizierung ist erforderlich',
           requiredDescription:

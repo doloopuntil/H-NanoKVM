@@ -49,9 +49,7 @@ const da = {
       tips: {
         noPasswordReset:
           'Dette image understøtter ikke nulstilling af adgangskode med BOOT-knappen. Hvis adgangskoden mistes, skriv SD-kortet igen og opret en ny konto.',
-        change1: 'Bemærk, at denne handling ændrer følgende adgangskoder:',
-        change2: 'Adgangskode til weblogin',
-        change3: 'Systemets root-adgangskode til SSH-login'
+        change: 'Dette ændrer adgangskoden til weblogin og root-adgangskoden til SSH-login'
       },
       placeholderCurrentPassword: 'Nuværende adgangskode',
       placeholderNewPassword: 'Ny adgangskode',
@@ -1184,7 +1182,7 @@ const da = {
           passwordPlaceholder: 'Nuværende adgangskode',
           enrollFailed: 'Opsætningen kunne ikke startes',
           invalidCode: 'Koden passer ikke. Prøv den næste.',
-          scan: 'Scan dette med din godkendelsesapp.',
+          scan: 'Scan denne QR-kode med din godkendelsesapp',
           manualEntry: 'Eller indtast denne nøgle manuelt:',
           codePlaceholder: 'Indtast den 6-cifrede kode for at bekræfte',
           confirm: 'Bekræft',
@@ -1209,7 +1207,7 @@ const da = {
           copyFailed: 'Kunne ikke kopiere. Markér koderne og kopiér dem manuelt.',
           requireTitle: 'Kræv totrinsgodkendelse',
           requireDescription:
-            'Forhindrer, at totrinsgodkendelse deaktiveres, og en konto uden skal opsætte den, før enheden kan bruges',
+            'En konto uden totrinsgodkendelse skal opsætte den, før enheden kan bruges',
           requireFailed: 'Kravet kunne ikke ændres',
           requiredTitle: 'Totrinsgodkendelse er påkrævet',
           requiredDescription:

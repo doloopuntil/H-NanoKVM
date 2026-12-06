@@ -48,9 +48,7 @@ const ko = {
       tips: {
         noPasswordReset:
           '이 이미지는 BOOT 버튼을 통한 암호 재설정을 지원하지 않습니다. 암호를 잃어버리면 SD 카드를 다시 기록하고 새 계정을 만드세요.',
-        change1: '이 작업을 수행하면 다음 비밀번호가 변경됩니다:',
-        change2: '웹 로그인 비밀번호',
-        change3: 'SSH 로그인용 시스템 루트 비밀번호'
+        change: '웹 로그인 비밀번호와 SSH 로그인용 루트 비밀번호가 변경됩니다'
       },
       placeholderCurrentPassword: '현재 비밀번호',
       placeholderNewPassword: '새 비밀번호',
@@ -1164,7 +1162,7 @@ const ko = {
           passwordPlaceholder: '현재 비밀번호',
           enrollFailed: '설정을 시작할 수 없습니다',
           invalidCode: '코드가 일치하지 않습니다. 다음 코드를 시도하세요.',
-          scan: '인증 앱으로 이 코드를 스캔하세요.',
+          scan: '인증 앱으로 이 QR 코드를 스캔하세요',
           manualEntry: '또는 이 키를 직접 입력하세요:',
           codePlaceholder: '확인을 위해 6자리 코드를 입력하세요',
           confirm: '확인',
@@ -1187,8 +1185,7 @@ const ko = {
           download: '다운로드',
           copyFailed: '복사할 수 없습니다. 코드를 선택하여 직접 복사하세요.',
           requireTitle: '2단계 인증 필수',
-          requireDescription:
-            '2단계 인증을 끌 수 없게 하며, 2단계 인증이 없는 계정은 장치를 사용하기 전에 설정해야 합니다',
+          requireDescription: '2단계 인증이 없는 계정은 장치를 사용하기 전에 설정해야 합니다',
           requireFailed: '요구 사항을 변경할 수 없습니다',
           requiredTitle: '2단계 인증이 필요합니다',
           requiredDescription:

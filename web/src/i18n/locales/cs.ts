@@ -49,9 +49,7 @@ const cz = {
       tips: {
         noPasswordReset:
           'Tento image nepodporuje reset hesla tlačítkem BOOT. Pokud heslo ztratíte, přepište SD kartu a vytvořte nový účet.',
-        change1: 'Upozorňujeme, že tato akce změní následující hesla:',
-        change2: 'Heslo pro webové přihlášení',
-        change3: 'Heslo systémového uživatele root pro přihlášení přes SSH'
+        change: 'Změní se heslo pro webové přihlášení a heslo uživatele root pro přihlášení přes SSH'
       },
       placeholderCurrentPassword: 'Aktuální heslo',
       placeholderNewPassword: 'Nové heslo',
@@ -1180,7 +1178,7 @@ const cz = {
           passwordPlaceholder: 'Aktuální heslo',
           enrollFailed: 'Nastavení se nepodařilo zahájit',
           invalidCode: 'Kód nesouhlasí. Zkuste další.',
-          scan: 'Naskenujte to ověřovací aplikací.',
+          scan: 'Naskenujte tento QR kód ověřovací aplikací',
           manualEntry: 'Nebo zadejte tento klíč ručně:',
           codePlaceholder: 'Pro potvrzení zadejte 6místný kód',
           confirm: 'Potvrdit',
@@ -1204,7 +1202,7 @@ const cz = {
           copyFailed: 'Kopírování se nezdařilo. Označte kódy a zkopírujte je ručně.',
           requireTitle: 'Vyžadovat dvoufázové ověření',
           requireDescription:
-            'Zabrání vypnutí dvoufázového ověření a účet, který ho nemá, si ho musí před použitím zařízení nastavit',
+            'Účet bez dvoufázového ověření si ho musí před použitím zařízení nastavit',
           requireFailed: 'Požadavek se nepodařilo změnit',
           requiredTitle: 'Dvoufázové ověření je vyžadováno',
           requiredDescription:

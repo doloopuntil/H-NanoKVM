@@ -49,9 +49,7 @@ const hu = {
       tips: {
         noPasswordReset:
           'Ez a image nem támogatja a jelszó visszaállítását a BOOT gombbal. Ha a jelszó elveszik, írja újra az SD-kártyát és hozzon létre új fiókot.',
-        change1: 'Vegye figyelembe, hogy ez a művelet a következő jelszavakat módosítja:',
-        change2: 'Webes bejelentkezési jelszó',
-        change3: 'Rendszer root jelszava az SSH-bejelentkezéshez'
+        change: 'Ez módosítja a webes bejelentkezési jelszót és az SSH-bejelentkezéshez használt root jelszót'
       },
       placeholderCurrentPassword: 'Jelenlegi jelszó',
       placeholderNewPassword: 'Új jelszó',
@@ -1196,7 +1194,7 @@ const hu = {
           passwordPlaceholder: 'Jelenlegi jelszó',
           enrollFailed: 'A beállítást nem sikerült elindítani',
           invalidCode: 'Ez a kód nem egyezik. Próbálja a következőt.',
-          scan: 'Olvassa be ezt a hitelesítő alkalmazással.',
+          scan: 'Olvassa be ezt a QR-kódot a hitelesítő alkalmazással',
           manualEntry: 'Vagy adja meg ezt a kulcsot kézzel:',
           codePlaceholder: 'A megerősítéshez adja meg a 6 számjegyű kódot',
           confirm: 'Megerősítés',
@@ -1221,7 +1219,7 @@ const hu = {
           copyFailed: 'A másolás nem sikerült. Jelölje ki a kódokat, és másolja ki kézzel.',
           requireTitle: 'Kétfaktoros hitelesítés megkövetelése',
           requireDescription:
-            'Megakadályozza a kétfaktoros hitelesítés kikapcsolását, és az a fiók, amelynek nincs, az eszköz használata előtt köteles beállítani',
+            'Az a fiók, amelynek nincs kétfaktoros hitelesítése, az eszköz használata előtt köteles beállítani',
           requireFailed: 'A követelményt nem sikerült módosítani',
           requiredTitle: 'Kétfaktoros hitelesítés szükséges',
           requiredDescription:

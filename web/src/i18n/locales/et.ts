@@ -49,9 +49,7 @@ const et = {
       tips: {
         noPasswordReset:
           'See image ei toeta parooli lähtestamist BOOT-nupuga. Kui parool kaob, kirjuta SD-kaart uuesti ja loo uus konto.',
-        change1: 'Pane tähele, et see toiming muudab järgmisi paroole:',
-        change2: 'Veebi sisselogimise parool',
-        change3: 'Süsteemi root-parool SSH-sisselogimiseks'
+        change: 'See muudab veebi sisselogimise parooli ja root-parooli SSH-sisselogimiseks'
       },
       placeholderCurrentPassword: 'Praegune parool',
       placeholderNewPassword: 'Uus parool',
@@ -1173,7 +1171,7 @@ const et = {
           passwordPlaceholder: 'Praegune parool',
           enrollFailed: 'Seadistamist ei õnnestunud alustada',
           invalidCode: 'See kood ei sobi. Proovi järgmist.',
-          scan: 'Skaneeri see oma autentimisrakendusega.',
+          scan: 'Skaneeri see QR-kood oma autentimisrakendusega',
           manualEntry: 'Või sisesta see võti käsitsi:',
           codePlaceholder: 'Kinnitamiseks sisesta 6-kohaline kood',
           confirm: 'Kinnita',
@@ -1197,7 +1195,7 @@ const et = {
           copyFailed: 'Kopeerimine ebaõnnestus. Vali koodid ja kopeeri need käsitsi.',
           requireTitle: 'Nõua kaheastmelist autentimist',
           requireDescription:
-            'Takistab kaheastmelise autentimise väljalülitamist ning konto, millel seda pole, peab selle enne seadme kasutamist seadistama',
+            'Konto, millel pole kaheastmelist autentimist, peab selle enne seadme kasutamist seadistama',
           requireFailed: 'Nõuet ei õnnestunud muuta',
           requiredTitle: 'Kaheastmeline autentimine on nõutav',
           requiredDescription:

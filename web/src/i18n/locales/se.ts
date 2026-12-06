@@ -49,9 +49,7 @@ const se = {
       tips: {
         noPasswordReset:
           'Denna image stöder inte lösenordsåterställning via BOOT-knappen. Om lösenordet förloras, skriv om SD-kortet och skapa ett nytt konto.',
-        change1: 'Observera att denna åtgärd ändrar följande lösenord:',
-        change2: 'Webbinloggningslösenord',
-        change3: 'Systemets root-lösenord för SSH-inloggning'
+        change: 'Detta ändrar lösenordet för webbinloggning och root-lösenordet för SSH-inloggning'
       },
       placeholderCurrentPassword: 'Nuvarande lösenord',
       placeholderNewPassword: 'Nytt lösenord',
@@ -1186,7 +1184,7 @@ const se = {
           passwordPlaceholder: 'Nuvarande lösenord',
           enrollFailed: 'Det gick inte att starta konfigurationen',
           invalidCode: 'Koden stämmer inte. Försök med nästa.',
-          scan: 'Skanna detta med din autentiseringsapp.',
+          scan: 'Skanna denna QR-kod med din autentiseringsapp',
           manualEntry: 'Eller ange den här nyckeln manuellt:',
           codePlaceholder: 'Ange den sexsiffriga koden för att bekräfta',
           confirm: 'Bekräfta',
@@ -1211,7 +1209,7 @@ const se = {
           copyFailed: 'Det gick inte att kopiera. Markera koderna och kopiera dem manuellt.',
           requireTitle: 'Kräv tvåfaktorsautentisering',
           requireDescription:
-            'Förhindrar att tvåfaktorsautentisering inaktiveras, och ett konto utan den måste konfigurera den innan enheten kan användas',
+            'Ett konto utan tvåfaktorsautentisering måste konfigurera den innan enheten kan användas',
           requireFailed: 'Det gick inte att ändra kravet',
           requiredTitle: 'Tvåfaktorsautentisering krävs',
           requiredDescription:
