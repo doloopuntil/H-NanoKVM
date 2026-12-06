@@ -21,9 +21,6 @@ jobs:
     env:
       RUN_ROOT: ${{ github.workspace }}/build/image-run
       SYSTEM_VERSION_BASE: "1.0"
-      # The run number counts per workflow file and restarted at 1 when build.yml became
-      # build-system.yml, after system 1.0.36: run 3 is 1.0.37.
-      SYSTEM_VERSION_RUN_OFFSET: 34
       EXPECTED_KERNEL_RELEASE: 6.18.66
       HNANOKVM_KVMAPP_SOURCE_DIR: ${{ github.workspace }}/build/kvmapp-rust/kvmapp
     steps:
@@ -36,7 +33,7 @@ jobs:
       - name: Read the application and Buildroot versions and the source pins
         run: |
           echo "EXPECTED_KVMAPP_VERSION=$(cat kvmapp/version)" >> "$GITHUB_ENV"
-          echo "SYSTEM_VERSION=$SYSTEM_VERSION_BASE.$(( GITHUB_RUN_NUMBER + SYSTEM_VERSION_RUN_OFFSET ))" >> "$GITHUB_ENV"
+          echo "SYSTEM_VERSION=$SYSTEM_VERSION_BASE.$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
           grep -E '^[A-Z_0-9]+=' scripts/source-pins.sh >> "$GITHUB_ENV"
           . scripts/buildroot-pin.sh
           echo "BUILDROOT_VERSION=$BUILDROOT_VERSION" >> "$GITHUB_ENV"

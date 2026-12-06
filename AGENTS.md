@@ -33,9 +33,8 @@ Details and known failures: [docs/development/testing.md](docs/development/testi
 ## Rules that are easy to break
 
 - **Versions.** The application version is `kvmapp/version` alone (plain `x.y.z`); the kvmapp
-  package and the build workflow read it. The system version of a build is `SYSTEM_VERSION_BASE`, the
-  run number and `SYSTEM_VERSION_RUN_OFFSET` in `build-system.yml`; the image and the update
-  archive carry it. Raise `kvmapp/version` for every
+  package and the build workflow read it. The system version of a build is `SYSTEM_VERSION_BASE`
+  and the run number in `build-system.yml`; the image and the update archive carry it. Raise `kvmapp/version` for every
   application release: `release.yml` refuses one that is not newer than the published one.
 - **Boot scripts** are listed in `kvmapp/system/init.d/S95nanokvm`, the kvmapp
   `.mk` and `server-rust/src/main.rs`. A new init script goes into all three.
