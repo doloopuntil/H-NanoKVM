@@ -479,9 +479,8 @@ const fr = {
             "Désactivée tant qu'une clé SSH est enregistrée ou que l'authentification à deux facteurs est activée, SSH n'accepte alors que des clés",
           unnamed: 'Clé sans nom',
           options: 'Options',
-          remove: 'Retirer',
-          removeConfirm: 'Retirer cette clé?',
-          add: 'Ajouter une clé',
+          removeConfirm: 'Supprimer cette clé?',
+          add: 'Clé publique',
           addDesc:
             'Un ordinateur qui possède la clé privée correspondante peut se connecter en root',
           addButton: 'Ajouter',
@@ -598,9 +597,9 @@ const fr = {
           tip: "Une adresse de la liste choisit l'adresse du client que la limite de connexion et le journal enregistrent, n'indiquez donc que des proxys que vous contrôlez",
           none: 'Aucun',
           edit: 'Modifier',
-          editRow: 'Modifier la liste',
+          editRow: 'Liste des proxys',
           editTitle: 'Modifier les proxys de confiance',
-          editDescription: 'La modification de la liste demande votre mot de passe',
+          editDescription: 'Ajouter des proxys à la liste ou en retirer',
           dialogDescription:
             "Saisissez l'adresse de chaque proxy inverse telle que cet appareil la voit, ou une plage comme 10.0.0.0/24. Un proxy de la liste indique à l'appareil quelle adresse et quel protocole de client utiliser. Tout ce qu'il transmet est cru, n'indiquez donc que des proxys que vous contrôlez."
         },
@@ -794,8 +793,6 @@ const fr = {
         firewall: {
           saveFailed: "Échec de l'application des paramètres du pare-feu",
           saved: 'Paramètres du pare-feu appliqués',
-          refresh: 'Actualiser',
-          backends: 'Backends',
           enableHttpsFirst:
             "Activez HTTPS avant d'activer le mode pare-feu Restreint ou Paranoïaque",
           httpsRequired:

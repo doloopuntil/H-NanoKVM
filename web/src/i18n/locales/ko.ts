@@ -468,9 +468,8 @@ const ko = {
             'SSH 키가 등록되어 있거나 2단계 인증이 켜져 있는 동안 꺼져 있어 SSH는 키만 받습니다',
           unnamed: '이름 없는 키',
           options: '옵션',
-          remove: '제거',
-          removeConfirm: '이 키를 제거할까요?',
-          add: '키 추가',
+          removeConfirm: '이 키를 삭제할까요?',
+          add: '공개 키',
           addDesc: '일치하는 개인 키가 있는 컴퓨터는 root로 로그인할 수 있습니다',
           addButton: '추가',
           addTitle: 'SSH 키 추가',
@@ -582,9 +581,9 @@ const ko = {
           tip: '목록에 있는 주소가 로그인 제한과 로그에 기록되는 클라이언트 주소를 정하므로 직접 관리하는 프록시만 추가하세요',
           none: '없음',
           edit: '편집',
-          editRow: '목록 편집',
+          editRow: '프록시 목록',
           editTitle: '신뢰하는 프록시 편집',
-          editDescription: '목록을 바꾸려면 비밀번호가 필요합니다',
+          editDescription: '목록에 프록시를 추가하거나 제거합니다',
           dialogDescription:
             '각 리버스 프록시의 주소를 이 장치에서 보이는 대로 입력하거나 10.0.0.0/24 같은 범위를 입력하세요. 목록에 있는 프록시는 사용할 클라이언트 주소와 프로토콜을 장치에 알려 줍니다. 프록시가 전달하는 내용은 그대로 믿으므로 직접 관리하는 프록시만 추가하세요.'
         },
@@ -773,8 +772,6 @@ const ko = {
         firewall: {
           saveFailed: '방화벽 설정을 적용하지 못했습니다',
           saved: '방화벽 설정이 적용되었습니다',
-          refresh: '새로 고침',
-          backends: '백엔드',
           enableHttpsFirst:
             '제한 또는 파라노이드 방화벽 모드를 활성화하기 전에 HTTPS를 활성화하세요',
           httpsRequired:

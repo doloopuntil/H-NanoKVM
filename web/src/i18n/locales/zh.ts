@@ -453,9 +453,8 @@ const zh = {
           passwordLoginOffDesc: '已登记 SSH 密钥或两步验证开启期间关闭，SSH 只接受密钥',
           unnamed: '未命名密钥',
           options: '选项',
-          remove: '移除',
-          removeConfirm: '移除此密钥？',
-          add: '添加密钥',
+          removeConfirm: '删除此密钥？',
+          add: '公钥',
           addDesc: '持有对应私钥的电脑可以以 root 身份登录',
           addButton: '添加',
           addTitle: '添加 SSH 密钥',
@@ -562,9 +561,9 @@ const zh = {
           tip: '列表中的地址决定登录限制和日志记录的客户端地址，因此只添加由你自己控制的代理',
           none: '无',
           edit: '编辑',
-          editRow: '编辑列表',
+          editRow: '代理列表',
           editTitle: '编辑受信任的代理',
-          editDescription: '更改列表需要你的密码',
+          editDescription: '从列表中添加或移除代理',
           dialogDescription:
             '输入每个反向代理在此设备上看到的地址，或像 10.0.0.0/24 这样的范围。列表中的代理会告诉设备使用哪个客户端地址和协议。它转发的内容都会被采信，因此只添加由你自己控制的代理。'
         },
@@ -750,8 +749,6 @@ const zh = {
         firewall: {
           saveFailed: '应用防火墙设置失败',
           saved: '防火墙设置已应用',
-          refresh: '刷新',
-          backends: '后端',
           enableHttpsFirst: '请先启用 HTTPS，再启用受限或偏执防火墙模式',
           httpsRequired: '在“设置 > 网络 > 服务”中启用 HTTPS 之前，受限和偏执模式不可用',
           mode: {

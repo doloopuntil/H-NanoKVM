@@ -477,9 +477,8 @@ const nb = {
             'Av mens en SSH-nøkkel er registrert eller tofaktorautentisering er på, så SSH godtar bare nøkler',
           unnamed: 'Nøkkel uten navn',
           options: 'Alternativer',
-          remove: 'Fjern',
-          removeConfirm: 'Fjerne denne nøkkelen?',
-          add: 'Legg til nøkkel',
+          removeConfirm: 'Slette denne nøkkelen?',
+          add: 'Offentlig nøkkel',
           addDesc: 'En datamaskin med den tilhørende private nøkkelen kan logge på som root',
           addButton: 'Legg til',
           addTitle: 'Legg til SSH-nøkkel',
@@ -594,9 +593,9 @@ const nb = {
           tip: 'En adresse i listen velger klientadressen som innloggingsgrensen og loggen registrerer, så ta bare med proxyer du selv styrer',
           none: 'Ingen',
           edit: 'Rediger',
-          editRow: 'Rediger listen',
+          editRow: 'Proxyliste',
           editTitle: 'Rediger klarerte proxyer',
-          editDescription: 'Å endre listen krever passordet ditt',
+          editDescription: 'Legg til proxyer i listen eller fjern dem',
           dialogDescription:
             'Skriv inn adressen til hver omvendte proxy slik denne enheten ser den, eller et område som 10.0.0.0/24. En proxy i listen forteller enheten hvilken klientadresse og hvilken protokoll som skal brukes. Alt den videresender blir trodd, så ta bare med proxyer du selv styrer.'
         },
@@ -788,8 +787,6 @@ const nb = {
         firewall: {
           saveFailed: 'Kunne ikke bruke brannmurinnstillinger',
           saved: 'Brannmurinnstillinger brukt',
-          refresh: 'Oppdater',
-          backends: 'Backends',
           enableHttpsFirst:
             'Aktiver HTTPS før du aktiverer brannmurmodusen Begrenset eller Paranoid',
           httpsRequired:

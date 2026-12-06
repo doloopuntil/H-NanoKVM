@@ -476,9 +476,8 @@ const id = {
             'Nonaktif selama ada kunci SSH terdaftar atau autentikasi dua faktor aktif, jadi SSH hanya menerima kunci',
           unnamed: 'Kunci tanpa nama',
           options: 'Opsi',
-          remove: 'Hapus',
           removeConfirm: 'Hapus kunci ini?',
-          add: 'Tambah kunci',
+          add: 'Kunci publik',
           addDesc: 'Komputer yang memiliki kunci privat yang cocok dapat masuk sebagai root',
           addButton: 'Tambah',
           addTitle: 'Tambah kunci SSH',
@@ -594,9 +593,9 @@ const id = {
           tip: 'Alamat dalam daftar menentukan alamat klien yang dicatat oleh batas login dan log, jadi cantumkan hanya proxy yang Anda kendalikan',
           none: 'Tidak ada',
           edit: 'Ubah',
-          editRow: 'Ubah daftar',
+          editRow: 'Daftar proxy',
           editTitle: 'Ubah proxy tepercaya',
-          editDescription: 'Mengubah daftar memerlukan kata sandi Anda',
+          editDescription: 'Tambahkan atau hapus proxy dari daftar',
           dialogDescription:
             'Masukkan alamat setiap proxy terbalik seperti yang dilihat perangkat ini, atau rentang seperti 10.0.0.0/24. Proxy dalam daftar memberi tahu perangkat alamat dan protokol klien mana yang dipakai. Semua yang diteruskannya dipercaya, jadi cantumkan hanya proxy yang Anda kendalikan.'
         },
@@ -788,8 +787,6 @@ const id = {
         firewall: {
           saveFailed: 'Gagal menerapkan pengaturan firewall',
           saved: 'Pengaturan firewall diterapkan',
-          refresh: 'Segarkan',
-          backends: 'Backend',
           enableHttpsFirst:
             'Aktifkan HTTPS sebelum mengaktifkan mode firewall Terbatas atau Paranoid',
           httpsRequired:

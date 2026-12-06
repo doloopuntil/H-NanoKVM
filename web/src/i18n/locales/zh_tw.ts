@@ -454,9 +454,8 @@ const zh_tw = {
           passwordLoginOffDesc: '已登記 SSH 金鑰或兩步驟驗證開啟期間關閉，SSH 只接受金鑰',
           unnamed: '未命名金鑰',
           options: '選項',
-          remove: '移除',
-          removeConfirm: '移除此金鑰？',
-          add: '新增金鑰',
+          removeConfirm: '刪除此金鑰？',
+          add: '公開金鑰',
           addDesc: '持有對應私鑰的電腦可以 root 身分登入',
           addButton: '新增',
           addTitle: '新增 SSH 金鑰',
@@ -563,9 +562,9 @@ const zh_tw = {
           tip: '清單中的位址會決定登入限制與記錄所記下的用戶端位址，因此只新增由你自己控制的代理',
           none: '無',
           edit: '編輯',
-          editRow: '編輯清單',
+          editRow: '代理清單',
           editTitle: '編輯信任的代理',
-          editDescription: '變更清單需要你的密碼',
+          editDescription: '從清單中新增或移除代理',
           dialogDescription:
             '輸入每個反向代理在此裝置上看到的位址，或像 10.0.0.0/24 這樣的範圍。清單中的代理會告訴裝置要使用哪個用戶端位址與通訊協定。它轉送的內容都會被採信，因此只新增由你自己控制的代理。'
         },
@@ -751,8 +750,6 @@ const zh_tw = {
         firewall: {
           saveFailed: '套用防火牆設定失敗',
           saved: '防火牆設定已套用',
-          refresh: '重新整理',
-          backends: '後端',
           enableHttpsFirst: '請先啟用 HTTPS，再啟用受限或偏執防火牆模式',
           httpsRequired: '在「設定 > 網路 > 服務」中啟用 HTTPS 之前，受限和偏執模式無法使用',
           mode: {

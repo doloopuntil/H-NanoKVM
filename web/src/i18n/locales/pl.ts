@@ -478,9 +478,8 @@ const pl = {
             'Wyłączone, dopóki zarejestrowany jest klucz SSH lub uwierzytelnianie dwuskładnikowe jest włączone, więc SSH przyjmuje tylko klucze',
           unnamed: 'Klucz bez nazwy',
           options: 'Opcje',
-          remove: 'Usuń',
           removeConfirm: 'Usunąć ten klucz?',
-          add: 'Dodaj klucz',
+          add: 'Klucz publiczny',
           addDesc: 'Komputer z pasującym kluczem prywatnym może zalogować się jako root',
           addButton: 'Dodaj',
           addTitle: 'Dodaj klucz SSH',
@@ -594,9 +593,9 @@ const pl = {
           tip: 'Adres z listy wybiera adres klienta zapisywany przez limit logowania i dziennik, więc podawaj tylko serwery proxy, które kontrolujesz',
           none: 'Brak',
           edit: 'Edytuj',
-          editRow: 'Edytuj listę',
+          editRow: 'Lista serwerów proxy',
           editTitle: 'Edytuj zaufane serwery proxy',
-          editDescription: 'Zmiana listy wymaga hasła',
+          editDescription: 'Dodaj serwery proxy do listy lub usuń je z niej',
           dialogDescription:
             'Podaj adres każdego odwrotnego serwera proxy tak, jak widzi go to urządzenie, albo zakres, na przykład 10.0.0.0/24. Serwer proxy z listy mówi urządzeniu, jakiego adresu i protokołu klienta użyć. Wszystko, co przekazuje, jest uznawane za prawdę, więc podawaj tylko serwery proxy, które kontrolujesz.'
         },
@@ -788,8 +787,6 @@ const pl = {
         firewall: {
           saveFailed: 'Nie udało się zastosować ustawień zapory',
           saved: 'Ustawienia zapory zastosowane',
-          refresh: 'Odśwież',
-          backends: 'Backendy',
           enableHttpsFirst: 'Włącz HTTPS przed włączeniem trybu Ograniczony lub Paranoidalny',
           httpsRequired:
             'Tryby Ograniczony i Paranoidalny są niedostępne, dopóki HTTPS nie zostanie włączony w Ustawienia > Sieć > Usługi',

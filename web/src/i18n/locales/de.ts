@@ -480,9 +480,8 @@ const de = {
             'Aus, solange ein SSH-Schlüssel hinterlegt oder die Zwei-Faktor-Authentifizierung aktiv ist, SSH nimmt dann nur Schlüssel an',
           unnamed: 'Unbenannter Schlüssel',
           options: 'Optionen',
-          remove: 'Entfernen',
-          removeConfirm: 'Diesen Schlüssel entfernen?',
-          add: 'Schlüssel hinzufügen',
+          removeConfirm: 'Diesen Schlüssel löschen?',
+          add: 'Öffentlicher Schlüssel',
           addDesc: 'Ein Computer mit dem passenden privaten Schlüssel kann sich als root anmelden',
           addButton: 'Hinzufügen',
           addTitle: 'SSH-Schlüssel hinzufügen',
@@ -600,9 +599,9 @@ const de = {
           tip: 'Eine gelistete Adresse bestimmt die Client-Adresse, die Anmeldesperre und Protokoll erfassen, also nur Proxys eintragen, die Sie selbst betreiben',
           none: 'Keine',
           edit: 'Bearbeiten',
-          editRow: 'Liste bearbeiten',
+          editRow: 'Proxy-Liste',
           editTitle: 'Vertrauenswürdige Proxys bearbeiten',
-          editDescription: 'Zum Ändern der Liste ist Ihr Passwort nötig',
+          editDescription: 'Proxys zur Liste hinzufügen oder daraus entfernen',
           dialogDescription:
             'Geben Sie die Adresse jedes Reverse-Proxys so ein, wie dieses Gerät sie sieht, oder einen Bereich wie 10.0.0.0/24. Ein gelisteter Proxy teilt dem Gerät mit, welche Client-Adresse und welches Protokoll gelten. Alles, was er weiterleitet, wird geglaubt, also nur Proxys eintragen, die Sie selbst betreiben.'
         },
@@ -796,8 +795,6 @@ const de = {
         firewall: {
           saveFailed: 'Firewall-Einstellungen konnten nicht angewendet werden',
           saved: 'Firewall-Einstellungen angewendet',
-          refresh: 'Aktualisieren',
-          backends: 'Backends',
           enableHttpsFirst:
             'HTTPS aktivieren, bevor der Firewall-Modus Eingeschränkt oder Paranoid aktiviert wird',
           httpsRequired:

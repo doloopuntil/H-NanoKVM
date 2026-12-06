@@ -468,9 +468,8 @@ const et = {
             'Väljas, kuni mõni SSH-võti on lisatud või kaheastmeline autentimine on sees, nii et SSH võtab vastu ainult võtmeid',
           unnamed: 'Nimeta võti',
           options: 'Valikud',
-          remove: 'Eemalda',
-          removeConfirm: 'Kas eemaldada see võti?',
-          add: 'Lisa võti',
+          removeConfirm: 'Kas kustutada see võti?',
+          add: 'Avalik võti',
           addDesc: 'Arvuti, millel on vastav privaatvõti, saab sisse logida kasutajana root',
           addButton: 'Lisa',
           addTitle: 'Lisa SSH-võti',
@@ -584,9 +583,9 @@ const et = {
           tip: 'Loendis olev aadress valib kliendi aadressi, mille sisselogimispiirang ja logi salvestavad, seega lisa ainult enda hallatavaid puhverservereid',
           none: 'Puudub',
           edit: 'Muuda',
-          editRow: 'Muuda loendit',
+          editRow: 'Puhverserverite loend',
           editTitle: 'Muuda usaldusväärseid puhverservereid',
-          editDescription: 'Loendi muutmiseks on vaja sinu parooli',
+          editDescription: 'Lisa loendisse puhverservereid või eemalda neid',
           dialogDescription:
             'Sisesta iga pöördpuhverserveri aadress sellisena, nagu see seade seda näeb, või vahemik, näiteks 10.0.0.0/24. Loendis olev puhverserver ütleb seadmele, millist kliendi aadressi ja protokolli kasutada. Kõike, mida see edastab, usutakse, seega lisa ainult enda hallatavaid puhverservereid.'
         },
@@ -778,8 +777,6 @@ const et = {
         firewall: {
           saveFailed: 'Tulemüüri seadete rakendamine nurjus',
           saved: 'Tulemüüri seaded rakendatud',
-          refresh: 'Värskenda',
-          backends: 'Backendid',
           enableHttpsFirst: 'Luba HTTPS enne tulemüüri režiimi Piiratud või Paranoiline lubamist',
           httpsRequired:
             'Režiimid Piiratud ja Paranoiline on keelatud, kuni HTTPS on lubatud menüüs Seaded > Võrk > Teenused',

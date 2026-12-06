@@ -473,9 +473,8 @@ const tr = {
             'Bir SSH anahtarı kayıtlıyken veya iki adımlı doğrulama açıkken kapalıdır, bu yüzden SSH yalnızca anahtar kabul eder',
           unnamed: 'Adsız anahtar',
           options: 'Seçenekler',
-          remove: 'Kaldır',
-          removeConfirm: 'Bu anahtar kaldırılsın mı?',
-          add: 'Anahtar ekle',
+          removeConfirm: 'Bu anahtar silinsin mi?',
+          add: 'Genel anahtar',
           addDesc: 'Eşleşen özel anahtara sahip bir bilgisayar root olarak giriş yapabilir',
           addButton: 'Ekle',
           addTitle: 'SSH anahtarı ekle',
@@ -590,9 +589,9 @@ const tr = {
           tip: "Listedeki bir adres, oturum açma sınırının ve günlüğün kaydettiği istemci adresini belirler, bu yüzden yalnızca kendi yönettiğiniz proxy'leri ekleyin",
           none: 'Yok',
           edit: 'Düzenle',
-          editRow: 'Listeyi düzenle',
+          editRow: 'Proxy listesi',
           editTitle: "Güvenilen proxy'leri düzenle",
-          editDescription: 'Listeyi değiştirmek için parolanız gerekir',
+          editDescription: 'Listeye proxy ekleyin veya listeden kaldırın',
           dialogDescription:
             "Her ters proxy'nin adresini bu cihazın gördüğü şekilde veya 10.0.0.0/24 gibi bir aralık olarak girin. Listedeki bir proxy cihaza hangi istemci adresinin ve protokolünün kullanılacağını söyler. İlettiği her şeye inanılır, bu yüzden yalnızca kendi yönettiğiniz proxy'leri ekleyin."
         },
@@ -785,8 +784,6 @@ const tr = {
         firewall: {
           saveFailed: 'Güvenlik duvarı ayarları uygulanamadı',
           saved: 'Güvenlik duvarı ayarları uygulandı',
-          refresh: 'Yenile',
-          backends: "Backend'ler",
           enableHttpsFirst:
             "Kısıtlı veya Paranoyak güvenlik duvarı modunu etkinleştirmeden önce HTTPS'i etkinleştirin",
           httpsRequired:

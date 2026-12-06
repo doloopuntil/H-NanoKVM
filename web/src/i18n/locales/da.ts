@@ -474,9 +474,8 @@ const da = {
             'Fra, mens en SSH-nøgle er registreret, eller totrinsgodkendelse er slået til, så SSH kun accepterer nøgler',
           unnamed: 'Unavngiven nøgle',
           options: 'Indstillinger',
-          remove: 'Fjern',
-          removeConfirm: 'Fjern denne nøgle?',
-          add: 'Tilføj nøgle',
+          removeConfirm: 'Slet denne nøgle?',
+          add: 'Offentlig nøgle',
           addDesc: 'En computer med den tilhørende private nøgle kan logge ind som root',
           addButton: 'Tilføj',
           addTitle: 'Tilføj SSH-nøgle',
@@ -592,9 +591,9 @@ const da = {
           tip: 'En adresse på listen vælger den klientadresse, som loginbegrænsningen og loggen registrerer, så angiv kun proxyer, du selv styrer',
           none: 'Ingen',
           edit: 'Rediger',
-          editRow: 'Rediger listen',
+          editRow: 'Proxyliste',
           editTitle: 'Rediger betroede proxyer',
-          editDescription: 'Ændring af listen kræver din adgangskode',
+          editDescription: 'Tilføj eller fjern proxyer fra listen',
           dialogDescription:
             'Angiv adressen på hver omvendt proxy, som denne enhed ser den, eller et område som 10.0.0.0/24. En proxy på listen fortæller enheden, hvilken klientadresse og hvilken protokol der skal bruges. Alt, den videresender, tros på, så angiv kun proxyer, du selv styrer.'
         },
@@ -786,8 +785,6 @@ const da = {
         firewall: {
           saveFailed: 'Kunne ikke anvende firewallindstillinger',
           saved: 'Firewallindstillinger anvendt',
-          refresh: 'Opdater',
-          backends: 'Backends',
           enableHttpsFirst:
             'Aktivér HTTPS, før du aktiverer firewalltilstanden Begrænset eller Paranoid',
           httpsRequired:

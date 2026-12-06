@@ -479,9 +479,8 @@ const it = {
             "Disattivo finché è registrata una chiave SSH o l'autenticazione a due fattori è attiva, quindi SSH accetta solo chiavi",
           unnamed: 'Chiave senza nome',
           options: 'Opzioni',
-          remove: 'Rimuovi',
-          removeConfirm: 'Rimuovere questa chiave?',
-          add: 'Aggiungi chiave',
+          removeConfirm: 'Eliminare questa chiave?',
+          add: 'Chiave pubblica',
           addDesc: 'Un computer con la chiave privata corrispondente può accedere come root',
           addButton: 'Aggiungi',
           addTitle: 'Aggiungi chiave SSH',
@@ -597,9 +596,9 @@ const it = {
           tip: "Un indirizzo in elenco sceglie l'indirizzo del client registrato dal limite di accesso e dal registro, quindi inserisci solo proxy che controlli",
           none: 'Nessuno',
           edit: 'Modifica',
-          editRow: 'Modifica elenco',
+          editRow: 'Elenco dei proxy',
           editTitle: 'Modifica proxy attendibili',
-          editDescription: "Per modificare l'elenco serve la tua password",
+          editDescription: "Aggiungi o rimuovi proxy dall'elenco",
           dialogDescription:
             "Inserisci l'indirizzo di ogni proxy inverso come lo vede questo dispositivo, oppure un intervallo come 10.0.0.0/24. Un proxy in elenco dice al dispositivo quale indirizzo e quale protocollo del client usare. Tutto ciò che inoltra viene creduto, quindi inserisci solo proxy che controlli."
         },
@@ -794,8 +793,6 @@ const it = {
         firewall: {
           saveFailed: 'Impossibile applicare le impostazioni del firewall',
           saved: 'Impostazioni del firewall applicate',
-          refresh: 'Aggiorna',
-          backends: 'Backend',
           enableHttpsFirst:
             'Abilita HTTPS prima di abilitare la modalità firewall Ristretta o Paranoica',
           httpsRequired:

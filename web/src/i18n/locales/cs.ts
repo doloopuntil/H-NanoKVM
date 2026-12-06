@@ -473,9 +473,8 @@ const cz = {
             'Vypnuto, dokud je zaregistrován klíč SSH nebo je zapnuté dvoufázové ověření, takže SSH přijímá jen klíče',
           unnamed: 'Klíč bez názvu',
           options: 'Volby',
-          remove: 'Odebrat',
-          removeConfirm: 'Odebrat tento klíč?',
-          add: 'Přidat klíč',
+          removeConfirm: 'Smazat tento klíč?',
+          add: 'Veřejný klíč',
           addDesc: 'Počítač s odpovídajícím soukromým klíčem se může přihlásit jako root',
           addButton: 'Přidat',
           addTitle: 'Přidat klíč SSH',
@@ -590,9 +589,9 @@ const cz = {
           tip: 'Uvedená adresa určuje adresu klienta, kterou zaznamenávají limit přihlášení a protokol, proto uvádějte jen proxy servery, které řídíte',
           none: 'Žádné',
           edit: 'Upravit',
-          editRow: 'Upravit seznam',
+          editRow: 'Seznam proxy serverů',
           editTitle: 'Upravit důvěryhodné proxy servery',
-          editDescription: 'Změna seznamu vyžaduje vaše heslo',
+          editDescription: 'Přidejte nebo odeberte proxy servery ze seznamu',
           dialogDescription:
             'Zadejte adresu každého reverzního proxy serveru tak, jak ji vidí toto zařízení, nebo rozsah, například 10.0.0.0/24. Uvedený proxy server říká zařízení, jakou adresu a jaký protokol klienta má použít. Věří se všemu, co předá, proto uvádějte jen proxy servery, které řídíte.'
         },
@@ -783,8 +782,6 @@ const cz = {
         firewall: {
           saveFailed: 'Nepodařilo se použít nastavení firewallu',
           saved: 'Nastavení firewallu použito',
-          refresh: 'Obnovit',
-          backends: 'Backendy',
           enableHttpsFirst: 'Před zapnutím režimu firewallu Omezený nebo Paranoidní zapněte HTTPS',
           httpsRequired:
             'Režimy Omezený a Paranoidní jsou vypnuté, dokud není HTTPS zapnuto v Nastavení > Síť > Služby',

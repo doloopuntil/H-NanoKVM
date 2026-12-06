@@ -478,9 +478,8 @@ const es = {
             'Desactivado mientras haya una clave SSH registrada o la autenticación en dos pasos esté activada, así que SSH solo acepta claves',
           unnamed: 'Clave sin nombre',
           options: 'Opciones',
-          remove: 'Quitar',
-          removeConfirm: '¿Quitar esta clave?',
-          add: 'Añadir clave',
+          removeConfirm: '¿Eliminar esta clave?',
+          add: 'Clave pública',
           addDesc:
             'Un ordenador con la clave privada correspondiente puede iniciar sesión como root',
           addButton: 'Añadir',
@@ -597,9 +596,9 @@ const es = {
           tip: 'Una dirección de la lista elige la dirección del cliente que registran el límite de inicios de sesión y el registro, así que incluye solo proxies que controles',
           none: 'Ninguno',
           edit: 'Editar',
-          editRow: 'Editar lista',
+          editRow: 'Lista de proxies',
           editTitle: 'Editar proxies de confianza',
-          editDescription: 'Cambiar la lista requiere tu contraseña',
+          editDescription: 'Añade o quita proxies de la lista',
           dialogDescription:
             'Introduce la dirección de cada proxy inverso tal como la ve este dispositivo, o un intervalo como 10.0.0.0/24. Un proxy de la lista le indica al dispositivo qué dirección y qué protocolo de cliente usar. Se cree todo lo que reenvía, así que incluye solo proxies que controles.'
         },
@@ -792,8 +791,6 @@ const es = {
         firewall: {
           saveFailed: 'No se pudieron aplicar los ajustes del firewall',
           saved: 'Ajustes del firewall aplicados',
-          refresh: 'Actualizar',
-          backends: 'Backends',
           enableHttpsFirst:
             'Activa HTTPS antes de activar el modo de firewall Restringido o Paranoico',
           httpsRequired:

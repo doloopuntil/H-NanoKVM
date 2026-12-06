@@ -480,9 +480,8 @@ const nl = {
             'Uit zolang er een SSH-sleutel is geregistreerd of tweefactorauthenticatie aan staat, dus SSH accepteert alleen sleutels',
           unnamed: 'Naamloze sleutel',
           options: 'Opties',
-          remove: 'Verwijderen',
           removeConfirm: 'Deze sleutel verwijderen?',
-          add: 'Sleutel toevoegen',
+          add: 'Openbare sleutel',
           addDesc: 'Een computer met de bijbehorende privésleutel kan inloggen als root',
           addButton: 'Toevoegen',
           addTitle: 'SSH-sleutel toevoegen',
@@ -599,9 +598,9 @@ const nl = {
           tip: "Een adres in de lijst bepaalt het clientadres dat de inlogbeperking en het logboek vastleggen, dus neem alleen proxy's op die u zelf beheert",
           none: 'Geen',
           edit: 'Bewerken',
-          editRow: 'Lijst bewerken',
+          editRow: 'Proxylijst',
           editTitle: "Vertrouwde proxy's bewerken",
-          editDescription: 'Voor het wijzigen van de lijst is uw wachtwoord nodig',
+          editDescription: "Voeg proxy's toe aan de lijst of verwijder ze",
           dialogDescription:
             "Voer het adres van elke reverse proxy in zoals dit apparaat het ziet, of een bereik zoals 10.0.0.0/24. Een proxy in de lijst vertelt het apparaat welk clientadres en welk protocol moet worden gebruikt. Alles wat hij doorstuurt wordt geloofd, dus neem alleen proxy's op die u zelf beheert."
         },
@@ -794,8 +793,6 @@ const nl = {
         firewall: {
           saveFailed: 'Kan firewallinstellingen niet toepassen',
           saved: 'Firewallinstellingen toegepast',
-          refresh: 'Vernieuwen',
-          backends: 'Backends',
           enableHttpsFirst:
             'Schakel HTTPS in voordat u de firewallmodus Beperkt of Paranoïde inschakelt',
           httpsRequired:

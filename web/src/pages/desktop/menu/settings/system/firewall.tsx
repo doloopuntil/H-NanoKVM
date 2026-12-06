@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useMemo, useState } from 'react';
-import { Button, Spin, Tag } from 'antd';
+import { Spin, Tag } from 'antd';
 import type { TFunction } from 'i18next';
 import { LockKeyholeIcon, ShieldCheckIcon, ShieldIcon, ShieldOffIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -10,7 +10,6 @@ import type { FirewallMode, FirewallStatus } from '@/api/system-firewall.ts';
 import { confirm, toast } from '@/lib/feedback.ts';
 import { useSettingsLoadState } from '@/hooks/useSettingsLoad.ts';
 import { LabelTip } from '@/components/label-tip.tsx';
-import { InfoRow, SectionDivider } from '@/components/setting-rows.tsx';
 
 type ModeOption = {
   mode: FirewallMode;
@@ -212,30 +211,11 @@ export const FirewallSettings = () => {
         </div>
       </div>
 
-      <SectionDivider />
-
       <div className="space-y-3">
         <div className="text-neutral-400">{t('settings.system.firewall.rules.title')}</div>
         <pre className="max-h-90 min-h-65 overflow-auto rounded-sm bg-black/50 p-3 font-mono text-xs leading-relaxed text-neutral-200">
           {rules}
         </pre>
-      </div>
-
-      <SectionDivider />
-
-      <div className="space-y-6">
-        <div className="text-neutral-400">{t('settings.system.firewall.backends')}</div>
-        <div className="space-y-3">
-          <InfoRow label="nft" value={toolText(status?.backend.nft)} />
-        </div>
-      </div>
-
-      <SectionDivider />
-
-      <div className="flex min-w-0 flex-wrap justify-end gap-2">
-        <Button loading={isLoading} onClick={reload}>
-          {t('settings.system.firewall.refresh')}
-        </Button>
       </div>
     </div>
   );
@@ -324,11 +304,6 @@ function tagColor(mode: FirewallMode, danger?: boolean) {
   if (mode === 'restricted') return 'orange';
   if (danger) return 'red';
   return 'blue';
-}
-
-function toolText(tool?: { installed: boolean; detail: string }) {
-  if (!tool) return '-';
-  return tool.installed ? tool.detail : 'missing';
 }
 
 function modeApplyLabel(t: TFunction, mode: FirewallMode) {

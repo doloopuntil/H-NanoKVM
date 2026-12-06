@@ -105,13 +105,13 @@ export const SshKeys = ({ onLockoutChange }: SshKeysProps) => {
             color={popconfirmColor}
             placement="topRight"
             title={t('settings.device.sshKeys.removeConfirm')}
-            okText={t('settings.device.sshKeys.remove')}
+            okText={t('common.delete')}
             cancelText={t('common.cancel')}
             okButtonProps={confirmOkProps}
             onConfirm={() => remove(key.fingerprint)}
           >
             <Button danger loading={removing === key.fingerprint} disabled={!!removing}>
-              {t('settings.device.sshKeys.remove')}
+              {t('common.delete')}
             </Button>
           </Popconfirm>
         </SettingRow>

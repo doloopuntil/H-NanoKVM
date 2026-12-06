@@ -476,9 +476,8 @@ const pt_br = {
             'Desligado enquanto houver uma chave SSH cadastrada ou a autenticação em duas etapas estiver ativa, então o SSH aceita só chaves',
           unnamed: 'Chave sem nome',
           options: 'Opções',
-          remove: 'Remover',
-          removeConfirm: 'Remover esta chave?',
-          add: 'Adicionar chave',
+          removeConfirm: 'Excluir esta chave?',
+          add: 'Chave pública',
           addDesc: 'Um computador com a chave privada correspondente pode entrar como root',
           addButton: 'Adicionar',
           addTitle: 'Adicionar chave SSH',
@@ -593,9 +592,9 @@ const pt_br = {
           tip: 'Um endereço da lista escolhe o endereço do cliente que o limite de login e o registro gravam, então liste apenas proxies que você controla',
           none: 'Nenhum',
           edit: 'Editar',
-          editRow: 'Editar lista',
+          editRow: 'Lista de proxies',
           editTitle: 'Editar proxies confiáveis',
-          editDescription: 'Alterar a lista exige sua senha',
+          editDescription: 'Adicione ou remova proxies da lista',
           dialogDescription:
             'Informe o endereço de cada proxy reverso como este dispositivo o vê, ou um intervalo como 10.0.0.0/24. Um proxy da lista diz ao dispositivo qual endereço e qual protocolo de cliente usar. Tudo o que ele encaminha é aceito como verdadeiro, então liste apenas proxies que você controla.'
         },
@@ -788,8 +787,6 @@ const pt_br = {
         firewall: {
           saveFailed: 'Falha ao aplicar as configurações do firewall',
           saved: 'Configurações do firewall aplicadas',
-          refresh: 'Atualizar',
-          backends: 'Backends',
           enableHttpsFirst:
             'Ative o HTTPS antes de ativar o modo de firewall Restrito ou Paranoico',
           httpsRequired:

@@ -478,9 +478,8 @@ const fi = {
             'Pois, kun SSH-avain on lisätty tai kaksivaiheinen tunnistautuminen on päällä, joten SSH hyväksyy vain avaimia',
           unnamed: 'Nimetön avain',
           options: 'Asetukset',
-          remove: 'Poista',
           removeConfirm: 'Poistetaanko tämä avain?',
-          add: 'Lisää avain',
+          add: 'Julkinen avain',
           addDesc: 'Tietokone, jolla on vastaava yksityinen avain, voi kirjautua root-käyttäjänä',
           addButton: 'Lisää',
           addTitle: 'Lisää SSH-avain',
@@ -595,9 +594,9 @@ const fi = {
           tip: 'Luettelossa oleva osoite valitsee asiakkaan osoitteen, jonka kirjautumisraja ja loki tallentavat, joten luettele vain omia välityspalvelimia',
           none: 'Ei mitään',
           edit: 'Muokkaa',
-          editRow: 'Muokkaa luetteloa',
+          editRow: 'Välityspalvelinluettelo',
           editTitle: 'Muokkaa luotettuja välityspalvelimia',
-          editDescription: 'Luettelon muuttaminen vaatii salasanasi',
+          editDescription: 'Lisää välityspalvelimia luetteloon tai poista niitä',
           dialogDescription:
             'Anna jokaisen käänteisen välityspalvelimen osoite sellaisena kuin tämä laite sen näkee tai alue, kuten 10.0.0.0/24. Luettelossa oleva välityspalvelin kertoo laitteelle, mitä asiakkaan osoitetta ja protokollaa käytetään. Kaikki, minkä se välittää, uskotaan, joten luettele vain omia välityspalvelimia.'
         },
@@ -790,8 +789,6 @@ const fi = {
         firewall: {
           saveFailed: 'Palomuuriasetusten käyttöönotto epäonnistui',
           saved: 'Palomuuriasetukset otettu käyttöön',
-          refresh: 'Päivitä',
-          backends: 'Backendit',
           enableHttpsFirst:
             'Ota HTTPS käyttöön ennen palomuuritilan Rajoitettu tai Paranoidi käyttöönottoa',
           httpsRequired:

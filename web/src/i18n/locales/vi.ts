@@ -469,9 +469,8 @@ const vi = {
             'Tắt khi đã đăng ký khóa SSH hoặc xác thực hai yếu tố được bật, nên SSH chỉ nhận khóa',
           unnamed: 'Khóa chưa đặt tên',
           options: 'Tùy chọn',
-          remove: 'Gỡ',
-          removeConfirm: 'Gỡ khóa này?',
-          add: 'Thêm khóa',
+          removeConfirm: 'Xóa khóa này?',
+          add: 'Khóa công khai',
           addDesc: 'Máy tính có khóa riêng tương ứng có thể đăng nhập với quyền root',
           addButton: 'Thêm',
           addTitle: 'Thêm khóa SSH',
@@ -586,9 +585,9 @@ const vi = {
           tip: 'Địa chỉ trong danh sách quyết định địa chỉ máy khách mà giới hạn đăng nhập và nhật ký ghi lại, vì vậy chỉ thêm các proxy do bạn kiểm soát',
           none: 'Không có',
           edit: 'Sửa',
-          editRow: 'Sửa danh sách',
+          editRow: 'Danh sách proxy',
           editTitle: 'Sửa proxy tin cậy',
-          editDescription: 'Thay đổi danh sách cần mật khẩu của bạn',
+          editDescription: 'Thêm hoặc xóa proxy khỏi danh sách',
           dialogDescription:
             'Nhập địa chỉ của từng proxy ngược như thiết bị này nhìn thấy, hoặc một dải như 10.0.0.0/24. Proxy trong danh sách cho thiết bị biết dùng địa chỉ và giao thức máy khách nào. Mọi thứ nó chuyển tiếp đều được tin, vì vậy chỉ thêm các proxy do bạn kiểm soát.'
         },
@@ -780,8 +779,6 @@ const vi = {
         firewall: {
           saveFailed: 'Không thể áp dụng cài đặt tường lửa',
           saved: 'Đã áp dụng cài đặt tường lửa',
-          refresh: 'Làm mới',
-          backends: 'Backend',
           enableHttpsFirst: 'Hãy bật HTTPS trước khi bật chế độ tường lửa Hạn chế hoặc Hoang tưởng',
           httpsRequired:
             'Các chế độ Hạn chế và Hoang tưởng bị tắt cho đến khi HTTPS được bật trong Cài đặt > Mạng > Dịch vụ',

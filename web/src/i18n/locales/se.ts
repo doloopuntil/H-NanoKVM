@@ -475,9 +475,8 @@ const se = {
             'Av medan en SSH-nyckel är registrerad eller tvåfaktorsautentisering är på, så SSH tar bara emot nycklar',
           unnamed: 'Namnlös nyckel',
           options: 'Alternativ',
-          remove: 'Ta bort',
           removeConfirm: 'Ta bort den här nyckeln?',
-          add: 'Lägg till nyckel',
+          add: 'Offentlig nyckel',
           addDesc: 'En dator med den matchande privata nyckeln kan logga in som root',
           addButton: 'Lägg till',
           addTitle: 'Lägg till SSH-nyckel',
@@ -594,9 +593,9 @@ const se = {
           tip: 'En adress i listan väljer den klientadress som inloggningsspärren och loggen registrerar, så ange bara proxyservrar som du själv styr',
           none: 'Ingen',
           edit: 'Redigera',
-          editRow: 'Redigera listan',
+          editRow: 'Proxylista',
           editTitle: 'Redigera betrodda proxyservrar',
-          editDescription: 'Att ändra listan kräver ditt lösenord',
+          editDescription: 'Lägg till proxyservrar i listan eller ta bort dem',
           dialogDescription:
             'Ange adressen till varje omvänd proxyserver så som den här enheten ser den, eller ett intervall som 10.0.0.0/24. En proxyserver i listan talar om för enheten vilken klientadress och vilket protokoll som ska användas. Allt den vidarebefordrar tros på, så ange bara proxyservrar som du själv styr.'
         },
@@ -787,8 +786,6 @@ const se = {
         firewall: {
           saveFailed: 'Kunde inte tillämpa brandväggsinställningar',
           saved: 'Brandväggsinställningar tillämpade',
-          refresh: 'Uppdatera',
-          backends: 'Backends',
           enableHttpsFirst:
             'Aktivera HTTPS innan du aktiverar brandväggsläget Begränsad eller Paranoid',
           httpsRequired:

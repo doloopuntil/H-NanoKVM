@@ -143,7 +143,7 @@ and the dialog and toast helpers in `web/src/lib/feedback.ts`.
     nothing to discard Escape closes the Settings dialog as usual. The System
     pages discard by remounting their content, which loads the settings again.
 20a. Buttons in the Settings pages have a text label and no icon, so there is no icon-only
-    button either (a row's remove action is a `Remove` button). The `loading` spinner of
+    button either (a row's delete action is a `Delete` button). The `loading` spinner of
     a button is not an icon. Icons stay on the tabs of the Settings menu, on status
     marks and tiles, and in the menu bar's popovers and dialogs, which follow their own
     rules below.

@@ -470,9 +470,8 @@ const en = {
             'Off while an SSH key is registered or two-factor auth is on, so SSH accepts keys only',
           unnamed: 'Unnamed key',
           options: 'Options',
-          remove: 'Remove',
-          removeConfirm: 'Remove this key?',
-          add: 'Add key',
+          removeConfirm: 'Delete this key?',
+          add: 'Public key',
           addDesc: 'A computer with the matching private key can log in as root',
           addButton: 'Add',
           addTitle: 'Add SSH key',
@@ -586,9 +585,9 @@ const en = {
           tip: 'A listed address chooses the client address that the login limit and the log record, so list only proxies you control',
           none: 'None',
           edit: 'Edit',
-          editRow: 'Edit list',
+          editRow: 'Proxy list',
           editTitle: 'Edit trusted proxies',
-          editDescription: 'Changing the list needs your password',
+          editDescription: 'Add or remove proxies from the list',
           dialogDescription:
             'Enter the address of each reverse proxy as this device sees it, or a range such as 10.0.0.0/24. A listed proxy tells the device which client address and protocol to use. Everything it forwards is believed, so list only proxies you control.'
         },
@@ -779,8 +778,6 @@ const en = {
         firewall: {
           saveFailed: 'Failed to apply firewall settings',
           saved: 'Firewall settings applied',
-          refresh: 'Refresh',
-          backends: 'Backends',
           enableHttpsFirst: 'Enable HTTPS before enabling Restricted or Paranoid Firewall mode',
           httpsRequired:
             'Restricted and Paranoid modes are disabled until HTTPS is enabled in Settings > Network > Services',

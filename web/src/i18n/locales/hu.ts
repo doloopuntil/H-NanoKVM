@@ -478,9 +478,8 @@ const hu = {
             'Ki, amíg van regisztrált SSH-kulcs, vagy be van kapcsolva a kétfaktoros hitelesítés, így az SSH csak kulcsot fogad el',
           unnamed: 'Névtelen kulcs',
           options: 'Beállítások',
-          remove: 'Eltávolítás',
-          removeConfirm: 'Eltávolítja ezt a kulcsot?',
-          add: 'Kulcs hozzáadása',
+          removeConfirm: 'Törli ezt a kulcsot?',
+          add: 'Nyilvános kulcs',
           addDesc:
             'A megfelelő privát kulccsal rendelkező számítógép root felhasználóként jelentkezhet be',
           addButton: 'Hozzáadás',
@@ -599,9 +598,9 @@ const hu = {
           tip: 'A listán szereplő cím választja ki azt az ügyfélcímet, amelyet a bejelentkezési korlát és a napló rögzít, ezért csak saját proxykat adjon meg',
           none: 'Nincs',
           edit: 'Szerkesztés',
-          editRow: 'Lista szerkesztése',
+          editRow: 'Proxylista',
           editTitle: 'Megbízható proxyk szerkesztése',
-          editDescription: 'A lista módosításához szükség van a jelszavára',
+          editDescription: 'Proxyk hozzáadása a listához vagy eltávolítása onnan',
           dialogDescription:
             'Adja meg minden fordított proxy címét úgy, ahogy ez az eszköz látja, vagy egy tartományt, például 10.0.0.0/24. A listán szereplő proxy megmondja az eszköznek, melyik ügyfélcímet és protokollt használja. Mindent elhisz, amit továbbít, ezért csak saját proxykat adjon meg.'
         },
@@ -793,8 +792,6 @@ const hu = {
         firewall: {
           saveFailed: 'Nem sikerült alkalmazni a tűzfalbeállításokat',
           saved: 'Tűzfalbeállítások alkalmazva',
-          refresh: 'Frissítés',
-          backends: 'Backendek',
           enableHttpsFirst:
             'A Korlátozott vagy Paranoid tűzfalmód engedélyezése előtt engedélyezze a HTTPS-t',
           httpsRequired:

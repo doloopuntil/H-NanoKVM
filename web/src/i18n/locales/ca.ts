@@ -475,9 +475,8 @@ const ca = {
             "Desactivat mentre hi hagi una clau SSH registrada o l'autenticació de dos factors estigui activa, de manera que SSH només accepta claus",
           unnamed: 'Clau sense nom',
           options: 'Opcions',
-          remove: 'Elimina',
-          removeConfirm: 'Voleu eliminar aquesta clau?',
-          add: 'Afegeix una clau',
+          removeConfirm: 'Voleu esborrar aquesta clau?',
+          add: 'Clau pública',
           addDesc: 'Un ordinador amb la clau privada corresponent pot iniciar sessió com a root',
           addButton: 'Afegeix',
           addTitle: 'Afegeix una clau SSH',
@@ -594,9 +593,9 @@ const ca = {
           tip: "Una adreça de la llista tria l'adreça del client que registren el límit d'inici de sessió i el registre, així que llista només servidors intermediaris que controles",
           none: 'Cap',
           edit: 'Edita',
-          editRow: 'Edita la llista',
+          editRow: 'Llista de servidors intermediaris',
           editTitle: 'Edita els servidors intermediaris de confiança',
-          editDescription: 'Canviar la llista requereix la teva contrasenya',
+          editDescription: 'Afegeix o elimina servidors intermediaris de la llista',
           dialogDescription:
             "Introdueix l'adreça de cada servidor intermediari invers tal com la veu aquest dispositiu, o un interval com 10.0.0.0/24. Un servidor de la llista diu al dispositiu quina adreça i quin protocol de client ha d'usar. Es creu tot el que reenvia, així que llista només servidors intermediaris que controles."
         },
@@ -790,8 +789,6 @@ const ca = {
         firewall: {
           saveFailed: "No s'han pogut aplicar els paràmetres del tallafoc",
           saved: 'Paràmetres del tallafoc aplicats',
-          refresh: 'Actualitza',
-          backends: 'Backends',
           enableHttpsFirst:
             "Activa HTTPS abans d'activar el mode de tallafoc Restringit o Paranoic",
           httpsRequired:
