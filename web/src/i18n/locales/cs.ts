@@ -992,7 +992,7 @@ const cz = {
         performance: 'Výkon',
         memory: {
           title: 'Optimalizace paměti',
-          tip: 'Udržuje nízkou spotřebu paměti Tailscale, což pomáhá na zařízení s malou pamětí RAM. Aby se změna projevila, restartujte Tailscale.'
+          tip: 'Sníží spotřebu paměti Tailscale, aby se změna projevila, restartujte Tailscale'
         },
         swap: {
           title: 'Odkládací soubor',
@@ -1000,14 +1000,15 @@ const cz = {
           sizeTip:
             'Tím se velikost souboru nastaví na 128MB; upravit ji můžete v Nastavení > Systém > Výkon'
         },
-        restartTitle: 'Restartovat Tailscale',
-        restartDesc: 'Restartuje službu',
+        restartTitle: 'Údržbový restart',
+        restartDesc: 'Použije změněná nastavení, nebo znovu připojí, pokud Tailscale zamrzne',
         restartBtn: 'Restartovat',
         restart: 'Restartovat Tailscale?',
-        stopTitle: 'Zastavit Tailscale',
-        stopBtn: 'Zastavit',
+        bootTitle: 'Spouštět automaticky',
         stop: 'Zastavit Tailscale?',
-        stopDesc: 'Zastaví službu a zabrání jejímu spuštění při startu systému',
+        bootDesc: 'Spustí Tailscale hned a při každém startu zařízení, po vypnutí se zastaví',
+        stopConfirm: 'Služba se zastaví a nebude se spouštět automaticky. Tento KVM už nebude dostupný přes vaši síť Tailscale.',
+        startTimeout: 'Tailscale se spouští příliš dlouho, za chvíli to zkontrolujte znovu',
         loading: 'Načítání...',
         notInstall: 'Tailscale nebyl nalezen, prosím nainstalujte jej',
         install: 'Nainstalovat',
@@ -1020,11 +1021,11 @@ const cz = {
         upTailscale: 'Nahrajte Tailscale do adresáře /usr/bin/ na zařízení',
         upTailscaled: 'Nahrajte Tailscaled do adresáře /usr/sbin/ na zařízení',
         refresh: 'Obnovit stránku',
-        notRunning: 'Tailscale neběží. Chcete-li pokračovat, spusťte jej.',
-        run: 'Spustit',
+        notRunning: 'Tailscale neběží. Zapněte "Spouštět automaticky", aby se spustil.',
         notLogin:
           'Zařízení nebylo dosud spárováno. Přihlaste se prosím a spárujte toto zařízení s vaším účtem.',
         urlPeriod: 'Tento odkaz je platný po dobu 10 minut',
+        loginAt: 'Přihlaste se na adrese',
         login: 'Přihlášení',
         loginSuccess: 'Přihlášení úspěšné',
         deviceName: 'Název zařízení',
@@ -1032,7 +1033,7 @@ const cz = {
         account: 'Účet',
         logout: 'Odhlásit se',
         logoutDesc: 'Opravdu se chcete odhlásit?',
-        uninstall: 'Odinstalovat Tailscale',
+        uninstall: 'Odinstalovat',
         uninstallDesc: 'Opravdu chcete odinstalovat Tailscale?',
         okBtn: 'Ano',
         cancelBtn: 'Ne'

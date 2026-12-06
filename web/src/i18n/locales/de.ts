@@ -1011,7 +1011,7 @@ const de = {
         performance: 'Leistung',
         memory: {
           title: 'Speicheroptimierung',
-          tip: 'Hält den Speicherverbrauch von Tailscale niedrig, was auf einem Gerät mit wenig RAM hilft. Starten Sie Tailscale neu, damit die Änderung wirksam wird.'
+          tip: 'Reduziert den Speicherverbrauch von Tailscale, starten Sie Tailscale neu, damit die Änderung wirksam wird'
         },
         swap: {
           title: 'Swap-Datei',
@@ -1019,14 +1019,15 @@ const de = {
           sizeTip:
             'Das setzt die Dateigröße auf 128MB; Sie können sie unter Einstellungen > System > Leistung ändern'
         },
-        restartTitle: 'Tailscale neu starten',
-        restartDesc: 'Startet den Dienst neu',
+        restartTitle: 'Wartungsneustart',
+        restartDesc: 'Übernimmt geänderte Einstellungen oder verbindet neu, wenn Tailscale hängt',
         restartBtn: 'Neu starten',
         restart: 'Tailscale neu starten?',
-        stopTitle: 'Tailscale stoppen',
-        stopBtn: 'Stoppen',
+        bootTitle: 'Automatisch starten',
         stop: 'Tailscale stoppen?',
-        stopDesc: 'Stoppt den Dienst und verhindert den Start beim Hochfahren',
+        bootDesc: 'Startet Tailscale jetzt und bei jedem Start des Geräts, beim Ausschalten wird es gestoppt',
+        stopConfirm: 'Der Dienst wird gestoppt und nicht mehr automatisch gestartet. Dieses KVM ist dann nicht mehr über Ihr Tailscale-Netzwerk erreichbar.',
+        startTimeout: 'Tailscale braucht zu lange zum Starten, prüfen Sie es gleich noch einmal',
         loading: 'Lädt...',
         notInstall: 'Tailscale nicht gefunden, bitte installieren',
         install: 'Installieren',
@@ -1039,11 +1040,11 @@ const de = {
         upTailscale: 'tailscale nach /usr/bin/ auf dem Gerät hochladen',
         upTailscaled: 'tailscaled nach /usr/sbin/ auf dem Gerät hochladen',
         refresh: 'Aktuelle Seite neu laden',
-        notRunning: 'Tailscale läuft nicht. Bitte starten Sie es, um fortzufahren.',
-        run: 'Start',
+        notRunning: 'Tailscale läuft nicht. Schalten Sie "Automatisch starten" ein, um es zu starten.',
         notLogin:
           'Das Gerät konnte noch nicht gefunden werden. Bitte melden Sie sich an und verknüpfen Sie dieses Gerät mit Ihrem Konto.',
         urlPeriod: 'Diese URL ist für 10 Minuten gültig',
+        loginAt: 'Bitte melden Sie sich an unter',
         login: 'Anmelden',
         loginSuccess: 'Anmeldung erfolgreich',
         deviceName: 'Gerätename',
@@ -1051,7 +1052,7 @@ const de = {
         account: 'Konto',
         logout: 'Abmelden',
         logoutDesc: 'Möchten Sie sich wirklich abmelden?',
-        uninstall: 'Tailscale deinstallieren',
+        uninstall: 'Deinstallieren',
         uninstallDesc: 'Sind Sie sicher, dass Sie Tailscale deinstallieren möchten?',
         okBtn: 'Ja',
         cancelBtn: 'Nein'

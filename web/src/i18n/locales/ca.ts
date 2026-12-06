@@ -1003,7 +1003,7 @@ const ca = {
         performance: 'Rendiment',
         memory: {
           title: 'Optimització de memòria',
-          tip: "Manté baix l'ús de memòria de Tailscale, cosa que ajuda en un dispositiu amb poca RAM. Reinicia Tailscale perquè el canvi tingui efecte."
+          tip: "Redueix l'ús de memòria de Tailscale, reinicia Tailscale perquè el canvi tingui efecte"
         },
         swap: {
           title: 'Fitxer swap',
@@ -1011,14 +1011,15 @@ const ca = {
           sizeTip:
             'Això estableix la mida del fitxer a 128MB; ajusta-la a Configuració > Sistema > Rendiment'
         },
-        restartTitle: 'Reinicia Tailscale',
-        restartDesc: 'Reinicia el servei',
+        restartTitle: 'Reinici de manteniment',
+        restartDesc: 'Aplica els canvis de configuració o reconnecta si Tailscale es queda encallat',
         restartBtn: 'Reinicia',
         restart: 'Reiniciar Tailscale?',
-        stopTitle: 'Atura Tailscale',
-        stopBtn: 'Atura',
+        bootTitle: 'Inicia automàticament',
         stop: 'Aturar Tailscale?',
-        stopDesc: "Atura el servei i evita que s'iniciï en arrencar",
+        bootDesc: "Inicia Tailscale ara i cada vegada que s'engega el dispositiu; si el desactives, s'atura",
+        stopConfirm: "El servei s'aturarà i no s'iniciarà automàticament. Aquest KVM deixarà de ser accessible a través de la teva xarxa Tailscale.",
+        startTimeout: "Tailscale triga massa a iniciar-se, torna-ho a comprovar d'aquí un moment",
         loading: 'Carregant...',
         notInstall: 'Tailscale no instal·lat, instal·la-ho',
         install: 'Instal·la',
@@ -1031,10 +1032,10 @@ const ca = {
         upTailscale: 'Puja tailscale al directori /usr/bin/ del dispositiu',
         upTailscaled: 'Puja tailscaled al directori /usr/sbin/ del dispositiu',
         refresh: 'Actualitza la pàgina',
-        notRunning: "Tailscale no s'està executant. Si us plau, inicia'l per continuar.",
-        run: 'Comença',
+        notRunning: 'Tailscale no s\'està executant. Activa "Inicia automàticament" per iniciar-lo.',
         notLogin: 'El dispositiu no està vinculat. Inicia sessió per vincular-lo.',
         urlPeriod: 'Aquesta URL és vàlida durant 10 minuts',
+        loginAt: 'Inicia la sessió a',
         login: 'Inicia sessió',
         loginSuccess: 'Sessió iniciada correctament',
         deviceName: 'Nom del dispositiu',
@@ -1042,7 +1043,7 @@ const ca = {
         account: 'Compte',
         logout: 'Tanca sessió',
         logoutDesc: 'Segur que vols tancar sessió?',
-        uninstall: 'Desinstal·la Tailscale',
+        uninstall: 'Desinstal·la',
         uninstallDesc: 'Estàs segur que vols desinstal·lar Tailscale?',
         okBtn: 'Sí',
         cancelBtn: 'No'

@@ -1008,7 +1008,7 @@ const fr = {
         performance: 'Performances',
         memory: {
           title: 'Optimisation de la mémoire',
-          tip: "Maintient l'utilisation de la mémoire de Tailscale à un faible niveau, ce qui aide sur un appareil disposant de peu de RAM. Redémarrez Tailscale pour que le changement prenne effet."
+          tip: "Réduit l'utilisation de la mémoire de Tailscale, redémarrez Tailscale pour que le changement prenne effet"
         },
         swap: {
           title: "Fichier d'échange",
@@ -1016,14 +1016,15 @@ const fr = {
           sizeTip:
             'Cela définit sa taille sur 128MB ; ajustez-la dans Paramètres > Système > Performances'
         },
-        restartTitle: 'Redémarrer Tailscale',
-        restartDesc: 'Redémarre le service',
+        restartTitle: 'Redémarrage de maintenance',
+        restartDesc: 'Applique les réglages modifiés ou reconnecte si Tailscale est bloqué',
         restartBtn: 'Redémarrer',
         restart: 'Êtes-vous sûr de vouloir redémarrer Tailscale?',
-        stopTitle: 'Arrêter Tailscale',
-        stopBtn: 'Arrêter',
+        bootTitle: 'Démarrer automatiquement',
         stop: 'Êtes-vous sûr de vouloir arrêter Tailscale?',
-        stopDesc: "Arrête le service et l'empêche de démarrer au démarrage de l'appareil",
+        bootDesc: "Démarre Tailscale maintenant et à chaque démarrage de l'appareil, la désactivation l'arrête",
+        stopConfirm: 'Le service sera arrêté et ne démarrera plus automatiquement. Ce KVM ne sera plus accessible via votre réseau Tailscale.',
+        startTimeout: 'Tailscale met trop de temps à démarrer, vérifiez à nouveau dans un instant',
         loading: 'Chargement...',
         notInstall: "Tailscale non trouvé, veuillez l'installer",
         install: 'Installer',
@@ -1036,11 +1037,10 @@ const fr = {
         upTailscale: "Téléverser tailscale dans le répertoire /usr/bin/ de l'appareil",
         upTailscaled: "Téléverser tailscaled dans le répertoire /usr/sbin/ de l'appareil",
         refresh: 'Rafraîchir la page courante',
-        notRunning:
-          "Tailscale n'est pas en cours d'exécution. Veuillez le démarrer pour continuer.",
-        run: 'Démarrer',
+        notRunning: 'Tailscale n\'est pas en cours d\'exécution. Activez "Démarrer automatiquement" pour le démarrer.',
         notLogin: "L'appareil n'est pas relié. Connectez-vous et liez cet appareil à votre compte.",
         urlPeriod: "L'URL est valide pendant 10 minutes",
+        loginAt: "Veuillez vous connecter à l'adresse",
         login: 'Connexion',
         loginSuccess: 'Connexion réussie',
         deviceName: "Nom de l'appareil",
@@ -1048,7 +1048,7 @@ const fr = {
         account: 'Compte',
         logout: 'Déconnexion',
         logoutDesc: 'Êtes-vous sûr de vouloir vous déconnecter?',
-        uninstall: 'Désinstaller Tailscale',
+        uninstall: 'Désinstaller',
         uninstallDesc: 'Êtes-vous sûr de vouloir désinstaller Tailscale?',
         okBtn: 'Oui',
         cancelBtn: 'Non'

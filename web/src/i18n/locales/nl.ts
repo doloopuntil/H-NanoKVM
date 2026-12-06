@@ -1006,7 +1006,7 @@ const nl = {
         performance: 'Prestaties',
         memory: {
           title: 'Geheugenoptimalisatie',
-          tip: 'Houdt het geheugengebruik van Tailscale laag, wat helpt op een apparaat met weinig RAM. Start Tailscale opnieuw op om de wijziging door te voeren.'
+          tip: 'Verlaagt het geheugengebruik van Tailscale, start Tailscale opnieuw op om de wijziging door te voeren'
         },
         swap: {
           title: 'Wisselbestand',
@@ -1014,14 +1014,15 @@ const nl = {
           sizeTip:
             'Hiermee wordt de bestandsgrootte ingesteld op 128MB; pas deze aan via Instellingen > Systeem > Prestaties'
         },
-        restartTitle: 'Tailscale opnieuw opstarten',
-        restartDesc: 'Start de service opnieuw op',
+        restartTitle: 'Onderhoudsherstart',
+        restartDesc: 'Past gewijzigde instellingen toe of verbindt opnieuw als Tailscale vastloopt',
         restartBtn: 'Opnieuw opstarten',
         restart: 'Weet u zeker dat u Tailscale opnieuw wilt opstarten?',
-        stopTitle: 'Tailscale stoppen',
-        stopBtn: 'Stoppen',
+        bootTitle: 'Automatisch starten',
         stop: 'Weet u zeker dat u Tailscale wilt stoppen?',
-        stopDesc: 'Stopt de service en voorkomt dat die bij het opstarten start',
+        bootDesc: 'Start Tailscale nu en bij elke keer dat het apparaat opstart, uitschakelen stopt het',
+        stopConfirm: 'De service wordt gestopt en start niet meer automatisch. Deze KVM is dan niet meer bereikbaar via uw Tailscale-netwerk.',
+        startTimeout: 'Tailscale doet er te lang over om te starten, controleer het zo opnieuw',
         loading: 'Laden...',
         notInstall: 'Tailscale niet gevonden, installeer het',
         install: 'Installeren',
@@ -1034,11 +1035,11 @@ const nl = {
         upTailscale: 'Upload tailscale naar de directory /usr/bin/ op het apparaat',
         upTailscaled: 'Upload tailscaled naar de directory /usr/sbin/ op het apparaat',
         refresh: 'Vernieuw huidige pagina',
-        notRunning: 'Tailscale is niet actief. Start het programma om door te gaan.',
-        run: 'Start',
+        notRunning: 'Tailscale draait niet. Schakel "Automatisch starten" in om het te starten.',
         notLogin:
           'Het apparaat is nog niet gekoppeld. Log in en koppel dit apparaat aan uw account.',
         urlPeriod: 'Deze url is 10 minuten geldig',
+        loginAt: 'Log in via',
         login: 'Inloggen',
         loginSuccess: 'Inloggen gelukt',
         deviceName: 'Apparaatnaam',
@@ -1046,7 +1047,7 @@ const nl = {
         account: 'Account',
         logout: 'Uitloggen',
         logoutDesc: 'Weet u zeker dat u wilt uitloggen?',
-        uninstall: 'Tailscale verwijderen',
+        uninstall: 'Verwijderen',
         uninstallDesc: 'Weet u zeker dat u Tailscale wilt verwijderen?',
         okBtn: 'Ja',
         cancelBtn: 'Nee'

@@ -987,7 +987,7 @@ const et = {
         performance: 'Jõudlus',
         memory: {
           title: 'Mälu optimeerimine',
-          tip: "Hoiab Tailscale'i mälukasutuse väikesena, mis aitab vähese RAM-iga seadmes. Muudatuse jõustumiseks taaskäivita Tailscale."
+          tip: "Vähendab Tailscale'i mälukasutust, muudatuse jõustumiseks taaskäivita Tailscale"
         },
         swap: {
           title: 'Swap-fail',
@@ -995,14 +995,15 @@ const et = {
           sizeTip:
             'See määrab faili suuruseks 128 MB; seda saab muuta menüüs Seaded > Süsteem > Jõudlus'
         },
-        restartTitle: 'Taaskäivita Tailscale',
-        restartDesc: 'Taaskäivitab teenuse',
+        restartTitle: 'Hooldustaaskäivitus',
+        restartDesc: 'Rakendab muudetud seaded või ühendab uuesti, kui Tailscale on kinni jäänud',
         restartBtn: 'Taaskäivita',
         restart: 'Kas taaskäivitada Tailscale?',
-        stopTitle: 'Peata Tailscale',
-        stopBtn: 'Peata',
+        bootTitle: 'Käivita automaatselt',
         stop: 'Kas peatada Tailscale?',
-        stopDesc: 'Peatab teenuse ja takistab selle käivitumist süsteemi käivitamisel',
+        bootDesc: "Käivitab Tailscale'i kohe ja iga kord, kui seade käivitub, väljalülitamine peatab selle",
+        stopConfirm: "Teenus peatatakse ega käivitu automaatselt. Seda KVM-i ei saa enam sinu Tailscale'i võrgu kaudu kätte.",
+        startTimeout: 'Tailscale käivitub liiga kaua, kontrolli hetke pärast uuesti',
         loading: 'Laadimine...',
         notInstall: 'Tailscale puudub, palun paigalda',
         install: 'Paigalda',
@@ -1015,10 +1016,10 @@ const et = {
         upTailscale: 'Laadi tailscale seadme kausta /usr/bin/',
         upTailscaled: 'Laadi tailscaled seadme kausta /usr/sbin/',
         refresh: 'Värskenda praegust lehte',
-        notRunning: 'Tailscale ei tööta. Jätkamiseks käivita see.',
-        run: 'Käivita',
+        notRunning: 'Tailscale ei tööta. Käivitamiseks lülita sisse "Käivita automaatselt".',
         notLogin: 'Seade pole veel seotud. Logi sisse ja seo see seade oma kontoga.',
         urlPeriod: 'See URL kehtib 10 minutit',
+        loginAt: 'Logi sisse aadressil',
         login: 'Logi sisse',
         loginSuccess: 'Sisselogimine õnnestus',
         deviceName: 'Seadme nimi',
@@ -1026,7 +1027,7 @@ const et = {
         account: 'Konto',
         logout: 'Logi välja',
         logoutDesc: 'Kas oled kindel, et soovid välja logida?',
-        uninstall: 'Eemalda Tailscale',
+        uninstall: 'Eemalda',
         uninstallDesc: 'Kas oled kindel, et soovid Tailscale-i eemaldada?',
         okBtn: 'Jah',
         cancelBtn: 'Ei'

@@ -999,7 +999,7 @@ const ja = {
         performance: 'パフォーマンス',
         memory: {
           title: 'メモリ最適化',
-          tip: 'Tailscale のメモリ使用量を低く抑えます。RAM が少ないデバイスで効果的です。変更を反映するには Tailscale を再起動してください。'
+          tip: 'Tailscale のメモリ使用量を減らします。変更を反映するには Tailscale を再起動してください'
         },
         swap: {
           title: 'スワップファイル',
@@ -1007,14 +1007,15 @@ const ja = {
           sizeTip:
             'ファイルサイズは 128MB に設定されます。サイズは「設定 > システム > パフォーマンス」で変更できます'
         },
-        restartTitle: 'Tailscale を再起動',
-        restartDesc: 'サービスを再起動します',
+        restartTitle: 'メンテナンス再起動',
+        restartDesc: '変更した設定を適用します。Tailscale が停止したときは再接続します',
         restartBtn: '再起動',
         restart: 'Tailscale を再起動しますか？',
-        stopTitle: 'Tailscale を停止',
-        stopBtn: '停止',
+        bootTitle: '自動的に開始',
         stop: 'Tailscale を停止しますか？',
-        stopDesc: 'サービスを停止し、起動時に自動で開始しないようにします',
+        bootDesc: 'Tailscale を今すぐ開始し、デバイスの起動のたびに開始します。オフにすると停止します',
+        stopConfirm: 'サービスは停止し、自動的には開始されません。この KVM は Tailscale ネットワーク経由で接続できなくなります。',
+        startTimeout: 'Tailscale の起動に時間がかかっています。しばらくしてからもう一度確認してください',
         loading: '読み込み中...',
         notInstall: 'Tailscale が見つかりません、インストールしてください',
         install: 'インストール',
@@ -1027,11 +1028,11 @@ const ja = {
         upTailscale: 'tailscale ファイルをデバイスの /usr/bin ディレクトリにアップロードします',
         upTailscaled: 'tailscaled ファイルをデバイスの /usr/sbin ディレクトリにアップロードします',
         refresh: 'ページを更新します',
-        notRunning: 'Tailscale はまだ実行されていません。起動操作を実行してください。',
-        run: '起動',
+        notRunning: 'Tailscale は実行されていません。"自動的に開始" をオンにして開始してください。',
         notLogin:
           'このデバイスはまだバインドされていません。ログインしてデバイスをアカウントにバインドしてください。',
         urlPeriod: 'この URL は 10 分間有効です',
+        loginAt: '次の URL でログインしてください',
         login: 'ログイン',
         loginSuccess: 'ログイン成功',
         deviceName: 'デバイス名',
@@ -1039,7 +1040,7 @@ const ja = {
         account: 'アカウント',
         logout: 'ログアウト',
         logoutDesc: 'ログアウトしてもよろしいですか？',
-        uninstall: 'Tailscale をアンインストール',
+        uninstall: 'アンインストール',
         uninstallDesc: 'Tailscale をアンインストールしてもよろしいですか？',
         okBtn: 'はい',
         cancelBtn: 'いいえ'

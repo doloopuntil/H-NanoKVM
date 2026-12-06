@@ -1006,7 +1006,7 @@ const hu = {
         performance: 'Teljesítmény',
         memory: {
           title: 'Memóriaoptimalizálás',
-          tip: 'Alacsonyan tartja a Tailscale memóriahasználatát, ami segít kevés RAM-mal rendelkező eszközön. A módosítás érvénybe lépéséhez indítsa újra a Tailscale-t.'
+          tip: 'Csökkenti a Tailscale memóriahasználatát, a módosítás érvénybe lépéséhez indítsa újra a Tailscale-t'
         },
         swap: {
           title: 'Swap fájl',
@@ -1014,15 +1014,15 @@ const hu = {
           sizeTip:
             'Ez a fájl méretét 128MB értékre állítja; a Beállítások > Rendszer > Teljesítmény menüpontban módosíthatja'
         },
-        restartTitle: 'Tailscale újraindítása',
-        restartDesc: 'Újraindítja a szolgáltatást',
+        restartTitle: 'Karbantartási újraindítás',
+        restartDesc: 'Alkalmazza a módosított beállításokat, vagy újracsatlakozik, ha a Tailscale elakad',
         restartBtn: 'Újraindítás',
         restart: 'Újraindítja a Tailscale-t?',
-        stopTitle: 'Tailscale leállítása',
-        stopBtn: 'Leállítás',
+        bootTitle: 'Automatikus indítás',
         stop: 'Leállítja a Tailscale-t?',
-        stopDesc:
-          'Leállítja a szolgáltatást, és megakadályozza az automatikus indítását rendszerindításkor',
+        bootDesc: 'Elindítja a Tailscale-t most és az eszköz minden indításakor, kikapcsolva leállítja',
+        stopConfirm: 'A szolgáltatás leáll, és nem indul el automatikusan. Ez a KVM többé nem lesz elérhető a Tailscale-hálózaton keresztül.',
+        startTimeout: 'A Tailscale túl sokáig indul, ellenőrizze újra egy pillanat múlva',
         loading: 'Betöltés...',
         notInstall: 'Tailscale nem található, kérem, telepítse',
         install: 'Telepítés',
@@ -1035,11 +1035,11 @@ const hu = {
         upTailscale: 'Töltsön fel tailscale-t az eszköz /usr/bin/ könyvtárába',
         upTailscaled: 'Töltsön fel tailscaled-t az eszköz /usr/sbin/ könyvtárába',
         refresh: 'Frissítse az aktuális oldalt',
-        notRunning: 'Tailscale nem fut. Kérjük, indítsa el a folytatáshoz.',
-        run: 'Indítás',
+        notRunning: 'A Tailscale nem fut. Az indításhoz kapcsolja be ezt: "Automatikus indítás".',
         notLogin:
           'Az eszköz még nincs kötve. Kérem, jelentkezzen be és kösse az eszközt a fiókjához.',
         urlPeriod: 'Ez az url 10 percig érvényes',
+        loginAt: 'Jelentkezzen be itt',
         login: 'Bejelentkezés',
         loginSuccess: 'Sikeres bejelentkezés',
         deviceName: 'Eszköz neve',
@@ -1047,7 +1047,7 @@ const hu = {
         account: 'Fiók',
         logout: 'Kijelentkezés',
         logoutDesc: 'Biztos, hogy ki szeretne jelentkezni?',
-        uninstall: 'Tailscale eltávolítása',
+        uninstall: 'Eltávolítás',
         uninstallDesc: 'Biztosan eltávolítja a Tailscale alkalmazást?',
         okBtn: 'Igen',
         cancelBtn: 'Nem'

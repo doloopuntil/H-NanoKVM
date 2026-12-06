@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Alert } from 'antd';
 import { LoaderCircleIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -9,10 +10,7 @@ import { SectionDivider, SettingSection } from '@/components/setting-rows.tsx';
 
 import { Device } from './device.tsx';
 import { Install } from './install.tsx';
-import { Login } from './login.tsx';
-import { Logout } from './logout.tsx';
 import { Memory } from './memory.tsx';
-import { Run } from './run.tsx';
 import { Service } from './service.tsx';
 import { Swap } from './swap.tsx';
 import type { Status } from './types.ts';
@@ -31,9 +29,6 @@ export const Tailscale = ({ setIsLocked }: TailscaleProps) => {
   );
   const isLoading = loadStatus === 'loading';
   const isInstalled = !!status && status.state !== 'notInstall';
-  // restarting and stopping only make sense once the daemon is running
-  const canControl = !!status && ['notLogin', 'stopped', 'running'].includes(status.state);
-  const isSignedIn = status?.state === 'stopped' || status?.state === 'running';
 
   return (
     <>
@@ -50,13 +45,15 @@ export const Tailscale = ({ setIsLocked }: TailscaleProps) => {
             <Install setIsLocked={setIsLocked} onSuccess={reload} />
           )}
 
-          {status?.state === 'notRunning' && <Run onSuccess={reload} />}
-
-          {status?.state === 'notLogin' && <Login onSuccess={reload} />}
-
-          {(status?.state === 'stopped' || status?.state === 'running') && (
-            <Device status={status} />
+          {status?.state === 'notRunning' && (
+            <Alert type="info" showIcon title={t('settings.tailscale.notRunning')} />
           )}
+
+          {status?.state === 'notLogin' && (
+            <Alert type="info" showIcon title={t('settings.tailscale.notLogin')} />
+          )}
+
+          {isInstalled && <Device status={status} onSuccess={reload} />}
 
           {isInstalled && (
             <>
@@ -67,18 +64,13 @@ export const Tailscale = ({ setIsLocked }: TailscaleProps) => {
                 <Swap />
               </SettingSection>
 
-              {canControl && (
-                <>
-                  <SectionDivider />
+              <SectionDivider />
 
-                  <Service onSuccess={reload} />
-                </>
-              )}
+              <Service enabled={status.state !== 'notRunning'} onSuccess={reload} />
 
               <SectionDivider />
 
               <div className="flex flex-wrap justify-end gap-2">
-                {isSignedIn && <Logout onSuccess={reload} />}
                 <Uninstall onSuccess={reload} />
               </div>
             </>

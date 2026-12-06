@@ -6,14 +6,19 @@ import * as api from '@/api/extensions/tailscale.ts';
 import { attempt } from '@/lib/feedback.ts';
 import { InfoRow, SettingRow, SettingSection } from '@/components/setting-rows.tsx';
 
-import { Status } from './types.ts';
+import { Login } from './login.tsx';
+import { Logout } from './logout.tsx';
+import type { Status } from './types.ts';
 
 type DeviceProps = {
   status: Status;
+  onSuccess: () => void;
 };
 
-export const Device = ({ status }: DeviceProps) => {
+export const Device = ({ status, onSuccess }: DeviceProps) => {
   const { t } = useTranslation();
+
+  const isSignedIn = status.state === 'stopped' || status.state === 'running';
 
   const [isRunning, setIsRunning] = useState(status.state === 'running');
   const [isUpdating, setIsUpdating] = useState(false);
@@ -42,7 +47,7 @@ export const Device = ({ status }: DeviceProps) => {
         description={t('settings.tailscale.enableDesc')}
         isSwitch
       >
-        <Switch checked={isRunning} loading={isUpdating} onClick={update} />
+        <Switch checked={isRunning} loading={isUpdating} disabled={!isSignedIn} onClick={update} />
       </SettingRow>
 
       <div className="flex flex-col gap-3">
@@ -50,6 +55,13 @@ export const Device = ({ status }: DeviceProps) => {
         <InfoRow label={t('settings.tailscale.deviceIP')} value={status.ip} />
         <InfoRow label={t('settings.tailscale.account')} value={status.account} />
       </div>
+
+      {status.state === 'notLogin' && <Login onSuccess={onSuccess} />}
+      {isSignedIn && (
+        <div className="flex justify-end">
+          <Logout onSuccess={onSuccess} />
+        </div>
+      )}
     </SettingSection>
   );
 };

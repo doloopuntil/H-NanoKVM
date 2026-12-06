@@ -1000,7 +1000,7 @@ const se = {
         performance: 'Prestanda',
         memory: {
           title: 'Minnesoptimering',
-          tip: 'Håller Tailscales minnesanvändning låg, vilket hjälper på en enhet med lite RAM. Starta om Tailscale för att ändringen ska gälla.'
+          tip: 'Minskar Tailscales minnesanvändning, starta om Tailscale för att ändringen ska gälla'
         },
         swap: {
           title: 'Swap-fil',
@@ -1008,14 +1008,15 @@ const se = {
           sizeTip:
             'Detta ställer in filstorleken till 128MB; justera den i Inställningar > System > Prestanda'
         },
-        restartTitle: 'Starta om Tailscale',
-        restartDesc: 'Startar om tjänsten',
+        restartTitle: 'Underhållsomstart',
+        restartDesc: 'Tillämpar ändrade inställningar eller återansluter om Tailscale hänger sig',
         restartBtn: 'Starta om',
         restart: 'Starta om Tailscale?',
-        stopTitle: 'Stoppa Tailscale',
-        stopBtn: 'Stoppa',
+        bootTitle: 'Starta automatiskt',
         stop: 'Stoppa Tailscale?',
-        stopDesc: 'Stoppar tjänsten och hindrar den från att starta vid uppstart',
+        bootDesc: 'Startar Tailscale nu och varje gång enheten startar, att stänga av stoppar det',
+        stopConfirm: 'Tjänsten stoppas och startar inte automatiskt. Den här KVM:en går inte längre att nå via ditt Tailscale-nätverk.',
+        startTimeout: 'Tailscale tar för lång tid att starta, kontrollera igen om en stund',
         loading: 'Laddar...',
         notInstall: 'Tailscale hittades inte, installera först',
         install: 'Installera',
@@ -1028,10 +1029,10 @@ const se = {
         upTailscale: 'Ladda upp tailscale till katalogen /usr/bin/ på enheten',
         upTailscaled: 'Ladda upp tailscaled till katalogen /usr/sbin/ på enheten',
         refresh: 'Uppdatera sidan',
-        notRunning: 'Tailscale körs inte. Starta den för att fortsätta.',
-        run: 'Start',
+        notRunning: 'Tailscale körs inte. Slå på "Starta automatiskt" för att starta det.',
         notLogin: 'Enheten är ännu inte bunden. Logga in och bind enheten till ditt konto.',
         urlPeriod: 'Denna URL är giltig i 10 minuter',
+        loginAt: 'Logga in på',
         login: 'Logga in',
         loginSuccess: 'Inloggning lyckades',
         deviceName: 'Enhetsnamn',
@@ -1039,7 +1040,7 @@ const se = {
         account: 'Konto',
         logout: 'Logga ut',
         logoutDesc: 'Är du säker på att du vill logga ut?',
-        uninstall: 'Avinstallera Tailscale',
+        uninstall: 'Avinstallera',
         uninstallDesc: 'Är du säker på att du vill avinstallera Tailscale?',
         okBtn: 'Ja',
         cancelBtn: 'Nej'

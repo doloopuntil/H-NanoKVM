@@ -998,7 +998,7 @@ const tr = {
         performance: 'Performans',
         memory: {
           title: 'Bellek optimizasyonu',
-          tip: "Tailscale'in bellek kullanımını düşük tutar; bu, RAM'i az olan cihazlarda yardımcı olur. Değişikliğin etkili olması için Tailscale'i yeniden başlatın."
+          tip: "Tailscale'in bellek kullanımını azaltır, değişikliğin etkili olması için Tailscale'i yeniden başlatın"
         },
         swap: {
           title: 'Swap dosyası',
@@ -1006,14 +1006,15 @@ const tr = {
           sizeTip:
             'Bu, dosya boyutunu 128MB olarak ayarlar; Ayarlar > Sistem > Performans bölümünden değiştirebilirsiniz'
         },
-        restartTitle: "Tailscale'i yeniden başlat",
-        restartDesc: 'Hizmeti yeniden başlatır',
+        restartTitle: 'Bakım yeniden başlatması',
+        restartDesc: 'Değişen ayarları uygular veya Tailscale takılırsa yeniden bağlanır',
         restartBtn: 'Yeniden başlat',
         restart: "Tailscale'i yeniden başlat?",
-        stopTitle: "Tailscale'i durdur",
-        stopBtn: 'Durdur',
+        bootTitle: 'Otomatik başlat',
         stop: "Tailscale'i durdur?",
-        stopDesc: 'Hizmeti durdurur ve açılışta başlamasını engeller',
+        bootDesc: "Tailscale'i şimdi ve cihaz her açıldığında başlatır, kapatmak durdurur",
+        stopConfirm: 'Hizmet durdurulacak ve otomatik olarak başlamayacak. Bu KVM artık Tailscale ağınız üzerinden erişilemeyecek.',
+        startTimeout: 'Tailscale çok uzun sürede başlıyor, birazdan tekrar kontrol edin',
         loading: 'Yükleniyor...',
         notInstall: 'Tailscale bulunamadı, lütfen yükleyin',
         install: 'Yükle',
@@ -1026,10 +1027,10 @@ const tr = {
         upTailscale: 'tailscale dosyasını cihazın /usr/bin dizinine yükleyin',
         upTailscaled: 'tailscaled dosyasını cihazın /usr/sbin dizinine yükleyin',
         refresh: 'İçinde bulunduğunuz sayfayı yenileyin',
-        notRunning: 'Tailscale çalışmıyor. Devam etmek için lütfen başlatın.',
-        run: 'Başlat',
+        notRunning: 'Tailscale çalışmıyor. Başlatmak için "Otomatik başlat" seçeneğini açın.',
         notLogin: 'Cihaz bağlı değil. Lütfen giriş yapıp cihazınızı hesabınıza bağlayın.',
         urlPeriod: 'Adres sadece 10 dakika boyunca geçerlidir',
+        loginAt: 'Lütfen şu adreste oturum açın',
         login: 'Giriş yap',
         loginSuccess: 'Giriş yapıldı',
         deviceName: 'Cihaz adı',
@@ -1037,7 +1038,7 @@ const tr = {
         account: 'Hesap',
         logout: 'Çıkış yap',
         logoutDesc: 'Çıkış yapmak istediğinizden emin misiniz?',
-        uninstall: "Tailscale'i kaldır",
+        uninstall: 'Kaldır',
         uninstallDesc: "Tailscale'i kaldırmak istediğinizden emin misiniz?",
         okBtn: 'Evet',
         cancelBtn: 'Hayır'

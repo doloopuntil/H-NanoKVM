@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { Button } from 'antd';
+import { Alert, Button } from 'antd';
 import { useTranslation } from 'react-i18next';
 
 import * as api from '@/api/extensions/tailscale.ts';
-import { SettingRow, SettingSection } from '@/components/setting-rows.tsx';
+import { SectionDivider, SettingSection } from '@/components/setting-rows.tsx';
 
 type InstallProps = {
   setIsLocked: (setIsLocked: boolean) => void;
@@ -64,14 +64,18 @@ export const Install = ({ setIsLocked, onSuccess }: InstallProps) => {
   }
 
   return (
-    <SettingSection title={t('settings.network.connection')}>
-      <SettingRow label={t('settings.tailscale.notInstall')} inline>
+    <>
+      <Alert type="info" showIcon title={t('settings.tailscale.notInstall')} />
+
+      <SectionDivider />
+
+      <div className="flex justify-end">
         <Button type="primary" loading={state === 'installing'} onClick={install}>
           {state === 'installing'
             ? t('settings.tailscale.installing')
             : t('settings.tailscale.install')}
         </Button>
-      </SettingRow>
-    </SettingSection>
+      </div>
+    </>
   );
 };

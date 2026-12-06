@@ -990,7 +990,7 @@ const vi = {
         performance: 'Hiệu năng',
         memory: {
           title: 'Tối ưu bộ nhớ',
-          tip: 'Giữ mức dùng bộ nhớ của Tailscale ở mức thấp, giúp ích trên thiết bị có ít RAM. Hãy khởi động lại Tailscale để thay đổi có hiệu lực.'
+          tip: 'Giảm mức dùng bộ nhớ của Tailscale, hãy khởi động lại Tailscale để thay đổi có hiệu lực'
         },
         swap: {
           title: 'Tệp hoán đổi',
@@ -998,14 +998,15 @@ const vi = {
           sizeTip:
             'Việc này đặt kích thước tệp thành 128MB; có thể điều chỉnh trong Cài đặt > Hệ thống > Hiệu năng'
         },
-        restartTitle: 'Khởi động lại Tailscale',
-        restartDesc: 'Khởi động lại dịch vụ',
+        restartTitle: 'Khởi động lại bảo trì',
+        restartDesc: 'Áp dụng cài đặt đã thay đổi, hoặc kết nối lại nếu Tailscale bị treo',
         restartBtn: 'Khởi động lại',
         restart: 'Khởi động lại Tailscale?',
-        stopTitle: 'Dừng Tailscale',
-        stopBtn: 'Dừng',
+        bootTitle: 'Tự động khởi động',
         stop: 'Dừng Tailscale?',
-        stopDesc: 'Dừng dịch vụ và ngăn nó tự khởi động khi bật máy',
+        bootDesc: 'Khởi động Tailscale ngay và mỗi lần thiết bị khởi động, tắt mục này sẽ dừng nó',
+        stopConfirm: 'Dịch vụ sẽ bị dừng và không tự động khởi động. KVM này sẽ không còn truy cập được qua mạng Tailscale của bạn.',
+        startTimeout: 'Tailscale khởi động quá lâu, hãy kiểm tra lại sau ít phút',
         loading: 'Đang tải...',
         notInstall: 'Không tìm thấy Tailscale, vui lòng cài đặt',
         install: 'Cài đặt',
@@ -1018,11 +1019,11 @@ const vi = {
         upTailscale: 'Tải tailscale lên thư mục /usr/bin/ của thiết bị',
         upTailscaled: 'Tải tailscaled lên thư mục /usr/sbin/ của thiết bị',
         refresh: 'Làm mới trang hiện tại',
-        notRunning: 'Tailscale không chạy. Hãy bắt đầu nó để tiếp tục.',
-        run: 'Bắt đầu',
+        notRunning: 'Tailscale chưa chạy. Hãy bật "Tự động khởi động" để khởi động.',
         notLogin:
           'Thiết bị chưa được liên kết. Vui lòng đăng nhập và liên kết thiết bị này với tài khoản của bạn.',
         urlPeriod: 'URL này có hiệu lực trong 10 phút',
+        loginAt: 'Vui lòng đăng nhập tại',
         login: 'Đăng nhập',
         loginSuccess: 'Đăng nhập thành công',
         deviceName: 'Tên thiết bị',
@@ -1030,7 +1031,7 @@ const vi = {
         account: 'Tài khoản',
         logout: 'Đăng xuất',
         logoutDesc: 'Bạn có chắc chắn muốn đăng xuất không?',
-        uninstall: 'Gỡ cài đặt Tailscale',
+        uninstall: 'Gỡ cài đặt',
         uninstallDesc: 'Bạn có chắc chắn muốn gỡ cài đặt Tailscale không?',
         okBtn: 'Có',
         cancelBtn: 'Không'

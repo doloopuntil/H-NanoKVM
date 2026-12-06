@@ -1,36 +1,79 @@
 import { useState } from 'react';
-import { Button, Popconfirm } from 'antd';
+import { Button, Popconfirm, Switch } from 'antd';
 import { useTranslation } from 'react-i18next';
 
 import * as api from '@/api/extensions/tailscale.ts';
-import { attempt } from '@/lib/feedback.ts';
+import { attempt, toast } from '@/lib/feedback.ts';
 import { usePopconfirmColor } from '@/hooks/usePopconfirmColor.ts';
 import { SettingRow, SettingSection } from '@/components/setting-rows.tsx';
 
 type ServiceProps = {
+  // the service runs, and starts at boot
+  enabled: boolean;
   onSuccess: () => void;
 };
 
-type Loading = '' | 'restarting' | 'stopping';
+const POLL_INTERVAL_MS = 2000;
+const POLL_ATTEMPTS = 10;
 
-export const Service = ({ onSuccess }: ServiceProps) => {
+async function waitUntilRunning(): Promise<boolean> {
+  for (let i = 0; i < POLL_ATTEMPTS; i++) {
+    const rsp = await attempt(() => api.getStatus(), { quiet: true });
+    if (rsp && rsp.data?.state !== 'notRunning') return true;
+    await new Promise((resolve) => setTimeout(resolve, POLL_INTERVAL_MS));
+  }
+  return false;
+}
+
+type Loading = '' | 'restarting' | 'starting' | 'stopping';
+
+export const Service = ({ enabled, onSuccess }: ServiceProps) => {
   const { t } = useTranslation();
   const popconfirmColor = usePopconfirmColor();
 
   const [loading, setLoading] = useState<Loading>('');
 
-  function run(action: Exclude<Loading, ''>, request: typeof api.restart) {
+  async function run(action: Exclude<Loading, ''>, request: typeof api.restart) {
     if (loading !== '') return;
     setLoading(action);
 
-    attempt(() => request()).finally(() => {
-      setLoading('');
-      onSuccess();
-    });
+    const rsp = await attempt(() => request());
+    // the daemon reports "not running" for a while after it starts
+    if (rsp && action !== 'stopping' && !(await waitUntilRunning())) {
+      toast.error(t('settings.tailscale.startTimeout'));
+    }
+
+    setLoading('');
+    onSuccess();
   }
 
   return (
     <SettingSection title={t('settings.tailscale.service')}>
+      <SettingRow
+        label={t('settings.tailscale.bootTitle')}
+        description={t('settings.tailscale.bootDesc')}
+        isSwitch
+      >
+        {/* turning it off asks first; turning it on needs no question */}
+        <Popconfirm
+          color={popconfirmColor}
+          title={t('settings.tailscale.stop')}
+          description={t('settings.tailscale.stopConfirm')}
+          onConfirm={() => run('stopping', api.stop)}
+          okText={t('settings.tailscale.okBtn')}
+          cancelText={t('settings.tailscale.cancelBtn')}
+          placement="topRight"
+          styles={{ root: { maxWidth: 360 } }}
+          disabled={!enabled || loading !== ''}
+        >
+          <Switch
+            checked={enabled}
+            loading={loading === 'starting' || loading === 'stopping'}
+            onClick={enabled ? undefined : () => run('starting', api.start)}
+          />
+        </Popconfirm>
+      </SettingRow>
+
       <SettingRow
         label={t('settings.tailscale.restartTitle')}
         description={t('settings.tailscale.restartDesc')}
@@ -45,29 +88,8 @@ export const Service = ({ onSuccess }: ServiceProps) => {
           placement="topRight"
           disabled={loading !== ''}
         >
-          <Button loading={loading === 'restarting'} disabled={loading === 'stopping'}>
+          <Button loading={loading === 'restarting'} disabled={!enabled || loading !== ''}>
             {t('settings.tailscale.restartBtn')}
-          </Button>
-        </Popconfirm>
-      </SettingRow>
-
-      <SettingRow
-        label={t('settings.tailscale.stopTitle')}
-        description={t('settings.tailscale.stopDesc')}
-        inline
-      >
-        <Popconfirm
-          color={popconfirmColor}
-          title={t('settings.tailscale.stop')}
-          description={t('settings.tailscale.stopDesc')}
-          onConfirm={() => run('stopping', api.stop)}
-          okText={t('settings.tailscale.okBtn')}
-          cancelText={t('settings.tailscale.cancelBtn')}
-          placement="topRight"
-          disabled={loading !== ''}
-        >
-          <Button loading={loading === 'stopping'} disabled={loading === 'restarting'}>
-            {t('settings.tailscale.stopBtn')}
           </Button>
         </Popconfirm>
       </SettingRow>

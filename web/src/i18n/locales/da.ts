@@ -998,7 +998,7 @@ const da = {
         performance: 'Ydeevne',
         memory: {
           title: 'Hukommelsesoptimering',
-          tip: 'Holder Tailscales hukommelsesforbrug lavt, hvilket hjælper på en enhed med lidt RAM. Genstart Tailscale, for at ændringen træder i kraft.'
+          tip: 'Reducer Tailscales hukommelsesforbrug, genstart Tailscale, for at ændringen træder i kraft'
         },
         swap: {
           title: 'Swap-fil',
@@ -1006,14 +1006,15 @@ const da = {
           sizeTip:
             'Det sætter filstørrelsen til 128MB; juster den under Indstillinger > System > Ydelse'
         },
-        restartTitle: 'Genstart Tailscale',
-        restartDesc: 'Genstarter tjenesten',
+        restartTitle: 'Vedligeholdelsesgenstart',
+        restartDesc: 'Anvender ændrede indstillinger eller genopretter forbindelsen, hvis Tailscale hænger',
         restartBtn: 'Genstart',
         restart: 'Genstart Tailscale?',
-        stopTitle: 'Stop Tailscale',
-        stopBtn: 'Stop',
+        bootTitle: 'Start automatisk',
         stop: 'Stop Tailscale?',
-        stopDesc: 'Stopper tjenesten og forhindrer, at den starter ved opstart',
+        bootDesc: 'Starter Tailscale nu og hver gang enheden starter, og stopper det, når det slås fra',
+        stopConfirm: 'Tjenesten stoppes og starter ikke automatisk. Denne KVM kan ikke længere nås via dit Tailscale-netværk.',
+        startTimeout: 'Tailscale er længe om at starte, tjek igen om lidt',
         loading: 'Indlæser...',
         notInstall: 'Tailscale ikke fundet, installer det for at fuldføre opsætningen',
         install: 'Installer',
@@ -1026,11 +1027,11 @@ const da = {
         upTailscale: 'Upload tailscale til mappen /usr/bin/ på enheden',
         upTailscaled: 'Upload tailscaled til mappen /usr/sbin/ på enheden',
         refresh: 'Opdater siden',
-        notRunning: 'Tailscale kører ikke. Start det for at fortsætte.',
-        run: 'Start',
+        notRunning: 'Tailscale kører ikke. Slå "Start automatisk" til for at starte det.',
         notLogin:
           'Enheden er ikke tilknyttet en Tailscale-konto endnu. Log ind for at fuldføre tilknytningen til din konto.',
         urlPeriod: 'Denne URL er gyldig i 10 minutter',
+        loginAt: 'Log ind på',
         login: 'Log ind',
         loginSuccess: 'Log ind lykkedes',
         deviceName: 'Enhedens navn',
@@ -1038,7 +1039,7 @@ const da = {
         account: 'Konto',
         logout: 'Log ud',
         logoutDesc: 'Er du sikker på, at du vil logge ud?',
-        uninstall: 'Afinstaller Tailscale',
+        uninstall: 'Afinstaller',
         uninstallDesc: 'Er du sikker på, at du vil afinstallere Tailscale?',
         okBtn: 'Ja',
         cancelBtn: 'Nej'

@@ -1000,21 +1000,22 @@ const id = {
         performance: 'Kinerja',
         memory: {
           title: 'Optimasi memori',
-          tip: 'Menjaga penggunaan memori Tailscale tetap rendah, yang membantu pada perangkat dengan RAM terbatas. Mulai ulang Tailscale agar perubahan berlaku.'
+          tip: 'Mengurangi penggunaan memori Tailscale, mulai ulang Tailscale agar perubahan berlaku'
         },
         swap: {
           title: 'File swap',
           tip: 'Jika masalah terus berlanjut setelah mengaktifkan pengoptimalan memori, coba aktifkan file swap',
           sizeTip: 'Ini menetapkan ukuran file ke 128MB; sesuaikan di Pengaturan > Sistem > Kinerja'
         },
-        restartTitle: 'Mulai ulang Tailscale',
-        restartDesc: 'Memulai ulang layanan',
+        restartTitle: 'Mulai ulang pemeliharaan',
+        restartDesc: 'Menerapkan pengaturan yang diubah, atau menyambung ulang jika Tailscale macet',
         restartBtn: 'Mulai ulang',
         restart: 'Mulai ulang Tailscale?',
-        stopTitle: 'Hentikan Tailscale',
-        stopBtn: 'Hentikan',
+        bootTitle: 'Mulai otomatis',
         stop: 'Hentikan Tailscale?',
-        stopDesc: 'Menghentikan layanan dan mencegahnya berjalan saat boot',
+        bootDesc: 'Memulai Tailscale sekarang dan setiap kali perangkat boot, mematikan ini menghentikannya',
+        stopConfirm: 'Layanan akan dihentikan dan tidak dimulai otomatis. KVM ini tidak lagi dapat dijangkau melalui jaringan Tailscale Anda.',
+        startTimeout: 'Tailscale terlalu lama dimulai, periksa lagi sebentar lagi',
         loading: 'Memuat...',
         notInstall: 'Tailscale tidak ditemukan, silakan pasang',
         install: 'Memasang',
@@ -1027,11 +1028,11 @@ const id = {
         upTailscale: 'Unggah tailscale ke direktori /usr/bin/ di perangkat',
         upTailscaled: 'Unggah tailscaled ke direktori /usr/sbin/ di perangkat',
         refresh: 'Segarkan halaman ini',
-        notRunning: 'Tailscale tidak berjalan. Silakan mulai untuk melanjutkan.',
-        run: 'Mulai',
+        notRunning: 'Tailscale tidak berjalan. Aktifkan "Mulai otomatis" untuk memulainya.',
         notLogin:
           'Perangkat belum ditautkan. Silakan masuk dan tautkan perangkat ini ke akun Anda.',
         urlPeriod: 'Url ini berlaku selama 10 menit',
+        loginAt: 'Silakan login di',
         login: 'Masuk',
         loginSuccess: 'Berhasil masuk',
         deviceName: 'Nama perangkat',
@@ -1039,7 +1040,7 @@ const id = {
         account: 'Akun',
         logout: 'Keluar',
         logoutDesc: 'Apakah Anda yakin ingin logout?',
-        uninstall: 'Copot pemasangan Tailscale',
+        uninstall: 'Copot pemasangan',
         uninstallDesc: 'Apakah Anda yakin ingin menghapus instalan Tailscale?',
         okBtn: 'Ya',
         cancelBtn: 'Tidak'

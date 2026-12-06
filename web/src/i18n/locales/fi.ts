@@ -1001,7 +1001,7 @@ const fi = {
         performance: 'Suorituskyky',
         memory: {
           title: 'Muistin optimointi',
-          tip: 'Pitää Tailscalen muistinkäytön alhaisena, mikä auttaa laitteella, jossa on vähän RAM-muistia. Käynnistä Tailscale uudelleen, jotta muutos tulee voimaan.'
+          tip: 'Vähentää Tailscalen muistinkäyttöä, käynnistä Tailscale uudelleen, jotta muutos tulee voimaan'
         },
         swap: {
           title: 'Swap-tiedosto',
@@ -1009,14 +1009,15 @@ const fi = {
           sizeTip:
             'Tämä asettaa tiedoston kooksi 128 Mt; voit muuttaa sitä kohdassa Asetukset > Järjestelmä > Suorituskyky'
         },
-        restartTitle: 'Käynnistä Tailscale uudelleen',
-        restartDesc: 'Käynnistää palvelun uudelleen',
+        restartTitle: 'Huoltouudelleenkäynnistys',
+        restartDesc: 'Ottaa muuttuneet asetukset käyttöön tai yhdistää uudelleen, jos Tailscale on jumissa',
         restartBtn: 'Käynnistä uudelleen',
         restart: 'Käynnistetäänkö Tailscale uudelleen?',
-        stopTitle: 'Pysäytä Tailscale',
-        stopBtn: 'Pysäytä',
+        bootTitle: 'Käynnistä automaattisesti',
         stop: 'Pysäytetäänkö Tailscale?',
-        stopDesc: 'Pysäyttää palvelun ja estää sen käynnistymisen järjestelmän käynnistyessä',
+        bootDesc: 'Käynnistää Tailscalen nyt ja aina laitteen käynnistyessä, pois kytkeminen pysäyttää sen',
+        stopConfirm: 'Palvelu pysäytetään, eikä se käynnisty automaattisesti. Tähän KVM-laitteeseen ei enää pääse Tailscale-verkkosi kautta.',
+        startTimeout: 'Tailscalen käynnistyminen kestää liian kauan, tarkista hetken kuluttua uudelleen',
         loading: 'Ladataan...',
         notInstall: 'Tailscalea ei löytynyt, asenna se',
         install: 'Asenna',
@@ -1029,10 +1030,10 @@ const fi = {
         upTailscale: 'Lataa tailscale laitteen hakemistoon /usr/bin/',
         upTailscaled: 'Lataa tailscaled laitteen hakemistoon /usr/sbin/',
         refresh: 'Päivitä nykyinen sivu',
-        notRunning: 'Tailscale ei ole käynnissä. Käynnistä se jatkaaksesi.',
-        run: 'Käynnistä',
+        notRunning: 'Tailscale ei ole käynnissä. Käynnistä se kytkemällä päälle "Käynnistä automaattisesti".',
         notLogin: 'Laitetta ei ole vielä sidottu. Kirjaudu sisään ja sido laite tiliisi.',
         urlPeriod: 'Tämä URL on voimassa 10 minuuttia',
+        loginAt: 'Kirjaudu osoitteessa',
         login: 'Kirjaudu',
         loginSuccess: 'Kirjautuminen onnistui',
         deviceName: 'Laitteen nimi',
@@ -1040,7 +1041,7 @@ const fi = {
         account: 'Tili',
         logout: 'Kirjaudu ulos',
         logoutDesc: 'Haluatko varmasti kirjautua ulos?',
-        uninstall: 'Poista Tailscale',
+        uninstall: 'Poista',
         uninstallDesc: 'Haluatko varmasti poistaa Tailscalen?',
         okBtn: 'Kyllä',
         cancelBtn: 'Ei'
