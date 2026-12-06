@@ -44,7 +44,7 @@ export const Meter = ({
   </div>
 );
 
-// A bar made of two shares, such as the user and system time of the CPU.
+// A bar made of two shares: the user time of the CPU, then its system time.
 export const SplitMeter = ({
   label,
   caption,

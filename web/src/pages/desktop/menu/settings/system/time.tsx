@@ -216,7 +216,7 @@ export const TimeSettings = forwardRef<SystemActionHandle, TimeSettingsProps>(
             </SettingRow>
 
             <SettingRow
-              label={t('settings.system.time.syncNow')}
+              label={t('settings.system.time.syncNowTitle')}
               description={t('settings.system.time.syncNowDesc')}
               inline
             >
@@ -229,16 +229,6 @@ export const TimeSettings = forwardRef<SystemActionHandle, TimeSettingsProps>(
           <SectionDivider />
 
           <SettingSection title={t('settings.system.time.clock.title')}>
-            <SettingRow
-              label={t('settings.system.time.clock.current')}
-              description={data?.currentTime || '-'}
-              inline
-            >
-              <Button disabled={false} loading={isLoading} onClick={load}>
-                {t('settings.system.time.refresh')}
-              </Button>
-            </SettingRow>
-
             <SettingRow
               label={t('settings.system.time.clock.timezone')}
               description={t('settings.system.time.clock.description')}
@@ -256,6 +246,16 @@ export const TimeSettings = forwardRef<SystemActionHandle, TimeSettingsProps>(
                 }
                 className="w-44 text-right sm:w-72 [&_.ant-select-input]:text-right"
               />
+            </SettingRow>
+
+            <SettingRow
+              label={t('settings.system.time.clock.current')}
+              description={data?.currentTime || '-'}
+              inline
+            >
+              <Button disabled={false} loading={isLoading} onClick={load}>
+                {t('settings.system.time.refresh')}
+              </Button>
             </SettingRow>
           </SettingSection>
         </div>

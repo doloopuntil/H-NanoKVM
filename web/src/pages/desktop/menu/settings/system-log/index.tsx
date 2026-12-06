@@ -4,9 +4,10 @@ import { useTranslation } from 'react-i18next';
 
 import * as api from '@/api/system-log.ts';
 import type { SystemLogConfig } from '@/api/system-log.ts';
-import { rightAlignedNumber } from '@/lib/antd-styles.ts';
+import { fieldWidth, rightAlignedNumber } from '@/lib/antd-styles.ts';
 import { toast } from '@/lib/feedback.ts';
 import { useSettingsLoadState } from '@/hooks/useSettingsLoad.ts';
+import { LabelTip } from '@/components/label-tip.tsx';
 import { SectionDivider, SettingRow } from '@/components/setting-rows.tsx';
 
 import type { SystemActionHandle, SystemActionState } from '../system/action.ts';
@@ -202,7 +203,7 @@ export const SystemLog = forwardRef<SystemActionHandle, SystemLogProps>(
                   value={config.kernelConsoleLevel}
                   options={priorityOptions}
                   onChange={(kernelConsoleLevel) => patchConfig({ kernelConsoleLevel })}
-                  className="w-32 text-right sm:w-36"
+                  className={fieldWidth}
                 />
               </SettingRow>
             </div>
@@ -232,7 +233,7 @@ export const SystemLog = forwardRef<SystemActionHandle, SystemLogProps>(
                   status={hasInvalid ? 'error' : undefined}
                   disabled={!config.remoteEnabled}
                   onChange={(event) => patchConfig({ remoteHost: event.target.value })}
-                  className="w-36 text-right sm:w-36"
+                  className={fieldWidth}
                 />
               </SettingRow>
               <SettingRow
@@ -256,12 +257,12 @@ export const SystemLog = forwardRef<SystemActionHandle, SystemLogProps>(
             <SectionDivider />
 
             <div className="flex min-w-0 flex-col gap-6">
-              <div className="text-neutral-400">{t('settings.systemLog.local.title')}</div>
-              <Alert
-                type="info"
-                showIcon
-                title={t('settings.systemLog.local.description', { path: localLogFile })}
-              />
+              <div className="text-neutral-400">
+                <LabelTip
+                  text={t('settings.systemLog.local.title')}
+                  tip={t('settings.systemLog.local.description', { path: localLogFile })}
+                />
+              </div>
               <SettingRow
                 label={t('settings.systemLog.local.priority')}
                 description={t('settings.systemLog.local.priorityDesc')}
@@ -271,7 +272,7 @@ export const SystemLog = forwardRef<SystemActionHandle, SystemLogProps>(
                   value={config.priority}
                   options={priorityOptions}
                   onChange={(priority) => patchConfig({ priority })}
-                  className="w-32 text-right sm:w-36"
+                  className={fieldWidth}
                 />
               </SettingRow>
               <SettingRow
