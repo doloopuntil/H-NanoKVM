@@ -909,8 +909,7 @@ const id = {
         title: 'Akun',
         existing: 'Akun yang ada',
         newTitle: 'Akun baru',
-        role: 'Peran',
-        roleHelp: 'Penonton melihat layar. Operator juga mengendalikan mesin target. Administrator juga mengubah perangkat dan mengelola akun.',
+        newHint: 'Buat pengguna baru. Penonton dapat melihat layar. Operator juga dapat mengendalikan mesin target. Administrator juga dapat mengubah pengaturan perangkat dan mengelola akun.',
         roles: {
           viewer: 'Penonton',
           operator: 'Operator',

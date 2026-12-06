@@ -915,8 +915,7 @@ const it = {
         title: 'Account',
         existing: 'Account esistenti',
         newTitle: 'Nuovo account',
-        role: 'Ruolo',
-        roleHelp: 'Gli spettatori guardano lo schermo. Gli operatori controllano anche la macchina di destinazione. Gli amministratori modificano anche il dispositivo e gestiscono gli account.',
+        newHint: 'Crea un nuovo utente. Gli spettatori possono guardare lo schermo. Gli operatori possono inoltre controllare la macchina di destinazione. Gli amministratori possono inoltre modificare le impostazioni del dispositivo e gestire gli account.',
         roles: {
           viewer: 'Spettatore',
           operator: 'Operatore',

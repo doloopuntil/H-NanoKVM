@@ -909,8 +909,7 @@ const nb = {
         title: 'Kontoer',
         existing: 'Eksisterende kontoer',
         newTitle: 'Ny konto',
-        role: 'Rolle',
-        roleHelp: 'Seere ser skjermen. Operatører styrer også målmaskinen. Administratorer endrer også enheten og administrerer kontoer.',
+        newHint: 'Opprett en ny bruker. Seere kan se skjermen. Operatører kan i tillegg styre målmaskinen. Administratorer kan i tillegg endre enhetsinnstillinger og administrere kontoer.',
         roles: {
           viewer: 'Seer',
           operator: 'Operatør',

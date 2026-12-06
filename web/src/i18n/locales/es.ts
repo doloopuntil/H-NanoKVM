@@ -914,8 +914,7 @@ const es = {
         title: 'Cuentas',
         existing: 'Cuentas existentes',
         newTitle: 'Cuenta nueva',
-        role: 'Rol',
-        roleHelp: 'Los espectadores miran la pantalla. Los operadores también controlan la máquina de destino. Los administradores también cambian el dispositivo y gestionan las cuentas.',
+        newHint: 'Crea un usuario nuevo. Los espectadores pueden ver la pantalla. Los operadores pueden, además, controlar la máquina de destino. Los administradores pueden, además, cambiar los ajustes del dispositivo y gestionar las cuentas.',
         roles: {
           viewer: 'Espectador',
           operator: 'Operador',

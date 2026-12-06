@@ -906,8 +906,7 @@ const tr = {
         title: 'Hesaplar',
         existing: 'Mevcut hesaplar',
         newTitle: 'Yeni hesap',
-        role: 'Rol',
-        roleHelp: 'İzleyiciler ekranı izler. Operatörler hedef makineyi de kontrol eder. Yöneticiler cihazı da değiştirir ve hesapları yönetir.',
+        newHint: 'Yeni bir kullanıcı oluşturun. İzleyiciler ekranı izleyebilir. Operatörler ek olarak hedef makineyi kontrol edebilir. Yöneticiler ek olarak cihaz ayarlarını değiştirebilir ve hesapları yönetebilir.',
         roles: {
           viewer: 'İzleyici',
           operator: 'Operatör',

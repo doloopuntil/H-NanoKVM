@@ -902,8 +902,7 @@ const cz = {
         title: 'Účty',
         existing: 'Existující účty',
         newTitle: 'Nový účet',
-        role: 'Role',
-        roleHelp: 'Diváci sledují obrazovku. Operátoři také ovládají cílový počítač. Správci také mění zařízení a spravují účty.',
+        newHint: 'Vytvořte nového uživatele. Diváci mohou sledovat obrazovku. Operátoři mohou navíc ovládat cílový počítač. Správci mohou navíc měnit nastavení zařízení a spravovat účty.',
         roles: {
           viewer: 'Divák',
           operator: 'Operátor',

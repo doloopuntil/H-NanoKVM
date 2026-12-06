@@ -914,8 +914,7 @@ const hu = {
         title: 'Fiókok',
         existing: 'Meglévő fiókok',
         newTitle: 'Új fiók',
-        role: 'Szerepkör',
-        roleHelp: 'A megfigyelők nézik a képernyőt. Az operátorok a célgépet is vezérlik. A rendszergazdák az eszközt is módosítják, és kezelik a fiókokat.',
+        newHint: 'Új felhasználó létrehozása. A megfigyelők nézhetik a képernyőt. Az operátorok emellett vezérelhetik a célgépet. A rendszergazdák emellett módosíthatják az eszköz beállításait és kezelhetik a fiókokat.',
         roles: {
           viewer: 'Megfigyelő',
           operator: 'Operátor',

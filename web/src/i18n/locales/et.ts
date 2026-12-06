@@ -897,8 +897,7 @@ const et = {
         title: 'Kontod',
         existing: 'Olemasolevad kontod',
         newTitle: 'Uus konto',
-        role: 'Roll',
-        roleHelp: 'Vaatajad vaatavad ekraani. Operaatorid juhivad ka sihtarvutit. Administraatorid muudavad ka seadet ja haldavad kontosid.',
+        newHint: 'Loo uus kasutaja. Vaatajad saavad ekraani vaadata. Operaatorid saavad lisaks sihtarvutit juhtida. Administraatorid saavad lisaks muuta seadme sätteid ja hallata kontosid.',
         roles: {
           viewer: 'Vaataja',
           operator: 'Operaator',

@@ -918,8 +918,7 @@ const de = {
         title: 'Konten',
         existing: 'Vorhandene Konten',
         newTitle: 'Neues Konto',
-        role: 'Rolle',
-        roleHelp: 'Betrachter sehen den Bildschirm. Bediener steuern zusätzlich den Zielrechner. Administratoren ändern zusätzlich das Gerät und verwalten die Konten.',
+        newHint: 'Legen Sie einen neuen Benutzer an. Betrachter können den Bildschirm sehen. Bediener können zusätzlich den Zielrechner steuern. Administratoren können zusätzlich Geräteeinstellungen ändern und Konten verwalten.',
         roles: {
           viewer: 'Betrachter',
           operator: 'Bediener',

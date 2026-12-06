@@ -907,8 +907,7 @@ const pl = {
         title: 'Konta',
         existing: 'Istniejące konta',
         newTitle: 'Nowe konto',
-        role: 'Rola',
-        roleHelp: 'Obserwatorzy oglądają ekran. Operatorzy sterują też maszyną docelową. Administratorzy zmieniają też urządzenie i zarządzają kontami.',
+        newHint: 'Utwórz nowego użytkownika. Obserwatorzy mogą oglądać ekran. Operatorzy mogą dodatkowo sterować maszyną docelową. Administratorzy mogą dodatkowo zmieniać ustawienia urządzenia i zarządzać kontami.',
         roles: {
           viewer: 'Obserwator',
           operator: 'Operator',

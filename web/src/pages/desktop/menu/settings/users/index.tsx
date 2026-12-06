@@ -1,15 +1,16 @@
 import { useState } from 'react';
-import { Button, Input, Popconfirm, Select } from 'antd';
+import { Button, Input, Modal, Popconfirm, Select, Tooltip } from 'antd';
 import { useAtomValue } from 'jotai';
 import { useTranslation } from 'react-i18next';
 
 import * as api from '@/api/auth.ts';
+import { fieldWidth } from '@/lib/antd-styles.ts';
 import { attempt, toast } from '@/lib/feedback.ts';
 import { isRole, ROLES, type Role } from '@/lib/role.ts';
 import { usernameAtom } from '@/jotai/account.ts';
 import { usePopconfirmColor } from '@/hooks/usePopconfirmColor.ts';
 import { useSettingsLoadState } from '@/hooks/useSettingsLoad.ts';
-import { LabelTip } from '@/components/label-tip.tsx';
+import { DialogHint } from '@/components/dialog-parts.tsx';
 import { PageHeader } from '@/components/page-header.tsx';
 import { PasswordDialog, type PasswordForm } from '@/components/password-dialog.tsx';
 import { confirmOkProps } from '@/components/popconfirm-ok.ts';
@@ -31,6 +32,7 @@ export const Users = () => {
   const [newPassword, setNewPassword] = useState('');
   const [newRole, setNewRole] = useState<Role>('operator');
   const [isAdding, setIsAdding] = useState(false);
+  const [isAddOpen, setIsAddOpen] = useState(false);
   const [resetUser, setResetUser] = useState<string | null>(null);
 
   const { status, reload } = useSettingsLoadState(api.listUsers, (rsp) =>
@@ -43,16 +45,22 @@ export const Users = () => {
   }));
 
   function add() {
+    if (isAdding || !newName.trim() || !newPassword) return;
     setIsAdding(true);
     attempt(() => api.createUser(newName.trim(), newPassword, newRole))
       .then((rsp) => {
         if (!rsp) return;
         toast.success(t('settings.users.added'));
-        setNewName('');
-        setNewPassword('');
+        setIsAddOpen(false);
         reload();
       })
       .finally(() => setIsAdding(false));
+  }
+
+  function clearNew() {
+    setNewName('');
+    setNewPassword('');
+    setNewRole('operator');
   }
 
   function changeRole(username: string, role: Role) {
@@ -88,6 +96,11 @@ export const Users = () => {
   }
 
   const ready = status === 'ready';
+  const profilePath = [
+    t('settings.title'),
+    t('settings.user.title'),
+    t('settings.account.title')
+  ].join(' > ');
 
   return (
     <>
@@ -103,15 +116,27 @@ export const Users = () => {
             >
               <div className="flex flex-wrap items-center justify-end gap-2">
                 <Select
-                  className="w-36"
+                  className={fieldWidth}
                   value={user.role}
                   options={roleOptions}
                   disabled={!ready}
                   onChange={(role) => changeRole(user.username, role)}
                 />
-                <Button disabled={!ready} onClick={() => setResetUser(user.username)}>
-                  {t('settings.users.reset')}
-                </Button>
+                {user.username === self ? (
+                  <Tooltip
+                    title={t('settings.about.changeIn', { path: profilePath })}
+                    placement="top"
+                    styles={{ root: { maxWidth: '270px' } }}
+                  >
+                    <span className="inline-flex">
+                      <Button disabled>{t('settings.users.reset')}</Button>
+                    </span>
+                  </Tooltip>
+                ) : (
+                  <Button disabled={!ready} onClick={() => setResetUser(user.username)}>
+                    {t('settings.users.reset')}
+                  </Button>
+                )}
                 <Popconfirm
                   color={popconfirmColor}
                   placement="topRight"
@@ -132,49 +157,45 @@ export const Users = () => {
 
         <SectionDivider />
 
-        <SettingSection title={t('settings.users.newTitle')}>
-          <SettingRow label={t('auth.placeholderUsername')}>
-            <Input
-              className="w-full text-right sm:w-48"
-              value={newName}
-              maxLength={64}
-              autoComplete="off"
-              onChange={(e) => setNewName(e.target.value)}
-            />
-          </SettingRow>
-
-          <SettingRow label={t('auth.placeholderPassword')}>
-            <Input.Password
-              className="w-full sm:w-48"
-              value={newPassword}
-              autoComplete="new-password"
-              onChange={(e) => setNewPassword(e.target.value)}
-            />
-          </SettingRow>
-
-          <SettingRow
-            label={<LabelTip text={t('settings.users.role')} tip={t('settings.users.roleHelp')} />}
-          >
-            <Select
-              className="w-full sm:w-48"
-              value={newRole}
-              options={roleOptions}
-              onChange={setNewRole}
-            />
-          </SettingRow>
-
-          <div className="flex justify-end">
-            <Button
-              type="primary"
-              loading={isAdding}
-              disabled={!ready || !newName.trim() || !newPassword}
-              onClick={add}
-            >
-              {t('settings.users.add')}
-            </Button>
-          </div>
-        </SettingSection>
+        <div className="flex justify-end">
+          <Button type="primary" disabled={!ready} onClick={() => setIsAddOpen(true)}>
+            {t('settings.users.add')}
+          </Button>
+        </div>
       </div>
+
+      <Modal
+        open={isAddOpen}
+        title={t('settings.users.newTitle')}
+        okText={t('settings.users.add')}
+        cancelText={t('common.cancel')}
+        okButtonProps={{ disabled: !newName.trim() || !newPassword, loading: isAdding }}
+        centered
+        destroyOnHidden
+        afterClose={clearNew}
+        onOk={add}
+        onCancel={() => setIsAddOpen(false)}
+      >
+        <DialogHint>{t('settings.users.newHint')}</DialogHint>
+
+        <div className="flex flex-col gap-3">
+          <Input
+            value={newName}
+            maxLength={64}
+            autoComplete="off"
+            placeholder={t('auth.placeholderUsername')}
+            onChange={(e) => setNewName(e.target.value)}
+          />
+          <Input.Password
+            value={newPassword}
+            autoComplete="new-password"
+            placeholder={t('auth.placeholderPassword')}
+            onChange={(e) => setNewPassword(e.target.value)}
+            onPressEnter={add}
+          />
+          <Select value={newRole} options={roleOptions} onChange={setNewRole} />
+        </div>
+      </Modal>
 
       <PasswordDialog
         open={resetUser !== null}

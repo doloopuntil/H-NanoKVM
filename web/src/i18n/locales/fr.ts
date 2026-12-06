@@ -916,8 +916,7 @@ const fr = {
         title: 'Comptes',
         existing: 'Comptes existants',
         newTitle: 'Nouveau compte',
-        role: 'Rôle',
-        roleHelp: "Les observateurs regardent l'écran. Les opérateurs contrôlent aussi la machine cible. Les administrateurs modifient aussi l'appareil et gèrent les comptes.",
+        newHint: "Créez un nouvel utilisateur. Les observateurs peuvent regarder l'écran. Les opérateurs peuvent en plus contrôler la machine cible. Les administrateurs peuvent en plus modifier les réglages de l'appareil et gérer les comptes.",
         roles: {
           viewer: 'Observateur',
           operator: 'Opérateur',

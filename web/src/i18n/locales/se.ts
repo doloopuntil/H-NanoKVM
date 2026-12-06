@@ -909,8 +909,7 @@ const se = {
         title: 'Konton',
         existing: 'Befintliga konton',
         newTitle: 'Nytt konto',
-        role: 'Roll',
-        roleHelp: 'Tittare ser skärmen. Operatörer styr också målmaskinen. Administratörer ändrar också enheten och hanterar konton.',
+        newHint: 'Skapa en ny användare. Tittare kan se skärmen. Operatörer kan dessutom styra målmaskinen. Administratörer kan dessutom ändra enhetens inställningar och hantera konton.',
         roles: {
           viewer: 'Tittare',
           operator: 'Operatör',

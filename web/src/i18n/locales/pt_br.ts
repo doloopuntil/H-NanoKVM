@@ -908,8 +908,7 @@ const pt_br = {
         title: 'Contas',
         existing: 'Contas existentes',
         newTitle: 'Nova conta',
-        role: 'Função',
-        roleHelp: 'Espectadores assistem à tela. Operadores também controlam a máquina de destino. Administradores também alteram o dispositivo e gerenciam as contas.',
+        newHint: 'Crie um novo usuário. Espectadores podem assistir à tela. Operadores podem, além disso, controlar a máquina de destino. Administradores podem, além disso, alterar as configurações do dispositivo e gerenciar as contas.',
         roles: {
           viewer: 'Espectador',
           operator: 'Operador',

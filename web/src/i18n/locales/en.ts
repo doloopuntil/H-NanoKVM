@@ -897,8 +897,7 @@ const en = {
         title: 'Accounts',
         existing: 'Existing accounts',
         newTitle: 'New account',
-        role: 'Role',
-        roleHelp: 'Viewers watch the screen. Operators also control the target machine. Administrators also change the device and manage accounts.',
+        newHint: 'Create a new user. Viewers can watch the screen. Operators can in addition control the target machine. Administrators can in addition change device settings and manage accounts.',
         roles: {
           viewer: 'Viewer',
           operator: 'Operator',
