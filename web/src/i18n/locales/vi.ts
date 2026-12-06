@@ -1064,6 +1064,7 @@ const vi = {
           appUpdateRequired:
             'Hãy cập nhật ứng dụng lên {{version}} trước khi cài đặt bản cập nhật hệ thống này',
           requiredAppVersion: 'Phiên bản ứng dụng bắt buộc',
+          requiresApp: 'Yêu cầu phiên bản ứng dụng {{version}} trở lên',
           downloadFailed: 'Tải xuống hoặc xác minh thất bại',
           available: 'Có bản cập nhật hệ thống nền.',
           downloading: 'Đang tải xuống và xác minh cập nhật hệ thống...',
@@ -1098,7 +1099,7 @@ const vi = {
           refresh: 'Làm mới',
           releaseNotes: 'Ghi chú phát hành',
           systemVersion: 'Phiên bản hệ thống',
-          kernel: 'Kernel',
+          kernel: 'Phiên bản kernel',
           stagedVersion: 'Phiên bản đã chuẩn bị',
           archive: 'Lưu trữ',
           requiredFree: 'Dung lượng trống cần thiết',
@@ -1113,22 +1114,22 @@ const vi = {
           rollbackBackup: 'Bản sao lưu rollback'
         },
         offline: {
-          title: 'Tải lên gói ứng dụng',
+          title: 'Gói ứng dụng',
           desc: 'Cài đặt gói ứng dụng từ máy tính này. Sau đó máy chủ sẽ khởi động lại.',
           installTitle: 'Cài đặt bản cập nhật ứng dụng?',
           installDesc: 'Ứng dụng sẽ được thay thế và máy chủ khởi động lại. Bạn cần đăng nhập lại.'
         },
         local: {
-          title: 'Tải lên gói hệ thống',
+          title: 'Gói hệ thống',
           desc: 'Cài đặt gói hệ thống từ máy tính này. Một tệp chứa tệp lưu trữ và siêu dữ liệu đã ký của nó.',
-          choose: 'Chọn tệp',
+          choose: 'Tải lên',
           invalidFile: 'Chọn một gói có đuôi .tar hoặc .tar.gz.',
           diskTitle: 'Tắt đĩa ảo?',
           diskWarn:
             'Gói được lưu vào /data, vốn chỉ đọc khi đĩa ảo đang bật. Sau khi tắt, máy tính không còn truy cập được /data. Tiếp tục?',
           uploading: 'Đang tải lên',
           verifying: 'Đang xác minh và chuẩn bị gói',
-          keyTitle: 'Khóa cập nhật cục bộ',
+          keyTitle: 'Khóa công khai',
           keyDesc: 'Khóa công khai định dạng PEM được phép ký các gói do bạn tự xây dựng',
           keyNone: 'Chưa đặt khóa',
           keySet: 'Đặt khóa',

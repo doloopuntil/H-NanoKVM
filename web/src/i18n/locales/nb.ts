@@ -1074,6 +1074,7 @@ const nb = {
           appUpdateRequired:
             'Oppdater applikasjonen til {{version}} før du installerer denne systemoppdateringen',
           requiredAppVersion: 'Påkrevd applikasjonsversjon',
+          requiresApp: 'Krever applikasjonsversjon {{version}} eller nyere',
           downloadFailed: 'Nedlasting eller verifisering mislyktes',
           available: 'En oppdatering av basissystemet er tilgjengelig.',
           downloading: 'Laster ned og verifiserer systemoppdatering...',
@@ -1108,7 +1109,7 @@ const nb = {
           refresh: 'Oppdater',
           releaseNotes: 'Versjonsnotater',
           systemVersion: 'Systemversjon',
-          kernel: 'Kernel',
+          kernel: 'Kjerneversjon',
           stagedVersion: 'Klargjort versjon',
           archive: 'Arkiv',
           requiredFree: 'Påkrevd ledig plass',
@@ -1123,22 +1124,22 @@ const nb = {
           rollbackBackup: 'Rollback-sikkerhetskopi'
         },
         offline: {
-          title: 'Last opp programpakke',
+          title: 'Programpakke',
           desc: 'Installer en programpakke fra denne datamaskinen. Serveren starter på nytt etterpå.',
           installTitle: 'Installere programoppdatering?',
           installDesc: 'Programmet erstattes, og serveren starter på nytt. Du må logge inn igjen.'
         },
         local: {
-          title: 'Last opp systempakke',
+          title: 'Systempakke',
           desc: 'Installer en systempakke fra denne datamaskinen. Én fil inneholder arkivet og de signerte metadataene.',
-          choose: 'Velg fil',
+          choose: 'Last opp',
           invalidFile: 'Velg en pakke som slutter på .tar eller .tar.gz.',
           diskTitle: 'Slå av den virtuelle disken?',
           diskWarn:
             'Pakken lagres på /data, som er skrivebeskyttet mens den virtuelle disken er på. Når den slås av, får ikke datamaskinen lenger tilgang til /data. Fortsette?',
           uploading: 'Laster opp',
           verifying: 'Verifiserer og klargjør pakken',
-          keyTitle: 'Lokal oppdateringsnøkkel',
+          keyTitle: 'Offentlig nøkkel',
           keyDesc: 'Offentlig nøkkel i PEM-format som kan signere pakker du bygger selv',
           keyNone: 'Ingen nøkkel angitt',
           keySet: 'Angi nøkkel',

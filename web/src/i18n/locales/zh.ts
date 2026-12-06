@@ -1025,6 +1025,7 @@ const zh = {
           queryFailed: '获取系统版本失败',
           appUpdateRequired: '请先将应用更新到 {{version}}，再安装此系统更新',
           requiredAppVersion: '所需应用版本',
+          requiresApp: '需要应用版本 {{version}} 或更高',
           downloadFailed: '下载或验证失败',
           available: '有可用的基础系统更新。',
           downloading: '正在下载并验证系统更新...',
@@ -1053,7 +1054,7 @@ const zh = {
           refresh: '刷新',
           releaseNotes: '发行说明',
           systemVersion: '系统版本',
-          kernel: 'Kernel',
+          kernel: '内核版本',
           stagedVersion: '已暂存版本',
           archive: '归档',
           requiredFree: '所需可用空间',
@@ -1068,22 +1069,22 @@ const zh = {
           rollbackBackup: 'Rollback 备份'
         },
         offline: {
-          title: '上传应用包',
+          title: '应用包',
           desc: '从此计算机安装应用包。之后服务器将重新启动。',
           installTitle: '安装应用更新？',
           installDesc: '应用将被替换，服务器将重新启动。需要重新登录。'
         },
         local: {
-          title: '上传系统包',
+          title: '系统包',
           desc: '从此计算机安装系统包。一个文件包含归档文件及其已签名的元数据。',
-          choose: '选择文件',
+          choose: '上传',
           invalidFile: '请选择以 .tar 或 .tar.gz 结尾的包。',
           diskTitle: '是否关闭虚拟磁盘功能？',
           diskWarn:
             '包会保存到 /data 目录，而虚拟磁盘开启时该目录为只读。关闭虚拟磁盘后，电脑将无法再访问 /data 目录。是否继续？',
           uploading: '正在上传',
           verifying: '正在验证并准备系统包',
-          keyTitle: '本地更新密钥',
+          keyTitle: '公钥',
           keyDesc: '可为您自行构建的包签名的 PEM 格式公钥',
           keyNone: '未设置密钥',
           keySet: '设置密钥',

@@ -1077,6 +1077,7 @@ const ca = {
           appUpdateRequired:
             "Actualitza l'aplicació a {{version}} abans d'instal·lar aquesta actualització del sistema",
           requiredAppVersion: "Versió d'aplicació necessària",
+          requiresApp: "Requereix la versió {{version}} o posterior de l'aplicació",
           downloadFailed: 'La descàrrega o verificació ha fallat',
           available: 'Hi ha una actualització del sistema base disponible.',
           downloading: "Descarregant i verificant l'actualització del sistema...",
@@ -1111,7 +1112,7 @@ const ca = {
           refresh: 'Actualitza',
           releaseNotes: 'Notes de versió',
           systemVersion: 'Versió del sistema',
-          kernel: 'Kernel',
+          kernel: 'Versió del kernel',
           stagedVersion: 'Versió preparada',
           archive: 'Arxiu',
           requiredFree: 'Espai lliure requerit',
@@ -1126,23 +1127,23 @@ const ca = {
           rollbackBackup: 'Còpia de rollback'
         },
         offline: {
-          title: "Puja un paquet de l'aplicació",
+          title: "Paquet de l'aplicació",
           desc: "Instal·la un paquet de l'aplicació des d'aquest ordinador. El servidor es reinicia després.",
           installTitle: "Instal·lar l'actualització de l'aplicació?",
           installDesc:
             "L'aplicació se substitueix i el servidor es reinicia. Hauràs de tornar a iniciar la sessió."
         },
         local: {
-          title: 'Puja un paquet del sistema',
+          title: 'Paquet del sistema',
           desc: "Instal·la un paquet del sistema des d'aquest ordinador. Un sol fitxer conté l'arxiu i les seves metadades signades.",
-          choose: 'Tria el fitxer',
+          choose: 'Puja',
           invalidFile: 'Selecciona un paquet que acabi en .tar o .tar.gz.',
           diskTitle: 'Apagar el disc virtual?',
           diskWarn:
             "El paquet es desa a /data, que és de només lectura mentre el disc virtual està activat. Si l'apagues, l'ordinador ja no pot accedir a /data. Vols continuar?",
           uploading: 'Pujant',
           verifying: 'Verificant i preparant el paquet',
-          keyTitle: "Clau d'actualització local",
+          keyTitle: 'Clau pública',
           keyDesc: 'Clau pública en format PEM que pot signar els paquets que compilis tu mateix',
           keyNone: 'Cap clau definida',
           keySet: 'Defineix la clau',

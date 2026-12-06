@@ -1073,6 +1073,7 @@ const se = {
           appUpdateRequired:
             'Uppdatera programmet till {{version}} innan du installerar den här systemuppdateringen',
           requiredAppVersion: 'Programversion som krävs',
+          requiresApp: 'Kräver programversion {{version}} eller senare',
           downloadFailed: 'Nedladdning eller verifiering misslyckades',
           available: 'En uppdatering av bassystemet är tillgänglig.',
           downloading: 'Laddar ned och verifierar systemuppdatering...',
@@ -1107,7 +1108,7 @@ const se = {
           refresh: 'Uppdatera',
           releaseNotes: 'Versionsnoteringar',
           systemVersion: 'Systemversion',
-          kernel: 'Kernel',
+          kernel: 'Kärnversion',
           stagedVersion: 'Förberedd version',
           archive: 'Arkiv',
           requiredFree: 'Krävt ledigt utrymme',
@@ -1122,22 +1123,22 @@ const se = {
           rollbackBackup: 'Rollback-säkerhetskopia'
         },
         offline: {
-          title: 'Ladda upp programpaket',
+          title: 'Programpaket',
           desc: 'Installera ett programpaket från den här datorn. Servern startar om efteråt.',
           installTitle: 'Installera programuppdatering?',
           installDesc: 'Programmet ersätts och servern startar om. Du måste logga in igen.'
         },
         local: {
-          title: 'Ladda upp systempaket',
+          title: 'Systempaket',
           desc: 'Installera ett systempaket från den här datorn. En fil innehåller arkivet och dess signerade metadata.',
-          choose: 'Välj fil',
+          choose: 'Ladda upp',
           invalidFile: 'Välj ett paket som slutar på .tar eller .tar.gz.',
           diskTitle: 'Stänga av den virtuella disken?',
           diskWarn:
             'Paketet sparas på /data, som är skrivskyddat medan den virtuella disken är på. När den stängs av kommer datorn inte åt /data. Fortsätta?',
           uploading: 'Laddar upp',
           verifying: 'Verifierar och förbereder paketet',
-          keyTitle: 'Lokal uppdateringsnyckel',
+          keyTitle: 'Offentlig nyckel',
           keyDesc: 'Publik nyckel i PEM-format som får signera paket du bygger själv',
           keyNone: 'Ingen nyckel angiven',
           keySet: 'Ange nyckel',

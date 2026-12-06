@@ -1060,6 +1060,7 @@ const en = {
           appUpdateRequired:
             'Update the application to {{version}} before installing this system update',
           requiredAppVersion: 'Required application version',
+          requiresApp: 'Requires application version {{version}} or newer',
           downloadFailed: 'Download or verification failed',
           available: 'A base-system update is available.',
           downloading: 'Downloading and verifying system update...',
@@ -1093,7 +1094,7 @@ const en = {
           refresh: 'Refresh',
           releaseNotes: 'Release notes',
           systemVersion: 'System version',
-          kernel: 'Kernel',
+          kernel: 'Kernel version',
           stagedVersion: 'Staged version',
           archive: 'Archive',
           requiredFree: 'Required free space',
@@ -1108,23 +1109,23 @@ const en = {
           rollbackBackup: 'Rollback backup'
         },
         offline: {
-          title: 'Upload application bundle',
+          title: 'Application bundle',
           desc: 'Install an application bundle from this computer. The server restarts afterwards.',
           installTitle: 'Install application update?',
           installDesc:
             'The application is replaced and the server restarts. You will have to sign in again.'
         },
         local: {
-          title: 'Upload system bundle',
+          title: 'System bundle',
           desc: 'Install a system bundle from this computer. One file holds the archive and its signed metadata.',
-          choose: 'Choose file',
+          choose: 'Upload',
           invalidFile: 'Select a bundle ending in .tar or .tar.gz.',
           diskTitle: 'Turn off the virtual disk?',
           diskWarn:
             'The bundle is stored on /data, which is read-only while the virtual disk is on. Turning the virtual disk off means the computer can no longer access /data. Continue?',
           uploading: 'Uploading',
           verifying: 'Verifying and staging the bundle',
-          keyTitle: 'Local update key',
+          keyTitle: 'Public key',
           keyDesc: 'Public key in PEM format that may sign the bundles you build yourself',
           keyNone: 'No key set',
           keySet: 'Set key',

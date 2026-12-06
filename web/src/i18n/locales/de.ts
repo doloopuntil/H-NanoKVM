@@ -1085,6 +1085,7 @@ const de = {
           appUpdateRequired:
             'Aktualisieren Sie die Anwendung auf {{version}}, bevor Sie dieses Systemupdate installieren',
           requiredAppVersion: 'Erforderliche Anwendungsversion',
+          requiresApp: 'Erfordert Anwendungsversion {{version}} oder neuer',
           downloadFailed: 'Download oder Verifizierung fehlgeschlagen',
           available: 'Ein Update für das Basissystem ist verfügbar.',
           downloading: 'Systemupdate wird heruntergeladen und verifiziert...',
@@ -1120,7 +1121,7 @@ const de = {
           refresh: 'Aktualisieren',
           releaseNotes: 'Versionshinweise',
           systemVersion: 'Systemversion',
-          kernel: 'Kernel',
+          kernel: 'Kernel-Version',
           stagedVersion: 'Vorbereitete Version',
           archive: 'Archiv',
           requiredFree: 'Erforderlicher freier Speicher',
@@ -1135,23 +1136,23 @@ const de = {
           rollbackBackup: 'Rollback-Sicherung'
         },
         offline: {
-          title: 'Anwendungspaket hochladen',
+          title: 'Anwendungspaket',
           desc: 'Ein Anwendungspaket von diesem Computer installieren. Danach startet der Server neu.',
           installTitle: 'Anwendungsupdate installieren?',
           installDesc:
             'Die Anwendung wird ersetzt und der Server startet neu. Danach ist eine erneute Anmeldung nötig.'
         },
         local: {
-          title: 'Systempaket hochladen',
+          title: 'Systempaket',
           desc: 'Ein Systempaket von diesem Computer installieren. Eine Datei enthält das Archiv und seine signierten Metadaten.',
-          choose: 'Datei auswählen',
+          choose: 'Hochladen',
           invalidFile: 'Ein Paket mit der Endung .tar oder .tar.gz auswählen.',
           diskTitle: 'Virtuelles Laufwerk ausschalten?',
           diskWarn:
             'Das Paket wird auf /data gespeichert, das bei eingeschaltetem virtuellem Laufwerk schreibgeschützt ist. Nach dem Ausschalten kann der Computer nicht mehr auf /data zugreifen. Fortfahren?',
           uploading: 'Wird hochgeladen',
           verifying: 'Paket wird geprüft und bereitgestellt',
-          keyTitle: 'Lokaler Update-Schlüssel',
+          keyTitle: 'Öffentlicher Schlüssel',
           keyDesc:
             'Öffentlicher Schlüssel im PEM-Format, der selbst erstellte Pakete signieren darf',
           keyNone: 'Kein Schlüssel gesetzt',

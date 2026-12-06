@@ -1055,6 +1055,7 @@ const ko = {
           appUpdateRequired:
             '이 시스템 업데이트를 설치하기 전에 애플리케이션을 {{version}} 버전으로 업데이트하세요',
           requiredAppVersion: '필요한 애플리케이션 버전',
+          requiresApp: '애플리케이션 버전 {{version}} 이상이 필요합니다',
           downloadFailed: '다운로드 또는 검증 실패',
           available: '기본 시스템 업데이트가 있습니다.',
           downloading: '시스템 업데이트 다운로드 및 검증 중...',
@@ -1086,7 +1087,7 @@ const ko = {
           refresh: '새로 고침',
           releaseNotes: '릴리스 노트',
           systemVersion: '시스템 버전',
-          kernel: 'Kernel',
+          kernel: '커널 버전',
           stagedVersion: '준비된 버전',
           archive: '아카이브',
           requiredFree: '필요한 여유 공간',
@@ -1101,22 +1102,22 @@ const ko = {
           rollbackBackup: 'Rollback 백업'
         },
         offline: {
-          title: '애플리케이션 번들 업로드',
+          title: '애플리케이션 번들',
           desc: '이 컴퓨터에서 애플리케이션 번들을 설치합니다. 이후 서버가 다시 시작됩니다.',
           installTitle: '애플리케이션 업데이트를 설치할까요?',
           installDesc: '애플리케이션이 교체되고 서버가 다시 시작됩니다. 다시 로그인해야 합니다.'
         },
         local: {
-          title: '시스템 번들 업로드',
+          title: '시스템 번들',
           desc: '이 컴퓨터에서 시스템 번들을 설치합니다. 파일 하나에 아카이브와 서명된 메타데이터가 들어 있습니다.',
-          choose: '파일 선택',
+          choose: '업로드',
           invalidFile: '.tar 또는 .tar.gz로 끝나는 번들을 선택하세요.',
           diskTitle: '가상 디스크를 끄시겠습니까?',
           diskWarn:
             '번들은 /data에 저장되며, 가상 디스크가 켜져 있는 동안에는 읽기 전용입니다. 가상 디스크를 끄면 컴퓨터에서 /data에 접근할 수 없게 됩니다. 계속하시겠습니까?',
           uploading: '업로드 중',
           verifying: '번들을 확인하고 준비하는 중',
-          keyTitle: '로컬 업데이트 키',
+          keyTitle: '공개 키',
           keyDesc: '직접 빌드한 번들에 서명할 수 있는 PEM 형식의 공개 키',
           keyNone: '설정된 키 없음',
           keySet: '키 설정',

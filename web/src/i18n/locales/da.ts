@@ -1072,6 +1072,7 @@ const da = {
           appUpdateRequired:
             'Opdater programmet til {{version}}, før du installerer denne systemopdatering',
           requiredAppVersion: 'Påkrævet programversion',
+          requiresApp: 'Kræver applikationsversion {{version}} eller nyere',
           downloadFailed: 'Download eller verifikation mislykkedes',
           available: 'Der er en opdatering til basissystemet.',
           downloading: 'Downloader og verificerer systemopdatering...',
@@ -1105,7 +1106,7 @@ const da = {
           refresh: 'Opdater',
           releaseNotes: 'Udgivelsesnoter',
           systemVersion: 'Systemversion',
-          kernel: 'Kernel',
+          kernel: 'Kerneversion',
           stagedVersion: 'Klargjort version',
           archive: 'Arkiv',
           requiredFree: 'Påkrævet ledig plads',
@@ -1120,22 +1121,22 @@ const da = {
           rollbackBackup: 'Rollback-backup'
         },
         offline: {
-          title: 'Upload applikationspakke',
+          title: 'Applikationspakke',
           desc: 'Installer en applikationspakke fra denne computer. Serveren genstarter bagefter.',
           installTitle: 'Installer applikationsopdatering?',
           installDesc: 'Applikationen erstattes, og serveren genstarter. Du skal logge ind igen.'
         },
         local: {
-          title: 'Upload systempakke',
+          title: 'Systempakke',
           desc: 'Installer en systempakke fra denne computer. Én fil indeholder arkivet og de signerede metadata.',
-          choose: 'Vælg fil',
+          choose: 'Upload',
           invalidFile: 'Vælg en pakke, der ender på .tar eller .tar.gz.',
           diskTitle: 'Slukke den virtuelle disk?',
           diskWarn:
             'Pakken gemmes på /data, som er skrivebeskyttet, mens den virtuelle disk er tændt. Når den virtuelle disk slukkes, har computeren ikke længere adgang til /data. Fortsæt?',
           uploading: 'Uploader',
           verifying: 'Verificerer og klargør pakken',
-          keyTitle: 'Lokal opdateringsnøgle',
+          keyTitle: 'Offentlig nøgle',
           keyDesc: 'Offentlig nøgle i PEM-format, der må signere pakker, du selv bygger',
           keyNone: 'Ingen nøgle angivet',
           keySet: 'Angiv nøgle',

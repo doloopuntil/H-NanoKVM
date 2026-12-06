@@ -1073,6 +1073,7 @@ const ja = {
           appUpdateRequired:
             'このシステム更新をインストールする前に、アプリケーションを {{version}} に更新してください',
           requiredAppVersion: '必要なアプリケーションバージョン',
+          requiresApp: 'アプリケーションバージョン {{version}} 以降が必要です',
           downloadFailed: 'ダウンロードまたは検証に失敗しました',
           available: 'ベースシステム更新があります。',
           downloading: 'システム更新をダウンロードして検証しています...',
@@ -1107,7 +1108,7 @@ const ja = {
           refresh: '更新',
           releaseNotes: 'リリースノート',
           systemVersion: 'システムバージョン',
-          kernel: 'Kernel',
+          kernel: 'カーネルバージョン',
           stagedVersion: '準備済みバージョン',
           archive: 'アーカイブ',
           requiredFree: '必要な空き容量',
@@ -1122,23 +1123,23 @@ const ja = {
           rollbackBackup: 'Rollback バックアップ'
         },
         offline: {
-          title: 'アプリケーションバンドルをアップロード',
+          title: 'アプリケーションバンドル',
           desc: 'このコンピューターからアプリケーションバンドルをインストールします。その後、サーバーが再起動します。',
           installTitle: 'アプリケーション更新をインストールしますか?',
           installDesc:
             'アプリケーションが置き換えられ、サーバーが再起動します。再度サインインが必要です。'
         },
         local: {
-          title: 'システムバンドルをアップロード',
+          title: 'システムバンドル',
           desc: 'このコンピューターからシステムバンドルをインストールします。1 つのファイルにアーカイブと署名付きメタデータが含まれます。',
-          choose: 'ファイルを選択',
+          choose: 'アップロード',
           invalidFile: '.tar または .tar.gz で終わるバンドルを選択してください。',
           diskTitle: '仮想ディスクをオフにしますか？',
           diskWarn:
             'バンドルは /data に保存されますが、仮想ディスクがオンの間は読み取り専用です。オフにすると、コンピュータから /data にアクセスできなくなります。続行しますか？',
           uploading: 'アップロード中',
           verifying: 'バンドルを検証して準備しています',
-          keyTitle: 'ローカル更新キー',
+          keyTitle: '公開鍵',
           keyDesc: '自作のバンドルへの署名を許可する PEM 形式の公開鍵',
           keyNone: 'キーが未設定です',
           keySet: 'キーを設定',

@@ -1073,6 +1073,7 @@ const id = {
           appUpdateRequired:
             'Perbarui aplikasi ke {{version}} sebelum memasang pembaruan sistem ini',
           requiredAppVersion: 'Versi aplikasi yang diperlukan',
+          requiresApp: 'Memerlukan aplikasi versi {{version}} atau lebih baru',
           downloadFailed: 'Unduhan atau verifikasi gagal',
           available: 'Pembaruan sistem dasar tersedia.',
           downloading: 'Mengunduh dan memverifikasi pembaruan sistem...',
@@ -1108,7 +1109,7 @@ const id = {
           refresh: 'Segarkan',
           releaseNotes: 'Catatan rilis',
           systemVersion: 'Versi sistem',
-          kernel: 'Kernel',
+          kernel: 'Versi kernel',
           stagedVersion: 'Versi yang disiapkan',
           archive: 'Arsip',
           requiredFree: 'Ruang kosong yang diperlukan',
@@ -1123,22 +1124,22 @@ const id = {
           rollbackBackup: 'Cadangan rollback'
         },
         offline: {
-          title: 'Unggah paket aplikasi',
+          title: 'Paket aplikasi',
           desc: 'Pasang paket aplikasi dari komputer ini. Server akan dimulai ulang setelahnya.',
           installTitle: 'Pasang pembaruan aplikasi?',
           installDesc: 'Aplikasi diganti dan server dimulai ulang. Anda harus masuk lagi.'
         },
         local: {
-          title: 'Unggah paket sistem',
+          title: 'Paket sistem',
           desc: 'Pasang paket sistem dari komputer ini. Satu berkas berisi arsip dan metadata yang sudah ditandatangani.',
-          choose: 'Pilih berkas',
+          choose: 'Unggah',
           invalidFile: 'Pilih paket berakhiran .tar atau .tar.gz.',
           diskTitle: 'Matikan disk virtual?',
           diskWarn:
             'Paket disimpan di /data, yang bersifat hanya-baca selama disk virtual menyala. Setelah dimatikan, komputer tidak lagi dapat mengakses /data. Lanjutkan?',
           uploading: 'Mengunggah',
           verifying: 'Memverifikasi dan menyiapkan paket',
-          keyTitle: 'Kunci pembaruan lokal',
+          keyTitle: 'Kunci publik',
           keyDesc:
             'Kunci publik berformat PEM yang boleh menandatangani paket yang Anda bangun sendiri',
           keyNone: 'Kunci belum diatur',

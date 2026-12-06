@@ -1066,6 +1066,7 @@ const cz = {
           appUpdateRequired:
             'Před instalací této aktualizace systému aktualizujte aplikaci na verzi {{version}}',
           requiredAppVersion: 'Požadovaná verze aplikace',
+          requiresApp: 'Vyžaduje aplikaci ve verzi {{version}} nebo novější',
           downloadFailed: 'Stažení nebo ověření selhalo',
           available: 'Je dostupná aktualizace základního systému.',
           downloading: 'Stahuje a ověřuje se aktualizace systému...',
@@ -1100,7 +1101,7 @@ const cz = {
           refresh: 'Obnovit',
           releaseNotes: 'Poznámky k vydání',
           systemVersion: 'Verze systému',
-          kernel: 'Kernel',
+          kernel: 'Verze kernelu',
           stagedVersion: 'Připravená verze',
           archive: 'Archiv',
           requiredFree: 'Požadované volné místo',
@@ -1115,23 +1116,23 @@ const cz = {
           rollbackBackup: 'Záloha rollbacku'
         },
         offline: {
-          title: 'Nahrát balíček aplikace',
+          title: 'Balíček aplikace',
           desc: 'Nainstalovat balíček aplikace z tohoto počítače. Poté se server restartuje.',
           installTitle: 'Instalovat aktualizaci aplikace?',
           installDesc:
             'Aplikace bude nahrazena a server se restartuje. Budete se muset znovu přihlásit.'
         },
         local: {
-          title: 'Nahrát systémový balíček',
+          title: 'Systémový balíček',
           desc: 'Nainstalovat systémový balíček z tohoto počítače. Jeden soubor obsahuje archiv a jeho podepsaná metadata.',
-          choose: 'Vybrat soubor',
+          choose: 'Nahrát',
           invalidFile: 'Vyberte balíček s příponou .tar nebo .tar.gz.',
           diskTitle: 'Vypnout virtuální disk?',
           diskWarn:
             'Balíček se ukládá do /data, které je při zapnutém virtuálním disku jen pro čtení. Po vypnutí virtuálního disku už počítač nebude mít přístup k /data. Pokračovat?',
           uploading: 'Nahrávání',
           verifying: 'Ověřování a příprava balíčku',
-          keyTitle: 'Místní aktualizační klíč',
+          keyTitle: 'Veřejný klíč',
           keyDesc:
             'Veřejný klíč ve formátu PEM, který smí podepisovat balíčky, které si sami sestavíte',
           keyNone: 'Žádný klíč nenastaven',

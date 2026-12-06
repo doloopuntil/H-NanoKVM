@@ -1081,6 +1081,7 @@ const it = {
           appUpdateRequired:
             "Aggiorna l'applicazione alla versione {{version}} prima di installare questo aggiornamento di sistema",
           requiredAppVersion: 'Versione applicazione richiesta',
+          requiresApp: "Richiede la versione {{version}} o successiva dell'applicazione",
           downloadFailed: 'Download o verifica non riusciti',
           available: 'È disponibile un aggiornamento del sistema base.',
           downloading: "Download e verifica dell'aggiornamento di sistema...",
@@ -1116,7 +1117,7 @@ const it = {
           refresh: 'Aggiorna',
           releaseNotes: 'Note di rilascio',
           systemVersion: 'Versione sistema',
-          kernel: 'Kernel',
+          kernel: 'Versione del kernel',
           stagedVersion: 'Versione preparata',
           archive: 'Archivio',
           requiredFree: 'Spazio libero richiesto',
@@ -1131,23 +1132,23 @@ const it = {
           rollbackBackup: 'Backup rollback'
         },
         offline: {
-          title: "Carica pacchetto dell'applicazione",
+          title: "Pacchetto dell'applicazione",
           desc: "Installa un pacchetto dell'applicazione da questo computer. Il server si riavvia al termine.",
           installTitle: "Installare l'aggiornamento dell'applicazione?",
           installDesc:
             "L'applicazione viene sostituita e il server si riavvia. Dovrai accedere di nuovo."
         },
         local: {
-          title: 'Carica pacchetto di sistema',
+          title: 'Pacchetto di sistema',
           desc: "Installa un pacchetto di sistema da questo computer. Un solo file contiene l'archivio e i suoi metadati firmati.",
-          choose: 'Scegli il file',
+          choose: 'Carica',
           invalidFile: 'Seleziona un pacchetto che termina con .tar o .tar.gz.',
           diskTitle: 'Disattivare il disco virtuale?',
           diskWarn:
             'Il pacchetto viene salvato in /data, che è di sola lettura mentre il disco virtuale è attivo. Disattivandolo, il computer non potrà più accedere a /data. Continuare?',
           uploading: 'Caricamento',
           verifying: 'Verifica e preparazione del pacchetto',
-          keyTitle: 'Chiave di aggiornamento locale',
+          keyTitle: 'Chiave pubblica',
           keyDesc: 'Chiave pubblica in formato PEM che può firmare i pacchetti creati da te',
           keyNone: 'Nessuna chiave impostata',
           keySet: 'Imposta chiave',

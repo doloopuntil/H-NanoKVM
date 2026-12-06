@@ -1074,6 +1074,7 @@ const fi = {
           appUpdateRequired:
             'Päivitä sovellus versioon {{version}} ennen tämän järjestelmäpäivityksen asentamista',
           requiredAppVersion: 'Vaadittu sovellusversio',
+          requiresApp: 'Vaatii sovellusversion {{version}} tai uudemman',
           downloadFailed: 'Lataus tai varmistus epäonnistui',
           available: 'Perusjärjestelmän päivitys on saatavilla.',
           downloading: 'Ladataan ja varmistetaan järjestelmäpäivitystä...',
@@ -1108,7 +1109,7 @@ const fi = {
           refresh: 'Päivitä',
           releaseNotes: 'Julkaisutiedot',
           systemVersion: 'Järjestelmän versio',
-          kernel: 'Kernel',
+          kernel: 'Ytimen versio',
           stagedVersion: 'Valmisteltu versio',
           archive: 'Arkisto',
           requiredFree: 'Vaadittu vapaa tila',
@@ -1123,23 +1124,23 @@ const fi = {
           rollbackBackup: 'Palautusvarmuuskopio'
         },
         offline: {
-          title: 'Lataa sovelluspaketti',
+          title: 'Sovelluspaketti',
           desc: 'Asenna sovelluspaketti tältä tietokoneelta. Palvelin käynnistyy sen jälkeen uudelleen.',
           installTitle: 'Asennetaanko sovelluspäivitys?',
           installDesc:
             'Sovellus korvataan ja palvelin käynnistyy uudelleen. Sinun täytyy kirjautua sisään uudelleen.'
         },
         local: {
-          title: 'Lataa järjestelmäpaketti',
+          title: 'Järjestelmäpaketti',
           desc: 'Asenna järjestelmäpaketti tältä tietokoneelta. Yksi tiedosto sisältää arkiston ja sen allekirjoitetut metatiedot.',
-          choose: 'Valitse tiedosto',
+          choose: 'Lataa',
           invalidFile: 'Valitse paketti, jonka pääte on .tar tai .tar.gz.',
           diskTitle: 'Sammutetaanko virtuaalilevy?',
           diskWarn:
             'Paketti tallennetaan hakemistoon /data, joka on vain luettavissa, kun virtuaalilevy on päällä. Kun virtuaalilevy sammutetaan, tietokone ei enää pääse hakemistoon /data. Jatketaanko?',
           uploading: 'Lähetetään',
           verifying: 'Tarkistetaan ja valmistellaan pakettia',
-          keyTitle: 'Paikallinen päivitysavain',
+          keyTitle: 'Julkinen avain',
           keyDesc: 'PEM-muotoinen julkinen avain, jolla saa allekirjoittaa itse rakennetut paketit',
           keyNone: 'Avainta ei ole asetettu',
           keySet: 'Aseta avain',

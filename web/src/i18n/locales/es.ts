@@ -1079,6 +1079,7 @@ const es = {
           appUpdateRequired:
             'Actualiza la aplicación a {{version}} antes de instalar esta actualización del sistema',
           requiredAppVersion: 'Versión de aplicación requerida',
+          requiresApp: 'Requiere la versión {{version}} o posterior de la aplicación',
           downloadFailed: 'Falló la descarga o verificación',
           available: 'Hay una actualización del sistema base disponible.',
           downloading: 'Descargando y verificando actualización del sistema...',
@@ -1113,7 +1114,7 @@ const es = {
           refresh: 'Actualizar',
           releaseNotes: 'Notas de la versión',
           systemVersion: 'Versión del sistema',
-          kernel: 'Kernel',
+          kernel: 'Versión del kernel',
           stagedVersion: 'Versión preparada',
           archive: 'Archivo',
           requiredFree: 'Espacio libre requerido',
@@ -1128,23 +1129,23 @@ const es = {
           rollbackBackup: 'Copia de rollback'
         },
         offline: {
-          title: 'Subir paquete de la aplicación',
+          title: 'Paquete de la aplicación',
           desc: 'Instalar un paquete de la aplicación desde este equipo. Después, el servidor se reinicia.',
           installTitle: '¿Instalar actualización de la aplicación?',
           installDesc:
             'Se sustituye la aplicación y el servidor se reinicia. Tendrás que volver a iniciar sesión.'
         },
         local: {
-          title: 'Subir paquete del sistema',
+          title: 'Paquete del sistema',
           desc: 'Instalar un paquete del sistema desde este equipo. Un solo archivo contiene el archivo comprimido y sus metadatos firmados.',
-          choose: 'Elegir archivo',
+          choose: 'Subir',
           invalidFile: 'Seleccione un paquete que termine en .tar o .tar.gz.',
           diskTitle: '¿Desactivar el disco virtual?',
           diskWarn:
             'El paquete se guarda en /data, que es de solo lectura mientras el disco virtual está activado. Al desactivarlo, el equipo ya no puede acceder a /data. ¿Continuar?',
           uploading: 'Subiendo',
           verifying: 'Verificando y preparando el paquete',
-          keyTitle: 'Clave de actualización local',
+          keyTitle: 'Clave pública',
           keyDesc: 'Clave pública en formato PEM que puede firmar los paquetes que usted compile',
           keyNone: 'Sin clave definida',
           keySet: 'Definir clave',

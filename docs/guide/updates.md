@@ -33,9 +33,9 @@ In **Settings > System > Updates**:
   works with the virtual disk on. The device accepts an update only
   when its `latest.json` carries a valid signature and the downloaded archive
   matches the SHA-512 in it.
-- **Upload application bundle** takes one signed bundle from this computer and
-  shows the upload progress. It stays disabled until you set a local update key
-  (under **Local updates**, at the bottom of the page). The device checks the
+- **Application bundle** (under **Local updates**, at the bottom of the page) takes one
+  signed bundle from this computer through its **Upload** button and shows the upload
+  progress. It stays disabled until you set a local update key in the same section. The device checks the
   signature with the same keys as the system bundle, including the local update
   key, then runs the package checks. A bundle signed by a release key must be
   newer than the installed application. Nothing is installed yet: the verified
@@ -99,7 +99,7 @@ build is newer than the one before. To install it without an SD-card reflash:
 3. In the unpacked folder, run `sh sign-local-system-update.sh /path/to/local.pem`.
    It needs only `sh`, `openssl` and `tar`, so it works on macOS without Docker,
    and writes `<version>.bundle.tar` next to the script.
-4. Choose **Upload system bundle** and select that file. Install it as usual.
+4. Under **Local updates**, choose **Upload** on **System bundle** and select that file. Install it as usual.
 
 The archive holds raw boot and rootfs images, which have no automatic rollback.
 Keep a way to reflash the SD card.
@@ -125,7 +125,7 @@ with a key of your own and upload it.
    This also writes `system-latest.json.sig`.
 4. Wrap the three files into one bundle with
    `scripts/create-system-update-bundle.sh <archive> system-latest.json system-latest.json.sig <version>.bundle.tar`.
-5. Choose **Upload system bundle** and select the `.bundle.tar`. The device
+5. Under **Local updates**, choose **Upload** on **System bundle** and select the `.bundle.tar`. The device
    verifies the signature, the archive digests and every payload hash, then
    stages the bundle. Install it as usual.
 

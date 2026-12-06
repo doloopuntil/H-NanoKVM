@@ -1073,6 +1073,7 @@ const pl = {
           appUpdateRequired:
             'Zaktualizuj aplikację do wersji {{version}}, zanim zainstalujesz tę aktualizację systemu',
           requiredAppVersion: 'Wymagana wersja aplikacji',
+          requiresApp: 'Wymaga aplikacji w wersji {{version}} lub nowszej',
           downloadFailed: 'Pobieranie lub weryfikacja nie powiodły się',
           available: 'Dostępna jest aktualizacja systemu bazowego.',
           downloading: 'Pobieranie i weryfikacja aktualizacji systemu...',
@@ -1108,7 +1109,7 @@ const pl = {
           refresh: 'Odśwież',
           releaseNotes: 'Informacje o wydaniu',
           systemVersion: 'Wersja systemu',
-          kernel: 'Kernel',
+          kernel: 'Wersja jądra',
           stagedVersion: 'Wersja przygotowana',
           archive: 'Archiwum',
           requiredFree: 'Wymagane wolne miejsce',
@@ -1123,23 +1124,23 @@ const pl = {
           rollbackBackup: 'Kopia rollbacku'
         },
         offline: {
-          title: 'Prześlij pakiet aplikacji',
+          title: 'Pakiet aplikacji',
           desc: 'Zainstaluj pakiet aplikacji z tego komputera. Potem serwer uruchomi się ponownie.',
           installTitle: 'Zainstalować aktualizację aplikacji?',
           installDesc:
             'Aplikacja zostanie zastąpiona, a serwer uruchomi się ponownie. Trzeba będzie zalogować się ponownie.'
         },
         local: {
-          title: 'Prześlij pakiet systemowy',
+          title: 'Pakiet systemowy',
           desc: 'Zainstaluj pakiet systemowy z tego komputera. Jeden plik zawiera archiwum i jego podpisane metadane.',
-          choose: 'Wybierz plik',
+          choose: 'Prześlij',
           invalidFile: 'Wybierz pakiet z rozszerzeniem .tar lub .tar.gz.',
           diskTitle: 'Wyłączyć dysk wirtualny?',
           diskWarn:
             'Pakiet jest zapisywany w /data, które jest tylko do odczytu, gdy dysk wirtualny jest włączony. Po jego wyłączeniu komputer straci dostęp do /data. Kontynuować?',
           uploading: 'Wysyłanie',
           verifying: 'Weryfikowanie i przygotowywanie pakietu',
-          keyTitle: 'Lokalny klucz aktualizacji',
+          keyTitle: 'Klucz publiczny',
           keyDesc:
             'Klucz publiczny w formacie PEM, który może podpisywać samodzielnie zbudowane pakiety',
           keyNone: 'Nie ustawiono klucza',

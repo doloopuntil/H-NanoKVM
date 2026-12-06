@@ -1080,6 +1080,7 @@ const nl = {
           appUpdateRequired:
             'Werk de applicatie bij naar {{version}} voordat u deze systeemupdate installeert',
           requiredAppVersion: 'Vereiste applicatieversie',
+          requiresApp: 'Vereist applicatieversie {{version}} of nieuwer',
           downloadFailed: 'Download of verificatie mislukt',
           available: 'Er is een update voor het basissysteem beschikbaar.',
           downloading: 'Systeemupdate downloaden en verifiëren...',
@@ -1114,7 +1115,7 @@ const nl = {
           refresh: 'Vernieuwen',
           releaseNotes: 'Release-opmerkingen',
           systemVersion: 'Systeemversie',
-          kernel: 'Kernel',
+          kernel: 'Kernelversie',
           stagedVersion: 'Voorbereide versie',
           archive: 'Archief',
           requiredFree: 'Vereiste vrije ruimte',
@@ -1129,23 +1130,23 @@ const nl = {
           rollbackBackup: 'Rollback-backup'
         },
         offline: {
-          title: 'Applicatiepakket uploaden',
+          title: 'Applicatiepakket',
           desc: 'Een applicatiepakket vanaf deze computer installeren. Daarna start de server opnieuw op.',
           installTitle: 'Applicatie-update installeren?',
           installDesc:
             'De applicatie wordt vervangen en de server start opnieuw op. Je moet daarna opnieuw inloggen.'
         },
         local: {
-          title: 'Systeempakket uploaden',
+          title: 'Systeempakket',
           desc: 'Een systeempakket vanaf deze computer installeren. Eén bestand bevat het archief en de ondertekende metagegevens.',
-          choose: 'Bestand kiezen',
+          choose: 'Uploaden',
           invalidFile: 'Selecteer een pakket dat eindigt op .tar of .tar.gz.',
           diskTitle: 'Virtuele schijf uitschakelen?',
           diskWarn:
             'Het pakket wordt opgeslagen op /data, dat alleen-lezen is zolang de virtuele schijf aanstaat. Na het uitschakelen heeft de computer geen toegang meer tot /data. Doorgaan?',
           uploading: 'Uploaden',
           verifying: 'Pakket controleren en klaarzetten',
-          keyTitle: 'Lokale updatesleutel',
+          keyTitle: 'Openbare sleutel',
           keyDesc: 'Openbare sleutel in PEM-indeling die zelfgebouwde pakketten mag ondertekenen',
           keyNone: 'Geen sleutel ingesteld',
           keySet: 'Sleutel instellen',

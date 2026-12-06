@@ -1027,6 +1027,7 @@ const zh_tw = {
           queryFailed: '取得系統版本失敗',
           appUpdateRequired: '請先將應用程式更新到 {{version}}，再安裝此系統更新',
           requiredAppVersion: '所需應用程式版本',
+          requiresApp: '需要應用程式版本 {{version}} 或更新',
           downloadFailed: '下載或驗證失敗',
           available: '有可用的基礎系統更新。',
           downloading: '正在下載並驗證系統更新...',
@@ -1055,7 +1056,7 @@ const zh_tw = {
           refresh: '重新整理',
           releaseNotes: '版本資訊',
           systemVersion: '系統版本',
-          kernel: 'Kernel',
+          kernel: '核心版本',
           stagedVersion: '已暫存版本',
           archive: '封存',
           requiredFree: '所需可用空間',
@@ -1070,22 +1071,22 @@ const zh_tw = {
           rollbackBackup: 'Rollback 備份'
         },
         offline: {
-          title: '上傳應用程式套件',
+          title: '應用程式套件',
           desc: '從此電腦安裝應用程式套件。之後伺服器將重新啟動。',
           installTitle: '安裝應用程式更新？',
           installDesc: '應用程式將被取代，伺服器將重新啟動。需要重新登入。'
         },
         local: {
-          title: '上傳系統套件',
+          title: '系統套件',
           desc: '從此電腦安裝系統套件。一個檔案包含封存檔及其已簽署的中繼資料。',
-          choose: '選擇檔案',
+          choose: '上傳',
           invalidFile: '請選擇以 .tar 或 .tar.gz 結尾的套件。',
           diskTitle: '是否關閉虛擬磁碟功能？',
           diskWarn:
             '套件會儲存到 /data 目錄，而虛擬磁碟開啟時該目錄為唯讀。關閉虛擬磁碟後，電腦將無法再存取 /data 目錄。是否繼續？',
           uploading: '正在上傳',
           verifying: '正在驗證並準備系統套件',
-          keyTitle: '本機更新金鑰',
+          keyTitle: '公開金鑰',
           keyDesc: '可為您自行建置的套件簽署的 PEM 格式公開金鑰',
           keyNone: '未設定金鑰',
           keySet: '設定金鑰',

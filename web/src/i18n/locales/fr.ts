@@ -1081,6 +1081,7 @@ const fr = {
           appUpdateRequired:
             "Mettez l'application à jour vers {{version}} avant d'installer cette mise à jour système",
           requiredAppVersion: "Version d'application requise",
+          requiresApp: "Nécessite la version {{version}} ou plus récente de l'application",
           downloadFailed: 'Échec du téléchargement ou de la vérification',
           available: 'Une mise à jour du système de base est disponible.',
           downloading: 'Téléchargement et vérification de la mise à jour système...',
@@ -1116,7 +1117,7 @@ const fr = {
           refresh: 'Actualiser',
           releaseNotes: 'Notes de version',
           systemVersion: 'Version du système',
-          kernel: 'Kernel',
+          kernel: 'Version du noyau',
           stagedVersion: 'Version préparée',
           archive: 'Archive',
           requiredFree: 'Espace libre requis',
@@ -1131,23 +1132,23 @@ const fr = {
           rollbackBackup: 'Sauvegarde rollback'
         },
         offline: {
-          title: 'Téléverser un paquet applicatif',
+          title: 'Paquet applicatif',
           desc: 'Installer un paquet applicatif depuis cet ordinateur. Le serveur redémarre ensuite.',
           installTitle: "Installer la mise à jour de l'application?",
           installDesc:
             "L'application est remplacée et le serveur redémarre. Vous devrez vous reconnecter."
         },
         local: {
-          title: 'Téléverser un paquet système',
+          title: 'Paquet système',
           desc: "Installer un paquet système depuis cet ordinateur. Un seul fichier contient l'archive et ses métadonnées signées.",
-          choose: 'Choisir un fichier',
+          choose: 'Téléverser',
           invalidFile: 'Sélectionnez un paquet se terminant par .tar ou .tar.gz.',
           diskTitle: 'Désactiver le disque virtuel?',
           diskWarn:
             "Le paquet est enregistré dans /data, qui est en lecture seule tant que le disque virtuel est activé. Le désactiver empêche l'ordinateur d'accéder à /data. Continuer?",
           uploading: 'Envoi en cours',
           verifying: 'Vérification et préparation du paquet',
-          keyTitle: 'Clé de mise à jour locale',
+          keyTitle: 'Clé publique',
           keyDesc:
             'Clé publique au format PEM autorisée à signer les paquets que vous créez vous-même',
           keyNone: 'Aucune clé définie',

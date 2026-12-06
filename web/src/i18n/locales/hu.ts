@@ -1080,6 +1080,7 @@ const hu = {
           appUpdateRequired:
             'Az alkalmazást frissítse {{version}} verzióra a rendszerfrissítés telepítése előtt',
           requiredAppVersion: 'Szükséges alkalmazásverzió',
+          requiresApp: 'Legalább {{version}} alkalmazásverzió szükséges',
           downloadFailed: 'A letöltés vagy ellenőrzés sikertelen',
           available: 'Elérhető egy alaprendszer-frissítés.',
           downloading: 'Rendszerfrissítés letöltése és ellenőrzése...',
@@ -1114,7 +1115,7 @@ const hu = {
           refresh: 'Frissítés',
           releaseNotes: 'Kiadási megjegyzések',
           systemVersion: 'Rendszerverzió',
-          kernel: 'Kernel',
+          kernel: 'Kernelverzió',
           stagedVersion: 'Előkészített verzió',
           archive: 'Archívum',
           requiredFree: 'Szükséges szabad hely',
@@ -1129,23 +1130,23 @@ const hu = {
           rollbackBackup: 'Rollback mentés'
         },
         offline: {
-          title: 'Alkalmazáscsomag feltöltése',
+          title: 'Alkalmazáscsomag',
           desc: 'Alkalmazáscsomag telepítése erről a számítógépről. Ezután a szerver újraindul.',
           installTitle: 'Telepíti az alkalmazásfrissítést?',
           installDesc:
             'Az alkalmazás cserélődik, és a szerver újraindul. Újra be kell jelentkeznie.'
         },
         local: {
-          title: 'Rendszercsomag feltöltése',
+          title: 'Rendszercsomag',
           desc: 'Rendszercsomag telepítése erről a számítógépről. Egy fájl tartalmazza az archívumot és az aláírt metaadatokat.',
-          choose: 'Fájl kiválasztása',
+          choose: 'Feltöltés',
           invalidFile: 'Válasszon .tar vagy .tar.gz végződésű csomagot.',
           diskTitle: 'Kikapcsolja a virtuális lemezt?',
           diskWarn:
             'A csomag a /data könyvtárba kerül, amely csak olvasható, amíg a virtuális lemez be van kapcsolva. A kikapcsolás után a számítógép többé nem fér hozzá a /data könyvtárhoz. Folytatja?',
           uploading: 'Feltöltés',
           verifying: 'A csomag ellenőrzése és előkészítése',
-          keyTitle: 'Helyi frissítési kulcs',
+          keyTitle: 'Nyilvános kulcs',
           keyDesc:
             'PEM formátumú nyilvános kulcs, amely aláírhatja az Ön által készített csomagokat',
           keyNone: 'Nincs kulcs beállítva',

@@ -474,10 +474,16 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
     refreshFirewallStatus();
   }
 
+  // a row that has nothing to show is left out
   function info(label: string, value?: string | null, description?: ReactNode) {
     return value ? (
       <InfoRow key={label} label={label} value={value} description={description} />
     ) : null;
+  }
+
+  // a row that stays when it has no value yet, and shows a dash
+  function infoAlways(label: string, value?: string | null, description?: ReactNode) {
+    return <InfoRow key={label} label={label} value={value} description={description} />;
   }
 
   function handleUploadedSystemUpdate(data: any) {
@@ -521,8 +527,9 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
   const showSystemProgress =
     !!systemProgress && !(systemProgress.phase === 'failed' && canDownloadLatestSystemUpdate);
 
-  const refreshButton = (
-    <Button key="refresh" onClick={refreshFirewallStatus}>
+  // stays on the row while the check runs, but cannot be pressed
+  const refreshButton = (disabled: boolean) => (
+    <Button key="refresh" disabled={disabled} onClick={refreshFirewallStatus}>
       {t('settings.update.system.refresh')}
     </Button>
   );
@@ -582,6 +589,9 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
         ? errMsg
         : '';
 
+  const appRefresh = refreshButton(applicationLoading);
+  const systemRefresh = refreshButton(systemStatus === 'loading' || systemStatus === 'downloading');
+
   // what the System section says about its state, and the buttons that go with it
   let systemTitle = '';
   let systemText = '';
@@ -598,8 +608,10 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
   const systemCurrentVersion = systemCurrent?.version;
   if (systemStatus === 'loading') {
     systemBusy = true;
+    systemButtons = [systemRefresh];
   } else if (systemStatus === 'downloading') {
     systemBusy = true;
+    systemButtons = [systemRefresh];
     systemText = systemProgress?.message || t('settings.update.system.downloading');
   } else if (systemStatus === 'installing' || systemStatus === 'rollingBack') {
     systemBusy = true;
@@ -608,7 +620,7 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
         ? systemProgress?.message || t('settings.update.system.installing')
         : t('settings.update.system.rollingBack');
   } else if (systemStatus === 'latest' && systemCurrent) {
-    systemButtons = [refreshButton, rollbackButton];
+    systemButtons = [systemRefresh, rollbackButton];
   } else if (systemStatus === 'staged' && uploadedSystem) {
     if (!stagedAppRequirementMet && systemStaged?.requiredAppVersion) {
       captionVersion(
@@ -618,12 +630,12 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
         })
       );
     }
-    systemButtons = [refreshButton, discardSystemButton, installButton(!stagedAppRequirementMet)];
+    systemButtons = [systemRefresh, discardSystemButton, installButton(!stagedAppRequirementMet)];
   } else if (systemStatus === 'staged' && systemStaged && isStagedLatest) {
     stagedCaption = t('settings.update.system.stagedDesc');
     systemButtons = [
       releaseNotesButton(systemLatest?.releaseNotesUrl),
-      refreshButton,
+      systemRefresh,
       installButton(!stagedAppRequirementMet)
     ];
   } else if (systemStatus === 'staged' && systemStaged && !isStagedLatest && systemLatest) {
@@ -631,20 +643,20 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
     systemButtons = [
       releaseNotesButton(systemLatest.releaseNotesUrl),
       downloadButton,
-      refreshButton
+      systemRefresh
     ];
   } else if (systemStatus === 'installed' && systemPending) {
-    systemButtons = [refreshButton];
+    systemButtons = [systemRefresh];
   } else if (systemStatus === 'rolledBack' && systemRollback) {
     systemTitle = t('settings.update.system.rollbackDone');
     systemText = t('settings.update.system.rebootRequired');
-    systemButtons = [refreshButton];
+    systemButtons = [systemRefresh];
   } else if (systemStatus === 'outdated' && systemCurrent && systemLatest) {
     captionVersion(t('settings.update.system.available'));
     systemButtons = [
       releaseNotesButton(systemLatest.releaseNotesUrl),
       downloadButton,
-      refreshButton,
+      systemRefresh,
       rollbackButton
     ];
   } else if (systemStatus === 'failed') {
@@ -653,7 +665,7 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
       canDownloadLatestSystemUpdate ? t('settings.update.system.available') : systemErrMsg
     );
     systemButtons = [
-      refreshButton,
+      systemRefresh,
       canDownloadLatestSystemUpdate ? downloadButton : null,
       systemStaged && isStagedLatest && stagedAppRequirementMet ? installButton(false) : null,
       uploadedSystem ? discardSystemButton : null,
@@ -675,6 +687,12 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
               : 'available'
             : undefined;
 
+  // what an available update needs of the application, under the latest version
+  const requiredAppCaption =
+    systemCheck === 'available' && systemLatest?.requiredAppVersion
+      ? t('settings.update.system.requiresApp', { version: systemLatest.requiredAppVersion })
+      : '';
+
   return (
     <>
       <PageHeader title={t('settings.update.title')} />
@@ -689,7 +707,7 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
           />
         )}
 
-        <SettingSection title={t('settings.update.application.title')} busy={applicationLoading}>
+        <SettingSection title={t('settings.update.application.title')}>
           <div className="flex flex-col gap-3">
             <InfoRow
               label={t('settings.update.currentVersion')}
@@ -722,69 +740,79 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
             {info(t('settings.update.local.signer'), appStaged?.signer)}
           </div>
 
-          <ApplicationUpload
-            disabled={applicationLoading || applicationBusy}
-            localKey={localKey}
-            onStaged={setAppStaged}
-            setBusy={setIsLocked}
-          />
-
           <StatusRow
             buttons={
-              applicationBusy || applicationLoading
+              applicationBusy
                 ? []
-                : appStaged
-                  ? [
-                      refreshButton,
-                      <Button key="discard" onClick={discardStagedApplication}>
-                        {t('common.discard')}
-                      </Button>,
-                      <Button
-                        key="install"
-                        type="primary"
-                        onClick={confirmInstallStagedApplication}
-                      >
-                        {t('settings.update.system.install')}
-                      </Button>
-                    ]
-                  : [
-                      refreshButton,
-                      status === 'outdated' ? (
+                : applicationLoading
+                  ? [appRefresh]
+                  : appStaged
+                    ? [
+                        appRefresh,
+                        <Button key="discard" onClick={discardStagedApplication}>
+                          {t('common.discard')}
+                        </Button>,
                         <Button
-                          key="confirm"
+                          key="install"
                           type="primary"
-                          disabled={onlineUpdatesBlocked}
-                          onClick={update}
+                          onClick={confirmInstallStagedApplication}
                         >
-                          {t('settings.update.confirm')}
+                          {t('settings.update.system.install')}
                         </Button>
-                      ) : null
-                    ]
+                      ]
+                    : [
+                        appRefresh,
+                        status === 'outdated' ? (
+                          <Button
+                            key="confirm"
+                            type="primary"
+                            disabled={onlineUpdatesBlocked}
+                            onClick={update}
+                          >
+                            {t('settings.update.confirm')}
+                          </Button>
+                        ) : null
+                      ]
             }
           />
         </SettingSection>
 
         <SectionDivider />
 
-        <SettingSection title={t('settings.system.title')} busy={systemStatus === 'loading'}>
+        <SettingSection title={t('settings.system.title')}>
           <div className="flex flex-col gap-3">
             <InfoRow label={t('settings.update.currentVersion')} value={systemCurrentVersion} />
             <InfoRow
               label={<LatestLabel check={systemCheck} />}
               description={
-                versionCaption ? (
-                  <span className={systemError ? 'text-red-400' : undefined}>{versionCaption}</span>
+                versionCaption || requiredAppCaption ? (
+                  <>
+                    {versionCaption && (
+                      <span className={`block ${systemError ? 'text-red-400' : ''}`}>
+                        {versionCaption}
+                      </span>
+                    )}
+                    {requiredAppCaption && <span className="block">{requiredAppCaption}</span>}
+                  </>
                 ) : undefined
               }
               value={uploadedSystem ? systemStaged?.version : systemLatest?.version}
             />
-            {info(t('settings.update.system.kernel'), systemCurrent?.kernelVersion)}
-            {info(t('settings.update.system.requiredAppVersion'), systemLatest?.requiredAppVersion)}
-            {info(t('settings.update.local.signer'), uploadedSystem ? systemStaged?.signer : null)}
-            {info(t('settings.update.system.stagedVersion'), onlineStaged?.version, stagedCaption)}
-            {info(t('settings.update.system.requiredAppVersion'), onlineStaged?.requiredAppVersion)}
+            {infoAlways(t('settings.update.system.kernel'), systemCurrent?.kernelVersion)}
+            {infoAlways(
+              t('settings.update.system.stagedVersion'),
+              onlineStaged?.version,
+              stagedCaption
+            )}
+            {infoAlways(
+              t('settings.update.system.requiredAppVersion'),
+              onlineStaged?.requiredAppVersion
+            )}
             {info(t('settings.update.system.archive'), onlineStaged?.archiveName)}
-            {info(t('settings.update.local.signer'), onlineStaged?.signer ?? undefined)}
+            {info(
+              t('settings.update.local.signer'),
+              uploadedSystem ? systemStaged?.signer : onlineStaged?.signer
+            )}
             {info(
               t('settings.update.system.requiredFree'),
               onlineStaged ? formatBytes(onlineStaged.requiredFreeBytes) : undefined
@@ -822,13 +850,6 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
             {info(t('settings.update.system.rollbackBackup'), systemRollback?.backupId)}
           </div>
 
-          <SystemUpload
-            disabled={systemBusy}
-            localKey={localKey}
-            onStaged={handleUploadedSystemUpdate}
-            setBusy={setIsLocked}
-          />
-
           <StatusRow
             busy={systemBusy && systemStatus !== 'loading'}
             error={systemError}
@@ -842,6 +863,18 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
 
         <SettingSection title={t('settings.update.local.section')}>
           <LocalKeyRow localKey={localKey} onChange={setLocalKey} />
+          <ApplicationUpload
+            disabled={applicationLoading || applicationBusy}
+            localKey={localKey}
+            onStaged={setAppStaged}
+            setBusy={setIsLocked}
+          />
+          <SystemUpload
+            disabled={systemBusy}
+            localKey={localKey}
+            onStaged={handleUploadedSystemUpdate}
+            setBusy={setIsLocked}
+          />
         </SettingSection>
       </div>
 
@@ -867,7 +900,8 @@ const CHECK_COLORS = {
   local: 'orange'
 } as const;
 
-// The label of the latest version, always shown, with a badge for what the check found.
+// The label of the latest version, always shown, with a badge for what the check found and a
+// spinner after it while it checks.
 const LatestLabel = ({ check }: { check: CheckState }) => {
   const { t } = useTranslation();
 
@@ -878,6 +912,9 @@ const LatestLabel = ({ check }: { check: CheckState }) => {
         <Tag className="m-0" color={CHECK_COLORS[check]}>
           {t(`settings.update.badge.${check}`)}
         </Tag>
+      )}
+      {check === 'checking' && (
+        <Spin size="small" indicator={<LoaderCircleIcon size="1em" className="animate-spin" />} />
       )}
     </span>
   );

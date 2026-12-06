@@ -158,9 +158,9 @@ and the dialog and toast helpers in `web/src/lib/feedback.ts`.
     A bundle uploaded from this computer is staged, not installed: its version
     replaces the latest version with an amber "Local" badge, its signer shows as a
     row, and the section's buttons become Refresh, Discard and Install. Discarding
-    checks the online channel again. The upload row sits just above those buttons
-    and stays disabled, with a "Local key required" badge, until a local update key
-    is set; the key has a section of its own at the bottom.
+    checks the online channel again. The upload rows (Application bundle, System bundle, each
+    with an Upload button) sit in the Local updates section at the bottom, after the key row,
+    and stay disabled, with a "Local key required" badge, until a local update key is set.
 22. A badge (`Tag` with `className="m-0"`) names a state of the row it belongs
     to. It sits right after the row's label, in a `flex flex-wrap items-center gap-x-2 gap-y-1`
     span passed as the `label` (it wraps under the text when a translation is long), never in the value, which stays plain. Its text is
@@ -171,8 +171,13 @@ and the dialog and toast helpers in `web/src/lib/feedback.ts`.
     on Latest version: Checking, Up to date, Update available or Check
     failed. A failure also says why in the caption of the row, in red, and the
     version reads "-".
+    The rows of the version itself (Kernel version, Staged version, Required application
+    version) stay and show "-" while they have no value; the detail rows of a staged or pending
+    update appear only when there is one. A button such as Refresh stays too and is disabled
+    while the check runs.
 23. A busy state is a small spinner with text; while the information of a
-    section loads, the spinner sits after its title (`busy` of `SettingSection`).
+    section loads, the spinner sits after its title (`busy` of `SettingSection`); the update
+    sections instead put it after the "Checking" badge of their Latest version row.
     An error is red
     (`text-red-400`). A headline above the buttons is only for a state that is
     a message in itself ("Boot confirmed").

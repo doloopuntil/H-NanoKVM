@@ -1060,6 +1060,7 @@ const et = {
           appUpdateRequired:
             'Enne selle süsteemiuuenduse paigaldamist uuenda rakendus versioonile {{version}}',
           requiredAppVersion: 'Nõutav rakenduse versioon',
+          requiresApp: 'Nõuab rakenduse versiooni {{version}} või uuemat',
           downloadFailed: 'Allalaadimine või verifitseerimine nurjus',
           available: 'Baassüsteemi uuendus on saadaval.',
           downloading: 'Süsteemiuuenduse allalaadimine ja verifitseerimine...',
@@ -1094,7 +1095,7 @@ const et = {
           refresh: 'Värskenda',
           releaseNotes: 'Väljalaskemärkmed',
           systemVersion: 'Süsteemi versioon',
-          kernel: 'Kernel',
+          kernel: 'Kerneli versioon',
           stagedVersion: 'Ettevalmistatud versioon',
           archive: 'Arhiiv',
           requiredFree: 'Vajalik vaba ruum',
@@ -1109,22 +1110,22 @@ const et = {
           rollbackBackup: 'Rollback varukoopia'
         },
         offline: {
-          title: 'Laadi rakenduse pakett üles',
+          title: 'Rakenduse pakett',
           desc: 'Paigalda rakenduse pakett sellest arvutist. Seejärel server taaskäivitub.',
           installTitle: 'Kas paigaldada rakenduse uuendus?',
           installDesc: 'Rakendus asendatakse ja server taaskäivitub. Pead uuesti sisse logima.'
         },
         local: {
-          title: 'Laadi süsteemipakett üles',
+          title: 'Süsteemipakett',
           desc: 'Paigalda süsteemipakett sellest arvutist. Üks fail sisaldab arhiivi ja selle allkirjastatud metaandmeid.',
-          choose: 'Vali fail',
+          choose: 'Laadi üles',
           invalidFile: 'Vali pakett, mille laiend on .tar või .tar.gz.',
           diskTitle: 'Kas lülitada virtuaalne ketas välja?',
           diskWarn:
             'Pakett salvestatakse kataloogi /data, mis on kirjutuskaitstud, kui virtuaalne ketas on sees. Väljalülitamisel ei pääse arvuti enam kataloogile /data ligi. Kas jätkata?',
           uploading: 'Üleslaadimine',
           verifying: 'Paketi kontrollimine ja ettevalmistamine',
-          keyTitle: 'Kohalik värskendusvõti',
+          keyTitle: 'Avalik võti',
           keyDesc: 'PEM-vormingus avalik võti, millega tohib allkirjastada ise ehitatud pakette',
           keyNone: 'Võtit pole määratud',
           keySet: 'Määra võti',

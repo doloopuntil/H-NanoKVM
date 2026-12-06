@@ -1072,6 +1072,7 @@ const tr = {
           appUpdateRequired:
             'Bu sistem güncellemesini yüklemeden önce uygulamayı {{version}} sürümüne güncelleyin',
           requiredAppVersion: 'Gerekli uygulama sürümü',
+          requiresApp: 'Uygulama sürümü {{version}} veya üstü gerekir',
           downloadFailed: 'İndirme veya doğrulama başarısız',
           available: 'Bir temel sistem güncellemesi mevcut.',
           downloading: 'Sistem güncellemesi indiriliyor ve doğrulanıyor...',
@@ -1104,7 +1105,7 @@ const tr = {
           refresh: 'Yenile',
           releaseNotes: 'Sürüm notları',
           systemVersion: 'Sistem sürümü',
-          kernel: 'Kernel',
+          kernel: 'Çekirdek sürümü',
           stagedVersion: 'Hazırlanmış sürüm',
           archive: 'Arşiv',
           requiredFree: 'Gerekli boş alan',
@@ -1119,23 +1120,23 @@ const tr = {
           rollbackBackup: 'Rollback yedeği'
         },
         offline: {
-          title: 'Uygulama paketini yükle',
+          title: 'Uygulama paketi',
           desc: 'Bu bilgisayardan bir uygulama paketi kur. Ardından sunucu yeniden başlar.',
           installTitle: 'Uygulama güncellemesi yüklensin mi?',
           installDesc:
             'Uygulama değiştirilir ve sunucu yeniden başlar. Yeniden oturum açmanız gerekir.'
         },
         local: {
-          title: 'Sistem paketini yükle',
+          title: 'Sistem paketi',
           desc: 'Bu bilgisayardan bir sistem paketi kur. Tek bir dosya arşivi ve imzalı üst verilerini içerir.',
-          choose: 'Dosya seç',
+          choose: 'Yükle',
           invalidFile: 'Uzantısı .tar veya .tar.gz olan bir paket seçin.',
           diskTitle: 'Sanal disk kapatılsın mı?',
           diskWarn:
             'Paket /data dizinine kaydedilir; sanal disk açıkken bu dizin salt okunurdur. Kapatıldığında bilgisayar /data dizinine erişemez. Devam edilsin mi?',
           uploading: 'Yükleniyor',
           verifying: 'Paket doğrulanıyor ve hazırlanıyor',
-          keyTitle: 'Yerel güncelleme anahtarı',
+          keyTitle: 'Genel anahtar',
           keyDesc: 'Kendi oluşturduğunuz paketlerini imzalayabilen PEM biçiminde genel anahtar',
           keyNone: 'Anahtar ayarlanmadı',
           keySet: 'Anahtarı ayarla',

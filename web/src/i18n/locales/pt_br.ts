@@ -1073,6 +1073,7 @@ const pt_br = {
           appUpdateRequired:
             'Atualize o aplicativo para {{version}} antes de instalar esta atualização do sistema',
           requiredAppVersion: 'Versão do aplicativo necessária',
+          requiresApp: 'Requer a versão {{version}} ou mais recente do aplicativo',
           downloadFailed: 'Falha no download ou verificação',
           available: 'Há uma atualização do sistema base disponível.',
           downloading: 'Baixando e verificando atualização do sistema...',
@@ -1107,7 +1108,7 @@ const pt_br = {
           refresh: 'Atualizar',
           releaseNotes: 'Notas da versão',
           systemVersion: 'Versão do sistema',
-          kernel: 'Kernel',
+          kernel: 'Versão do kernel',
           stagedVersion: 'Versão preparada',
           archive: 'Arquivo',
           requiredFree: 'Espaço livre necessário',
@@ -1122,23 +1123,23 @@ const pt_br = {
           rollbackBackup: 'Backup de rollback'
         },
         offline: {
-          title: 'Enviar pacote do aplicativo',
+          title: 'Pacote do aplicativo',
           desc: 'Instalar um pacote do aplicativo a partir deste computador. Depois, o servidor reinicia.',
           installTitle: 'Instalar atualização do aplicativo?',
           installDesc:
             'O aplicativo é substituído e o servidor reinicia. Você precisará entrar novamente.'
         },
         local: {
-          title: 'Enviar pacote do sistema',
+          title: 'Pacote do sistema',
           desc: 'Instalar um pacote do sistema a partir deste computador. Um único arquivo contém o pacote e seus metadados assinados.',
-          choose: 'Escolher arquivo',
+          choose: 'Upload',
           invalidFile: 'Selecione um pacote terminado em .tar ou .tar.gz.',
           diskTitle: 'Desligar o disco virtual?',
           diskWarn:
             'O pacote é salvo em /data, que fica somente leitura enquanto o disco virtual está ligado. Ao desligá-lo, o computador não pode mais acessar /data. Continuar?',
           uploading: 'Enviando',
           verifying: 'Verificando e preparando o pacote',
-          keyTitle: 'Chave de atualização local',
+          keyTitle: 'Chave pública',
           keyDesc: 'Chave pública em formato PEM que pode assinar pacotes compilados por você',
           keyNone: 'Nenhuma chave definida',
           keySet: 'Definir chave',
