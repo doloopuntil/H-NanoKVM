@@ -1,7 +1,6 @@
 import { ChangeEvent, useRef, useState } from 'react';
 import { Button, Input, Modal, Select } from 'antd';
 import type { InputRef } from 'antd';
-import clsx from 'clsx';
 import { useSetAtom } from 'jotai';
 import { ClipboardIcon, ClipboardPasteIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -13,6 +12,21 @@ import { DialogAction, DialogHint } from '@/components/dialog-parts.tsx';
 import { MenuRow } from '@/components/menu-rows.tsx';
 
 type InputStatus = '' | 'error';
+
+// The on-screen keyboard's languages, in its order.
+const LANGUAGES = [
+  { value: 'en', label: 'keyboard.dropdownEnglish' },
+  { value: 'fr', label: 'keyboard.dropdownFrench' },
+  { value: 'de', label: 'keyboard.dropdownGerman' },
+  { value: 'es', label: 'keyboard.dropdownSpanish' },
+  { value: 'it', label: 'keyboard.dropdownItalian' },
+  { value: 'ru', label: 'keyboard.dropdownRussian' },
+  { value: 'ko', label: 'keyboard.dropdownKorean' },
+  { value: 'ja', label: 'keyboard.dropdownJapanese' }
+];
+
+// Layouts with accented letters of their own; the others take ASCII (Japanese also the yen sign).
+const LATIN_LANGUAGES = ['fr', 'de', 'es', 'it'];
 
 export const Paste = () => {
   const { t } = useTranslation();
@@ -30,12 +44,7 @@ export const Paste = () => {
 
   const inputRef = useRef<InputRef>(null);
 
-  const languages = [
-    { value: 'en', label: t('keyboard.dropdownEnglish') },
-    { value: 'de', label: t('keyboard.dropdownGerman') },
-    { value: 'fr', label: t('keyboard.dropdownFrench') },
-    { value: 'ru', label: t('keyboard.dropdownRussian') }
-  ];
+  const languages = LANGUAGES.map((item) => ({ value: item.value, label: t(item.label) }));
 
   function onChange(e: ChangeEvent<HTMLTextAreaElement>) {
     const value = e.target.value;
@@ -162,7 +171,8 @@ export const Paste = () => {
 
   function isValidForLanguage(value: string, selectedLangue: string) {
     const isRussian = selectedLangue === 'ru';
-    const isFrench = selectedLangue === 'fr';
+    const isLatin = LATIN_LANGUAGES.includes(selectedLangue);
+    const isJapanese = selectedLangue === 'ja';
 
     for (const ch of value) {
       const code = ch.codePointAt(0) ?? 0;
@@ -183,17 +193,13 @@ export const Paste = () => {
           continue;
         }
         return false;
-      } else if (isFrench) {
-        // For French, allow ASCII and Latin-1/Extended accented characters
-        // (é è ê ë à â ù û ç î ï ô œ æ ° µ £ § ¨ etc.)
-        if (code <= 0x7f) continue;
-        if (code >= 0x00a0 && code <= 0x017e) continue;
-        return false;
-      } else {
-        // For English/German, only allow ASCII
-        if (code <= 0x7f) continue;
-        return false;
       }
+
+      if (code <= 0x7f) continue;
+      // Latin-1 and extended letters (é ñ ß ç ° £ § ¨ etc.) and the euro sign
+      if (isLatin && ((code >= 0x00a0 && code <= 0x017e) || code === 0x20ac)) continue;
+      if (isJapanese && code === 0x00a5) continue;
+      return false;
     }
     return true;
   }
@@ -215,12 +221,7 @@ export const Paste = () => {
       >
         <DialogHint>{t('keyboard.tips')}</DialogHint>
 
-        <div
-          className={clsx(
-            'flex w-full items-center gap-3 pb-2',
-            isClipboardSupported ? 'justify-start' : 'justify-end'
-          )}
-        >
+        <div className="flex w-full items-center justify-end gap-3 pb-4">
           {isClipboardSupported && (
             <Button
               color="default"
@@ -237,7 +238,12 @@ export const Paste = () => {
           <Select
             value={langue}
             variant="filled"
-            onChange={(value) => setLangue(value)}
+            className="w-40"
+            popupMatchSelectWidth={false}
+            onChange={(value) => {
+              setLangue(value);
+              setStatus(isValidForLanguage(inputValue, value) ? '' : 'error');
+            }}
             options={languages}
           ></Select>
         </div>

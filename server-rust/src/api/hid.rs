@@ -229,34 +229,35 @@ fn validate_paste_request(req: &PasteReq) -> Result<()> {
 }
 
 fn paste_blocking(content: &str, language: &str) -> Result<()> {
-    let key_up = [0_u8; 8];
     for ch in content.chars() {
-        let Some(key) = paste_key(ch, language) else {
+        let Some(strokes) = paste_strokes(ch, language) else {
             tracing::debug!(char = %ch, codepoint = ch as u32, "unknown HID paste character");
             continue;
         };
-
-        let key_down = [key.modifiers, 0x00, key.code, 0x00, 0x00, 0x00, 0x00, 0x00];
-        hid_ws::write_keyboard_report(&key_down)?;
-        hid_ws::write_keyboard_report(&key_up)?;
-        thread::sleep(PASTE_KEY_DELAY);
+        type_strokes(strokes)?;
     }
     Ok(())
 }
 
 pub fn type_text_blocking(content: &str, language: &str) -> Result<usize> {
-    let key_up = [0_u8; 8];
     let mut writes = 0;
     for ch in content.chars() {
-        let Some(key) = paste_key(ch, language) else {
+        let Some(strokes) = paste_strokes(ch, language) else {
             return Err(AppError::BadRequest(
                 "unsupported character in type action".to_string(),
             ));
         };
+        writes += type_strokes(strokes)?;
+    }
+    Ok(writes)
+}
 
+fn type_strokes(strokes: Strokes) -> Result<usize> {
+    let mut writes = 0;
+    for key in strokes.dead.into_iter().chain([strokes.key]) {
         let key_down = [key.modifiers, 0x00, key.code, 0x00, 0x00, 0x00, 0x00, 0x00];
         hid_ws::write_keyboard_report(&key_down)?;
-        hid_ws::write_keyboard_report(&key_up)?;
+        hid_ws::write_keyboard_report(&[0_u8; 8])?;
         writes += 2;
         thread::sleep(PASTE_KEY_DELAY);
     }
@@ -273,10 +274,33 @@ const fn key(modifiers: u8, code: u8) -> PasteKey {
     PasteKey { modifiers, code }
 }
 
+// A key, with the dead key to press first when the layout composes the character.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct Strokes {
+    dead: Option<PasteKey>,
+    key: PasteKey,
+}
+
+fn paste_strokes(ch: char, language: &str) -> Option<Strokes> {
+    if language == "es"
+        && let Some((dead, plain)) = es_dead_key(ch)
+    {
+        return Some(Strokes {
+            dead: Some(dead),
+            key: base_paste_key(plain)?,
+        });
+    }
+    paste_key(ch, language).map(|key| Strokes { dead: None, key })
+}
+
+// Korean hosts use the US key positions; Hangul needs the host's input method.
 fn paste_key(ch: char, language: &str) -> Option<PasteKey> {
     match language {
         "de" => de_paste_key(ch).or_else(|| base_paste_key(ch)),
         "fr" => fr_paste_key(ch).or_else(|| base_paste_key(ch)),
+        "es" => es_paste_key(ch).or_else(|| base_paste_key(ch)),
+        "it" => it_paste_key(ch).or_else(|| base_paste_key(ch)),
+        "ja" => ja_paste_key(ch).or_else(|| base_paste_key(ch)),
         _ => base_paste_key(ch),
     }
 }
@@ -365,6 +389,7 @@ fn de_paste_key(ch: char) -> Option<PasteKey> {
         ':' => Some(key(2, 55)),
         '-' => Some(key(0, 56)),
         '_' => Some(key(2, 56)),
+        '=' => Some(key(2, 39)),
         '\u{00b4}' => Some(key(0, 46)),
         '\u{00b0}' => Some(key(2, 53)),
         '\u{00a7}' => Some(key(2, 32)),
@@ -417,6 +442,8 @@ fn fr_paste_key(ch: char) -> Option<PasteKey> {
         '/' => Some(key(2, 55)),
         '!' => Some(key(0, 56)),
         '\u{00a7}' => Some(key(2, 56)),
+        '<' => Some(key(0, 100)),
+        '>' => Some(key(2, 100)),
         '~' => Some(key(0x40, 31)),
         '#' => Some(key(0x40, 32)),
         '{' => Some(key(0x40, 33)),
@@ -428,6 +455,148 @@ fn fr_paste_key(ch: char) -> Option<PasteKey> {
         '}' => Some(key(0x40, 46)),
         '@' => Some(key(0x40, 39)),
         '\u{20ac}' => Some(key(0x40, 8)),
+        _ => None,
+    }
+}
+
+fn es_paste_key(ch: char) -> Option<PasteKey> {
+    match ch {
+        '"' => Some(key(2, 31)),
+        '\u{00b7}' => Some(key(2, 32)),
+        '&' => Some(key(2, 35)),
+        '/' => Some(key(2, 36)),
+        '(' => Some(key(2, 37)),
+        ')' => Some(key(2, 38)),
+        '=' => Some(key(2, 39)),
+        '\'' => Some(key(0, 45)),
+        '?' => Some(key(2, 45)),
+        '\u{00a1}' => Some(key(0, 46)),
+        '\u{00bf}' => Some(key(2, 46)),
+        '+' => Some(key(0, 48)),
+        '*' => Some(key(2, 48)),
+        '\u{00e7}' => Some(key(0, 49)),
+        '\u{00c7}' => Some(key(2, 49)),
+        '\u{00f1}' => Some(key(0, 51)),
+        '\u{00d1}' => Some(key(2, 51)),
+        '\u{00ba}' => Some(key(0, 53)),
+        '\u{00aa}' => Some(key(2, 53)),
+        ';' => Some(key(2, 54)),
+        ':' => Some(key(2, 55)),
+        '-' => Some(key(0, 56)),
+        '_' => Some(key(2, 56)),
+        '<' => Some(key(0, 100)),
+        '>' => Some(key(2, 100)),
+        '|' => Some(key(0x40, 30)),
+        '@' => Some(key(0x40, 31)),
+        '#' => Some(key(0x40, 32)),
+        '~' => Some(key(0x40, 33)),
+        '\u{20ac}' => Some(key(0x40, 34)),
+        '\u{00ac}' => Some(key(0x40, 35)),
+        '[' => Some(key(0x40, 47)),
+        ']' => Some(key(0x40, 48)),
+        '}' => Some(key(0x40, 49)),
+        '{' => Some(key(0x40, 52)),
+        '\\' => Some(key(0x40, 53)),
+        _ => None,
+    }
+}
+
+// Spanish accents and ^ ` are dead keys: the dead key, then the letter (or space).
+fn es_dead_key(ch: char) -> Option<(PasteKey, char)> {
+    const ACUTE: PasteKey = key(0, 52);
+    const DIAERESIS: PasteKey = key(2, 52);
+    const GRAVE: PasteKey = key(0, 47);
+    const CIRCUMFLEX: PasteKey = key(2, 47);
+    match ch {
+        '\u{00e1}' => Some((ACUTE, 'a')),
+        '\u{00e9}' => Some((ACUTE, 'e')),
+        '\u{00ed}' => Some((ACUTE, 'i')),
+        '\u{00f3}' => Some((ACUTE, 'o')),
+        '\u{00fa}' => Some((ACUTE, 'u')),
+        '\u{00c1}' => Some((ACUTE, 'A')),
+        '\u{00c9}' => Some((ACUTE, 'E')),
+        '\u{00cd}' => Some((ACUTE, 'I')),
+        '\u{00d3}' => Some((ACUTE, 'O')),
+        '\u{00da}' => Some((ACUTE, 'U')),
+        '\u{00fc}' => Some((DIAERESIS, 'u')),
+        '\u{00dc}' => Some((DIAERESIS, 'U')),
+        '\u{00b4}' => Some((ACUTE, ' ')),
+        '\u{00a8}' => Some((DIAERESIS, ' ')),
+        '`' => Some((GRAVE, ' ')),
+        '^' => Some((CIRCUMFLEX, ' ')),
+        _ => None,
+    }
+}
+
+fn it_paste_key(ch: char) -> Option<PasteKey> {
+    match ch {
+        '"' => Some(key(2, 31)),
+        '\u{00a3}' => Some(key(2, 32)),
+        '&' => Some(key(2, 35)),
+        '/' => Some(key(2, 36)),
+        '(' => Some(key(2, 37)),
+        ')' => Some(key(2, 38)),
+        '=' => Some(key(2, 39)),
+        '\u{20ac}' => Some(key(0x40, 34)),
+        '\'' => Some(key(0, 45)),
+        '?' => Some(key(2, 45)),
+        '`' => Some(key(0x40, 45)),
+        '\u{00ec}' => Some(key(0, 46)),
+        '^' => Some(key(2, 46)),
+        '~' => Some(key(0x40, 46)),
+        '\u{00e8}' => Some(key(0, 47)),
+        '\u{00e9}' => Some(key(2, 47)),
+        '[' => Some(key(0x40, 47)),
+        '{' => Some(key(0x42, 47)),
+        '+' => Some(key(0, 48)),
+        '*' => Some(key(2, 48)),
+        ']' => Some(key(0x40, 48)),
+        '}' => Some(key(0x42, 48)),
+        '\u{00f9}' => Some(key(0, 49)),
+        '\u{00a7}' => Some(key(2, 49)),
+        '\u{00f2}' => Some(key(0, 51)),
+        '\u{00e7}' => Some(key(2, 51)),
+        '@' => Some(key(0x40, 51)),
+        '\u{00e0}' => Some(key(0, 52)),
+        '\u{00b0}' => Some(key(2, 52)),
+        '#' => Some(key(0x40, 52)),
+        '\\' => Some(key(0, 53)),
+        '|' => Some(key(2, 53)),
+        ';' => Some(key(2, 54)),
+        ':' => Some(key(2, 55)),
+        '-' => Some(key(0, 56)),
+        '_' => Some(key(2, 56)),
+        '<' => Some(key(0, 100)),
+        '>' => Some(key(2, 100)),
+        _ => None,
+    }
+}
+
+// JIS keyboard: ASCII punctuation is elsewhere, and \ and the yen sign have keys of their own.
+fn ja_paste_key(ch: char) -> Option<PasteKey> {
+    match ch {
+        '"' => Some(key(2, 31)),
+        '&' => Some(key(2, 35)),
+        '\'' => Some(key(2, 36)),
+        '(' => Some(key(2, 37)),
+        ')' => Some(key(2, 38)),
+        '=' => Some(key(2, 45)),
+        '^' => Some(key(0, 46)),
+        '~' => Some(key(2, 46)),
+        '@' => Some(key(0, 47)),
+        '`' => Some(key(2, 47)),
+        '[' => Some(key(0, 48)),
+        '{' => Some(key(2, 48)),
+        ']' => Some(key(0, 50)),
+        '}' => Some(key(2, 50)),
+        ';' => Some(key(0, 51)),
+        '+' => Some(key(2, 51)),
+        ':' => Some(key(0, 52)),
+        '*' => Some(key(2, 52)),
+        '\\' => Some(key(0, 135)),
+        '_' => Some(key(2, 135)),
+        '\u{00a5}' => Some(key(0, 137)),
+        '|' => Some(key(2, 137)),
         _ => None,
     }
 }
@@ -761,10 +930,52 @@ mod tests {
         assert_eq!(paste_key('y', "de").unwrap(), key(0, 29));
         assert_eq!(paste_key('z', "de").unwrap(), key(0, 28));
         assert_eq!(paste_key('@', "de").unwrap(), key(0x40, 20));
+        assert_eq!(paste_key('=', "de").unwrap(), key(2, 39));
 
         assert_eq!(paste_key('a', "fr").unwrap(), key(0, 20));
         assert_eq!(paste_key('1', "fr").unwrap(), key(2, 30));
         assert_eq!(paste_key('@', "fr").unwrap(), key(0x40, 39));
+        assert_eq!(paste_key('<', "fr").unwrap(), key(0, 100));
+        assert_eq!(paste_key('>', "fr").unwrap(), key(2, 100));
+
+        assert_eq!(paste_key('\u{00f1}', "es").unwrap(), key(0, 51));
+        assert_eq!(paste_key('@', "es").unwrap(), key(0x40, 31));
+        assert_eq!(paste_key('*', "es").unwrap(), key(2, 48));
+        assert_eq!(paste_key('z', "es").unwrap(), key(0, 29));
+
+        assert_eq!(paste_key('\u{00e8}', "it").unwrap(), key(0, 47));
+        assert_eq!(paste_key('@', "it").unwrap(), key(0x40, 51));
+        assert_eq!(paste_key('{', "it").unwrap(), key(0x42, 47));
+        assert_eq!(paste_key('|', "it").unwrap(), key(2, 53));
+
+        assert_eq!(paste_key('@', "ja").unwrap(), key(0, 47));
+        assert_eq!(paste_key('"', "ja").unwrap(), key(2, 31));
+        assert_eq!(paste_key('\\', "ja").unwrap(), key(0, 135));
+        assert_eq!(paste_key('\u{00a5}', "ja").unwrap(), key(0, 137));
+        assert_eq!(paste_key('a', "ja").unwrap(), key(0, 4));
+
+        assert_eq!(paste_key('A', "ko").unwrap(), key(2, 4));
+        assert_eq!(paste_key('@', "ko").unwrap(), key(2, 31));
+    }
+
+    #[test]
+    fn spanish_accents_press_a_dead_key_first() {
+        let acute_a = paste_strokes('\u{00e1}', "es").unwrap();
+        assert_eq!(acute_a.dead, Some(key(0, 52)));
+        assert_eq!(acute_a.key, key(0, 4));
+
+        let umlaut_capital_u = paste_strokes('\u{00dc}', "es").unwrap();
+        assert_eq!(umlaut_capital_u.dead, Some(key(2, 52)));
+        assert_eq!(umlaut_capital_u.key, key(2, 24));
+
+        let caret = paste_strokes('^', "es").unwrap();
+        assert_eq!(caret.dead, Some(key(2, 47)));
+        assert_eq!(caret.key, key(0, 44));
+
+        let plain = paste_strokes('n', "es").unwrap();
+        assert_eq!(plain.dead, None);
+        assert_eq!(paste_strokes('\u{00e1}', "it"), None);
+        assert_eq!(paste_strokes('^', "it").unwrap().dead, None);
     }
 
     #[test]
