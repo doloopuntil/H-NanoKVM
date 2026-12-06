@@ -4,7 +4,7 @@
 #
 ################################################################################
 
-HNANOKVM_SG2002_FIP_VERSION = 5a80c127cf614dea7f534d5b5352886a1c720d37
+HNANOKVM_SG2002_FIP_VERSION = $(call hnanokvm-pin,SOPHGO_FSBL_SHA)
 HNANOKVM_BOOT_SOURCE_DIR ?= \
 	$(abspath $(BR2_EXTERNAL_HNANOKVM_PATH)/../../build/sg2002-boot-source)
 HNANOKVM_SG2002_FIP_SITE = $(HNANOKVM_BOOT_SOURCE_DIR)

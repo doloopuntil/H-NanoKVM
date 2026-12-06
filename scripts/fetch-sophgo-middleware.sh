@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 # Fetch and patch the Sophgo middleware source: cvi_mpi, the osdrv uapi headers and the sensor
-# list, each at its pinned commit. Patches come from support/sg2002/middleware-patches.
-# Usage: SOPHGO_CVI_MPI_SHA=... SOPHGO_OSDRV_SHA=... SOPHGO_SENSOR_LIST_SHA=... \
-#          fetch-sophgo-middleware.sh DEST_DIR
+# list, each at its commit in source-pins.sh. Patches come from support/sg2002/middleware-patches.
+# Usage: fetch-sophgo-middleware.sh DEST_DIR
 # DEST_DIR gets cvi_mpi/, osdrv-uapi/ and sensor-list/.
 set -euo pipefail
 
@@ -12,6 +11,7 @@ set -euo pipefail
 }
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEST=$1
+. "$ROOT/scripts/source-pins.sh"
 PATCHES="$ROOT/support/sg2002/middleware-patches"
 
 sparse_fetch() {

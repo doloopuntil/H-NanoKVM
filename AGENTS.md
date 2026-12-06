@@ -9,7 +9,8 @@ Firmware for the SG2002 NanoKVM: a Rust web server (`server-rust/`) that
 replaces upstream's Go server, the React UI (`web/`), the application package
 installed to `/kvmapp` (`kvmapp/`), a Buildroot external tree
 (`buildroot-external/`), and native video code (`support/sg2002/`). The whole SD
-image is built by `.github/workflows/build.yml` (Linux 6.18).
+image is built by `.github/workflows/build-system.yml` (Linux 6.18); `build-app.yml` builds the
+application update alone.
 
 ## Commands
 
@@ -23,7 +24,8 @@ corepack pnpm --dir web lint
 corepack pnpm --dir web build
 sh -n kvmapp/system/init.d/<script>
 scripts/build-sg2002-native.sh <cross-prefix> <sdk-dir> <out>   # libkvm_mmf
-gh workflow run build.yml --ref <branch>   # full SD image build
+gh workflow run build-system.yml --ref <branch>   # full SD image build
+gh workflow run build-app.yml --ref <branch>      # application update only
 ```
 
 Details and known failures: [docs/development/testing.md](docs/development/testing.md).
@@ -32,7 +34,7 @@ Details and known failures: [docs/development/testing.md](docs/development/testi
 
 - **Versions.** The application version is `kvmapp/version` alone (plain `x.y.z`); the kvmapp
   package and the build workflow read it. The system version is `EXPECTED_SYSTEM_VERSION` in
-  `build.yml`; CI update archives are `<that>.<run number>`. Raise `kvmapp/version` for every
+  `build-system.yml`; CI update archives are `<that>.<run number>`. Raise `kvmapp/version` for every
   application release: `release.yml` refuses one that is not newer than the published one.
 - **Boot scripts** are listed in `kvmapp/system/init.d/S95nanokvm`, the kvmapp
   `.mk` and `server-rust/src/main.rs`. A new init script goes into all three.
@@ -54,6 +56,12 @@ Details and known failures: [docs/development/testing.md](docs/development/testi
   `Modal.confirm` through `holderRender` there; one outside the layer beats every utility). Preflight is on and
   cannot restyle antd; utilities override antd without `!`, which only beats inline
   styles. Keep that order. Style antd's inner parts through its `styles` prop where antd names them.
+- **Source pins** (Sophgo, licheerv, Rust) are in `scripts/source-pins.sh` alone; the scripts, both
+  build workflows and two Buildroot packages read it. The shared steps of `build-system.yml` and
+  `build-app.yml` change together.
+- **Native ABI.** `scripts/native-abi.sh` lists what an application's native code depends on in the
+  system; `release.yml` refuses an application unless the stable system has the same value. Add a
+  path there when the application starts to depend on it.
 - **Image workflow**: do not reintroduce downloads of published Hardened
   artifacts (earlier system images, application archives); `libkvm_mmf` and
   the middleware are built from source. Change the workflow

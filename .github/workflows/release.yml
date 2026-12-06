@@ -1,6 +1,6 @@
-name: H-NanoKVM update release
+name: H-NanoKVM release
 
-# Manual only. Signs the update archive of a finished image build with the release key (the
+# Manual only. Signs the update archive of a finished build with the release key (the
 # UPDATE_SIGNING_KEY secret) and publishes it as the GitHub releases the devices read:
 #   system       hnanokvm-system-<version>, and optionally the stable channel;
 #   application  hnanokvm-app-<version>, the latest release, which is where latest.json is read.
@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       image_run:
-        description: "Run id of a successful 'H-NanoKVM system image build' run"
+        description: "Run id of a successful 'H-NanoKVM system build' run (system or application) or 'H-NanoKVM application build' run (application only)"
         required: true
         type: string
       kind:
@@ -27,7 +27,7 @@ on:
         type: boolean
         default: false
       required_system_version:
-        description: "Application only: the oldest system version this application runs on"
+        description: "Application only: a floor for the oldest system this application runs on; the release raises it to the first published system with the application's native ABI"
         type: string
         default: 1.0.0
 
@@ -89,6 +89,31 @@ jobs:
               echo "application $VERSION is not newer than the published $PUBLISHED: raise kvmapp/version" >&2
               exit 1
             fi
+            # The application's native code needs the system it was built against: require the
+            # first published system with the same native ABI, and refuse when there is none or
+            # the stable channel is not on a system with it.
+            APP_ABI=$(info NATIVE_ABI)
+            [ -n "$APP_ABI" ] || { echo "update-info.env has no NATIVE_ABI: build it with build-app.yml or build-system.yml of this repository" >&2; exit 1; }
+            ABI_SYSTEM=$(sh scripts/published-system-for-abi.sh "$APP_ABI")
+            if [ -z "$ABI_SYSTEM" ]; then
+              echo "no published system has the native ABI $APP_ABI of this application: build and release the system first (build-system.yml, then release.yml with kind system and promote_stable)" >&2
+              exit 1
+            fi
+            STABLE=$(gh release download hnanokvm-system-stable -p system-latest.json -O - 2>/dev/null \
+              | sed -n 's/.*"version": *"\([0-9][0-9.]*\)".*/\1/p' | head -n 1) || STABLE=""
+            STABLE_ABI=""
+            if [ -n "$STABLE" ]; then
+              STABLE_ABI=$(gh release download "hnanokvm-system-$STABLE" -p native-abi.env -O - 2>/dev/null \
+                | sed -n 's/^NATIVE_ABI=//p' | head -n 1) || STABLE_ABI=""
+            fi
+            if [ "$STABLE_ABI" != "$APP_ABI" ]; then
+              echo "the stable system channel (${STABLE:-none}) has the native ABI ${STABLE_ABI:-unknown}, not this application's $APP_ABI: promote a system built with this application's native inputs first (release.yml, kind system, promote_stable)" >&2
+              exit 1
+            fi
+            if ! at_least "$REQUIRED_SYSTEM_VERSION" "$ABI_SYSTEM"; then
+              echo "required system version raised from $REQUIRED_SYSTEM_VERSION to $ABI_SYSTEM, the first system with the native ABI of this application"
+              REQUIRED_SYSTEM_VERSION=$ABI_SYSTEM
+            fi
             APP_UPDATE_SIGNING_KEY="$KEY_FILE" \
             APP_UPDATE_SIGNATURE_KEY_ID="$KEY_ID" \
             APP_UPDATE_REQUIRED_SYSTEM_VERSION="$REQUIRED_SYSTEM_VERSION" \
@@ -103,6 +128,8 @@ jobs:
             TARGET=$(info TARGET)
             REQUIRED_APP_VERSION=$(info REQUIRED_APP_VERSION)
             BUNDLED_APP_VERSION=$(info BUNDLED_APP_VERSION)
+            SYSTEM_ABI=$(info NATIVE_ABI)
+            [ -n "$SYSTEM_ABI" ] || { echo "update-info.env has no NATIVE_ABI: build it with build-system.yml of this repository" >&2; exit 1; }
             ARCHIVE="build/archive/hnanokvm-system-$VERSION.tar.gz"
             [ -f "$ARCHIVE" ] || { echo "missing $ARCHIVE" >&2; exit 1; }
             [ -n "$BUNDLED_APP_VERSION" ] || { echo "update-info.env has no BUNDLED_APP_VERSION" >&2; exit 1; }
@@ -123,6 +150,7 @@ jobs:
             sh scripts/verify-system-update-metadata.sh \
               build/release/system-latest.json build/release/system-latest.json.sig "$PUBLIC_KEY"
             cp "$ARCHIVE" build/release/
+            printf 'NATIVE_ABI=%s\n' "$SYSTEM_ABI" > build/release/native-abi.env
             cat build/release/system-latest.json
           fi
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
@@ -146,6 +174,7 @@ jobs:
           gh release create "hnanokvm-system-$VERSION" \
             build/release/hnanokvm-system-"$VERSION".tar.gz \
             build/release/system-latest.json build/release/system-latest.json.sig \
+            build/release/native-abi.env \
             --title "H-NanoKVM system $VERSION" \
             --notes "Signed system update $VERSION, built by image run $IMAGE_RUN." \
             --latest=false

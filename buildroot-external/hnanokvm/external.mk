@@ -1,3 +1,6 @@
+# A value of scripts/source-pins.sh, the one place of the source pins.
+hnanokvm-pin = $(shell sed -n 's/^$(1)=//p' $(BR2_EXTERNAL_HNANOKVM_PATH)/../../scripts/source-pins.sh)
+
 include $(sort $(wildcard $(BR2_EXTERNAL_HNANOKVM_PATH)/package/*/*.mk))
 
 # Build musl for the C906's T-Head scalar extensions, the set the Rust server uses.

@@ -1,5 +1,5 @@
 # The Buildroot release the image is built from. Sourced by the scripts and read by
-# build.yml; moving to another release changes this file, and the patch directory when
+# build-system.yml; moving to another release changes this file, and the patch directory when
 # the series changes.
 # 2026.11: 55ca95e9... is the SHA256 buildroot.org publishes in the .sign file.
 BUILDROOT_VERSION=2026.11

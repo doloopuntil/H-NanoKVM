@@ -6,7 +6,7 @@ set -eu
 if [ "$#" -ne 2 ]; then
   echo "usage: $0 <sd-image> <output-dir>" >&2
   echo "environment: SYSTEM_VERSION KERNEL_VERSION BUILDROOT_VERSION" >&2
-  echo "             REQUIRED_APP_VERSION BUNDLED_APP_VERSION [TARGET]" >&2
+  echo "             REQUIRED_APP_VERSION BUNDLED_APP_VERSION NATIVE_ABI [TARGET]" >&2
   exit 1
 fi
 
@@ -16,6 +16,7 @@ OUT_DIR="$2"
 TARGET="${TARGET:-sg2002-hnanokvm-sd}"
 : "${SYSTEM_VERSION:?}" "${KERNEL_VERSION:?}"
 : "${BUILDROOT_VERSION:?}" "${REQUIRED_APP_VERSION:?}" "${BUNDLED_APP_VERSION:?}"
+: "${NATIVE_ABI:?}"
 
 [ -f "$SD_IMAGE" ] || { echo "missing SD image: $SD_IMAGE" >&2; exit 1; }
 [ ! -e "$OUT_DIR" ] || { echo "refusing to overwrite: $OUT_DIR" >&2; exit 1; }
@@ -46,6 +47,7 @@ VERSION=$SYSTEM_VERSION
 TARGET=$TARGET
 REQUIRED_APP_VERSION=$REQUIRED_APP_VERSION
 BUNDLED_APP_VERSION=$BUNDLED_APP_VERSION
+NATIVE_ABI=$NATIVE_ABI
 EOF
 
 cat > "$OUT_DIR/README.txt" <<EOF

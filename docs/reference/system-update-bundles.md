@@ -1,7 +1,7 @@
 ---
 status: current
 applies-to: system-update metadata format 2
-last-checked: 2026-12-04
+last-checked: 2026-12-06
 ---
 
 # System-update bundles and channels
@@ -128,7 +128,8 @@ The devices read the releases of `doloopuntil/H-NanoKVM`:
   (`x.y.z`): the oldest system the application's native libraries work with.
 
 The workflow `.github/workflows/release.yml` (manual) takes the update artifact of a finished
-image run (`hnanokvm-system-update`, or `hnanokvm-application-update` for *kind* `application`),
+build run (`hnanokvm-system-update` of an image run, or `hnanokvm-application-update` of an image
+run or of an application-only run, for *kind* `application`),
 signs the metadata with the `UPDATE_SIGNING_KEY` secret, checks the signature against the public
 key in the repository, and with *publish* creates the version's release; for the system, *promote
 stable* also points `hnanokvm-system-stable` at it. Without *publish* it only signs and verifies,
@@ -138,8 +139,13 @@ artifact. The private key is held by the maintainer; the repository never carrie
 Two guards read the latest published application release (`scripts/published-app-version.sh`):
 an application release must be newer than it (raise `kvmapp/version`), and a system release is
 refused when the application inside its image is older than it, because a system update
-replaces `/kvmapp`. The application's `required_system_version` is the workflow's input of that
-name (default `1.0.0`); raise it when the application needs a newer system.
+replaces `/kvmapp`. The application's `required_system_version` is a floor given as the workflow's input of that
+name (default `1.0.0`). The workflow raises it to the first published system with the same
+native ABI as the application (`NATIVE_ABI` in the artifact's `update-info.env`, from
+`scripts/native-abi.sh`), and refuses the application when no published system has it or the
+stable channel is on a system that does not. A system release carries its value as the asset
+`native-abi.env` of the versioned release; the stable channel release does not. See
+[CI image build](../development/ci-image-build.md#native-abi).
 
 ## Bundle Layout
 

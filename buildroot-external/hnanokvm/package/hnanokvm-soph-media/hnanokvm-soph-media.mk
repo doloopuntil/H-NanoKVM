@@ -4,9 +4,9 @@
 #
 ################################################################################
 
-# The osdrv release the middleware headers come from (SOPHGO_OSDRV_SHA in build.yml);
+# The osdrv release the middleware headers come from (SOPHGO_OSDRV_SHA in source-pins.sh);
 # the middleware's ioctl ABI depends on it.
-HNANOKVM_SOPH_MEDIA_VERSION = e3622ff59a71faf2c43c390921fb5544303111d1
+HNANOKVM_SOPH_MEDIA_VERSION = $(call hnanokvm-pin,SOPHGO_OSDRV_SHA)
 HNANOKVM_SOPH_MEDIA_SITE = https://github.com/sophgo/osdrv.git
 HNANOKVM_SOPH_MEDIA_SITE_METHOD = git
 HNANOKVM_SOPH_MEDIA_LICENSE = GPL-2.0

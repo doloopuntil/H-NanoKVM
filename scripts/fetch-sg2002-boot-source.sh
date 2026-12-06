@@ -3,9 +3,10 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+. "$ROOT/scripts/source-pins.sh"
 
 FSBL_REPO="${SOPHGO_FSBL_REPO:-https://github.com/sophgo/fsbl.git}"
-FSBL_EXPECTED_SHA="${SOPHGO_FSBL_SHA:-5a80c127cf614dea7f534d5b5352886a1c720d37}"
+FSBL_EXPECTED_SHA="$SOPHGO_FSBL_SHA"
 DIR="${HNANOKVM_BOOT_SOURCE_DIR:-$ROOT/build/sg2002-boot-source}"
 
 if [ ! -d "$DIR/.git" ]; then

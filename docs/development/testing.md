@@ -133,9 +133,10 @@ bash scripts/test-s30eth-static-dns.sh
 
 ## The image workflow
 
-For a change to `.github/workflows/build.yml` or a script it calls:
+For a change to `.github/workflows/build-system.yml`, `build-app.yml` or a script they call
+(`scripts/test-native-abi.sh` checks the native ABI):
 
-1. Parse the YAML: `ruby -ryaml -e 'YAML.load_file(".github/workflows/build.yml")'`.
+1. Parse the YAML: `ruby -ryaml -e 'YAML.load_file(".github/workflows/build-system.yml")'`.
 2. Extract each step's `run:` block and check it with `bash -n`.
 3. If anything other than comments changed, dispatch a real run
    ([CI image build](ci-image-build.md)) and wait for it before calling the

@@ -24,7 +24,7 @@ SD-card images. Install those through the web GUI updater instead.
   version; only the Lite has been tested on hardware so far. The early-access Full
   ("alpha", OLED at I2C address `0x3d`) is not supported from system 1.0.0 on.
 - Get an image. For system `1.0.0`, the image is the `hnanokvm-system-image`
-  artifact of the **H-NanoKVM system image build** workflow (see
+  artifact of the **H-NanoKVM system build** workflow (see
   [CI image build](../development/ci-image-build.md)): `sd-image/hnanokvm-system.img.xz`,
   with its checksum in `sd-image/SHA256SUMS`. Published release downloads
   for 1.0.0 are not set up yet (the releases carry signed system updates, not SD images).

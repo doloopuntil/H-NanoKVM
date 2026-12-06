@@ -1,8 +1,8 @@
 ---
 status: current
 applies-to: system 1.0.0 / app 1.0.0 (Linux 6.18)
-last-checked: 2026-12-05
-source: .github/workflows/build.yml
+last-checked: 2026-12-06
+source: .github/workflows/build-system.yml, .github/workflows/build-app.yml
 ---
 
 # CI image build
@@ -10,7 +10,7 @@ source: .github/workflows/build.yml
 ## Run it
 
 ```sh
-gh workflow run build.yml --ref <branch>
+gh workflow run build-system.yml --ref <branch>
 ```
 
 The run takes about 30 minutes with warm caches and about an hour from cold. When it finishes:
@@ -21,18 +21,22 @@ The run takes about 30 minutes with warm caches and about an hour from cold. Whe
 - `hnanokvm-system-update` (14 days) holds the unsigned system-update archive made from the
   same image.
 - `hnanokvm-application-update` (14 days) holds `hnanokvm-kvmapp-<version>.tar.gz`, the
-  application alone, and the version in `update-info.env`.
+  application alone, and the version in `update-info.env`. `build-app.yml` makes the same
+  artifact without the image ([below](#application-only-build)).
 
 Flash the `.img.xz` as described in [Install](../guide/install.md).
 
 The application version is `kvmapp/version`: the kvmapp package and the workflow read it, and
 the build checks the staged package and the installed `/kvmapp/version` against it. The system
-version of a build is the base in `EXPECTED_SYSTEM_VERSION` (`build.yml`, `1.0.0`) with the run
-number as its last part (run 3 is `1.0.3`), so each build is newer than the one before.
+version of a build is the base in `EXPECTED_SYSTEM_VERSION` (`build-system.yml`, `1.0.0`) with the run
+number plus `SYSTEM_VERSION_RUN_OFFSET` as its last part (offset 34: run 3 is `1.0.37`), so each
+build is newer than the one before. The run number counts per workflow file and restarted at 1
+when `build.yml` became `build-system.yml`, after system 1.0.36, hence the offset: renaming the
+workflow again needs a new one.
 
 ## What it builds
 
-`.github/workflows/build.yml` builds the SD image from source on
+`.github/workflows/build-system.yml` builds the SD image from source on
 `ubuntu-26.04`, `workflow_dispatch` only. One Buildroot tree, configured from
 `hnanokvm_defconfig` with two external trees (this repository's
 `buildroot-external/hnanokvm` and the pinned licheerv tree fetched by
@@ -47,7 +51,7 @@ number as its last part (run 3 is `1.0.3`), so each build is newer than the one 
   check that every patch still applies, including licheerv's, which come from our fork;
 - the 11 Sophgo media modules (`hnanokvm-soph-media`, `sophgo/osdrv` at `SOPHGO_OSDRV_SHA`);
 - OpenSBI 1.9 (licheerv's reset driver with our warm-reset patch), U-Boot 2026.10, and the
-  FSBL from `sophgo/fsbl` (branch `sg200x-dev`, pinned as `SOPHGO_FSBL_SHA`), packed into
+  FSBL from `sophgo/fsbl` (branch `sg200x-dev`, pinned as `SOPHGO_FSBL_SHA` in `scripts/source-pins.sh`), packed into
   `fip.std.bin` and `fip.od.bin` (`hnanokvm-sg2002-fip`; `fip.bin` is a copy of the standard
   one);
 - the root filesystem with the `kvmapp` package.
@@ -138,6 +142,57 @@ The FIPs hold no vendor blob: Sophgo's FSBL sets up the DDR from its own source 
 longer packs `ddr_param.bin`. The board's memory map, `cvi_board_memmap.h` in the
 `hnanokvm-sg2002-fip` package, holds the seven addresses our BL2 build reads, taken from the
 LicheeRV Nano SDK's `memmap.py`; the 5.10 carveouts (ION, ISP, boot logo) are left out.
+
+## Application-only build
+
+`.github/workflows/build-app.yml` (`gh workflow run build-app.yml --ref <branch>`) builds the
+application update without the kernel, FIPs and rootfs, for an application release on a system
+that did not change. It runs the same steps as `build-system.yml` up to the application package:
+Buildroot's toolchain (the same defconfig, so the same GCC and musl), `scripts/build-native.sh`,
+`cargo test`, the web build, the server and `scripts/package-rust-kvmapp.sh`. It uploads
+`hnanokvm-application-update` under the same name, so `release.yml` takes its run id with kind
+`application`:
+
+1. Raise `kvmapp/version` and push.
+2. Run `build-app.yml`.
+3. Run `release.yml` with kind `application`, that run id and *publish* off; check the signed
+   `latest.json`, then run it again with *publish* on.
+
+The workflow only restores the Buildroot download and compiler caches that `build-system.yml`
+saves; it saves none of its own. It does not fetch the FSBL. It has its own concurrency group and
+does not queue behind an image build.
+
+The source pins (Sophgo, licheerv, Rust) are in `scripts/source-pins.sh`, which both workflows,
+the fetch scripts and two Buildroot packages read.
+
+### Native ABI
+
+The application ships the Sophgo middleware libraries and links against the system's musl, and
+the libraries talk to the media kernel modules, so an application works only on a system built
+with the same native inputs. `scripts/native-abi.sh` hashes them: the Buildroot pin and patches,
+the toolchain and kernel-header options of the defconfig, how musl is built, the Sophgo and
+licheerv pins, the middleware and osdrv patches, and the kernel's patches, configuration and
+device tree. Package choices, init scripts and the rest of the root filesystem are not part of
+it. `scripts/test-native-abi.sh` checks what changes the value and what does not.
+
+Both workflows write the value as `NATIVE_ABI` in `update-info.env`, and `release.yml` keeps
+it:
+
+- a system release carries it as the asset `native-abi.env` of `hnanokvm-system-<version>`;
+- an application release is refused unless a published system has the same value and the
+  stable channel is on a system with it, and its `required_system_version` is raised to the
+  first published system that has it (the input is only a floor). An application built from a
+  commit that changes a native input therefore waits for its system: build and release the
+  system, promote it to stable, then release the application.
+
+A system published before the guard has no `native-abi.env`. If none of the inputs changed
+between the commit of that system's image run and the tree you release from (`git diff
+<commit> HEAD -- ` the paths in `scripts/native-abi.sh`), add it once:
+
+```sh
+printf 'NATIVE_ABI=%s\n' "$(sh scripts/native-abi.sh)" > native-abi.env
+gh release upload hnanokvm-system-<version> native-abi.env
+```
 
 ## The 5.10 pipeline (removed)
 

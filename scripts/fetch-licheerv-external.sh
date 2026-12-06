@@ -3,8 +3,9 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+. "$ROOT/scripts/source-pins.sh"
 REPO="${LICHEERV_EXTERNAL_REPO:-https://github.com/doloopuntil/buildroot-external-licheervnano.git}"
-EXPECTED_SHA="${LICHEERV_EXTERNAL_SHA:-4e845728b275a0ed96d1b720219db6149194468c}"
+EXPECTED_SHA="$LICHEERV_EXTERNAL_SHA"
 DIR="${LICHEERV_EXTERNAL_DIR:-$ROOT/build/buildroot-external-licheervnano}"
 
 if [ ! -d "$DIR/.git" ]; then

@@ -1,4 +1,4 @@
-name: H-NanoKVM system image build
+name: H-NanoKVM system build
 
 # Manual only: builds one Buildroot tree with Linux 6.18, the Sophgo media modules, the FIPs,
 # U-Boot and the rootfs, and with its toolchain the middleware and libkvm_mmf; then the SD
@@ -9,17 +9,6 @@ on:
 concurrency:
   group: hnanokvm-image-build
   cancel-in-progress: false
-
-env:
-  RUST_VERSION: "1.100.1"
-  # sophgo/fsbl sg200x-dev, weekly release 2026-11-06.
-  SOPHGO_FSBL_SHA: 5a80c127cf614dea7f534d5b5352886a1c720d37
-  # One Sophgo weekly release (2026-10-28) for every video kernel module and middleware library,
-  # and the sensor list (enum and names) that release's sample code reads.
-  SOPHGO_OSDRV_SHA: e3622ff59a71faf2c43c390921fb5544303111d1
-  SOPHGO_CVI_MPI_SHA: 923e41a3e1801573c74c27d9717f7eaf24babfa2
-  SOPHGO_SENSOR_LIST_SHA: b77f304241ed7ec920eeca3fe9a3c0ffd59009a0
-  LICHEERV_EXTERNAL_SHA: 4e845728b275a0ed96d1b720219db6149194468c
 
 jobs:
   # Buildroot's toolchain is built first: the same GCC and musl build the Sophgo middleware and
@@ -32,6 +21,9 @@ jobs:
     env:
       RUN_ROOT: ${{ github.workspace }}/build/image-run
       EXPECTED_SYSTEM_VERSION: 1.0.0
+      # The run number counts per workflow file and restarted at 1 when build.yml became
+      # build-system.yml, after system 1.0.36: run 3 is 1.0.37.
+      SYSTEM_VERSION_RUN_OFFSET: 34
       EXPECTED_KERNEL_RELEASE: 6.18.66
       HNANOKVM_KVMAPP_SOURCE_DIR: ${{ github.workspace }}/build/kvmapp-rust/kvmapp
     steps:
@@ -39,10 +31,11 @@ jobs:
         uses: actions/checkout@v7
 
       # kvmapp/version is the one place of the application version, scripts/buildroot-pin.sh
-      # the one place of the Buildroot version.
-      - name: Read the application and Buildroot versions
+      # the one place of the Buildroot version, scripts/source-pins.sh of the other pins.
+      - name: Read the application and Buildroot versions and the source pins
         run: |
           echo "EXPECTED_KVMAPP_VERSION=$(cat kvmapp/version)" >> "$GITHUB_ENV"
+          grep -E '^[A-Z_0-9]+=' scripts/source-pins.sh >> "$GITHUB_ENV"
           . scripts/buildroot-pin.sh
           echo "BUILDROOT_VERSION=$BUILDROOT_VERSION" >> "$GITHUB_ENV"
 
@@ -92,8 +85,8 @@ jobs:
           make buildroot-bootstrap
           HNANOKVM_BUILDROOT_DL_DIR="${{ github.workspace }}/build/buildroot-package-dl-cache" \
             make buildroot-source
-          LICHEERV_EXTERNAL_SHA="$LICHEERV_EXTERNAL_SHA" scripts/fetch-licheerv-external.sh
-          SOPHGO_FSBL_SHA="$SOPHGO_FSBL_SHA" scripts/fetch-sg2002-boot-source.sh
+          scripts/fetch-licheerv-external.sh
+          scripts/fetch-sg2002-boot-source.sh
           scripts/fetch-sophgo-middleware.sh "$RUNNER_TEMP"
 
       - name: Build Buildroot's cross-compiler and musl
@@ -127,7 +120,8 @@ jobs:
         run: |
           mkdir -p build/application-update
           cp "build/artifacts/hnanokvm-kvmapp-$EXPECTED_KVMAPP_VERSION.tar.gz" build/application-update/
-          printf 'VERSION=%s\n' "$EXPECTED_KVMAPP_VERSION" > build/application-update/update-info.env
+          printf 'VERSION=%s\nNATIVE_ABI=%s\n' "$EXPECTED_KVMAPP_VERSION" "$(sh scripts/native-abi.sh)" \
+            > build/application-update/update-info.env
 
       - name: Build the kernel, media modules, FIPs and rootfs with Buildroot
         run: |
@@ -147,10 +141,11 @@ jobs:
       # compressed SD image with its checksum.
       - name: Package the update archive and the SD image
         run: |
-          SYSTEM_VERSION="${EXPECTED_SYSTEM_VERSION%.*}.${{ github.run_number }}" \
+          SYSTEM_VERSION="${EXPECTED_SYSTEM_VERSION%.*}.$(( ${{ github.run_number }} + SYSTEM_VERSION_RUN_OFFSET ))" \
           KERNEL_VERSION="$EXPECTED_KERNEL_RELEASE" \
           BUILDROOT_VERSION="$BUILDROOT_VERSION" \
           BUNDLED_APP_VERSION="$EXPECTED_KVMAPP_VERSION" \
+          NATIVE_ABI="$(sh scripts/native-abi.sh)" \
           REQUIRED_APP_VERSION=1.0.0 \
             scripts/package-local-system-update.sh \
             "$RUN_ROOT/buildroot/images/hnanokvm-system.img" \

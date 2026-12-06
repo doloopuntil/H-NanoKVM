@@ -34,7 +34,7 @@ loads `libkvm_mmf` at run time.
 
 ## Toolchain
 
-CI pins Rust `1.100.1` (`RUST_VERSION` in `.github/workflows/build.yml`);
+CI pins Rust `1.100.1` (`RUST_VERSION` in `scripts/source-pins.sh`);
 use the same version locally. The link step uses the position-independent C
 runtime objects (`Scrt1.o`, `crtbeginS.o`, `crtendS.o`) because newer Rust no
 longer links with the non-PIC `crt1.o`.
@@ -149,7 +149,7 @@ keep the Buildroot output on a Docker volume, not a bind mount):
 
    ```sh
    make buildroot-bootstrap buildroot-source
-   LICHEERV_EXTERNAL_SHA=<from the workflow> scripts/fetch-licheerv-external.sh
+   scripts/fetch-licheerv-external.sh
    HNANOKVM_IMAGE_OUTPUT_DIR=/work/br scripts/build-buildroot-image.sh toolchain
    CROSS=/work/br/host/bin/riscv64-buildroot-linux-musl-
    ```
