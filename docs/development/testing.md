@@ -69,8 +69,8 @@ mode (`pnpm mocked`) in a normal browser.
 
 `web/scripts/ui-check/` serves a built `dist` with mocked `/api/...` answers
 (`mock-api.mjs`) and screenshots it in Chromium through Playwright, at 1280px and at
-390px in the touch layout: the sign-in pages, the menu bar popovers, the Shortcuts,
-Leader key and image tips dialogs, and every Settings page, scrolled. Run it on the
+390px in the touch layout: the sign-in pages, the menu bar popovers, the Shortcuts
+and image tips dialogs, and every Settings page, scrolled. Run it on the
 build before and after a styling change and compare:
 
 ```sh

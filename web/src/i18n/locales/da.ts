@@ -4,6 +4,7 @@ const da = {
       confirm: 'Bekræft',
       cancel: 'Annuller',
       close: 'Luk',
+      help: 'Hjælp',
       save: 'Gem',
       discard: 'Kassér',
       delete: 'Slet',
@@ -148,6 +149,8 @@ const da = {
       dropdownRussian: 'Russisk',
       dropdownKorean: 'Koreansk',
       dropdownJapanese: 'Japansk',
+      dropdownSpanish: 'Spansk',
+      dropdownItalian: 'Italiensk',
       localInput: 'Input fra mobiltastatur',
       shortcut: {
         title: 'Genveje',
@@ -162,7 +165,6 @@ const da = {
       leaderKey: {
         title: 'Leader-tast',
         desc: 'Omgå browserbegrænsninger og send systemgenveje direkte til fjernværten',
-        howToUse: 'Sådan bruges',
         simultaneous: {
           title: 'Samtidig tilstand',
           desc1: 'Hold Leader-tasten nede, og tryk derefter på genvejen.',
@@ -174,8 +176,7 @@ const da = {
             'Tryk på Leader-tasten → tryk på genvejen i rækkefølge → tryk på Leader-tasten igen.',
           desc2: 'Kræver flere trin, men undgår fuldstændig systemkonflikter.'
         },
-        enable: 'Aktiver Leader-tast',
-        tip: 'Når denne tast tildeles som Leader-tast, fungerer den kun som genvejsudløser og mister sin standardfunktion.',
+        tip: 'Når den tildeles, fungerer denne tast kun som genvejsudløser',
         placeholder: 'Tryk på Leader-tasten',
         shiftRight: 'Højre Shift',
         ctrlRight: 'Højre Ctrl',
@@ -404,6 +405,11 @@ const da = {
         layoutModeDesc: 'Brug telefon-/touchlayout i denne browser',
         layoutAuto: 'Automatisk',
         layoutMobile: 'Telefon',
+        keyboard: 'Tastatur',
+        keyboardLanguage: 'Sprog på skærmen',
+        keyboardLanguageDesc: 'Layoutet på skærmtastaturet',
+        keyboardSystem: 'System på skærmen',
+        keyboardSystemDesc: 'Windows- eller Mac-modifikatortaster',
         menuBar: {
           title: 'Menulinje',
           mode: 'Visningstilstand',

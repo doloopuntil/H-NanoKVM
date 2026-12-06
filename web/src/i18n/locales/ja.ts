@@ -4,6 +4,7 @@ const ja = {
       confirm: '確認',
       cancel: 'キャンセル',
       close: '閉じる',
+      help: 'ヘルプ',
       save: '保存',
       discard: '破棄',
       delete: '削除',
@@ -147,6 +148,8 @@ const ja = {
       dropdownRussian: 'ロシア語',
       dropdownKorean: '韓国語',
       dropdownJapanese: '日本語',
+      dropdownSpanish: 'スペイン語',
+      dropdownItalian: 'イタリア語',
       localInput: 'モバイルキーボード入力',
       shortcut: {
         title: 'ショートカット',
@@ -162,7 +165,6 @@ const ja = {
       leaderKey: {
         title: 'リーダーキー',
         desc: 'ブラウザの制限を回避して、システムによってブロックされているショートカットキーをリモートホストに送信します',
-        howToUse: '使用方法',
         simultaneous: {
           title: '同時モード',
           desc1: 'リーダーキーを押したまま、ショートカットを押します。',
@@ -174,8 +176,7 @@ const ja = {
           desc1: 'リーダーキーを押す → ショートカットを順番に押す → リーダーキーをもう一度押す。',
           desc2: 'いくつかの手順が必要ですが、システムキーの競合を完全に回避します。'
         },
-        enable: 'リーダーキーを有効化',
-        tip: 'リーダーキーに設定すると、このキーはショートカットのトリガー専用になり、通常の動作は失われます。',
+        tip: '割り当てると、このキーはショートカットのトリガーとしてのみ動作します',
         placeholder: 'リーダーキーを押してください',
         shiftRight: '右 Shift',
         ctrlRight: '右 Ctrl',
@@ -408,6 +409,11 @@ const ja = {
         layoutModeDesc: 'このブラウザーでスマートフォン/タッチ用レイアウトを使用します',
         layoutAuto: '自動',
         layoutMobile: 'スマートフォン',
+        keyboard: 'キーボード',
+        keyboardLanguage: '画面上の言語',
+        keyboardLanguageDesc: 'スクリーンキーボードの配列',
+        keyboardSystem: '画面上のシステム',
+        keyboardSystemDesc: 'Windows または Mac の修飾キー',
         menuBar: {
           title: 'メニューバー',
           mode: '表示モード',

@@ -4,6 +4,7 @@ const ca = {
       confirm: 'Confirma',
       cancel: 'Cancel·la',
       close: 'Tanca',
+      help: 'Ajuda',
       save: 'Desa',
       discard: 'Descarta',
       delete: 'Esborra',
@@ -148,6 +149,8 @@ const ca = {
       dropdownRussian: 'Rus',
       dropdownKorean: 'Coreà',
       dropdownJapanese: 'Japonès',
+      dropdownSpanish: 'Espanyol',
+      dropdownItalian: 'Italià',
       localInput: 'Entrada del teclat mòbil',
       shortcut: {
         title: 'Dreceres',
@@ -163,7 +166,6 @@ const ca = {
       leaderKey: {
         title: 'Tecla líder',
         desc: "Evita les restriccions del navegador i envia dreceres del sistema directament a l'amfitrió remot",
-        howToUse: "Com s'utilitza",
         simultaneous: {
           title: 'Mode simultani',
           desc1: 'Mantén premuda la tecla líder i prem la drecera.',
@@ -175,8 +177,7 @@ const ca = {
             'Prem la tecla líder → prem la drecera en seqüència → torna a prémer la tecla líder.',
           desc2: 'Requereix més passos, però evita completament els conflictes del sistema.'
         },
-        enable: 'Activa la tecla líder',
-        tip: "Quan s'assigna com a tecla líder, aquesta tecla només funciona com a activador de dreceres i perd el seu comportament predeterminat.",
+        tip: "Quan s'assigna, aquesta tecla només funcionarà com a activador de dreceres",
         placeholder: 'Prem la tecla líder',
         shiftRight: 'Maj dreta',
         ctrlRight: 'Ctrl dret',
@@ -405,6 +406,11 @@ const ca = {
         layoutModeDesc: 'Utilitza el disseny de mòbil/tàctil en aquest navegador',
         layoutAuto: 'Automàtic',
         layoutMobile: 'Mòbil',
+        keyboard: 'Teclat',
+        keyboardLanguage: 'Idioma en pantalla',
+        keyboardLanguageDesc: 'La disposició del teclat en pantalla',
+        keyboardSystem: 'Sistema en pantalla',
+        keyboardSystemDesc: 'Tecles modificadores de Windows o de Mac',
         menuBar: {
           title: 'Barra de menús',
           mode: 'Mode de visualització',

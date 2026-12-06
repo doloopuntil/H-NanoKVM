@@ -4,6 +4,7 @@ const pl = {
       confirm: 'Potwierdź',
       cancel: 'Anuluj',
       close: 'Zamknij',
+      help: 'Pomoc',
       save: 'Zapisz',
       discard: 'Odrzuć',
       delete: 'Usuń',
@@ -148,6 +149,8 @@ const pl = {
       dropdownRussian: 'Rosyjski',
       dropdownKorean: 'Koreański',
       dropdownJapanese: 'Japoński',
+      dropdownSpanish: 'Hiszpański',
+      dropdownItalian: 'Włoski',
       localInput: 'Wprowadzanie z klawiatury mobilnej',
       shortcut: {
         title: 'Skróty',
@@ -163,7 +166,6 @@ const pl = {
       leaderKey: {
         title: 'Klawisz Leader',
         desc: 'Omiń ograniczenia przeglądarki i wyślij skróty systemowe bezpośrednio do zdalnego hosta',
-        howToUse: 'Jak używać',
         simultaneous: {
           title: 'Tryb symultaniczny',
           desc1: 'Naciśnij i przytrzymaj klawisz Leader, a następnie naciśnij skrót.',
@@ -176,8 +178,7 @@ const pl = {
           desc2:
             'Wymaga większej liczby kroków, ale całkowicie pozwala uniknąć konfliktów systemowych.'
         },
-        enable: 'Włącz klawisz Leader',
-        tip: 'Po przypisaniu jako klawisz Leader ten klawisz działa wyłącznie jako wyzwalacz skrótów i traci swoje domyślne zachowanie.',
+        tip: 'Po przypisaniu ten klawisz będzie działać wyłącznie jako wyzwalacz skrótów',
         placeholder: 'Naciśnij klawisz Leader',
         shiftRight: 'Prawy Shift',
         ctrlRight: 'Prawy Ctrl',
@@ -408,6 +409,11 @@ const pl = {
         layoutModeDesc: 'Użyj układu dla telefonu/dotykowego w tej przeglądarce',
         layoutAuto: 'Automatycznie',
         layoutMobile: 'Telefon',
+        keyboard: 'Klawiatura',
+        keyboardLanguage: 'Język na ekranie',
+        keyboardLanguageDesc: 'Układ klawiatury ekranowej',
+        keyboardSystem: 'System na ekranie',
+        keyboardSystemDesc: 'Klawisze modyfikujące Windows lub Mac',
         menuBar: {
           title: 'Pasek menu',
           mode: 'Tryb wyświetlania',

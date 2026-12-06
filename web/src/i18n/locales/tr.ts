@@ -4,6 +4,7 @@ const tr = {
       confirm: 'Onayla',
       cancel: 'İptal',
       close: 'Kapat',
+      help: 'Yardım',
       save: 'Kaydet',
       discard: 'Vazgeç',
       delete: 'Sil',
@@ -147,6 +148,8 @@ const tr = {
       dropdownRussian: 'Rusça',
       dropdownKorean: 'Korece',
       dropdownJapanese: 'Japonca',
+      dropdownSpanish: 'İspanyolca',
+      dropdownItalian: 'İtalyanca',
       localInput: 'Mobil klavye girişi',
       shortcut: {
         title: 'Kısayollar',
@@ -162,7 +165,6 @@ const tr = {
       leaderKey: {
         title: 'Leader tuşu',
         desc: 'Tarayıcı kısıtlamalarını atlayın ve sistem kısayollarını doğrudan uzak ana bilgisayara gönderin',
-        howToUse: 'Nasıl kullanılır',
         simultaneous: {
           title: 'Eşzamanlı mod',
           desc1: 'Leader tuşunu basılı tutun, ardından kısayola basın.',
@@ -173,8 +175,7 @@ const tr = {
           desc1: 'Leader tuşuna basın → kısayola sırayla basın → Leader tuşuna tekrar basın.',
           desc2: 'Daha fazla adım gerektirir ancak sistem çakışmalarını tamamen önler.'
         },
-        enable: 'Leader tuşunu etkinleştir',
-        tip: 'Leader tuşu olarak atandığında bu tuş yalnızca kısayol tetikleyici olarak çalışır ve varsayılan davranışını kaybeder.',
+        tip: 'Atandığında bu tuş yalnızca kısayol tetikleyici olarak çalışır',
         placeholder: 'Leader tuşuna basın',
         shiftRight: 'Sağ Shift',
         ctrlRight: 'Sağ Ctrl',
@@ -403,6 +404,11 @@ const tr = {
         layoutModeDesc: 'Bu tarayıcıda telefon/dokunmatik yerleşimi kullan',
         layoutAuto: 'Otomatik',
         layoutMobile: 'Telefon',
+        keyboard: 'Klavye',
+        keyboardLanguage: 'Ekran dili',
+        keyboardLanguageDesc: 'Ekran klavyesinin düzeni',
+        keyboardSystem: 'Ekran sistemi',
+        keyboardSystemDesc: 'Windows veya Mac değiştirici tuşları',
         menuBar: {
           title: 'Menü çubuğu',
           mode: 'Görüntüleme modu',

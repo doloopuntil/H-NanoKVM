@@ -4,6 +4,7 @@ const th = {
       confirm: 'ยืนยัน',
       cancel: 'ยกเลิก',
       close: 'ปิด',
+      help: 'ความช่วยเหลือ',
       save: 'บันทึก',
       discard: 'ละทิ้ง',
       delete: 'ลบ',
@@ -145,6 +146,8 @@ const th = {
       dropdownRussian: 'ภาษารัสเซีย',
       dropdownKorean: 'ภาษาเกาหลี',
       dropdownJapanese: 'ภาษาญี่ปุ่น',
+      dropdownSpanish: 'ภาษาสเปน',
+      dropdownItalian: 'ภาษาอิตาลี',
       localInput: 'การป้อนข้อมูลจากแป้นพิมพ์มือถือ',
       shortcut: {
         title: 'ทางลัด',
@@ -159,7 +162,6 @@ const th = {
       leaderKey: {
         title: 'ปุ่ม Leader',
         desc: 'ข้ามข้อจำกัดของเบราว์เซอร์และส่งทางลัดของระบบไปยังโฮสต์ระยะไกลโดยตรง',
-        howToUse: 'วิธีการใช้งาน',
         simultaneous: {
           title: 'โหมดพร้อมกัน',
           desc1: 'กดปุ่ม Leader ค้างไว้ แล้วกดปุ่มลัด',
@@ -170,8 +172,7 @@ const th = {
           desc1: 'กดปุ่ม Leader → กดปุ่มลัดตามลำดับ → กดปุ่ม Leader อีกครั้ง',
           desc2: 'ต้องมีขั้นตอนเพิ่มเติม แต่หลีกเลี่ยงความขัดแย้งของระบบโดยสิ้นเชิง'
         },
-        enable: 'เปิดใช้งานปุ่ม Leader',
-        tip: 'เมื่อตั้งเป็นปุ่ม Leader ปุ่มนี้จะใช้เป็นตัวเรียกปุ่มลัดเท่านั้น และจะไม่ทำงานตามค่าเริ่มต้นอีกต่อไป',
+        tip: 'เมื่อกำหนดแล้ว ปุ่มนี้จะใช้เป็นตัวเรียกปุ่มลัดเท่านั้น',
         placeholder: 'กดปุ่ม Leader',
         shiftRight: 'Shift ขวา',
         ctrlRight: 'Ctrl ขวา',
@@ -398,6 +399,11 @@ const th = {
         layoutModeDesc: 'ใช้เลย์เอาต์โทรศัพท์/สัมผัสในเบราว์เซอร์นี้',
         layoutAuto: 'อัตโนมัติ',
         layoutMobile: 'โทรศัพท์',
+        keyboard: 'คีย์บอร์ด',
+        keyboardLanguage: 'ภาษาบนหน้าจอ',
+        keyboardLanguageDesc: 'รูปแบบของแป้นพิมพ์บนหน้าจอ',
+        keyboardSystem: 'ระบบบนหน้าจอ',
+        keyboardSystemDesc: 'ปุ่มควบคุม Windows หรือ Mac',
         menuBar: {
           title: 'แถบเมนู',
           mode: 'โหมดการแสดงผล',

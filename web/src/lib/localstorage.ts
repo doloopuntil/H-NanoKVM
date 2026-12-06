@@ -22,6 +22,8 @@ const MENU_DISABLED_ITEMS_KEY = 'nano-kvm-menu-disabled-items';
 const MENU_AUTO_HIDE_KEY = 'nano-kvm-menu-auto-hide';
 const LAYOUT_MODE_KEY = 'nano-kvm-layout-mode';
 const KEYBOARD_LED_STATUS_VISIBLE_KEY = 'nano-kvm-keyboard-led-status-visible';
+const LEADER_KEY_KEY = 'nano-kvm-leader-key';
+const LEADER_KEY_ENABLED_KEY = 'nano-kvm-leader-key-enabled';
 const POWER_CONFIRM_KEY = 'nano-kvm-power-confirm';
 
 type ItemWithExpiry = {
@@ -299,6 +301,25 @@ export function getKeyboardLedStatusVisible(): boolean {
 
 export function setKeyboardLedStatusVisible(visible: boolean) {
   localStorage.setItem(KEYBOARD_LED_STATUS_VISIBLE_KEY, String(visible));
+}
+
+// the KeyboardEvent.code of the leader key; empty when none is chosen
+export function getLeaderKey(): string {
+  return localStorage.getItem(LEADER_KEY_KEY) ?? '';
+}
+
+export function setLeaderKey(code: string) {
+  if (code) localStorage.setItem(LEADER_KEY_KEY, code);
+  else localStorage.removeItem(LEADER_KEY_KEY);
+}
+
+// on unless the user switched it off in the menu
+export function getLeaderKeyEnabled(): boolean {
+  return localStorage.getItem(LEADER_KEY_ENABLED_KEY) !== 'false';
+}
+
+export function setLeaderKeyEnabled(enabled: boolean) {
+  localStorage.setItem(LEADER_KEY_ENABLED_KEY, String(enabled));
 }
 
 export function getPowerConfirm() {

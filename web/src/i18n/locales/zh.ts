@@ -4,6 +4,7 @@ const zh = {
       confirm: '确认',
       cancel: '取消',
       close: '关闭',
+      help: '帮助',
       save: '保存',
       discard: '放弃',
       delete: '删除',
@@ -139,6 +140,8 @@ const zh = {
       dropdownRussian: '俄语',
       dropdownKorean: '韩语',
       dropdownJapanese: '日语',
+      dropdownSpanish: '西班牙语',
+      dropdownItalian: '意大利语',
       localInput: '移动端键盘输入',
       shortcut: {
         title: '快捷键',
@@ -153,7 +156,6 @@ const zh = {
       leaderKey: {
         title: '引导键',
         desc: '绕过浏览器限制，向远程主机发送被系统拦截的快捷键',
-        howToUse: '使用方法',
         simultaneous: {
           title: '组合按键模式',
           desc1: '按住引导键不放，同时按下目标快捷键。',
@@ -164,8 +166,7 @@ const zh = {
           desc1: '点击引导键开始 → 依次点击快捷键 → 再次点击引导键结束。',
           desc2: '步骤较多，但能完美避开系统键位冲突。'
         },
-        enable: '启用引导键',
-        tip: '设为引导键后，该按键将仅用于触发快捷键，不再作为普通按键使用。',
+        tip: '设置后，该按键将仅用于触发快捷键',
         placeholder: '按下引导键',
         shiftRight: '右 Shift',
         ctrlRight: '右 Ctrl',
@@ -386,6 +387,11 @@ const zh = {
         layoutModeDesc: '在此浏览器中使用手机/触控布局',
         layoutAuto: '自动',
         layoutMobile: '手机',
+        keyboard: '键盘',
+        keyboardLanguage: '屏幕语言',
+        keyboardLanguageDesc: '屏幕键盘的布局',
+        keyboardSystem: '屏幕系统',
+        keyboardSystemDesc: 'Windows 或 Mac 修饰键',
         menuBar: {
           title: '菜单栏',
           mode: '显示方式',

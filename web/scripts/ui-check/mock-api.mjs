@@ -66,7 +66,6 @@ export const answers = {
       }
     ]
   },
-  '/api/hid/shortcut/leader-key': { key: '' },
   '/api/hid/leds': { numLock: true, capsLock: false, scrollLock: false },
   '/api/storage/image/mounted': { file: '' },
   '/api/storage/cdrom': { cdrom: 0 },

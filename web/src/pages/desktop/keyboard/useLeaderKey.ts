@@ -1,9 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useAtom } from 'jotai';
+import { useAtomValue } from 'jotai';
 
-import * as api from '@/api/hid.ts';
 import { isModifier } from '@/lib/keymap';
-import { leaderKeyAtom } from '@/jotai/keyboard.ts';
+import { leaderKeyAtom, leaderKeyEnabledAtom } from '@/jotai/keyboard.ts';
 
 interface LeaderKeyState {
   code: string;
@@ -26,7 +25,9 @@ export function useLeaderKey(
   pressedKeys: React.RefObject<Set<string>>,
   sendKeyEvent: (type: 'keydown' | 'keyup', code: string) => void
 ): LeaderKeyHandlers {
-  const [leaderKeyCode, setLeaderKeyCode] = useAtom(leaderKeyAtom);
+  const chosenKey = useAtomValue(leaderKeyAtom);
+  const isEnabled = useAtomValue(leaderKeyEnabledAtom);
+  const leaderKeyCode = isEnabled ? chosenKey : '';
 
   const [recordMode, setRecordMode] = useState(false);
   const [recordedKeys, setRecordedKeys] = useState<string[]>([]);
@@ -37,15 +38,6 @@ export function useLeaderKey(
     recordMode: false,
     recordModifiers: []
   });
-
-  // Get leader key
-  useEffect(() => {
-    api.getLeaderKey().then((rsp: any) => {
-      if (rsp.code === 0 && rsp.data?.key !== undefined) {
-        setLeaderKeyCode(rsp.data.key);
-      }
-    });
-  }, [setLeaderKeyCode]);
 
   // Update leader key
   useEffect(() => {

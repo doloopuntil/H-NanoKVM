@@ -4,6 +4,7 @@ const it = {
       confirm: 'Conferma',
       cancel: 'Annulla',
       close: 'Chiudi',
+      help: 'Aiuto',
       save: 'Salva',
       discard: 'Scarta',
       delete: 'Elimina',
@@ -150,6 +151,8 @@ const it = {
       dropdownRussian: 'Russo',
       dropdownKorean: 'Coreano',
       dropdownJapanese: 'Giapponese',
+      dropdownSpanish: 'Spagnolo',
+      dropdownItalian: 'Italiano',
       localInput: 'Input da tastiera mobile',
       shortcut: {
         title: 'Scorciatoie',
@@ -165,7 +168,6 @@ const it = {
       leaderKey: {
         title: 'Tasto Leader',
         desc: "Ignora le restrizioni del browser e invia le scorciatoie di sistema direttamente all'host remoto",
-        howToUse: 'Come usare',
         simultaneous: {
           title: 'Modalità simultanea',
           desc1: 'Tieni premuto il tasto Leader, quindi premi la scorciatoia.',
@@ -177,8 +179,7 @@ const it = {
             'Premi il tasto Leader → premi la scorciatoia in sequenza → premi di nuovo il tasto Leader.',
           desc2: 'Richiede più passaggi, ma evita completamente i conflitti di sistema.'
         },
-        enable: 'Abilita tasto Leader',
-        tip: 'Quando assegnato come tasto Leader, questo tasto funziona solo come attivatore di scorciatoie e perde il comportamento predefinito.',
+        tip: 'Una volta assegnato, questo tasto funzionerà solo come attivatore di scorciatoie',
         placeholder: 'Premi il tasto Leader',
         shiftRight: 'Shift destro',
         ctrlRight: 'Ctrl destro',
@@ -409,6 +410,11 @@ const it = {
         layoutModeDesc: 'Usa il layout per telefono/touch in questo browser',
         layoutAuto: 'Automatico',
         layoutMobile: 'Telefono',
+        keyboard: 'Tastiera',
+        keyboardLanguage: 'Lingua su schermo',
+        keyboardLanguageDesc: 'La disposizione della tastiera su schermo',
+        keyboardSystem: 'Sistema su schermo',
+        keyboardSystemDesc: 'Tasti modificatori di Windows o Mac',
         menuBar: {
           title: 'Barra dei menu',
           mode: 'Modalità di visualizzazione',

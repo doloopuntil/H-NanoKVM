@@ -4,6 +4,7 @@ const fi = {
       confirm: 'Vahvista',
       cancel: 'Peruuta',
       close: 'Sulje',
+      help: 'Ohje',
       save: 'Tallenna',
       discard: 'Hylkää',
       delete: 'Poista',
@@ -148,6 +149,8 @@ const fi = {
       dropdownRussian: 'Venäjä',
       dropdownKorean: 'Korea',
       dropdownJapanese: 'Japani',
+      dropdownSpanish: 'Espanja',
+      dropdownItalian: 'Italia',
       localInput: 'Mobiilinäppäimistön syöte',
       shortcut: {
         title: 'Pikanäppäimet',
@@ -163,7 +166,6 @@ const fi = {
       leaderKey: {
         title: 'Leader-näppäin',
         desc: 'Ohita selaimen rajoitukset ja lähetä järjestelmän pikanäppäimet suoraan etäkoneelle',
-        howToUse: 'Käyttöohje',
         simultaneous: {
           title: 'Samanaikainen tila',
           desc1: 'Pidä Leader-näppäintä painettuna ja paina sitten pikanäppäintä.',
@@ -176,8 +178,7 @@ const fi = {
             'Paina Leader-näppäintä → paina pikanäppäimet järjestyksessä → paina Leader-näppäintä uudelleen.',
           desc2: 'Vaatii enemmän vaiheita, mutta välttää järjestelmäristiriidat kokonaan.'
         },
-        enable: 'Ota Leader-näppäin käyttöön',
-        tip: 'Leader-näppäimeksi määritetty näppäin toimii vain pikanäppäimen käynnistimenä ja menettää normaalin toimintonsa.',
+        tip: 'Määrityksen jälkeen tämä näppäin toimii vain pikanäppäimen käynnistimenä',
         placeholder: 'Paina Leader-näppäintä',
         shiftRight: 'Oikea Shift',
         ctrlRight: 'Oikea Ctrl',
@@ -409,6 +410,11 @@ const fi = {
         layoutModeDesc: 'Käytä tässä selaimessa puhelin-/kosketusasettelua',
         layoutAuto: 'Automaattinen',
         layoutMobile: 'Puhelin',
+        keyboard: 'Näppäimistö',
+        keyboardLanguage: 'Näytön kieli',
+        keyboardLanguageDesc: 'Näyttönäppäimistön asettelu',
+        keyboardSystem: 'Näytön järjestelmä',
+        keyboardSystemDesc: 'Windows- tai Mac-muuntonäppäimet',
         menuBar: {
           title: 'Valikkopalkki',
           mode: 'Näyttötila',

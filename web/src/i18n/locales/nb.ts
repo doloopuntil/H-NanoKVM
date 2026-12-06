@@ -4,6 +4,7 @@ const nb = {
       confirm: 'Bekreft',
       cancel: 'Avbryt',
       close: 'Lukk',
+      help: 'Hjelp',
       save: 'Lagre',
       discard: 'Forkast',
       delete: 'Slett',
@@ -150,6 +151,8 @@ const nb = {
       dropdownRussian: 'Russisk',
       dropdownKorean: 'Koreansk',
       dropdownJapanese: 'Japansk',
+      dropdownSpanish: 'Spansk',
+      dropdownItalian: 'Italiensk',
       localInput: 'Inndata fra mobiltastatur',
       shortcut: {
         title: 'Snarveier',
@@ -165,7 +168,6 @@ const nb = {
       leaderKey: {
         title: 'Leader-tast',
         desc: 'Omgå nettleserrestriksjoner og send systemsnarveier direkte til den eksterne verten',
-        howToUse: 'Hvordan bruke',
         simultaneous: {
           title: 'Samtidig modus',
           desc1: 'Hold Leader-tasten inne, og trykk deretter på snarveien.',
@@ -177,8 +179,7 @@ const nb = {
             'Trykk på Leader-tasten → trykk på snarveien i rekkefølge → trykk på Leader-tasten igjen.',
           desc2: 'Krever flere trinn, men unngår fullstendig systemkonflikter.'
         },
-        enable: 'Aktiver Leader-tast',
-        tip: 'Når denne tasten er tilordnet som Leader-tast, fungerer den bare som snarveisutløser og mister standardoppførselen.',
+        tip: 'Når den er tilordnet, fungerer denne tasten bare som snarveisutløser',
         placeholder: 'Trykk på Leader-tasten',
         shiftRight: 'Høyre Shift',
         ctrlRight: 'Høyre Ctrl',
@@ -407,6 +408,11 @@ const nb = {
         layoutModeDesc: 'Bruk telefon-/berøringsoppsett i denne nettleseren',
         layoutAuto: 'Automatisk',
         layoutMobile: 'Telefon',
+        keyboard: 'Tastatur',
+        keyboardLanguage: 'Språk på skjermen',
+        keyboardLanguageDesc: 'Oppsettet til skjermtastaturet',
+        keyboardSystem: 'System på skjermen',
+        keyboardSystemDesc: 'Windows- eller Mac-modifikatortaster',
         menuBar: {
           title: 'Menylinje',
           mode: 'Visningsmodus',

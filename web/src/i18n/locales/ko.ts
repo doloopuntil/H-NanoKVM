@@ -4,6 +4,7 @@ const ko = {
       confirm: '확인',
       cancel: '취소',
       close: '닫기',
+      help: '도움말',
       save: '저장',
       discard: '변경 취소',
       delete: '삭제',
@@ -146,6 +147,8 @@ const ko = {
       dropdownRussian: '러시아어',
       dropdownKorean: '한국어',
       dropdownJapanese: '일본어',
+      dropdownSpanish: '스페인어',
+      dropdownItalian: '이탈리아어',
       localInput: '모바일 키보드 입력',
       shortcut: {
         title: '바로가기',
@@ -160,7 +163,6 @@ const ko = {
       leaderKey: {
         title: '리더 키',
         desc: '브라우저 제한을 우회하고 시스템 바로가기를 원격 호스트에 직접 보냅니다',
-        howToUse: '사용방법',
         simultaneous: {
           title: '동시 모드',
           desc1: '리더 키를 누른 상태에서 단축키를 누르세요.',
@@ -171,8 +173,7 @@ const ko = {
           desc1: '리더 키를 누름 → 단축키를 순서대로 누름 → 리더 키를 다시 누름.',
           desc2: '더 많은 단계가 필요하지만 시스템 충돌을 완전히 방지합니다.'
         },
-        enable: '리더 키 활성화',
-        tip: '리더 키로 지정하면 이 키는 단축키 트리거로만 동작하며 기본 동작을 잃습니다.',
+        tip: '지정하면 이 키는 단축키 트리거로만 동작합니다',
         placeholder: '리더 키를 누르세요',
         shiftRight: '오른쪽 Shift',
         ctrlRight: '오른쪽 Ctrl',
@@ -400,6 +401,11 @@ const ko = {
         layoutModeDesc: '이 브라우저에서 휴대폰/터치 레이아웃 사용',
         layoutAuto: '자동',
         layoutMobile: '휴대폰',
+        keyboard: '키보드',
+        keyboardLanguage: '화면 언어',
+        keyboardLanguageDesc: '화상 키보드의 배열',
+        keyboardSystem: '화면 시스템',
+        keyboardSystemDesc: 'Windows 또는 Mac 보조 키',
         menuBar: {
           title: '메뉴 바',
           mode: '표시 모드',

@@ -1,5 +1,6 @@
 import * as api from '@/api/auth.ts';
 import { getCsrfToken } from '@/lib/cookie.ts';
+import { savedKeyboardLanguage, savedKeyboardSystem } from '@/lib/keyboard-layout.ts';
 import * as ls from '@/lib/localstorage.ts';
 import { isEmpty, type Preferences } from '@/lib/preferences-model.ts';
 import { getBaseUrl } from '@/lib/service.ts';
@@ -11,7 +12,11 @@ export function readLocal(): Preferences {
     layoutMode: ls.getLayoutMode(),
     menuDisplayMode: ls.getMenuDisplayMode(),
     keyboardLedStatus: ls.getKeyboardLedStatusVisible(),
-    menuDisabledItems: ls.hasMenuDisabledItems() ? ls.getMenuDisabledItems() : undefined
+    menuDisabledItems: ls.hasMenuDisabledItems() ? ls.getMenuDisabledItems() : undefined,
+    leaderKey: ls.getLeaderKey() || undefined,
+    leaderKeyEnabled: ls.getLeaderKeyEnabled(),
+    keyboardLanguage: savedKeyboardLanguage(),
+    keyboardSystem: savedKeyboardSystem()
   };
 }
 
@@ -22,6 +27,11 @@ export function writeLocal(prefs: Preferences) {
   if (prefs.keyboardLedStatus !== undefined)
     ls.setKeyboardLedStatusVisible(prefs.keyboardLedStatus);
   if (prefs.menuDisabledItems) ls.setMenuDisabledItems(prefs.menuDisabledItems);
+  // the account decides: no saved key means none chosen
+  ls.setLeaderKey(prefs.leaderKey ?? '');
+  if (prefs.leaderKeyEnabled !== undefined) ls.setLeaderKeyEnabled(prefs.leaderKeyEnabled);
+  if (prefs.keyboardLanguage) ls.setKeyboardLanguage(prefs.keyboardLanguage);
+  if (prefs.keyboardSystem) ls.setKeyboardSystem(prefs.keyboardSystem);
 }
 
 // After sign-in: the account's saved preferences win. An account with none yet takes this

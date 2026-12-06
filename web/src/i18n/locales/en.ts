@@ -4,6 +4,7 @@ const en = {
       confirm: 'Confirm',
       cancel: 'Cancel',
       close: 'Close',
+      help: 'Help',
       save: 'Save',
       discard: 'Discard',
       delete: 'Delete',
@@ -147,6 +148,8 @@ const en = {
       dropdownRussian: 'Russian',
       dropdownKorean: 'Korean',
       dropdownJapanese: 'Japanese',
+      dropdownSpanish: 'Spanish',
+      dropdownItalian: 'Italian',
       localInput: 'Mobile keyboard input',
       shortcut: {
         title: 'Shortcuts',
@@ -162,7 +165,6 @@ const en = {
       leaderKey: {
         title: 'Leader key',
         desc: 'Bypass browser restrictions and send system shortcuts directly to the remote host',
-        howToUse: 'How to use',
         simultaneous: {
           title: 'Simultaneous mode',
           desc1: 'Press and hold the leader key, then press the shortcut.',
@@ -174,8 +176,7 @@ const en = {
             'Press the leader key → press the shortcut in sequence → press the leader key again.',
           desc2: 'Requires more steps, but completely avoids system conflicts.'
         },
-        enable: 'Enable leader key',
-        tip: 'When assigned as a leader key, this key functions exclusively as a shortcut trigger and loses its default behavior.',
+        tip: 'When assigned, this key will only function as a shortcut trigger',
         placeholder: 'Press the leader key',
         shiftRight: 'Right Shift',
         ctrlRight: 'Right Ctrl',
@@ -402,6 +403,11 @@ const en = {
         layoutModeDesc: 'Use the phone/touch layout in this browser',
         layoutAuto: 'Auto',
         layoutMobile: 'Phone',
+        keyboard: 'Keyboard',
+        keyboardLanguage: 'On-screen language',
+        keyboardLanguageDesc: 'The layout of the on-screen keyboard',
+        keyboardSystem: 'On-screen system',
+        keyboardSystemDesc: 'Windows or Mac modifier keys',
         menuBar: {
           title: 'Menu bar',
           mode: 'Display mode',

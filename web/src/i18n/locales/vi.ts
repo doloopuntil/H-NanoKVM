@@ -4,6 +4,7 @@ const vi = {
       confirm: 'Xác nhận',
       cancel: 'Hủy',
       close: 'Đóng',
+      help: 'Trợ giúp',
       save: 'Lưu',
       discard: 'Hủy bỏ',
       delete: 'Xóa',
@@ -147,6 +148,8 @@ const vi = {
       dropdownRussian: 'Tiếng Nga',
       dropdownKorean: 'Tiếng Hàn',
       dropdownJapanese: 'Tiếng Nhật',
+      dropdownSpanish: 'Tiếng Tây Ban Nha',
+      dropdownItalian: 'Tiếng Ý',
       localInput: 'Nhập liệu từ bàn phím di động',
       shortcut: {
         title: 'Phím tắt',
@@ -162,7 +165,6 @@ const vi = {
       leaderKey: {
         title: 'Phím Leader',
         desc: 'Bỏ qua các hạn chế của trình duyệt và gửi các phím tắt hệ thống trực tiếp đến máy chủ từ xa',
-        howToUse: 'Cách sử dụng',
         simultaneous: {
           title: 'Chế độ đồng thời',
           desc1: 'Nhấn giữ phím Leader, rồi nhấn phím tắt.',
@@ -173,8 +175,7 @@ const vi = {
           desc1: 'Nhấn phím Leader → nhấn phím tắt theo thứ tự → nhấn lại phím Leader.',
           desc2: 'Yêu cầu nhiều bước hơn nhưng hoàn toàn tránh được xung đột hệ thống.'
         },
-        enable: 'Bật phím Leader',
-        tip: 'Khi được gán làm phím Leader, phím này chỉ hoạt động như bộ kích hoạt phím tắt và mất hành vi mặc định.',
+        tip: 'Sau khi được gán, phím này sẽ chỉ hoạt động như bộ kích hoạt phím tắt',
         placeholder: 'Nhấn phím Leader',
         shiftRight: 'Shift phải',
         ctrlRight: 'Ctrl phải',
@@ -400,6 +401,11 @@ const vi = {
         layoutModeDesc: 'Dùng bố cục điện thoại/cảm ứng trong trình duyệt này',
         layoutAuto: 'Tự động',
         layoutMobile: 'Điện thoại',
+        keyboard: 'Bàn phím',
+        keyboardLanguage: 'Ngôn ngữ trên màn hình',
+        keyboardLanguageDesc: 'Bố cục của bàn phím trên màn hình',
+        keyboardSystem: 'Hệ thống trên màn hình',
+        keyboardSystemDesc: 'Phím bổ trợ của Windows hoặc Mac',
         menuBar: {
           title: 'Thanh menu',
           mode: 'Chế độ hiển thị',

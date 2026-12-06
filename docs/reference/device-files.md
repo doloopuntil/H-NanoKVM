@@ -60,7 +60,7 @@ The boot files:
 | `ssh_keys_only` | Present while an SSH key is registered or two-factor sign-in is on; `S50sshd` then turns SSH password login off. The server keeps it in step. |
 | `hdmi_disable`, `hdmi_idle_timeout`, `h264_safe_mode` | Video capture settings. |
 | `oled_sleep` | OLED timeout. |
-| `mouse-jiggler`, `shortcuts.json`, `leader-key` | Input settings. |
+| `mouse-jiggler`, `shortcuts.json` | Input settings. |
 | `web-title` | Browser tab title. |
 | `scripts/`, `autostart/` | Uploaded user scripts and autostart scripts. |
 | `scripts-approved.json` | Names of the scripts that were run (0600); a script that is not in it gets a warning before it runs. |

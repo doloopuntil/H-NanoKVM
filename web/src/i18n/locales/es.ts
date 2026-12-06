@@ -4,6 +4,7 @@ const es = {
       confirm: 'Confirmar',
       cancel: 'Cancelar',
       close: 'Cerrar',
+      help: 'Ayuda',
       save: 'Guardar',
       discard: 'Descartar',
       delete: 'Eliminar',
@@ -149,6 +150,8 @@ const es = {
       dropdownRussian: 'Ruso',
       dropdownKorean: 'Coreano',
       dropdownJapanese: 'Japonés',
+      dropdownSpanish: 'Español',
+      dropdownItalian: 'Italiano',
       localInput: 'Entrada del teclado móvil',
       shortcut: {
         title: 'Atajos',
@@ -164,7 +167,6 @@ const es = {
       leaderKey: {
         title: 'Tecla líder',
         desc: 'Omite las restricciones del navegador y envía accesos directos al sistema directamente al host remoto',
-        howToUse: 'Cómo utilizar',
         simultaneous: {
           title: 'Modo simultáneo',
           desc1: 'Mantenga pulsada la tecla líder y luego pulse el atajo.',
@@ -176,8 +178,7 @@ const es = {
             'Pulsa la tecla líder → pulsa el atajo en secuencia → vuelve a pulsar la tecla líder.',
           desc2: 'Requiere más pasos, pero evita por completo conflictos del sistema.'
         },
-        enable: 'Habilitar tecla líder',
-        tip: 'Al asignarse como tecla líder, esta tecla funciona únicamente como activador de atajos y pierde su comportamiento predeterminado.',
+        tip: 'Al asignarse, esta tecla solo funcionará como activador de atajos',
         placeholder: 'Pulsa la tecla líder',
         shiftRight: 'Shift derecho',
         ctrlRight: 'Ctrl derecho',
@@ -408,6 +409,11 @@ const es = {
         layoutModeDesc: 'Usar el diseño de móvil/táctil en este navegador',
         layoutAuto: 'Automático',
         layoutMobile: 'Móvil',
+        keyboard: 'Teclado',
+        keyboardLanguage: 'Idioma en pantalla',
+        keyboardLanguageDesc: 'La distribución del teclado en pantalla',
+        keyboardSystem: 'Sistema en pantalla',
+        keyboardSystemDesc: 'Teclas modificadoras de Windows o de Mac',
         menuBar: {
           title: 'Barra de menú',
           mode: 'Modo de visualización',

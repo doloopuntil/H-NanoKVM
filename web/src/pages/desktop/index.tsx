@@ -5,11 +5,18 @@ import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { useTranslation } from 'react-i18next';
 
 import * as authApi from '@/api/auth.ts';
+import { savedKeyboardLanguage, savedKeyboardSystem } from '@/lib/keyboard-layout.ts';
 import * as storage from '@/lib/localstorage.ts';
 import { loadForAccount } from '@/lib/preferences.ts';
 import { isRole, roleAtLeast } from '@/lib/role.ts';
 import { client } from '@/lib/websocket.ts';
 import { roleAtom, usernameAtom } from '@/jotai/account.ts';
+import {
+  keyboardLanguageAtom,
+  keyboardSystemAtom,
+  leaderKeyAtom,
+  leaderKeyEnabledAtom
+} from '@/jotai/keyboard.ts';
 import { picoclawChatOpenAtom } from '@/jotai/picoclaw.ts';
 import { resolutionAtom, videoModeAtom } from '@/jotai/screen.ts';
 import { layoutModeAtom } from '@/jotai/settings.ts';
@@ -62,6 +69,10 @@ export const Desktop = () => {
   const [role, setRole] = useAtom(roleAtom);
   const setUsername = useSetAtom(usernameAtom);
   const setLayoutMode = useSetAtom(layoutModeAtom);
+  const setLeaderKey = useSetAtom(leaderKeyAtom);
+  const setLeaderKeyEnabled = useSetAtom(leaderKeyEnabledAtom);
+  const setKeyboardLanguage = useSetAtom(keyboardLanguageAtom);
+  const setKeyboardSystem = useSetAtom(keyboardSystemAtom);
   const canControl = roleAtLeast(role, 'operator');
   const isAdmin = roleAtLeast(role, 'admin');
 
@@ -80,6 +91,10 @@ export const Desktop = () => {
         if (prefs?.language && i18n.language !== prefs.language)
           i18n.changeLanguage(prefs.language);
         if (prefs?.layoutMode) setLayoutMode(prefs.layoutMode);
+        setLeaderKey(storage.getLeaderKey());
+        setLeaderKeyEnabled(storage.getLeaderKeyEnabled());
+        setKeyboardLanguage(savedKeyboardLanguage() ?? 'en');
+        setKeyboardSystem(savedKeyboardSystem() ?? 'win');
         setRole(known ? rsp.data.role : 'viewer');
         setUsername(rsp.data?.username ?? '');
       })
@@ -90,7 +105,15 @@ export const Desktop = () => {
     return () => {
       cancelled = true;
     };
-  }, [setRole, setUsername, setLayoutMode]);
+  }, [
+    setRole,
+    setUsername,
+    setLayoutMode,
+    setLeaderKey,
+    setLeaderKeyEnabled,
+    setKeyboardLanguage,
+    setKeyboardSystem
+  ]);
 
   useEffect(() => {
     client.connect();

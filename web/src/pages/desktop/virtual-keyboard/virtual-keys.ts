@@ -55,10 +55,26 @@ export const keyboardOptions = {
     ],
     ja: [
       '{escape} F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12',
-      'Backquote_ja Digit1_ja Digit2_ja Digit3_ja Digit4_ja Digit5_ja Digit6_ja Digit7_ja Digit8_ja Digit9_ja Digit0_ja Minus_ja Equal_ja {backspace}',
-      '{tab} KeyQ_ja KeyW_ja KeyE_ja KeyR_ja KeyT_ja KeyY_ja KeyU_ja KeyI_ja KeyO_ja KeyP_ja BracketLeft_ja BracketRight_ja Backslash_ja',
-      '{capslock} KeyA_ja KeyS_ja KeyD_ja KeyF_ja KeyG_ja KeyH_ja KeyJ_ja KeyK_ja KeyL_ja Semicolon_ja Quote_ja {enter}',
-      '{shiftleft} KeyZ_ja KeyX_ja KeyC_ja KeyV_ja KeyB_ja KeyN_ja KeyM_ja Comma_ja Period_ja Slash_ja {shiftright}',
+      'Backquote_ja Digit1_ja Digit2_ja Digit3_ja Digit4_ja Digit5_ja Digit6_ja Digit7_ja Digit8_ja Digit9_ja Digit0_ja Minus_ja Equal_ja IntlYen_ja {backspace}',
+      '{tab} KeyQ_ja KeyW_ja KeyE_ja KeyR_ja KeyT_ja KeyY_ja KeyU_ja KeyI_ja KeyO_ja KeyP_ja BracketLeft_ja BracketRight_ja',
+      '{capslock} KeyA_ja KeyS_ja KeyD_ja KeyF_ja KeyG_ja KeyH_ja KeyJ_ja KeyK_ja KeyL_ja Semicolon_ja Quote_ja Backslash_ja {enter}',
+      '{shiftleft} KeyZ_ja KeyX_ja KeyC_ja KeyV_ja KeyB_ja KeyN_ja KeyM_ja Comma_ja Period_ja Slash_ja IntlRo_ja {shiftright}',
+      '{controlleft} {winleft} {altleft} {muhenkan} {space} {henkan} {kanamode} {altright} {winright} {controlright}'
+    ],
+    es: [
+      '{escape} F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12',
+      'Backquote_es Digit1_es Digit2_es Digit3_es Digit4_es Digit5_es Digit6_es Digit7_es Digit8_es Digit9_es Digit0_es Minus_es Equal_es {backspace}',
+      '{tab} KeyQ KeyW KeyE_es KeyR KeyT KeyY KeyU KeyI KeyO KeyP BracketLeft_es BracketRight_es',
+      '{capslock} KeyA KeyS KeyD KeyF KeyG KeyH KeyJ KeyK KeyL Semicolon_es Quote_es Backslash_es {enter}',
+      '{shiftleft} IntlBackslash_es KeyZ KeyX KeyC KeyV KeyB KeyN KeyM Comma_es Period_es Slash_es {shiftright}',
+      '{controlleft} {winleft} {altleft} {space} {altright} {winright} {menu} {controlright}'
+    ],
+    it: [
+      '{escape} F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12',
+      'Backquote_it Digit1_it Digit2_it Digit3_it Digit4_it Digit5_it Digit6_it Digit7_it Digit8_it Digit9_it Digit0_it Minus_it Equal_it {backspace}',
+      '{tab} KeyQ KeyW KeyE_it KeyR KeyT KeyY KeyU KeyI KeyO KeyP BracketLeft_it BracketRight_it',
+      '{capslock} KeyA KeyS KeyD KeyF KeyG KeyH KeyJ KeyK KeyL Semicolon_it Quote_it Backslash_it {enter}',
+      '{shiftleft} IntlBackslash_it KeyZ KeyX KeyC KeyV KeyB KeyN KeyM Comma_it Period_it Slash_it {shiftright}',
       '{controlleft} {winleft} {altleft} {space} {altright} {winright} {menu} {controlright}'
     ]
   },
@@ -163,6 +179,11 @@ export const keyboardOptions = {
     '{winright}': 'Win',
     '{altright}': 'Alt',
     '{menu}': 'Menu',
+    '{muhenkan}': '<span class="kb-small">無変換</span>',
+    '{henkan}': '<span class="kb-small">変換</span>',
+    '{kanamode}': '<span class="kb-small">かな</span>',
+    '{eisu}': '<span class="kb-small">英数</span>',
+    '{kana}': '<span class="kb-small">かな</span>',
     '{controlright}': 'Ctrl',
 
     RusQ: 'Й',
@@ -255,19 +276,20 @@ export const keyboardOptions = {
     Slash_ko: '/',
 
     // Japanese display (representative hiragana per key)
-    Backquote_ja: '`',
-    Digit1_ja: '1',
-    Digit2_ja: '2',
-    Digit3_ja: '3',
-    Digit4_ja: '4',
-    Digit5_ja: '5',
-    Digit6_ja: '6',
-    Digit7_ja: '7',
-    Digit8_ja: '8',
-    Digit9_ja: '9',
+    Backquote_ja: '<span class="kb-small">半角<br/>全角</span>',
+    Digit1_ja: '!<br/>1',
+    Digit2_ja: '"<br/>2',
+    Digit3_ja: '#<br/>3',
+    Digit4_ja: '$<br/>4',
+    Digit5_ja: '%<br/>5',
+    Digit6_ja: '&<br/>6',
+    Digit7_ja: "'<br/>7",
+    Digit8_ja: '(<br/>8',
+    Digit9_ja: ')<br/>9',
     Digit0_ja: '0',
-    Minus_ja: '-',
-    Equal_ja: '=',
+    Minus_ja: '=<br/>-',
+    Equal_ja: '~<br/>^',
+    IntlYen_ja: '|<br/>¥',
 
     KeyQ_ja: 'た',
     KeyW_ja: 'て',
@@ -279,9 +301,9 @@ export const keyboardOptions = {
     KeyI_ja: 'に',
     KeyO_ja: 'ら',
     KeyP_ja: 'せ',
-    BracketLeft_ja: '[',
-    BracketRight_ja: ']',
-    Backslash_ja: '\\',
+    BracketLeft_ja: '`<br/>@',
+    BracketRight_ja: '{<br/>[',
+    Backslash_ja: '}<br/>]',
 
     KeyA_ja: 'ち',
     KeyS_ja: 'と',
@@ -292,8 +314,8 @@ export const keyboardOptions = {
     KeyJ_ja: 'ま',
     KeyK_ja: 'の',
     KeyL_ja: 'り',
-    Semicolon_ja: ';',
-    Quote_ja: "'",
+    Semicolon_ja: '+<br/>;',
+    Quote_ja: '*<br/>:',
 
     KeyZ_ja: 'つ',
     KeyX_ja: 'さ',
@@ -302,9 +324,10 @@ export const keyboardOptions = {
     KeyB_ja: 'こ',
     KeyN_ja: 'み',
     KeyM_ja: 'も',
-    Comma_ja: ',',
-    Period_ja: '.',
-    Slash_ja: '/',
+    Comma_ja: '&#60;<br/>,',
+    Period_ja: '&#62;<br/>.',
+    Slash_ja: '?<br/>/',
+    IntlRo_ja: '_<br/>\\',
 
     // AZERTY specific display keys
     // Row 1
@@ -360,7 +383,53 @@ export const keyboardOptions = {
     KeyM_azerty: '?<br/>,',
     Comma_azerty: '.<br/>;',
     Period_azerty: '/<br/>:',
-    Slash_azerty: '§<br/>!'
+    Slash_azerty: '§<br/>!',
+    Backquote_es: 'ª<br/>º',
+    Digit1_es: '!<br/>1',
+    Digit2_es: '"<br/>2',
+    Digit3_es: '·<br/>3',
+    Digit4_es: '$<br/>4',
+    Digit5_es: '%<br/>5',
+    Digit6_es: '&<br/>6',
+    Digit7_es: '/<br/>7',
+    Digit8_es: '(<br/>8',
+    Digit9_es: ')<br/>9',
+    Digit0_es: '=<br/>0',
+    Minus_es: "?<br/>'",
+    Equal_es: '¿<br/>¡',
+    KeyE_es: 'E<br/>€',
+    BracketLeft_es: '^<br/>`',
+    BracketRight_es: '*<br/>+',
+    Semicolon_es: 'Ñ',
+    Quote_es: '¨<br/>´',
+    Backslash_es: 'Ç',
+    IntlBackslash_es: '&#62;<br/>&#60;',
+    Comma_es: ';<br/>,',
+    Period_es: ':<br/>.',
+    Slash_es: '_<br/>-',
+    Backquote_it: '|<br/>\\',
+    Digit1_it: '!<br/>1',
+    Digit2_it: '"<br/>2',
+    Digit3_it: '£<br/>3',
+    Digit4_it: '$<br/>4',
+    Digit5_it: '%<br/>5',
+    Digit6_it: '&<br/>6',
+    Digit7_it: '/<br/>7',
+    Digit8_it: '(<br/>8',
+    Digit9_it: ')<br/>9',
+    Digit0_it: '=<br/>0',
+    Minus_it: "?<br/>'",
+    Equal_it: '^<br/>ì',
+    KeyE_it: 'E<br/>€',
+    BracketLeft_it: 'é<br/>è',
+    BracketRight_it: '*<br/>+',
+    Semicolon_it: 'ç<br/>ò',
+    Quote_it: '°<br/>à',
+    Backslash_it: '§<br/>ù',
+    IntlBackslash_it: '&#62;<br/>&#60;',
+    Comma_it: ';<br/>,',
+    Period_it: ':<br/>.',
+    Slash_it: '_<br/>-'
   },
   // Enable layout-specific display
   mergeDisplay: true,
@@ -371,6 +440,17 @@ export const keyboardOptions = {
   }
   // ...remaining options...
 };
+
+// Mac keys for the other languages: their letters with the Mac modifier row, as `mac_<layout>`.
+const macModifierRow = keyboardOptions.layout.mac[keyboardOptions.layout.mac.length - 1];
+const macJapaneseRow =
+  '{controlleft} {altleft} {metaleft} {eisu} {space} {kana} {metaright} {altright}';
+for (const name of ['rus', 'qwertz', 'azerty', 'es', 'it', 'ko', 'ja'] as const) {
+  (keyboardOptions.layout as Record<string, string[]>)[`mac_${name}`] = [
+    ...keyboardOptions.layout[name].slice(0, -1),
+    name === 'ja' ? macJapaneseRow : macModifierRow
+  ];
+}
 
 // control keys
 export const keyboardControlPadOptions = {
@@ -424,6 +504,11 @@ export const specialKeyMap = new Map([
   ['{metaright}', 'MetaRight'],
   ['{winright}', 'MetaRight'],
   ['{altright}', 'AltRight'],
+  ['{muhenkan}', 'NonConvert'],
+  ['{henkan}', 'Convert'],
+  ['{kanamode}', 'KanaMode'],
+  ['{eisu}', 'Lang2'],
+  ['{kana}', 'Lang1'],
   ['{prtscr}', 'PrintScreen'],
   ['{scrolllock}', 'ScrollLock'],
   ['{pause}', 'Pause'],

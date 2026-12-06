@@ -4,6 +4,7 @@ const de = {
       confirm: 'Bestätigen',
       cancel: 'Abbrechen',
       close: 'Schließen',
+      help: 'Hilfe',
       save: 'Speichern',
       discard: 'Verwerfen',
       delete: 'Löschen',
@@ -150,6 +151,8 @@ const de = {
       dropdownRussian: 'Russisch',
       dropdownKorean: 'Koreanisch',
       dropdownJapanese: 'Japanisch',
+      dropdownSpanish: 'Spanisch',
+      dropdownItalian: 'Italienisch',
       localInput: 'Eingabe über die Mobiltastatur',
       shortcut: {
         title: 'Tastenkombinationen',
@@ -165,7 +168,6 @@ const de = {
       leaderKey: {
         title: 'Leader-Taste',
         desc: 'Browserbeschränkungen umgehen und Systemverknüpfungen direkt an den Remote-Host senden',
-        howToUse: 'Verwendung',
         simultaneous: {
           title: 'Simultanmodus',
           desc1: 'Halten Sie die Leader-Taste gedrückt und drücken Sie dann die Tastenkombination.',
@@ -177,8 +179,7 @@ const de = {
             'Drücken Sie die Leader-Taste → drücken Sie die Tastenkombination nacheinander → drücken Sie erneut die Leader-Taste.',
           desc2: 'Erfordert mehr Schritte, vermeidet jedoch vollständig Systemkonflikte.'
         },
-        enable: 'Leader-Taste aktivieren',
-        tip: 'Wenn diese Taste als Leader-Taste zugewiesen wird, dient sie ausschließlich als Auslöser für Tastenkombinationen und verliert ihr Standardverhalten.',
+        tip: 'Nach der Zuweisung dient diese Taste nur noch als Auslöser für Tastenkombinationen',
         placeholder: 'Drücken Sie die Leader-Taste',
         shiftRight: 'Rechts Shift',
         ctrlRight: 'Rechts Ctrl',
@@ -410,6 +411,11 @@ const de = {
         layoutModeDesc: 'Smartphone-/Touch-Layout in diesem Browser verwenden',
         layoutAuto: 'Automatisch',
         layoutMobile: 'Smartphone',
+        keyboard: 'Tastatur',
+        keyboardLanguage: 'Sprache am Bildschirm',
+        keyboardLanguageDesc: 'Das Layout der Bildschirmtastatur',
+        keyboardSystem: 'System am Bildschirm',
+        keyboardSystemDesc: 'Windows- oder Mac-Modifikatortasten',
         menuBar: {
           title: 'Menüleiste',
           mode: 'Anzeigemodus',

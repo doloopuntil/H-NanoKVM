@@ -4,6 +4,7 @@ const cz = {
       confirm: 'Potvrdit',
       cancel: 'Zrušit',
       close: 'Zavřít',
+      help: 'Nápověda',
       save: 'Uložit',
       discard: 'Zahodit',
       delete: 'Smazat',
@@ -147,6 +148,8 @@ const cz = {
       dropdownRussian: 'Rusky',
       dropdownKorean: 'Korejsky',
       dropdownJapanese: 'Japonsky',
+      dropdownSpanish: 'Španělsky',
+      dropdownItalian: 'Italsky',
       localInput: 'Vstup z klávesnice mobilu',
       shortcut: {
         title: 'Zkratky',
@@ -162,7 +165,6 @@ const cz = {
       leaderKey: {
         title: 'Klávesa Leader',
         desc: 'Obejít omezení prohlížeče a odeslat systémové zkratky přímo vzdálenému hostiteli',
-        howToUse: 'Jak používat',
         simultaneous: {
           title: 'Simultánní režim',
           desc1: 'Stiskněte a podržte klávesu Leader a poté stiskněte zkratku.',
@@ -174,8 +176,7 @@ const cz = {
             'Stiskněte klávesu Leader → postupně stiskněte zkratku → znovu stiskněte klávesu Leader.',
           desc2: 'Vyžaduje více kroků, ale zcela se vyhne systémovým konfliktům.'
         },
-        enable: 'Povolit klávesu Leader',
-        tip: 'Když je tato klávesa nastavena jako klávesa Leader, slouží pouze jako spouštěč zkratek a ztrácí své výchozí chování.',
+        tip: 'Po přiřazení bude tato klávesa fungovat pouze jako spouštěč zkratek',
         placeholder: 'Stiskněte klávesu Leader',
         shiftRight: 'Pravý Shift',
         ctrlRight: 'Pravý Ctrl',
@@ -403,6 +404,11 @@ const cz = {
         layoutModeDesc: 'Použít v tomto prohlížeči rozvržení pro telefon/dotykové ovládání',
         layoutAuto: 'Automaticky',
         layoutMobile: 'Telefon',
+        keyboard: 'Klávesnice',
+        keyboardLanguage: 'Jazyk na obrazovce',
+        keyboardLanguageDesc: 'Rozložení klávesnice na obrazovce',
+        keyboardSystem: 'Systém na obrazovce',
+        keyboardSystemDesc: 'Modifikační klávesy Windows nebo Mac',
         menuBar: {
           title: 'Panel nabídek',
           mode: 'Režim zobrazení',

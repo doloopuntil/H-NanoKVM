@@ -18,7 +18,6 @@ use crate::{
 };
 
 const SHORTCUT_FILE: &str = "/etc/kvm/shortcuts.json";
-const LEADER_KEY_FILE: &str = "/etc/kvm/leader-key";
 /// While this file exists, S03usbdev starts the HID-only gadget.
 const HID_ONLY_FLAG: &str = "/boot/usb.hidonly";
 const USB_WAKEUP_ENABLE_FILE: &str = "/boot/usb.wakeup";
@@ -65,17 +64,6 @@ pub struct AddShortcutReq {
 #[derive(Debug, Deserialize)]
 pub struct DeleteShortcutReq {
     id: String,
-}
-
-#[derive(Debug, Deserialize)]
-pub struct SetLeaderKeyReq {
-    #[serde(default)]
-    key: String,
-}
-
-#[derive(Debug, Serialize)]
-pub struct GetLeaderKeyRsp {
-    key: String,
 }
 
 #[derive(Debug, Serialize)]
@@ -146,31 +134,6 @@ pub async fn delete_shortcut(Json(req): Json<DeleteShortcutReq>) -> Result<impl 
         return Err(AppError::BadRequest("shortcut not found".to_string()));
     }
     save_shortcuts(&store)?;
-
-    Ok(Json(ApiResponse::<()>::ok_empty()))
-}
-
-pub async fn get_leader_key() -> Result<impl IntoResponse> {
-    let key = match fs::read_to_string(LEADER_KEY_FILE) {
-        Ok(key) => key
-            .chars()
-            .filter(|ch| *ch != '\n' && *ch != '\r')
-            .collect(),
-        Err(err) if err.kind() == std::io::ErrorKind::NotFound => String::new(),
-        Err(err) => return Err(err.into()),
-    };
-
-    Ok(Json(ApiResponse::ok(GetLeaderKeyRsp { key })))
-}
-
-pub async fn set_leader_key(Json(req): Json<SetLeaderKeyReq>) -> Result<impl IntoResponse> {
-    let key = req.key.trim();
-    if key.is_empty() {
-        remove_file_if_exists(LEADER_KEY_FILE)?;
-    } else {
-        validate_key_code(key)?;
-        write_file(Path::new(LEADER_KEY_FILE), key.as_bytes(), 0o644)?;
-    }
 
     Ok(Json(ApiResponse::<()>::ok_empty()))
 }

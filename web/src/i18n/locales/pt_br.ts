@@ -4,6 +4,7 @@ const pt_br = {
       confirm: 'Confirmar',
       cancel: 'Cancelar',
       close: 'Fechar',
+      help: 'Ajuda',
       save: 'Salvar',
       discard: 'Descartar',
       delete: 'Excluir',
@@ -147,6 +148,8 @@ const pt_br = {
       dropdownRussian: 'Russo',
       dropdownKorean: 'Coreano',
       dropdownJapanese: 'Japonês',
+      dropdownSpanish: 'Espanhol',
+      dropdownItalian: 'Italiano',
       localInput: 'Entrada do teclado do celular',
       shortcut: {
         title: 'Atalhos',
@@ -162,7 +165,6 @@ const pt_br = {
       leaderKey: {
         title: 'Tecla Leader',
         desc: 'Ignore as restrições do navegador e envie atalhos do sistema diretamente para o host remoto',
-        howToUse: 'Como usar',
         simultaneous: {
           title: 'Modo simultâneo',
           desc1: 'Pressione e segure a tecla Leader e depois pressione o atalho.',
@@ -174,8 +176,7 @@ const pt_br = {
             'Pressione a tecla Leader → pressione o atalho em sequência → pressione a tecla Leader novamente.',
           desc2: 'Requer mais etapas, mas evita completamente conflitos de sistema.'
         },
-        enable: 'Habilitar tecla Leader',
-        tip: 'Quando atribuída como tecla Leader, esta tecla funciona apenas como gatilho de atalho e perde seu comportamento padrão.',
+        tip: 'Depois de atribuída, esta tecla funcionará apenas como gatilho de atalho',
         placeholder: 'Pressione a tecla Leader',
         shiftRight: 'Shift direito',
         ctrlRight: 'Ctrl direito',
@@ -406,6 +407,11 @@ const pt_br = {
         layoutModeDesc: 'Usar o layout de celular/toque neste navegador',
         layoutAuto: 'Automático',
         layoutMobile: 'Celular',
+        keyboard: 'Teclado',
+        keyboardLanguage: 'Idioma na tela',
+        keyboardLanguageDesc: 'O layout do teclado na tela',
+        keyboardSystem: 'Sistema na tela',
+        keyboardSystemDesc: 'Teclas modificadoras do Windows ou do Mac',
         menuBar: {
           title: 'Barra de menu',
           mode: 'Modo de exibição',

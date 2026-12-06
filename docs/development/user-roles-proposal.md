@@ -85,7 +85,7 @@ access point), `/api/network/wifi/verify`.
 | `GET /api/storage/image`, `image/mounted`, `cdrom` | Operator | Library read. |
 | `POST /api/storage/image/mount`, `usb/reconnect` | Operator | Attaching a medium. |
 | `/api/stream/mjpeg/detect`, `detect/stop` | Operator | Frame-detection state. |
-| `POST` and `DELETE /api/hid/shortcut`, `shortcut/leader-key`, `usb-wakeup` | Admin | Shared, persistent settings. |
+| `POST` and `DELETE /api/hid/shortcut`, `usb-wakeup` | Admin | Shared, persistent settings. |
 | `DELETE /api/network/wol/mac`, `POST wol/mac/name` | Admin | Edits the saved list. |
 | `POST /api/storage/image/delete`, `/api/download/image*`, `/api/download/file` | Admin | Library write; can fill the SD card, and downloads fetch from the network. |
 | `/api/vm/terminal`, `terminal/unlock`, `terminal/enabled` | Admin | Root shell. |

@@ -20,6 +20,17 @@ pub struct Preferences {
     pub keyboard_led_status: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub menu_disabled_items: Option<Vec<String>>,
+    /// `KeyboardEvent.code` of the key that starts a shortcut.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub leader_key: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub leader_key_enabled: Option<bool>,
+    /// Layout language of the on-screen keyboard.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub keyboard_language: Option<String>,
+    /// Windows or Mac keys of the English on-screen keyboard.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub keyboard_system: Option<String>,
 }
 
 fn plain(value: &str, max: usize, extra: &[char]) -> bool {
@@ -63,6 +74,17 @@ impl Preferences {
         {
             return Err(AppError::BadRequest("invalid menu items".to_string()));
         }
+        if let Some(key) = &self.leader_key
+            && !plain(key, 24, &[])
+        {
+            return Err(AppError::BadRequest("invalid leader key".to_string()));
+        }
+        one_of(
+            &self.keyboard_language,
+            &["en", "fr", "de", "es", "it", "ru", "ko", "ja"],
+            "keyboard language",
+        )?;
+        one_of(&self.keyboard_system, &["win", "mac"], "keyboard system")?;
         Ok(())
     }
 }
@@ -79,6 +101,10 @@ mod tests {
             menu_display_mode: Some("always".into()),
             keyboard_led_status: Some(false),
             menu_disabled_items: Some(vec!["wol".into(), "power".into()]),
+            leader_key: Some("ControlRight".into()),
+            leader_key_enabled: Some(true),
+            keyboard_language: Some("de".into()),
+            keyboard_system: Some("mac".into()),
         };
         assert!(prefs.validate().is_ok());
         assert!(Preferences::default().validate().is_ok());
@@ -109,6 +135,22 @@ mod tests {
             },
             Preferences {
                 menu_disabled_items: Some(vec!["../x".into()]),
+                ..Default::default()
+            },
+            Preferences {
+                leader_key: Some("Control Right".into()),
+                ..Default::default()
+            },
+            Preferences {
+                leader_key: Some(String::new()),
+                ..Default::default()
+            },
+            Preferences {
+                keyboard_language: Some("xx".into()),
+                ..Default::default()
+            },
+            Preferences {
+                keyboard_system: Some("linux".into()),
                 ..Default::default()
             },
         ] {

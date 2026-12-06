@@ -4,6 +4,7 @@ const et = {
       confirm: 'Kinnita',
       cancel: 'Tühista',
       close: 'Sulge',
+      help: 'Abi',
       save: 'Salvesta',
       discard: 'Loobu',
       delete: 'Kustuta',
@@ -145,6 +146,8 @@ const et = {
       dropdownRussian: 'Vene keel',
       dropdownKorean: 'Korea keel',
       dropdownJapanese: 'Jaapani keel',
+      dropdownSpanish: 'Hispaania keel',
+      dropdownItalian: 'Itaalia keel',
       localInput: 'Mobiilse klaviatuuri sisend',
       shortcut: {
         title: 'Kiirklahvid',
@@ -160,7 +163,6 @@ const et = {
       leaderKey: {
         title: 'Juhtklahv',
         desc: 'Möödu brauseri piirangutest ja saada süsteemi kiirklahvid otse kaugmasinale',
-        howToUse: 'Kasutamine',
         simultaneous: {
           title: 'Samaaegne režiim',
           desc1: 'Hoia juhtklahvi all ja vajuta seejärel kiirklahvi.',
@@ -171,8 +173,7 @@ const et = {
           desc1: 'Vajuta juhtklahvi → vajuta kiirklahvi järjest → vajuta juhtklahvi uuesti.',
           desc2: 'Nõuab rohkem samme, kuid väldib täielikult süsteemikonflikte.'
         },
-        enable: 'Luba juhtklahv',
-        tip: 'Juhtklahvina määratud klahv toimib ainult kiirklahvi päästikuna ja kaotab tavapärase käitumise.',
+        tip: 'Määramisel toimib see klahv ainult kiirklahvi päästikuna',
         placeholder: 'Vajuta juhtklahvi',
         shiftRight: 'Parem Shift',
         ctrlRight: 'Parem Ctrl',
@@ -399,6 +400,11 @@ const et = {
         layoutModeDesc: 'Kasuta selles brauseris telefoni-/puutepaigutust',
         layoutAuto: 'Automaatne',
         layoutMobile: 'Telefon',
+        keyboard: 'Klaviatuur',
+        keyboardLanguage: 'Ekraani keel',
+        keyboardLanguageDesc: 'Ekraaniklaviatuuri paigutus',
+        keyboardSystem: 'Ekraani süsteem',
+        keyboardSystemDesc: 'Windowsi või Maci muutjaklahvid',
         menuBar: {
           title: 'Menüüriba',
           mode: 'Kuvarežiim',

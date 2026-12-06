@@ -8,6 +8,10 @@ export type Preferences = {
   menuDisplayMode?: string;
   keyboardLedStatus?: boolean;
   menuDisabledItems?: string[];
+  leaderKey?: string;
+  leaderKeyEnabled?: boolean;
+  keyboardLanguage?: string;
+  keyboardSystem?: string;
 };
 
 export function isEmpty(prefs: Preferences) {

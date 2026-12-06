@@ -4,6 +4,7 @@ const nl = {
       confirm: 'Bevestigen',
       cancel: 'Annuleren',
       close: 'Sluiten',
+      help: 'Help',
       save: 'Opslaan',
       discard: 'Negeren',
       delete: 'Verwijderen',
@@ -150,6 +151,8 @@ const nl = {
       dropdownRussian: 'Russisch',
       dropdownKorean: 'Koreaans',
       dropdownJapanese: 'Japans',
+      dropdownSpanish: 'Spaans',
+      dropdownItalian: 'Italiaans',
       localInput: 'Invoer via mobiel toetsenbord',
       shortcut: {
         title: 'Sneltoetsen',
@@ -165,7 +168,6 @@ const nl = {
       leaderKey: {
         title: 'Leader-toets',
         desc: 'Omzeil browserbeperkingen en stuur systeemsnelkoppelingen rechtstreeks naar de externe host',
-        howToUse: 'Hoe te gebruiken',
         simultaneous: {
           title: 'Gelijktijdige modus',
           desc1: 'Houd de Leader-toets ingedrukt en druk daarna op de sneltoets.',
@@ -177,8 +179,7 @@ const nl = {
             'Druk op de Leader-toets → druk de sneltoets in volgorde in → druk opnieuw op de Leader-toets.',
           desc2: 'Vereist meer stappen, maar vermijdt systeemconflicten volledig.'
         },
-        enable: 'Leader-toets inschakelen',
-        tip: 'Wanneer deze toets als Leader-toets is toegewezen, werkt hij uitsluitend als sneltoetstrigger en verliest hij zijn standaardgedrag.',
+        tip: 'Na toewijzing werkt deze toets alleen nog als sneltoetstrigger',
         placeholder: 'Druk op de Leader-toets',
         shiftRight: 'Rechter Shift',
         ctrlRight: 'Rechter Ctrl',
@@ -410,6 +411,11 @@ const nl = {
         layoutModeDesc: 'Gebruik de telefoon-/touch-indeling in deze browser',
         layoutAuto: 'Automatisch',
         layoutMobile: 'Telefoon',
+        keyboard: 'Toetsenbord',
+        keyboardLanguage: 'Taal op het scherm',
+        keyboardLanguageDesc: 'De indeling van het schermtoetsenbord',
+        keyboardSystem: 'Systeem op het scherm',
+        keyboardSystemDesc: 'Windows- of Mac-modifiertoetsen',
         menuBar: {
           title: 'Menubalk',
           mode: 'Weergavemodus',

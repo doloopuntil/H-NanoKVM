@@ -4,6 +4,7 @@ const hu = {
       confirm: 'Megerősítés',
       cancel: 'Mégse',
       close: 'Bezárás',
+      help: 'Súgó',
       save: 'Mentés',
       discard: 'Elvetés',
       delete: 'Törlés',
@@ -148,6 +149,8 @@ const hu = {
       dropdownRussian: 'Orosz',
       dropdownKorean: 'Koreai',
       dropdownJapanese: 'Japán',
+      dropdownSpanish: 'Spanyol',
+      dropdownItalian: 'Olasz',
       localInput: 'Mobil billentyűzet bemenete',
       shortcut: {
         title: 'Billentyűparancsok',
@@ -163,7 +166,6 @@ const hu = {
       leaderKey: {
         title: 'Leader billentyű',
         desc: 'Kerülje ki a böngésző korlátozásait, és küldje el a rendszer parancsikonjait közvetlenül a távoli gazdagépnek',
-        howToUse: 'Használat',
         simultaneous: {
           title: 'Egyidejű üzemmód',
           desc1: 'Tartsa lenyomva a Leader billentyűt, majd nyomja meg a gyorsbillentyűt.',
@@ -175,8 +177,7 @@ const hu = {
             'Nyomja meg a Leader billentyűt → nyomja meg sorban a gyorsbillentyűt → nyomja meg újra a Leader billentyűt.',
           desc2: 'Több lépést igényel, de teljesen elkerülhető a rendszerütközések.'
         },
-        enable: 'Leader billentyű engedélyezése',
-        tip: 'Leader billentyűként beállítva ez a billentyű kizárólag gyorsbillentyű-indítóként működik, és elveszíti alapértelmezett viselkedését.',
+        tip: 'Beállítás után ez a billentyű csak gyorsbillentyű-indítóként működik',
         placeholder: 'Nyomja meg a Leader billentyűt',
         shiftRight: 'Jobb Shift',
         ctrlRight: 'Jobb Ctrl',
@@ -408,6 +409,11 @@ const hu = {
         layoutModeDesc: 'Telefonos/érintéses elrendezés használata ebben a böngészőben',
         layoutAuto: 'Automatikus',
         layoutMobile: 'Telefon',
+        keyboard: 'Billentyűzet',
+        keyboardLanguage: 'Képernyő nyelve',
+        keyboardLanguageDesc: 'A képernyő-billentyűzet kiosztása',
+        keyboardSystem: 'Képernyő rendszere',
+        keyboardSystemDesc: 'Windows- vagy Mac-módosítóbillentyűk',
         menuBar: {
           title: 'Menüsor',
           mode: 'Megjelenítési mód',

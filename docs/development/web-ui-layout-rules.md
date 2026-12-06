@@ -1,7 +1,7 @@
 ---
 status: current
 applies-to: app 1.0.0
-last-checked: 2026-12-05
+last-checked: 2026-12-06
 ---
 
 # Web UI layout rules for the Settings pages
@@ -171,7 +171,10 @@ and the dialog and toast helpers in `web/src/lib/feedback.ts`.
 25. Secondary explanation goes in a tooltip behind a help icon; a warning
     tooltip uses an orange alert icon, always through `LabelTip`
     (`components/label-tip.tsx`, tooltip above the icon). A caption says what a
-    setting does; a tooltip says what it costs or how it is sized.
+    setting does; a tooltip says what it costs or how it is sized. An explanation with several
+    parts, such as the two modes of the leader key, is too long for a tooltip, and a tooltip needs
+    hover: it goes behind the same icon through `LabelHelp` (`components/label-help.tsx`), which
+    opens a dialog with a Close button. The caption stays one line.
 26. A control stays disabled until its own load has succeeded
     (`useSettingsLoad`), and every failed action is visible (`attempt()` and
     `toast`).

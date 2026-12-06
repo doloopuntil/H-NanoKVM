@@ -1,203 +1,48 @@
-import { useEffect, useState } from 'react';
-import { Input, Modal, Switch } from 'antd';
-import clsx from 'clsx';
-import { useAtom, useSetAtom } from 'jotai';
-import {
-  ArrowBigUpIcon,
-  ChevronRightIcon,
-  ChevronUpIcon,
-  CommandIcon,
-  KeyboardIcon
-} from 'lucide-react';
+import { Tooltip } from 'antd';
+import { useAtom, useAtomValue } from 'jotai';
+import { CommandIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import * as api from '@/api/hid.ts';
-import { attempt } from '@/lib/feedback.ts';
-import { isKeyboardEnableAtom, leaderKeyAtom } from '@/jotai/keyboard.ts';
-import { DialogAction, DialogHint } from '@/components/dialog-parts.tsx';
+import * as storage from '@/lib/localstorage.ts';
+import { savePreferences } from '@/lib/preferences.ts';
+import { leaderKeyAtom, leaderKeyEnabledAtom } from '@/jotai/keyboard.ts';
 import { MenuRow } from '@/components/menu-rows.tsx';
 
+// Switches the leader key on and off. The key itself is chosen in Settings > User > Preferences.
 export const LeaderKey = () => {
   const { t } = useTranslation();
+  const leaderKey = useAtomValue(leaderKeyAtom);
+  const [isEnabled, setIsEnabled] = useAtom(leaderKeyEnabledAtom);
+  const hasKey = leaderKey !== '';
 
-  const setIsKeyboardEnable = useSetAtom(isKeyboardEnableAtom);
-  const [leaderKey, setLeaderKey] = useAtom(leaderKeyAtom);
-
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isLeaderKeyEnable, setIsLeaderKeyEnable] = useState(false);
-  const [tempLeaderKey, setTempLeaderKey] = useState('');
-  const [isFocused, setIsFocused] = useState(false);
-  const [isDocCollapsed, setIsDocCollapsed] = useState(true);
-  const [isLoading, setIsLoading] = useState(false);
-
-  const optionalKeys = [
-    {
-      value: 'ShiftRight',
-      label: t('keyboard.leaderKey.shiftRight'),
-      icon: <ArrowBigUpIcon size={16} />
-    },
-    {
-      value: 'ControlRight',
-      label: t('keyboard.leaderKey.ctrlRight'),
-      icon: <ChevronUpIcon size={16} />
-    },
-    {
-      value: 'MetaRight',
-      label: t('keyboard.leaderKey.metaRight'),
-      icon: <CommandIcon size={16} />
-    }
-  ];
-
-  useEffect(() => {
-    if (!isFocused) return;
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      event.preventDefault();
-      event.stopPropagation();
-
-      setTempLeaderKey(event.code);
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isFocused]);
-
-  function openModal() {
-    setIsKeyboardEnable(false);
-    setIsLeaderKeyEnable(!!leaderKey);
-    setTempLeaderKey(leaderKey);
-    setIsDocCollapsed(true);
-    setIsModalOpen(true);
+  function toggle() {
+    const enabled = !isEnabled;
+    setIsEnabled(enabled);
+    storage.setLeaderKeyEnabled(enabled);
+    savePreferences();
   }
 
-  function closeModal() {
-    setIsKeyboardEnable(true);
-    setIsModalOpen(false);
-  }
+  const row = (
+    <MenuRow
+      icon={<CommandIcon size={16} />}
+      active={hasKey && isEnabled}
+      disabled={!hasKey}
+      onClick={hasKey ? toggle : undefined}
+    >
+      {t('keyboard.leaderKey.title')}
+    </MenuRow>
+  );
 
-  function submit() {
-    if (isLoading) return;
+  if (hasKey) return row;
 
-    const key = isLeaderKeyEnable ? tempLeaderKey : '';
-    if (key === leaderKey) {
-      closeModal();
-      return;
-    }
-
-    setIsLoading(true);
-
-    attempt(() => api.setLeaderKey(key))
-      .then((rsp) => {
-        if (rsp) {
-          setLeaderKey(key);
-          closeModal();
-        }
-      })
-      .finally(() => {
-        setIsLoading(false);
-      });
-  }
-
+  const path = [t('settings.title'), t('settings.user.title'), t('settings.appearance.title')];
   return (
-    <>
-      <MenuRow icon={<CommandIcon size={16} />} onClick={openModal}>
-        {t('keyboard.leaderKey.title')}
-      </MenuRow>
-
-      <Modal
-        title={t('keyboard.leaderKey.title')}
-        centered
-        keyboard={false}
-        footer={null}
-        open={isModalOpen}
-        onCancel={closeModal}
-      >
-        <DialogHint>{t('keyboard.leaderKey.desc')}</DialogHint>
-
-        <div className="flex flex-col gap-3">
-          {/* Document */}
-          <div className="rounded-lg bg-neutral-800 py-3">
-            <div
-              className="flex cursor-pointer items-center justify-between px-5"
-              onClick={() => setIsDocCollapsed((c) => !c)}
-            >
-              <span>{t('keyboard.leaderKey.howToUse')}</span>
-              <div
-                className={clsx(
-                  'size-4.5 text-neutral-500 transition',
-                  isDocCollapsed ? 'rotate-0' : 'rotate-90'
-                )}
-              >
-                <ChevronRightIcon size={16} />
-              </div>
-            </div>
-
-            {!isDocCollapsed && (
-              <ul className="my-2 list-disc space-y-3 pl-10">
-                {['simultaneous', 'sequential'].map((key) => (
-                  <li>
-                    <div className="flex flex-col gap-2 pr-1">
-                      <span className="">{t(`keyboard.leaderKey.${key}.title`)}</span>
-                      <span className="text-sm text-neutral-400">
-                        {t(`keyboard.leaderKey.${key}.desc1`)}
-                      </span>
-                      <span className="text-sm text-neutral-400">
-                        {t(`keyboard.leaderKey.${key}.desc2`)}
-                      </span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-
-          {/* Switch */}
-          <div className="flex items-center justify-between rounded-lg bg-neutral-800 px-5 py-3">
-            <span className="select-none">{t('keyboard.leaderKey.enable')}</span>
-            <Switch value={isLeaderKeyEnable} onChange={setIsLeaderKeyEnable} />
-          </div>
-
-          {/* Keyboard recorder */}
-          {isLeaderKeyEnable && (
-            <div className="flex flex-col gap-5 rounded-lg bg-neutral-800 px-5 py-5">
-              <span className="text-sm text-neutral-400">{t('keyboard.leaderKey.tip')}</span>
-              <Input
-                value={tempLeaderKey}
-                className="flex-1"
-                placeholder={t('keyboard.leaderKey.placeholder')}
-                prefix={<KeyboardIcon size={16} className="text-neutral-500" />}
-                onFocus={() => setIsFocused(true)}
-                onBlur={() => setIsFocused(false)}
-              />
-
-              <div className="flex items-center justify-center gap-3">
-                {optionalKeys.map((key) => (
-                  <div
-                    key={key.value}
-                    className={clsx(
-                      'flex w-28 cursor-pointer items-center justify-center gap-1 rounded-sm py-1 shadow-lg shadow-neutral-800 outline',
-                      key.value === tempLeaderKey
-                        ? 'text-neutral-300 outline-blue-500'
-                        : 'text-neutral-500 outline-neutral-700 hover:shadow-xl hover:outline-neutral-600'
-                    )}
-                    onClick={() => setTempLeaderKey((k) => (k === key.value ? '' : key.value))}
-                  >
-                    {key.icon}
-                    <span>{key.label}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-
-        <DialogAction loading={isLoading} onClick={submit}>
-          {t('keyboard.shortcut.save')}
-        </DialogAction>
-      </Modal>
-    </>
+    <Tooltip
+      title={t('settings.about.changeIn', { path: path.join(' > ') })}
+      placement="top"
+      styles={{ root: { maxWidth: '270px' } }}
+    >
+      {row}
+    </Tooltip>
   );
 };

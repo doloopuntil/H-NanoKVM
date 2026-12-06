@@ -1,9 +1,10 @@
+import type { ReactNode } from 'react';
 import { Tooltip } from 'antd';
 import { CircleAlertIcon, CircleQuestionMarkIcon } from 'lucide-react';
 
 type LabelTipProps = {
   text: string;
-  tip: string;
+  tip: ReactNode;
   // an orange alert icon for what a setting costs or risks, a grey help icon otherwise
   warning?: boolean;
 };

@@ -4,6 +4,7 @@ const id = {
       confirm: 'Konfirmasi',
       cancel: 'Batalkan',
       close: 'Tutup',
+      help: 'Bantuan',
       save: 'Simpan',
       discard: 'Buang',
       delete: 'Hapus',
@@ -148,6 +149,8 @@ const id = {
       dropdownRussian: 'Bahasa Rusia',
       dropdownKorean: 'Bahasa Korea',
       dropdownJapanese: 'Bahasa Jepang',
+      dropdownSpanish: 'Bahasa Spanyol',
+      dropdownItalian: 'Bahasa Italia',
       localInput: 'Input papan ketik seluler',
       shortcut: {
         title: 'Pintasan',
@@ -163,7 +166,6 @@ const id = {
       leaderKey: {
         title: 'Tombol Leader',
         desc: 'Lewati batasan browser dan kirim pintasan sistem langsung ke host jarak jauh',
-        howToUse: 'Cara menggunakan',
         simultaneous: {
           title: 'Mode simultan',
           desc1: 'Tekan dan tahan tombol Leader, lalu tekan pintasan.',
@@ -175,8 +177,7 @@ const id = {
             'Tekan tombol Leader → tekan pintasan secara berurutan → tekan tombol Leader lagi.',
           desc2: 'Memerlukan lebih banyak langkah, namun sepenuhnya menghindari konflik sistem.'
         },
-        enable: 'Aktifkan tombol Leader',
-        tip: 'Saat ditetapkan sebagai tombol Leader, tombol ini hanya berfungsi sebagai pemicu pintasan dan kehilangan perilaku defaultnya.',
+        tip: 'Setelah ditetapkan, tombol ini hanya akan berfungsi sebagai pemicu pintasan',
         placeholder: 'Tekan tombol Leader',
         shiftRight: 'Shift kanan',
         ctrlRight: 'Ctrl kanan',
@@ -406,6 +407,11 @@ const id = {
         layoutModeDesc: 'Gunakan tata letak ponsel/sentuh di browser ini',
         layoutAuto: 'Otomatis',
         layoutMobile: 'Ponsel',
+        keyboard: 'Keyboard',
+        keyboardLanguage: 'Bahasa di layar',
+        keyboardLanguageDesc: 'Tata letak keyboard di layar',
+        keyboardSystem: 'Sistem di layar',
+        keyboardSystemDesc: 'Tombol pengubah Windows atau Mac',
         menuBar: {
           title: 'Bilah menu',
           mode: 'Mode tampilan',

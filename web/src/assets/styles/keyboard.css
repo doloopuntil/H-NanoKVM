@@ -91,7 +91,15 @@
   width: 250px;
 }
 
-.hg-layout-mac .hg-button.hg-functionBtn.hg-button-space {
+/* Long labels on narrow keys, such as the Japanese conversion keys. */
+.kb-small {
+  display: inline-block;
+  font-size: 10px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+[class*='hg-layout-mac'] .hg-button.hg-functionBtn.hg-button-space {
   width: 350px;
 }
 

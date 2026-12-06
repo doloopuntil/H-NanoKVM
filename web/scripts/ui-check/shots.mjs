@@ -188,15 +188,6 @@ async function menuBar(layout) {
         }
       ],
       [
-        'leader-key',
-        async () => {
-          await openPopover('lucide-keyboard');
-          await page.getByText('Leader key', { exact: true }).first().click({ timeout: 3000 });
-          await page.waitForTimeout(600);
-          await page.getByText('How to use').first().click({ timeout: 3000 });
-        }
-      ],
-      [
         'image-tips',
         async () => {
           await openPopover('lucide-disc');

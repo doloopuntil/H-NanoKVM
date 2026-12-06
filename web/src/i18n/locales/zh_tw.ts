@@ -4,6 +4,7 @@ const zh_tw = {
       confirm: '確認',
       cancel: '取消',
       close: '關閉',
+      help: '說明',
       save: '儲存',
       discard: '捨棄',
       delete: '刪除',
@@ -140,6 +141,8 @@ const zh_tw = {
       dropdownRussian: '俄語',
       dropdownKorean: '韓語',
       dropdownJapanese: '日語',
+      dropdownSpanish: '西班牙語',
+      dropdownItalian: '義大利語',
       localInput: '行動裝置鍵盤輸入',
       shortcut: {
         title: '快捷鍵',
@@ -154,7 +157,6 @@ const zh_tw = {
       leaderKey: {
         title: '引導鍵',
         desc: '繞過瀏覽器限制並將系統捷徑直接傳送到遠端主機',
-        howToUse: '如何使用',
         simultaneous: {
           title: '同步模式',
           desc1: '按住引導鍵不放，同時按下目標快捷鍵。',
@@ -165,8 +167,7 @@ const zh_tw = {
           desc1: '點擊引導鍵開始 → 依序點擊快捷鍵 → 再次點擊引導鍵結束。',
           desc2: '需要更多步驟，但完全避免了系統衝突。'
         },
-        enable: '啟用引導鍵',
-        tip: '設為引導鍵後，該按鍵將僅用於觸發快捷鍵，不再作為普通按鍵使用。',
+        tip: '設定後，該按鍵將僅用於觸發快捷鍵',
         placeholder: '按下引導鍵',
         shiftRight: '右 Shift',
         ctrlRight: '右 Ctrl',
@@ -387,6 +388,11 @@ const zh_tw = {
         layoutModeDesc: '在此瀏覽器中使用手機/觸控佈局',
         layoutAuto: '自動',
         layoutMobile: '手機',
+        keyboard: '鍵盤',
+        keyboardLanguage: '螢幕語言',
+        keyboardLanguageDesc: '螢幕鍵盤的配置',
+        keyboardSystem: '螢幕系統',
+        keyboardSystemDesc: 'Windows 或 Mac 修飾鍵',
         menuBar: {
           title: '選單列',
           mode: '顯示方式',

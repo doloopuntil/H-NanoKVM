@@ -1,7 +1,7 @@
 ---
 status: current
 applies-to: system 1.0.0 / app 1.0.0
-last-checked: 2026-10-18
+last-checked: 2026-12-05
 ---
 
 # USB devices, keyboard and mouse
@@ -34,7 +34,13 @@ on, images cannot be mounted.
 
 - **Paste** types text from your clipboard on the host.
 - **Shortcuts** sends key combinations the browser would otherwise catch, and
-  the **Leader key** lets you type them in sequence or all at once.
+  the **Leader key** lets you type them in sequence or all at once. Choose its key in
+  **Settings > User > Preferences > Keyboard**; the Leader key entry of the Keyboard menu switches
+  it on and off. The key is part of your account's preferences, so it follows you to other browsers.
+- The **On-screen keyboard** opens a keyboard on the page. Its language (English, French, German,
+  Spanish, Italian, Russian, Korean or Japanese) and whether it has Windows or Mac modifier keys (Ctrl, Alt and Cmd
+  instead of Win, AltGr and Menu) are set in **Settings > User > Preferences > Keyboard**, and follow
+  your account to other browsers.
 - The menu bar shows the host's **Num, Caps and Scroll Lock** state as the host
   reports it.
 - On phones and tablets, the mobile view has its own keyboard controls, an

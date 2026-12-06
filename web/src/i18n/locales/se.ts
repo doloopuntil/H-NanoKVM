@@ -4,6 +4,7 @@ const se = {
       confirm: 'Bekräfta',
       cancel: 'Avbryt',
       close: 'Stäng',
+      help: 'Hjälp',
       save: 'Spara',
       discard: 'Förkasta',
       delete: 'Ta bort',
@@ -148,6 +149,8 @@ const se = {
       dropdownRussian: 'Ryska',
       dropdownKorean: 'Koreanska',
       dropdownJapanese: 'Japanska',
+      dropdownSpanish: 'Spanska',
+      dropdownItalian: 'Italienska',
       localInput: 'Inmatning från mobiltangentbord',
       shortcut: {
         title: 'Genvägar',
@@ -162,7 +165,6 @@ const se = {
       leaderKey: {
         title: 'Leader-tangent',
         desc: 'Gå förbi webbläsarbegränsningar och skicka systemgenvägar direkt till fjärrvärden',
-        howToUse: 'Hur man använder',
         simultaneous: {
           title: 'Samtidigt läge',
           desc1: 'Håll ned Leader-tangenten och tryck sedan på genvägen.',
@@ -174,8 +176,7 @@ const se = {
             'Tryck på Leader-tangenten → tryck på genvägen i följd → tryck på Leader-tangenten igen.',
           desc2: 'Kräver fler steg, men undviker helt systemkonflikter.'
         },
-        enable: 'Aktivera Leader-tangent',
-        tip: 'När den tilldelas som Leader-tangent fungerar denna tangent endast som genvägsutlösare och förlorar sitt standardbeteende.',
+        tip: 'När den tilldelas fungerar denna tangent endast som genvägsutlösare',
         placeholder: 'Tryck på Leader-tangenten',
         shiftRight: 'Höger Shift',
         ctrlRight: 'Höger Ctrl',
@@ -405,6 +406,11 @@ const se = {
         layoutModeDesc: 'Använd telefon-/touchlayout i den här webbläsaren',
         layoutAuto: 'Automatiskt',
         layoutMobile: 'Telefon',
+        keyboard: 'Tangentbord',
+        keyboardLanguage: 'Språk på skärmen',
+        keyboardLanguageDesc: 'Layouten på skärmtangentbordet',
+        keyboardSystem: 'System på skärmen',
+        keyboardSystemDesc: 'Windows- eller Mac-modifieringstangenter',
         menuBar: {
           title: 'Menyrad',
           mode: 'Visningsläge',

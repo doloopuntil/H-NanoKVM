@@ -4,6 +4,7 @@ const fr = {
       confirm: 'Confirmer',
       cancel: 'Annuler',
       close: 'Fermer',
+      help: 'Aide',
       save: 'Enregistrer',
       discard: 'Ignorer',
       delete: 'Supprimer',
@@ -151,6 +152,8 @@ const fr = {
       dropdownRussian: 'Russe',
       dropdownKorean: 'Coréen',
       dropdownJapanese: 'Japonais',
+      dropdownSpanish: 'Espagnol',
+      dropdownItalian: 'Italien',
       localInput: 'Saisie au clavier mobile',
       shortcut: {
         title: 'Raccourcis',
@@ -166,7 +169,6 @@ const fr = {
       leaderKey: {
         title: 'Touche Leader',
         desc: "Contournez les restrictions du navigateur et envoyez les raccourcis système directement à l'hôte distant",
-        howToUse: 'Comment utiliser',
         simultaneous: {
           title: 'Mode simultané',
           desc1: 'Maintenez la touche Leader enfoncée, puis appuyez sur le raccourci.',
@@ -178,8 +180,7 @@ const fr = {
             "Appuyez sur la touche Leader → appuyez sur le raccourci dans l'ordre → appuyez à nouveau sur la touche Leader.",
           desc2: "Nécessite plus d'étapes, mais évite complètement les conflits système."
         },
-        enable: 'Activer la touche Leader',
-        tip: "Lorsqu'elle est définie comme touche Leader, cette touche sert uniquement de déclencheur de raccourci et perd son comportement par défaut.",
+        tip: 'Une fois définie, cette touche servira uniquement de déclencheur de raccourci',
         placeholder: 'Appuyez sur la touche Leader',
         shiftRight: 'Shift droit',
         ctrlRight: 'Ctrl droit',
@@ -409,6 +410,11 @@ const fr = {
         layoutModeDesc: 'Utiliser la disposition téléphone/tactile dans ce navigateur',
         layoutAuto: 'Auto',
         layoutMobile: 'Téléphone',
+        keyboard: 'Clavier',
+        keyboardLanguage: "Langue à l'écran",
+        keyboardLanguageDesc: "La disposition du clavier à l'écran",
+        keyboardSystem: "Système à l'écran",
+        keyboardSystemDesc: 'Touches de modification Windows ou Mac',
         menuBar: {
           title: 'Barre de menus',
           mode: "Mode d'affichage",

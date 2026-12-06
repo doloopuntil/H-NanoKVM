@@ -1,10 +1,8 @@
 import type { ComponentType } from 'react';
 import { useRef, useState } from 'react';
-import { AppleOutlined, WindowsOutlined } from '@ant-design/icons';
 import clsx from 'clsx';
-import { useAtom } from 'jotai';
+import { useAtom, useAtomValue } from 'jotai';
 import { XIcon } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
 import type { KeyboardButtonTheme } from 'react-simple-keyboard';
 import * as SimpleKeyboard from 'react-simple-keyboard';
 import { Drawer } from 'vaul';
@@ -12,12 +10,9 @@ import { Drawer } from 'vaul';
 import 'react-simple-keyboard/build/css/index.css';
 import '@/assets/styles/keyboard.css';
 
-import { ConfigProvider, Segmented, Select, theme } from 'antd';
-
 import { getKeycode, getModifierBit } from '@/lib/keymap.ts';
-import * as storage from '@/lib/localstorage.ts';
 import { client, MessageEvent } from '@/lib/websocket.ts';
-import { isKeyboardOpenAtom } from '@/jotai/keyboard.ts';
+import { isKeyboardOpenAtom, keyboardLanguageAtom, keyboardSystemAtom } from '@/jotai/keyboard.ts';
 import { useIsDesktopLayout } from '@/hooks/useResponsiveLayout.ts';
 
 import {
@@ -46,45 +41,30 @@ const LAYOUT_BY_LANGUAGE = new Map([
   ['ru', 'rus'],
   ['de', 'qwertz'],
   ['fr', 'azerty'],
+  ['es', 'es'],
+  ['it', 'it'],
   ['ko', 'ko'],
   ['ja', 'ja']
 ]);
 
 export const VirtualKeyboard = () => {
-  const { t } = useTranslation();
   const isDesktopLayout = useIsDesktopLayout();
 
   const [isKeyboardOpen, setIsKeyboardOpen] = useAtom(isKeyboardOpenAtom);
 
-  const [keyboardSystem, setKeyboardSystem] = useState(() => {
-    const system = storage.getKeyboardSystem();
-    return system && ['win', 'mac'].includes(system) ? system : 'win';
-  });
-  const [keyboardLanguage, setKeyboardLanguage] = useState(() => {
-    const language = storage.getKeyboardLanguage();
-    return language && LAYOUT_BY_LANGUAGE.has(language) ? language : 'en';
-  });
+  // Chosen in Settings > User > Preferences > Keyboard.
+  const keyboardSystem = useAtomValue(keyboardSystemAtom);
+  const keyboardLanguage = useAtomValue(keyboardLanguageAtom);
+  const languageLayout = LAYOUT_BY_LANGUAGE.get(keyboardLanguage) ?? 'default';
   const keyboardLayout =
-    keyboardLanguage === 'en' && keyboardSystem === 'mac'
-      ? 'mac'
-      : (LAYOUT_BY_LANGUAGE.get(keyboardLanguage) ?? 'default');
+    keyboardSystem === 'mac'
+      ? languageLayout === 'default'
+        ? 'mac'
+        : `mac_${languageLayout}`
+      : languageLayout;
   const [activeModifierKeys, setActiveModifierKeys] = useState<string[]>([]);
 
   const keyboardRef = useRef<any>(null);
-
-  const systems = [
-    { value: 'win', icon: <WindowsOutlined /> },
-    { value: 'mac', icon: <AppleOutlined /> }
-  ];
-
-  const languages = [
-    { value: 'en', label: t('keyboard.dropdownEnglish') },
-    { value: 'fr', label: t('keyboard.dropdownFrench') },
-    { value: 'de', label: t('keyboard.dropdownGerman') },
-    { value: 'ru', label: t('keyboard.dropdownRussian') },
-    { value: 'ko', label: t('keyboard.dropdownKorean') },
-    { value: 'ja', label: t('keyboard.dropdownJapanese') }
-  ];
 
   // Press key
   function onKeyPress(key: string) {
@@ -144,14 +124,12 @@ export const VirtualKeyboard = () => {
       return getKeycode(base);
     }
 
-    if (keyboardLanguage === 'ko' && key.endsWith('_ko')) {
-      const base = key.replace('_ko', '');
-      return getKeycode(base);
-    }
-
-    if (keyboardLanguage === 'ja' && key.endsWith('_ja')) {
-      const base = key.replace('_ja', '');
-      return getKeycode(base);
+    // These layouts only relabel the keys: the suffix names the language.
+    if (
+      ['ko', 'ja', 'es', 'it'].includes(keyboardLanguage) &&
+      key.endsWith(`_${keyboardLanguage}`)
+    ) {
+      return getKeycode(key.slice(0, -(keyboardLanguage.length + 1)));
     }
 
     const specialKey = specialKeyMap.get(key);
@@ -198,16 +176,6 @@ export const VirtualKeyboard = () => {
   function send(modifier: number, code: number) {
     const data = new Uint8Array([MessageEvent.Keyboard, modifier, 0, code, 0, 0, 0, 0, 0]);
     client.send(data);
-  }
-
-  function selectSystem(system: string) {
-    setKeyboardSystem(system);
-    storage.setKeyboardSystem(system);
-  }
-
-  function selectLanguage(language: string) {
-    setKeyboardLanguage(language);
-    storage.setKeyboardLanguage(language);
   }
 
   function getButtonTheme(): KeyboardButtonTheme[] {
@@ -261,39 +229,7 @@ export const VirtualKeyboard = () => {
 
     return (
       <div className="fixed inset-x-0 bottom-0 z-1200 max-h-[68dvh] overflow-hidden rounded-t bg-white text-neutral-900 shadow-2xl">
-        <div className="keyboard-header flex items-center justify-between gap-3 px-3 py-2">
-          <div className="flex min-w-0 items-center gap-2">
-            <select
-              className="h-8 rounded-sm border border-neutral-300 bg-white px-2 text-sm"
-              value={keyboardLanguage}
-              onChange={(event) => selectLanguage(event.target.value)}
-            >
-              {languages.map((language) => (
-                <option key={language.value} value={language.value}>
-                  {language.label}
-                </option>
-              ))}
-            </select>
-
-            {keyboardLanguage === 'en' && (
-              <div className="flex overflow-hidden rounded-sm border border-neutral-300 text-sm">
-                {systems.map((system) => (
-                  <button
-                    key={system.value}
-                    type="button"
-                    className={clsx(
-                      'flex h-8 min-w-10 items-center justify-center px-3',
-                      keyboardSystem === system.value ? 'bg-neutral-800 text-white' : 'bg-white'
-                    )}
-                    onClick={() => selectSystem(system.value)}
-                  >
-                    {system.icon}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
+        <div className="keyboard-header flex items-center justify-end gap-3 px-3 py-2">
           <button
             type="button"
             className="flex size-8 shrink-0 items-center justify-center rounded-sm text-neutral-600 hover:bg-neutral-200"
@@ -346,32 +282,7 @@ export const VirtualKeyboard = () => {
           )}
         >
           {/* header */}
-          <div className="keyboard-header flex items-center justify-between gap-3 px-3 py-1">
-            <ConfigProvider
-              theme={{
-                algorithm: theme.defaultAlgorithm
-              }}
-            >
-              <div className="flex min-w-0 items-center gap-2 sm:gap-5">
-                <Select
-                  size="small"
-                  className="min-w-22.5"
-                  defaultValue={keyboardLanguage}
-                  options={languages}
-                  onChange={selectLanguage}
-                />
-
-                {keyboardLanguage === 'en' && (
-                  <Segmented
-                    size="small"
-                    options={systems}
-                    value={keyboardSystem}
-                    onChange={selectSystem}
-                  />
-                )}
-              </div>
-            </ConfigProvider>
-
+          <div className="keyboard-header flex items-center justify-end gap-3 px-3 py-1">
             <div className="flex shrink-0 items-center justify-end sm:w-25">
               <div
                 className="flex size-5 cursor-pointer items-center justify-center rounded-sm text-neutral-600 hover:bg-neutral-300 hover:text-white"
