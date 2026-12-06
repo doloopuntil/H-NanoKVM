@@ -59,7 +59,7 @@ toolchain_stage() {
 }
 
 build_stage() {
-	: "${EXPECTED_SYSTEM_VERSION:?set EXPECTED_SYSTEM_VERSION}"
+	: "${SYSTEM_VERSION:?set SYSTEM_VERSION}"
 	: "${EXPECTED_KVMAPP_VERSION:?set EXPECTED_KVMAPP_VERSION}"
 	require_commands debugfs readelf strings
 	[ -e "$REPORT_DIR" ] && die "refusing to reuse report directory: $REPORT_DIR"
@@ -75,7 +75,7 @@ build_stage() {
 	HNANOKVM_BUILDROOT_SOURCE_DIR="$BUILDROOT_SOURCE" \
 	HNANOKVM_BUILDROOT_OUTPUT_DIR="$OUTPUT_DIR" \
 	HNANOKVM_KVMAPP_SOURCE_DIR="$KVMAPP_DIR" \
-	HNANOKVM_RUNTIME_SYSTEM_VERSION="$EXPECTED_SYSTEM_VERSION" \
+	HNANOKVM_RUNTIME_SYSTEM_VERSION="$SYSTEM_VERSION" \
 	HNANOKVM_RUNTIME_KERNEL_VERSION="$EXPECTED_KERNEL_RELEASE" \
 	BUILDROOT_PORT_MAKE_ARGS="BR2_ROOTFS_POST_IMAGE_SCRIPT=" \
 		"$ROOT/scripts/build-buildroot-rootfs.sh"
@@ -162,6 +162,8 @@ libvenc.so libvi.so libvo.so libvpss.so"
 		>/dev/null 2>&1
 	grep -q "\"target\": \"$EXPECTED_TARGET\"" "$REPORT_DIR/system-version.json" || \
 		die "system-version.json target is not $EXPECTED_TARGET"
+	grep -q "\"version\": \"$SYSTEM_VERSION\"" "$REPORT_DIR/system-version.json" || \
+		die "system-version.json version is not $SYSTEM_VERSION"
 	grep -q "\"kernel_version\": \"$EXPECTED_KERNEL_RELEASE\"" "$REPORT_DIR/system-version.json" || \
 		die "system-version.json kernel_version is not $EXPECTED_KERNEL_RELEASE"
 	EXPECTED_KVMAPP_VERSION="$EXPECTED_KVMAPP_VERSION" \

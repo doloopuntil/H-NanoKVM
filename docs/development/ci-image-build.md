@@ -28,9 +28,10 @@ Flash the `.img.xz` as described in [Install](../guide/install.md).
 
 The application version is `kvmapp/version`: the kvmapp package and the workflow read it, and
 the build checks the staged package and the installed `/kvmapp/version` against it. The system
-version of a build is the base in `EXPECTED_SYSTEM_VERSION` (`build-system.yml`, `1.0.0`) with the run
-number plus `SYSTEM_VERSION_RUN_OFFSET` as its last part (offset 34: run 3 is `1.0.37`), so each
-build is newer than the one before. The run number counts per workflow file and restarted at 1
+version of a build is `SYSTEM_VERSION_BASE` (`build-system.yml`, `1.0`) with the run number plus
+`SYSTEM_VERSION_RUN_OFFSET` as its last part (offset 34: run 3 is `1.0.37`), so each build is
+newer than the one before. It is computed first and is the version of the SD image
+(`/etc/kvm/system-version.json`, which the build checks) and of the update archive alike. The run number counts per workflow file and restarted at 1
 when `build.yml` became `build-system.yml`, after system 1.0.36, hence the offset: renaming the
 workflow again needs a new one.
 
