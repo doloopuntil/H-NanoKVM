@@ -14,19 +14,18 @@ and the dialog and toast helpers in `web/src/lib/feedback.ts`.
 ## Page structure
 
 1. A page starts with `PageHeader` (`components/page-header.tsx`): its title in
-   `text-base` and a hairline under it, which stay in view while the page
-   scrolls, also on a page too short to scroll. The title and the hairline sit at
+   `text-base` and a hairline under it, with a soft shadow that falls on the content below
+   (a negative spread, so it fades out before its sides). The header is not part of the scrolling content: the
+   page portals it into a slot of the Settings dialog above the scroll area
+   (`PageHeaderSlotContext`), so it stays in view, also on a page too short to scroll, and
+   the scrollbar starts below it in every browser. The title and the hairline sit at
    the same height on every page, and the title lines up with the "Settings" title
    of the left pane. The touch layout shows no header: the
    navigation above the page names it. What sits beside the title is the
    header's children; pages that belong together are subpages in the left pane of
-   the dialog (User, Network and System), never tabs in the header. The header is in
-   the colour of the panel, and its shadow has a negative spread so it fades out
-   before its sides: the scroll area clips what goes beyond the width of the
-   content, and a wider shadow ends in a hard edge. The shadow box is the header's
-   height minus 40px, so the header's own padding is what keeps the shadow
-   visible. The loading and load-failure banner of the page comes right below the header (`LoadBanner`), where the
-   header's cover does not hide it.
+   the dialog (User, Network and System), never tabs in the header. The loading and
+   load-failure banner of the page (`LoadBanner`) is the first thing in the scrolling
+   content, right below the header.
 2. A page is a column of titled sections with the same faded hairline between
    them. A section is `SettingSection`: a grey sentence-case title
    (`text-neutral-400`), then its rows 24px apart. A section has no caption under its title: the
@@ -267,7 +266,7 @@ and the dialog and toast helpers in `web/src/lib/feedback.ts`.
     state. The cursor drawn over the remote screen has its own size.
     A hit area can be larger than the icon (24px for a row action, 18px for the
     icon box of a menu row); the icon stays 16px inside it.
-37. The app uses antd 6, which names the parts of its components. Style a part through
+38. The app uses antd 6, which names the parts of its components. Style a part through
     the component's `styles` or `classNames` prop where antd names it (`rightAlignedNumber`
     in `lib/antd-styles.ts` styles a number input's `input`). Where a part has no name, a
     Tailwind selector into the markup is fine, using antd 6's class names:

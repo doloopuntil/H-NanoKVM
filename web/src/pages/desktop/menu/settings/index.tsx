@@ -36,6 +36,7 @@ import { isKeyboardEnableAtom } from '@/jotai/keyboard.ts';
 import { closeSettingsRequestAtom, submenuOpenCountAtom } from '@/jotai/settings.ts';
 import { useIsTouchLayout } from '@/hooks/useResponsiveLayout.ts';
 import { Tailscale as TailscaleIcon } from '@/components/icons/tailscale';
+import { PageHeaderSlotContext } from '@/components/page-header-slot.ts';
 import { SettingsLoadGroup } from '@/components/settings-load-group.tsx';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
@@ -67,6 +68,7 @@ export const Settings = () => {
   // the groups open on the desktop; they start closed
   const [openGroups, setOpenGroups] = useState<string[]>([]);
   const scrollViewportRef = useRef<HTMLDivElement>(null);
+  const [headerSlot, setHeaderSlot] = useState<HTMLDivElement | null>(null);
   const isTouchLayout = useIsTouchLayout();
 
   const [isUpdateAvailable, setIsUpdateAvailable] = useState(false);
@@ -337,7 +339,7 @@ export const Settings = () => {
         onCancel={closeModal}
         // a running bundle upload locks the window until it ends or fails
         closable={!isLocked}
-        maskClosable={!isLocked}
+        mask={{ closable: !isLocked }}
         keyboard={!isLocked}
         className={isTouchLayout ? 'settings-modal-mobile' : undefined}
         style={
@@ -378,11 +380,11 @@ export const Settings = () => {
               {t('settings.title')}
             </div>
             {!isTouchLayout && <div className="h-10 sm:h-5" />}
-            <div
+            <ScrollArea
               className={clsx(
                 isTouchLayout
                   ? 'flex flex-wrap gap-1 px-1 pb-2'
-                  : 'flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto pb-3'
+                  : 'flex min-h-0 flex-1 flex-col gap-0.5 pb-3'
               )}
             >
               {tabs.map((tab) => (
@@ -394,7 +396,7 @@ export const Settings = () => {
                     tab.children?.map((child) => renderTab(child, true))}
                 </Fragment>
               ))}
-            </div>
+            </ScrollArea>
             {isTouchLayout && currentGroup && (
               <div className="flex flex-wrap gap-1 border-t border-neutral-700 px-2 py-2">
                 {currentGroup.children?.map((child) => renderTab(child, true))}
@@ -402,27 +404,41 @@ export const Settings = () => {
             )}
           </div>
 
-          <ScrollArea
-            viewportRef={scrollViewportRef}
-            className={clsx(
-              'bg-settings-panel w-full max-w-full overflow-x-hidden overscroll-x-none',
-              isTouchLayout ? 'min-h-0 flex-1 rounded-none px-4' : 'h-full rounded-r-lg px-6'
-            )}
-          >
-            <div className="flex min-h-full w-full min-w-0 justify-center">
-              <div
+          <PageHeaderSlotContext.Provider value={headerSlot}>
+            <div
+              className={clsx(
+                'bg-settings-panel flex w-full max-w-full min-w-0 flex-col',
+                isTouchLayout ? 'min-h-0 flex-1 rounded-none' : 'h-full rounded-r-lg'
+              )}
+            >
+              {/* the page header, outside the scroll area; the right padding is the scrollbar's */}
+              {!isTouchLayout && <div ref={setHeaderSlot} className="shrink-0 pt-10 pr-7.5 pl-6" />}
+
+              <ScrollArea
+                viewportRef={scrollViewportRef}
                 className={clsx(
-                  'min-w-0',
-                  isTouchLayout ? 'w-full max-w-full' : 'w-full max-w-2xl',
-                  isTouchLayout ? 'pt-4 pb-[calc(env(safe-area-inset-bottom)+1rem)]' : 'pt-10 pb-10'
+                  'min-h-0 w-full max-w-full flex-1 overflow-x-hidden overscroll-x-none',
+                  isTouchLayout ? 'px-4' : '[scrollbar-gutter:stable] px-6'
                 )}
               >
-                <SettingsLoadGroup key={currentTab} slot>
-                  {pages.find((tab) => tab.id === currentTab)?.component}
-                </SettingsLoadGroup>
-              </div>
+                <div className="flex min-h-full w-full min-w-0 justify-center">
+                  <div
+                    className={clsx(
+                      'min-w-0',
+                      isTouchLayout ? 'w-full max-w-full' : 'w-full max-w-2xl',
+                      isTouchLayout
+                        ? 'pt-4 pb-[calc(env(safe-area-inset-bottom)+1rem)]'
+                        : 'pt-8 pb-10'
+                    )}
+                  >
+                    <SettingsLoadGroup key={currentTab} slot>
+                      {pages.find((tab) => tab.id === currentTab)?.component}
+                    </SettingsLoadGroup>
+                  </div>
+                </div>
+              </ScrollArea>
             </div>
-          </ScrollArea>
+          </PageHeaderSlotContext.Provider>
         </div>
       </Modal>
     </>
