@@ -159,7 +159,8 @@ const de = {
         save: 'Speichern',
         captureTips:
           'Das Erfassen systemweiter Tasten, z. B. der Windows-Taste, erfordert die Vollbildberechtigung',
-        enterFullScreen: 'Vollbildmodus umschalten'
+        enterFullScreen: 'Vollbildmodus umschalten',
+        deleteConfirm: 'Möchten Sie diese Tastenkombination wirklich löschen?'
       },
       leaderKey: {
         title: 'Leader-Taste',
@@ -330,10 +331,13 @@ const de = {
     },
     wol: {
       title: 'Wake-on-LAN',
-      sending: 'Sende Befehl...',
       sent: 'Befehl gesendet',
       input: 'MAC-Adresse',
-      ok: 'OK'
+      wake: 'Aufwecken',
+      showAddress: 'Adresse anzeigen',
+      showName: 'Namen anzeigen',
+      rename: 'Umbenennen',
+      deleteConfirm: 'Möchten Sie diese Adresse wirklich löschen?'
     },
     download: {
       input: 'URL des Remote-Images',
@@ -563,8 +567,7 @@ const de = {
           connected: 'Verbunden',
           ssid: 'Name',
           password: 'Passwort',
-          joinBtn: 'Verbinden',
-          cancelBtn: 'Abbrechen'
+          joinBtn: 'Verbinden'
         },
         tls: {
           description: 'HTTPS-Protokoll aktivieren',
@@ -789,7 +792,6 @@ const de = {
         firewall: {
           saveFailed: 'Firewall-Einstellungen konnten nicht angewendet werden',
           saved: 'Firewall-Einstellungen angewendet',
-          cancel: 'Abbrechen',
           refresh: 'Aktualisieren',
           backends: 'Backends',
           enableHttpsFirst:
@@ -1067,7 +1069,6 @@ const de = {
         available: 'Eine Aktualisierung ist verfügbar. Möchten sie diese jetzt durchführen?',
         updating: 'Aktualisierung gestartet',
         confirm: 'Bestätigen',
-        cancel: 'Abbrechen',
         badge: {
           checking: 'Wird geprüft',
           latest: 'Aktuell',
@@ -1200,7 +1201,6 @@ const de = {
           manualEntry: 'Oder geben Sie diesen Schlüssel manuell ein:',
           codePlaceholder: 'Geben Sie den 6-stelligen Code zur Bestätigung ein',
           confirm: 'Bestätigen',
-          cancel: 'Abbrechen',
           backupTitle: 'Speichern Sie jetzt Ihre Backup-Codes',
           backupDescription:
             'Jeder Code funktioniert nur einmal und wird nicht erneut angezeigt. Die Codes sind der einzige Weg zurück, wenn Sie Ihre Authenticator-App verlieren, und sie funktionieren auch, wenn die Uhr des Geräts nicht synchronisiert ist.',

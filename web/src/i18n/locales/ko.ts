@@ -154,7 +154,8 @@ const ko = {
         clear: '지우기',
         save: '저장',
         captureTips: 'Windows 키와 같은 시스템 수준 키를 캡처하려면 전체 화면 권한이 필요합니다',
-        enterFullScreen: '전체 화면 모드를 전환합니다'
+        enterFullScreen: '전체 화면 모드를 전환합니다',
+        deleteConfirm: '이 단축키를 정말로 삭제합니까?'
       },
       leaderKey: {
         title: '리더 키',
@@ -321,10 +322,13 @@ const ko = {
     },
     wol: {
       title: 'Wake-on-LAN',
-      sending: '패킷 전송 중...',
       sent: '패킷 전송 완료',
       input: 'MAC 주소',
-      ok: '확인'
+      wake: '깨우기',
+      showAddress: '주소 표시',
+      showName: '이름 표시',
+      rename: '이름 변경',
+      deleteConfirm: '이 주소를 정말로 삭제합니까?'
     },
     download: {
       input: '원격 이미지 URL',
@@ -546,8 +550,7 @@ const ko = {
           connected: '연결됨',
           ssid: '이름',
           password: '비밀번호',
-          joinBtn: '연결',
-          cancelBtn: '취소'
+          joinBtn: '연결'
         },
         tls: {
           description: 'HTTPS 프로토콜 활성화',
@@ -766,7 +769,6 @@ const ko = {
         firewall: {
           saveFailed: '방화벽 설정을 적용하지 못했습니다',
           saved: '방화벽 설정이 적용되었습니다',
-          cancel: '취소',
           refresh: '새로 고침',
           backends: '백엔드',
           enableHttpsFirst:
@@ -1037,7 +1039,6 @@ const ko = {
         available: '업데이트가 가능합니다. 정말로 업데이트 할까요?',
         updating: '업데이트 시작',
         confirm: '확인',
-        cancel: '취소',
         badge: {
           checking: '확인 중',
           latest: '최신',
@@ -1161,7 +1162,6 @@ const ko = {
           manualEntry: '또는 이 키를 직접 입력하세요:',
           codePlaceholder: '확인을 위해 6자리 코드를 입력하세요',
           confirm: '확인',
-          cancel: '취소',
           backupTitle: '백업 코드를 지금 저장하세요',
           backupDescription:
             '각 코드는 한 번만 사용할 수 있으며 다시 표시되지 않습니다. 인증 앱을 잃어버렸을 때 다시 로그인할 수 있는 유일한 방법이며, 장치 시계가 동기화되지 않아도 사용할 수 있습니다.',

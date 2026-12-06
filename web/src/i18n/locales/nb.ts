@@ -159,7 +159,8 @@ const nb = {
         save: 'Lagre',
         captureTips:
           'Registrering av systemtaster, som Windows-tasten, krever fullskjermtillatelse',
-        enterFullScreen: 'Veksle fullskjermmodus'
+        enterFullScreen: 'Veksle fullskjermmodus',
+        deleteConfirm: 'Er du sikker på at du vil slette denne snarveien?'
       },
       leaderKey: {
         title: 'Leader-tast',
@@ -328,10 +329,13 @@ const nb = {
     },
     wol: {
       title: 'Wake-on-LAN',
-      sending: 'Sender kommando...',
       sent: 'Kommando sendt',
       input: 'MAC-adresse',
-      ok: 'OK'
+      wake: 'Vekk',
+      showAddress: 'Vis adresse',
+      showName: 'Vis navn',
+      rename: 'Gi nytt navn',
+      deleteConfirm: 'Er du sikker på at du vil slette denne adressen?'
     },
     download: {
       input: 'URL til eksternt bilde',
@@ -558,8 +562,7 @@ const nb = {
           connected: 'Tilkoblet',
           ssid: 'Navn',
           password: 'Passord',
-          joinBtn: 'Koble til',
-          cancelBtn: 'Avbryt'
+          joinBtn: 'Koble til'
         },
         tls: {
           description: 'Aktiver HTTPS-protokoll',
@@ -781,7 +784,6 @@ const nb = {
         firewall: {
           saveFailed: 'Kunne ikke bruke brannmurinnstillinger',
           saved: 'Brannmurinnstillinger brukt',
-          cancel: 'Avbryt',
           refresh: 'Oppdater',
           backends: 'Backends',
           enableHttpsFirst:
@@ -1056,7 +1058,6 @@ const nb = {
         available: 'En oppdatering er tilgjengelig. Er du sikker på at du ønsker å oppdatere?',
         updating: 'Oppdatering har startet',
         confirm: 'Bekreft',
-        cancel: 'Avbryt',
         badge: {
           checking: 'Sjekker',
           latest: 'Oppdatert',
@@ -1184,7 +1185,6 @@ const nb = {
           manualEntry: 'Eller skriv inn denne nøkkelen manuelt:',
           codePlaceholder: 'Skriv inn den 6-sifrede koden for å bekrefte',
           confirm: 'Bekreft',
-          cancel: 'Avbryt',
           backupTitle: 'Lagre reservekodene dine nå',
           backupDescription:
             'Hver kode fungerer bare én gang og vises ikke igjen. De er den eneste veien inn hvis du mister autentiseringsappen, og de fungerer også når enhetens klokke ikke er synkronisert.',

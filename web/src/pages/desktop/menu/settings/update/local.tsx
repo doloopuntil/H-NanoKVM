@@ -7,6 +7,7 @@ import * as totpApi from '@/api/auth-totp.ts';
 import { getVirtualDevice, updateVirtualDevice } from '@/api/virtual-device.ts';
 import { attempt, confirm, toast } from '@/lib/feedback.ts';
 import type { UploadResponse } from '@/lib/upload.ts';
+import { DialogHint } from '@/components/dialog-parts.tsx';
 import { SettingRow } from '@/components/setting-rows.tsx';
 
 function megabytes(bytes: number) {
@@ -294,17 +295,16 @@ export const LocalKeyRow = ({
         onOk={submit}
         onCancel={close}
       >
-        <div className="flex flex-col gap-3">
+        {!removing && <DialogHint>{t('settings.update.local.keyDesc')}</DialogHint>}
+
+        <div className="flex flex-col gap-4">
           {!removing && (
-            <>
-              <span className="text-sm text-neutral-400">{t('settings.update.local.keyDesc')}</span>
-              <Input.TextArea
-                rows={6}
-                value={pem}
-                placeholder="-----BEGIN PUBLIC KEY-----"
-                onChange={(e) => setPem(e.target.value)}
-              />
-            </>
+            <Input.TextArea
+              rows={6}
+              value={pem}
+              placeholder="-----BEGIN PUBLIC KEY-----"
+              onChange={(e) => setPem(e.target.value)}
+            />
           )}
           <Input.Password
             value={password}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Card, Modal, Spin } from 'antd';
+import { Modal, Spin } from 'antd';
 import { LoaderCircleIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -41,11 +41,13 @@ export const Run = ({ script, ticket, setIsRunning }: RunProps) => {
   return (
     <Modal title={script} width={600} centered closable={false} footer={null} open={true}>
       {state === 'running' ? (
-        <div className="flex h-75 items-center justify-center">
+        <div className="flex h-65 items-center justify-center">
           <Spin indicator={<LoaderCircleIcon size="1em" className="animate-spin" />} size="large" />
         </div>
       ) : (
-        <Card className="h-150 overflow-auto font-mono whitespace-pre-line">{log}</Card>
+        <pre className="max-h-150 min-h-65 overflow-auto rounded-sm bg-black/50 p-3 font-mono text-xs leading-relaxed wrap-break-word whitespace-pre-wrap text-neutral-200">
+          {log}
+        </pre>
       )}
 
       <DialogAction onClick={() => setIsRunning(false)}>{t('script.close')}</DialogAction>

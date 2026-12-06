@@ -157,7 +157,8 @@ const hu = {
         save: 'Mentés',
         captureTips:
           'A rendszerszintű billentyűk, például a Windows billentyű rögzítéséhez teljes képernyős engedély szükséges',
-        enterFullScreen: 'Teljes képernyős mód váltása'
+        enterFullScreen: 'Teljes képernyős mód váltása',
+        deleteConfirm: 'Biztosan törli ezt a gyorsbillentyűt?'
       },
       leaderKey: {
         title: 'Leader billentyű',
@@ -327,10 +328,13 @@ const hu = {
     },
     wol: {
       title: 'Wake-on-LAN',
-      sending: 'Parancs küldése...',
       sent: 'Parancs elküldve',
       input: 'MAC-cím',
-      ok: 'OK'
+      wake: 'Ébresztés',
+      showAddress: 'Cím megjelenítése',
+      showName: 'Név megjelenítése',
+      rename: 'Átnevezés',
+      deleteConfirm: 'Biztosan törli ezt a címet?'
     },
     download: {
       input: 'Távoli képfájl URL-je',
@@ -562,8 +566,7 @@ const hu = {
           connected: 'Csatlakoztatva',
           ssid: 'Név',
           password: 'Jelszó',
-          joinBtn: 'Csatlakozás',
-          cancelBtn: 'Mégse'
+          joinBtn: 'Csatlakozás'
         },
         tls: {
           description: 'HTTPS protokoll engedélyezése',
@@ -786,7 +789,6 @@ const hu = {
         firewall: {
           saveFailed: 'Nem sikerült alkalmazni a tűzfalbeállításokat',
           saved: 'Tűzfalbeállítások alkalmazva',
-          cancel: 'Mégse',
           refresh: 'Frissítés',
           backends: 'Backendek',
           enableHttpsFirst:
@@ -1063,7 +1065,6 @@ const hu = {
         available: 'Frissítés elérhető. Biztos, hogy frissít?',
         updating: 'Frissítés elkezdődött',
         confirm: 'Megerősítés',
-        cancel: 'Mégse',
         badge: {
           checking: 'Ellenőrzés',
           latest: 'Naprakész',
@@ -1193,7 +1194,6 @@ const hu = {
           manualEntry: 'Vagy adja meg ezt a kulcsot kézzel:',
           codePlaceholder: 'A megerősítéshez adja meg a 6 számjegyű kódot',
           confirm: 'Megerősítés',
-          cancel: 'Mégse',
           backupTitle: 'Mentse el most a tartalék kódjait',
           backupDescription:
             'Minden kód csak egyszer működik, és többé nem jelenik meg. Ezek az egyetlen visszaút, ha elveszíti a hitelesítő alkalmazást, és akkor is működnek, ha az eszköz órája nincs szinkronizálva.',

@@ -7,6 +7,7 @@ import * as api from '@/api/network.ts';
 import { attempt } from '@/lib/feedback.ts';
 import { usePopconfirmColor } from '@/hooks/usePopconfirmColor.ts';
 import { useSettingsLoad } from '@/hooks/useSettingsLoad.ts';
+import { DialogHint } from '@/components/dialog-parts.tsx';
 import { confirmOkProps } from '@/components/popconfirm-ok.ts';
 import { SettingRow } from '@/components/setting-rows.tsx';
 
@@ -119,12 +120,12 @@ export const Wifi = () => {
         onOk={connect}
         onCancel={closeModal}
         okText={t('settings.network.wifi.joinBtn')}
-        cancelText={t('settings.network.wifi.cancelBtn')}
+        cancelText={t('common.cancel')}
         okButtonProps={{ disabled: !ssid || !password }}
         confirmLoading={status === 'connecting'}
       >
-        <div className="flex flex-col gap-4 py-2">
-          {connectedWiFi && (
+        {connectedWiFi && (
+          <div className="mb-4">
             <SettingRow
               label={connectedWiFi}
               description={t('settings.network.wifi.connected')}
@@ -136,7 +137,7 @@ export const Wifi = () => {
                 placement="topRight"
                 title={t('settings.network.wifi.disconnect')}
                 okText={t('settings.network.wifi.disconnectBtn')}
-                cancelText={t('settings.network.wifi.cancelBtn')}
+                cancelText={t('common.cancel')}
                 okButtonProps={confirmOkProps}
                 styles={{ root: { maxWidth: 360 } }}
                 onConfirm={disconnect}
@@ -146,12 +147,12 @@ export const Wifi = () => {
                 </Button>
               </Popconfirm>
             </SettingRow>
-          )}
+          </div>
+        )}
 
-          <span className="text-sm text-neutral-400">
-            {t('settings.network.wifi.connectDesc1')}
-          </span>
+        <DialogHint>{t('settings.network.wifi.connectDesc1')}</DialogHint>
 
+        <div className="flex flex-col gap-4">
           <Input
             value={ssid}
             prefix={<WifiIcon size={16} />}

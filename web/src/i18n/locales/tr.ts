@@ -156,7 +156,8 @@ const tr = {
         save: 'Kaydet',
         captureTips:
           'Windows tuşu gibi sistem düzeyi tuşları yakalamak için tam ekran izni gerekir',
-        enterFullScreen: 'Tam ekran moduna geçiş yapın'
+        enterFullScreen: 'Tam ekran moduna geçiş yapın',
+        deleteConfirm: 'Bu kısayolu silmek istediğinizden emin misiniz?'
       },
       leaderKey: {
         title: 'Leader tuşu',
@@ -324,10 +325,13 @@ const tr = {
     },
     wol: {
       title: 'Ağ üzerinden uyandırma',
-      sending: 'Komut gönderiliyor...',
       sent: 'Komut gönderildi',
       input: 'MAC adresi',
-      ok: 'Tamam'
+      wake: 'Uyandır',
+      showAddress: 'Adresi göster',
+      showName: 'Adı göster',
+      rename: 'Yeniden adlandır',
+      deleteConfirm: 'Bu adresi silmek istediğinizden emin misiniz?'
     },
     download: {
       input: "Uzak imaj URL'si",
@@ -553,8 +557,7 @@ const tr = {
           connected: 'Bağlandı',
           ssid: 'Ad',
           password: 'Parola',
-          joinBtn: 'Katıl',
-          cancelBtn: 'İptal'
+          joinBtn: 'Katıl'
         },
         tls: {
           description: 'HTTPS protokolünü etkinleştir',
@@ -778,7 +781,6 @@ const tr = {
         firewall: {
           saveFailed: 'Güvenlik duvarı ayarları uygulanamadı',
           saved: 'Güvenlik duvarı ayarları uygulandı',
-          cancel: 'İptal',
           refresh: 'Yenile',
           backends: "Backend'ler",
           enableHttpsFirst:
@@ -1054,7 +1056,6 @@ const tr = {
         available: 'Bir güncelleme indirilebilir. Şimdi güncellemek istediğinizden emin misiniz?',
         updating: 'Güncelleme başlatıldı',
         confirm: 'Onayla',
-        cancel: 'İptal',
         badge: {
           checking: 'Denetleniyor',
           latest: 'Güncel',
@@ -1182,7 +1183,6 @@ const tr = {
           manualEntry: 'Veya bu anahtarı elle girin:',
           codePlaceholder: 'Onaylamak için 6 haneli kodu girin',
           confirm: 'Onayla',
-          cancel: 'İptal',
           backupTitle: 'Yedek kodlarınızı şimdi kaydedin',
           backupDescription:
             'Her kod yalnızca bir kez çalışır ve bir daha gösterilmez. Kimlik doğrulama uygulamanızı kaybederseniz geri girmenin tek yoludur ve cihaz saati senkronize olmadığında da çalışmaya devam eder.',

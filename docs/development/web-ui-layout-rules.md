@@ -1,7 +1,7 @@
 ---
 status: current
 applies-to: app 1.0.0
-last-checked: 2026-11-01
+last-checked: 2026-12-05
 ---
 
 # Web UI layout rules for the Settings pages
@@ -284,6 +284,13 @@ surface from the Settings pages and are built from `components/menu-rows.tsx`:
 - A list of options is `MenuOption` rows: a blue check in front of the chosen
   one, nothing else marks the choice. An option may carry a small icon.
 - Rows pass their props on, so a row can sit inside a `Popconfirm` or a `Tooltip`.
+- A row that only shows something (the TouchSync note on a phone) is `plain`: no pointer, no hover,
+  and a second line of grey text may sit in its children.
+- A list of saved things with actions (Scripts, Images, Wake-on-LAN) has rows of `min-h-8`,
+  `rounded-sm px-2` and `hover:bg-neutral-700/70`. Its actions are `RowAction`s
+  (`components/row-action.tsx`): an icon button with a tooltip and an `aria-label`. One that
+  deletes is red and asks first in a `Popconfirm` (rule 18). Feedback is a `toast`, not a line
+  in the popover.
 - No popover writes its own row classes, header or divider margin.
 - Buttons in a popover or a dialog: the one main positive action is solid blue (`type="primary"`).
   A button that deletes, ejects or cancels something is a red outline (`danger`), as in rule 17.
@@ -302,7 +309,12 @@ The dialogs that the entries open follow the same idea (`components/dialog-parts
   or Ok. A close button is the same button.
 - Dialogs are centred. The one exception is a dialog with a text box, which is
   not centred on a phone, so that the phone's keyboard does not cover the box.
-- A form in a dialog uses the `SettingRow` rows of the Settings pages.
+- A dialog whose fields are all text inputs (unlocking with a password and a code, changing a
+  password) shows them full width, one under the other, with a placeholder naming each and no
+  label, under a `DialogHint`. This is the style of the sign-in and Unlock dialogs.
+- Any other form in a dialog (switches, selects, radios, or text inputs mixed with them) uses the
+  `SettingRow` rows of the Settings pages.
+- The output of a script is a dark monospace box (`bg-black/50`, `font-mono`), not an antd `Card`.
 - A confirmation names its action in the title (rule 18), never "Attention".
 
 The Images menu (`menu/image/`) is a popover like Scripts, with one dialog, and departs from the

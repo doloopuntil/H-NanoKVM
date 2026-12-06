@@ -156,7 +156,8 @@ const cz = {
         save: 'Uložit',
         captureTips:
           'Zachycení systémových kláves, například klávesy Windows, vyžaduje oprávnění pro celou obrazovku',
-        enterFullScreen: 'Přepnout režim celé obrazovky'
+        enterFullScreen: 'Přepnout režim celé obrazovky',
+        deleteConfirm: 'Opravdu chcete tuto zkratku smazat?'
       },
       leaderKey: {
         title: 'Klávesa Leader',
@@ -325,10 +326,13 @@ const cz = {
     },
     wol: {
       title: 'Wake-on-LAN',
-      sending: 'Odesílání příkazu...',
       sent: 'Příkaz odeslán',
       input: 'MAC adresa',
-      ok: 'OK'
+      wake: 'Probudit',
+      showAddress: 'Zobrazit adresu',
+      showName: 'Zobrazit název',
+      rename: 'Přejmenovat',
+      deleteConfirm: 'Opravdu chcete tuto adresu smazat?'
     },
     download: {
       input: 'URL vzdáleného obrazu',
@@ -553,8 +557,7 @@ const cz = {
           connected: 'Připojeno',
           ssid: 'Název',
           password: 'Heslo',
-          joinBtn: 'Připojit',
-          cancelBtn: 'Zrušit'
+          joinBtn: 'Připojit'
         },
         tls: {
           description: 'Povolit protokol HTTPS',
@@ -776,7 +779,6 @@ const cz = {
         firewall: {
           saveFailed: 'Nepodařilo se použít nastavení firewallu',
           saved: 'Nastavení firewallu použito',
-          cancel: 'Zrušit',
           refresh: 'Obnovit',
           backends: 'Backendy',
           enableHttpsFirst: 'Před zapnutím režimu firewallu Omezený nebo Paranoidní zapněte HTTPS',
@@ -1048,7 +1050,6 @@ const cz = {
         available: 'Je dostupná aktualizace. Opravdu chcete aktualizovat?',
         updating: 'Aktualizace zahájena',
         confirm: 'Potvrdit',
-        cancel: 'Zrušit',
         badge: {
           checking: 'Kontrola',
           latest: 'Aktuální',
@@ -1177,7 +1178,6 @@ const cz = {
           manualEntry: 'Nebo zadejte tento klíč ručně:',
           codePlaceholder: 'Pro potvrzení zadejte 6místný kód',
           confirm: 'Potvrdit',
-          cancel: 'Zrušit',
           backupTitle: 'Uložte si teď záložní kódy',
           backupDescription:
             'Každý kód funguje jen jednou a znovu se nezobrazí. Jsou jedinou cestou zpět, pokud ztratíte ověřovací aplikaci, a fungují i tehdy, když hodiny zařízení nejsou synchronizované.',

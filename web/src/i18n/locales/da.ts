@@ -156,7 +156,8 @@ const da = {
         clear: 'Ryd',
         save: 'Gem',
         captureTips: 'Optagelse af systemtaster, såsom Windows-tasten, kræver fuldskærmstilladelse',
-        enterFullScreen: 'Skift fuldskærmstilstand'
+        enterFullScreen: 'Skift fuldskærmstilstand',
+        deleteConfirm: 'Er du sikker på at du vil slette denne genvej?'
       },
       leaderKey: {
         title: 'Leader-tast',
@@ -325,10 +326,13 @@ const da = {
     },
     wol: {
       title: 'Wake-on-LAN',
-      sending: 'Sender Wake-on-LAN magic packet...',
       sent: 'Wake-on-LAN magic packet sendt',
       input: 'MAC-adresse',
-      ok: 'OK'
+      wake: 'Væk',
+      showAddress: 'Vis adresse',
+      showName: 'Vis navn',
+      rename: 'Omdøb',
+      deleteConfirm: 'Er du sikker på at du vil slette denne adresse?'
     },
     download: {
       input: 'URL til fjernbillede',
@@ -555,8 +559,7 @@ const da = {
           connected: 'Forbundet',
           ssid: 'Navn',
           password: 'Adgangskode',
-          joinBtn: 'Tilslut',
-          cancelBtn: 'Annuller'
+          joinBtn: 'Tilslut'
         },
         tls: {
           description: 'Aktiver HTTPS-protokol',
@@ -779,7 +782,6 @@ const da = {
         firewall: {
           saveFailed: 'Kunne ikke anvende firewallindstillinger',
           saved: 'Firewallindstillinger anvendt',
-          cancel: 'Annuller',
           refresh: 'Opdater',
           backends: 'Backends',
           enableHttpsFirst:
@@ -1054,7 +1056,6 @@ const da = {
         available: 'En opdatering er tilgængelig. Vil du installere den?',
         updating: 'Opdatering i gang',
         confirm: 'Bekræft',
-        cancel: 'Annuller',
         badge: {
           checking: 'Kontrollerer',
           latest: 'Opdateret',
@@ -1181,7 +1182,6 @@ const da = {
           manualEntry: 'Eller indtast denne nøgle manuelt:',
           codePlaceholder: 'Indtast den 6-cifrede kode for at bekræfte',
           confirm: 'Bekræft',
-          cancel: 'Annuller',
           backupTitle: 'Gem dine backupkoder nu',
           backupDescription:
             'Hver kode virker kun én gang og vises ikke igen. De er den eneste vej ind, hvis du mister din godkendelsesapp, og de virker også, når enhedens ur ikke er synkroniseret.',

@@ -156,7 +156,8 @@ const se = {
         clear: 'Rensa',
         save: 'Spara',
         captureTips: 'Att fånga systemtangenter, som Windows-tangenten, kräver helskärmsbehörighet',
-        enterFullScreen: 'Växla helskärmsläge'
+        enterFullScreen: 'Växla helskärmsläge',
+        deleteConfirm: 'Är du säker på att du vill ta bort denna genväg?'
       },
       leaderKey: {
         title: 'Leader-tangent',
@@ -325,10 +326,13 @@ const se = {
     },
     wol: {
       title: 'Wake-on-LAN',
-      sending: 'Skickar kommando...',
       sent: 'Kommando skickat',
       input: 'MAC-adress',
-      ok: 'OK'
+      wake: 'Väck',
+      showAddress: 'Visa adress',
+      showName: 'Visa namn',
+      rename: 'Byt namn',
+      deleteConfirm: 'Är du säker på att du vill ta bort denna adress?'
     },
     download: {
       input: 'URL till fjärravbildning',
@@ -557,8 +561,7 @@ const se = {
           connected: 'Ansluten',
           ssid: 'Namn',
           password: 'Lösenord',
-          joinBtn: 'Anslut',
-          cancelBtn: 'Avbryt'
+          joinBtn: 'Anslut'
         },
         tls: {
           description: 'Aktivera HTTPS-protokoll',
@@ -780,7 +783,6 @@ const se = {
         firewall: {
           saveFailed: 'Kunde inte tillämpa brandväggsinställningar',
           saved: 'Brandväggsinställningar tillämpade',
-          cancel: 'Avbryt',
           refresh: 'Uppdatera',
           backends: 'Backends',
           enableHttpsFirst:
@@ -1055,7 +1057,6 @@ const se = {
         available: 'En uppdatering finns tillgänglig. Vill du uppdatera nu?',
         updating: 'Uppdatering påbörjad',
         confirm: 'Bekräfta',
-        cancel: 'Avbryt',
         badge: {
           checking: 'Kontrollerar',
           latest: 'Uppdaterad',
@@ -1183,7 +1184,6 @@ const se = {
           manualEntry: 'Eller ange den här nyckeln manuellt:',
           codePlaceholder: 'Ange den sexsiffriga koden för att bekräfta',
           confirm: 'Bekräfta',
-          cancel: 'Avbryt',
           backupTitle: 'Spara dina reservkoder nu',
           backupDescription:
             'Varje kod fungerar bara en gång och visas inte igen. De är den enda vägen in om du förlorar din autentiseringsapp, och de fungerar även när enhetens klocka inte är synkroniserad.',

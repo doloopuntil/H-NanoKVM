@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
-import { Button, Divider, Input, InputRef, Modal } from 'antd';
+import { Button, Divider, Input, InputRef, Modal, Popconfirm } from 'antd';
 import { useSetAtom } from 'jotai';
 import { KeyboardIcon, PlusIcon, Trash2Icon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { isModifier } from '@/lib/keymap.ts';
 import { isKeyboardEnableAtom } from '@/jotai/keyboard.ts';
-import { DialogAction } from '@/components/dialog-parts.tsx';
+import { usePopconfirmColor } from '@/hooks/usePopconfirmColor.ts';
+import { DialogAction, DialogHint } from '@/components/dialog-parts.tsx';
 import { MenuRow } from '@/components/menu-rows.tsx';
+import { confirmOkProps } from '@/components/popconfirm-ok.ts';
+import { RowAction } from '@/components/row-action.tsx';
 import { Kbd, KbdGroup } from '@/components/ui/kbd.tsx';
 import { ScrollArea } from '@/components/ui/scroll-area.tsx';
 
@@ -63,6 +66,7 @@ export const Recorder = ({
 }: RecorderProps) => {
   const { t } = useTranslation();
   const setIsKeyboardEnable = useSetAtom(isKeyboardEnableAtom);
+  const popconfirmColor = usePopconfirmColor();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isFocused, setIsFocused] = useState(false);
@@ -200,14 +204,14 @@ export const Recorder = ({
         open={isModalOpen}
         onCancel={closeModal}
       >
-        <div>
-          <span className="text-neutral-500">{t('keyboard.shortcut.captureTips')}</span>
-          <a className="px-1 text-blue-500/80" onClick={toggleFullscreen}>
+        <DialogHint>
+          {t('keyboard.shortcut.captureTips')}
+          <a className="ml-1 text-blue-500/80" onClick={toggleFullscreen}>
             {t('keyboard.shortcut.enterFullScreen')}
           </a>
-        </div>
+        </DialogHint>
 
-        <div className="flex items-center gap-0.5 py-6">
+        <div className="flex items-center gap-2 pb-2">
           <Input
             ref={inputRef}
             placeholder={t('keyboard.shortcut.capture')}
@@ -240,12 +244,19 @@ export const Recorder = ({
                     ))}
                   </div>
 
-                  <div
-                    className="flex size-5 cursor-pointer items-center justify-center rounded-xs text-neutral-500 hover:text-red-500"
-                    onClick={() => delShortcut(shortcut)}
+                  <Popconfirm
+                    color={popconfirmColor}
+                    placement="left"
+                    title={t('keyboard.shortcut.deleteConfirm')}
+                    okText={t('common.delete')}
+                    cancelText={t('common.cancel')}
+                    okButtonProps={confirmOkProps}
+                    onConfirm={() => delShortcut(shortcut)}
                   >
-                    <Trash2Icon size={16} />
-                  </div>
+                    <RowAction label={t('common.delete')} className="text-red-500">
+                      <Trash2Icon size={16} />
+                    </RowAction>
+                  </Popconfirm>
                 </div>
               ))}
             </ScrollArea>

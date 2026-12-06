@@ -156,7 +156,8 @@ const vi = {
         save: 'Lưu',
         captureTips:
           'Việc ghi nhận các phím cấp hệ thống, như phím Windows, yêu cầu quyền toàn màn hình',
-        enterFullScreen: 'Chuyển sang chế độ toàn màn hình'
+        enterFullScreen: 'Chuyển sang chế độ toàn màn hình',
+        deleteConfirm: 'Bạn có chắc chắn muốn xóa phím tắt này không?'
       },
       leaderKey: {
         title: 'Phím Leader',
@@ -322,10 +323,13 @@ const vi = {
     },
     wol: {
       title: 'Wake-on-LAN',
-      sending: 'Đang gửi lệnh...',
       sent: 'Đã gửi lệnh',
       input: 'Địa chỉ MAC',
-      ok: 'OK'
+      wake: 'Đánh thức',
+      showAddress: 'Hiện địa chỉ',
+      showName: 'Hiện tên',
+      rename: 'Đổi tên',
+      deleteConfirm: 'Bạn có chắc chắn muốn xóa địa chỉ này không?'
     },
     download: {
       input: 'URL của image từ xa',
@@ -550,8 +554,7 @@ const vi = {
           connected: 'Đã kết nối',
           ssid: 'Tên',
           password: 'Mật khẩu',
-          joinBtn: 'Tham gia',
-          cancelBtn: 'Hủy'
+          joinBtn: 'Tham gia'
         },
         tls: {
           description: 'Bật giao thức HTTPS',
@@ -773,7 +776,6 @@ const vi = {
         firewall: {
           saveFailed: 'Không thể áp dụng cài đặt tường lửa',
           saved: 'Đã áp dụng cài đặt tường lửa',
-          cancel: 'Hủy',
           refresh: 'Làm mới',
           backends: 'Backend',
           enableHttpsFirst: 'Hãy bật HTTPS trước khi bật chế độ tường lửa Hạn chế hoặc Hoang tưởng',
@@ -1046,7 +1048,6 @@ const vi = {
         available: 'Có bản cập nhật mới. Bạn có chắc chắn muốn cập nhật không?',
         updating: 'Bắt đầu cập nhật',
         confirm: 'Xác nhận',
-        cancel: 'Hủy',
         badge: {
           checking: 'Đang kiểm tra',
           latest: 'Mới nhất',
@@ -1174,7 +1175,6 @@ const vi = {
           manualEntry: 'Hoặc nhập khóa này thủ công:',
           codePlaceholder: 'Nhập mã 6 chữ số để xác nhận',
           confirm: 'Xác nhận',
-          cancel: 'Hủy',
           backupTitle: 'Hãy lưu mã dự phòng của bạn ngay bây giờ',
           backupDescription:
             'Mỗi mã chỉ dùng được một lần và sẽ không hiển thị lại. Đây là cách duy nhất để vào lại nếu bạn mất ứng dụng xác thực, và chúng vẫn hoạt động khi đồng hồ thiết bị chưa được đồng bộ.',

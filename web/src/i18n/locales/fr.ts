@@ -160,7 +160,8 @@ const fr = {
         save: 'Enregistrer',
         captureTips:
           "La capture de touches système, comme la touche Windows, nécessite l'autorisation du plein écran",
-        enterFullScreen: 'Basculer en mode plein écran'
+        enterFullScreen: 'Basculer en mode plein écran',
+        deleteConfirm: 'Êtes-vous sûr de vouloir supprimer ce raccourci?'
       },
       leaderKey: {
         title: 'Touche Leader',
@@ -330,10 +331,13 @@ const fr = {
     },
     wol: {
       title: 'Wake-on-LAN',
-      sending: 'Envoi de la commande...',
       sent: 'Commande envoyée',
       input: 'Adresse MAC',
-      ok: 'OK'
+      wake: 'Réveiller',
+      showAddress: "Afficher l'adresse",
+      showName: 'Afficher le nom',
+      rename: 'Renommer',
+      deleteConfirm: 'Êtes-vous sûr de vouloir supprimer cette adresse?'
     },
     download: {
       input: "URL de l'image distante",
@@ -561,8 +565,7 @@ const fr = {
           connected: 'Connecté',
           ssid: 'Nom',
           password: 'Mot de passe',
-          joinBtn: 'Rejoindre',
-          cancelBtn: 'Annuler'
+          joinBtn: 'Rejoindre'
         },
         tls: {
           description: 'Activer le protocole HTTPS',
@@ -787,7 +790,6 @@ const fr = {
         firewall: {
           saveFailed: "Échec de l'application des paramètres du pare-feu",
           saved: 'Paramètres du pare-feu appliqués',
-          cancel: 'Annuler',
           refresh: 'Actualiser',
           backends: 'Backends',
           enableHttpsFirst:
@@ -1064,7 +1066,6 @@ const fr = {
         available: 'Une mise à jour est disponible. Voulez-vous vraiment mettre à jour?',
         updating: 'Mise à jour en cours',
         confirm: 'Confirmer',
-        cancel: 'Annuler',
         badge: {
           checking: 'Vérification',
           latest: 'À jour',
@@ -1197,7 +1198,6 @@ const fr = {
           manualEntry: 'Ou saisissez cette clé manuellement :',
           codePlaceholder: 'Saisissez le code à 6 chiffres pour confirmer',
           confirm: 'Confirmer',
-          cancel: 'Annuler',
           backupTitle: 'Enregistrez vos codes de secours maintenant',
           backupDescription:
             "Chaque code ne fonctionne qu'une fois et ne sera plus affiché. Ils sont le seul moyen de revenir si vous perdez votre application d'authentification, et ils continuent de fonctionner quand l'horloge de l'appareil n'est pas synchronisée.",

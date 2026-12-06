@@ -254,7 +254,7 @@ export const Paste = () => {
           onChange={onChange}
         />
 
-        {errMsg && <div className="pt-1 text-sm text-red-500">{errMsg}</div>}
+        {errMsg && <div className="pt-1 text-sm text-red-400">{errMsg}</div>}
 
         <DialogAction loading={isLoading} htmlType="submit" onClick={submit}>
           {t('keyboard.paste')}

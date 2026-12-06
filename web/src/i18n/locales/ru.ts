@@ -159,7 +159,8 @@ const ru = {
         save: 'Сохранить',
         captureTips:
           'Для захвата системных клавиш, например клавиши Windows, требуется разрешение полноэкранного режима',
-        enterFullScreen: 'Переключить полноэкранный режим'
+        enterFullScreen: 'Переключить полноэкранный режим',
+        deleteConfirm: 'Вы уверены, что хотите удалить это сочетание клавиш?'
       },
       leaderKey: {
         title: 'Клавиша Leader',
@@ -329,10 +330,13 @@ const ru = {
     },
     wol: {
       title: 'Wake-on-LAN',
-      sending: 'Отправка команды...',
       sent: 'Команда отправлена',
       input: 'MAC-адрес',
-      ok: 'ОК'
+      wake: 'Включить',
+      showAddress: 'Показать адрес',
+      showName: 'Показать имя',
+      rename: 'Переименовать',
+      deleteConfirm: 'Вы уверены, что хотите удалить этот адрес?'
     },
     download: {
       input: 'URL удалённого образа',
@@ -558,8 +562,7 @@ const ru = {
           connected: 'Подключено',
           ssid: 'Имя',
           password: 'Пароль',
-          joinBtn: 'Подключить',
-          cancelBtn: 'Отмена'
+          joinBtn: 'Подключить'
         },
         tls: {
           description: 'Включить протокол HTTPS',
@@ -783,7 +786,6 @@ const ru = {
         firewall: {
           saveFailed: 'Не удалось применить настройки firewall',
           saved: 'Настройки firewall применены',
-          cancel: 'Отмена',
           refresh: 'Обновить',
           backends: 'Backends',
           enableHttpsFirst:
@@ -1056,7 +1058,6 @@ const ru = {
         available: 'Доступно обновление. Вы уверены, что хотите обновить?',
         updating: 'Начато обновление',
         confirm: 'Подтвердить',
-        cancel: 'Отмена',
         badge: {
           checking: 'Проверка',
           latest: 'Актуально',
@@ -1186,7 +1187,6 @@ const ru = {
           manualEntry: 'Или введите этот ключ вручную:',
           codePlaceholder: 'Введите 6-значный код для подтверждения',
           confirm: 'Подтвердить',
-          cancel: 'Отмена',
           backupTitle: 'Сохраните резервные коды сейчас',
           backupDescription:
             'Каждый код работает один раз и больше не будет показан. Это единственный способ войти, если вы потеряете аутентификатор, и они работают, даже когда часы устройства не синхронизированы.',

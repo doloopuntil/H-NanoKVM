@@ -148,7 +148,8 @@ const zh_tw = {
         clear: '清空',
         save: '儲存',
         captureTips: '擷取系統級按鍵，如 Windows 鍵，需要全螢幕權限',
-        enterFullScreen: '切換全螢幕模式'
+        enterFullScreen: '切換全螢幕模式',
+        deleteConfirm: '確定要刪除該快捷鍵嗎？'
       },
       leaderKey: {
         title: '引導鍵',
@@ -309,10 +310,13 @@ const zh_tw = {
     },
     wol: {
       title: 'Wake-on-LAN',
-      sending: '發送指令中...',
       sent: '指令已發送',
       input: 'MAC 位址',
-      ok: '確定'
+      wake: '喚醒',
+      showAddress: '顯示位址',
+      showName: '顯示名稱',
+      rename: '重新命名',
+      deleteConfirm: '確定要刪除該位址嗎？'
     },
     download: {
       input: '映像檔的下載 URL',
@@ -530,8 +534,7 @@ const zh_tw = {
           connected: '已連線',
           ssid: 'SSID 名稱',
           password: '密碼',
-          joinBtn: '加入',
-          cancelBtn: '取消'
+          joinBtn: '加入'
         },
         tls: {
           description: '啟用 HTTPS 協議',
@@ -744,7 +747,6 @@ const zh_tw = {
         firewall: {
           saveFailed: '套用防火牆設定失敗',
           saved: '防火牆設定已套用',
-          cancel: '取消',
           refresh: '重新整理',
           backends: '後端',
           enableHttpsFirst: '請先啟用 HTTPS，再啟用受限或偏執防火牆模式',
@@ -1010,7 +1012,6 @@ const zh_tw = {
         available: '發現有可用更新。您確定要更新嗎？',
         updating: '更新中',
         confirm: '確定',
-        cancel: '取消',
         badge: {
           checking: '檢查中',
           latest: '已是最新',
@@ -1129,7 +1130,6 @@ const zh_tw = {
           manualEntry: '或手動輸入此金鑰：',
           codePlaceholder: '輸入 6 位數驗證碼以確認',
           confirm: '確認',
-          cancel: '取消',
           backupTitle: '請立即儲存您的備用碼',
           backupDescription:
             '每個備用碼只能使用一次，且不會再次顯示。如果您遺失驗證器 App，這是重新登入的唯一方式；即使裝置時鐘未同步，它們也能使用。',

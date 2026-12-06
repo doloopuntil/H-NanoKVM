@@ -216,7 +216,6 @@ export const Script = () => {
                 {t('script.run')}
               </Button>
               <Button
-                type="primary"
                 size="small"
                 icon={<FastForwardIcon size={16} />}
                 onClick={() => {

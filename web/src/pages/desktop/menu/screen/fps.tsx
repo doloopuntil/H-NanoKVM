@@ -10,9 +10,9 @@ import { MenuOption } from '@/components/menu-rows.tsx';
 import { MenuSubmenu } from '@/components/menu-submenu.tsx';
 
 const fpsList = [
-  { key: 60, label: '60Hz' },
-  { key: 30, label: '30Hz' },
-  { key: 24, label: '24Hz' }
+  { key: 60, label: '60 Hz' },
+  { key: 30, label: '30 Hz' },
+  { key: 24, label: '24 Hz' }
 ];
 
 const defaultFps = [60, 30, 24];
@@ -75,10 +75,16 @@ export const Fps = ({ fps, setFps }: FpsProps) => {
           <InputNumber<number> defaultValue={fps} min={1} max={60} onChange={onChange} />
           <Button
             size="small"
+            aria-label={t('common.save')}
             icon={<CheckIcon size={16} />}
             onClick={() => update(customizeRef.current)}
           />
-          <Button size="small" icon={<XIcon size={16} />} onClick={() => setIsCustomize(false)} />
+          <Button
+            size="small"
+            aria-label={t('common.cancel')}
+            icon={<XIcon size={16} />}
+            onClick={() => setIsCustomize(false)}
+          />
         </div>
       )}
     </>

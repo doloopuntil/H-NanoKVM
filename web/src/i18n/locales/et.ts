@@ -154,7 +154,8 @@ const et = {
         save: 'Salvesta',
         captureTips:
           'Süsteemitaseme klahvide, näiteks Windowsi klahvi, salvestamiseks on vaja täisekraani luba',
-        enterFullScreen: 'Lülita täisekraanirežiim'
+        enterFullScreen: 'Lülita täisekraanirežiim',
+        deleteConfirm: 'Kas oled kindel, et soovid selle kiirklahvi kustutada?'
       },
       leaderKey: {
         title: 'Juhtklahv',
@@ -321,10 +322,13 @@ const et = {
     },
     wol: {
       title: 'Wake-on-LAN',
-      sending: 'Käsu saatmine...',
       sent: 'Käsk saadetud',
       input: 'MAC-aadress',
-      ok: 'OK'
+      wake: 'Äratus',
+      showAddress: 'Näita aadressi',
+      showName: 'Näita nime',
+      rename: 'Nimeta ümber',
+      deleteConfirm: 'Kas oled kindel, et soovid selle aadressi kustutada?'
     },
     download: {
       input: 'Kaug-image URL',
@@ -547,8 +551,7 @@ const et = {
           connected: 'Ühendatud',
           ssid: 'Nimi',
           password: 'Parool',
-          joinBtn: 'Liitu',
-          cancelBtn: 'Tühista'
+          joinBtn: 'Liitu'
         },
         tls: {
           description: 'Luba HTTPS protokoll',
@@ -771,7 +774,6 @@ const et = {
         firewall: {
           saveFailed: 'Tulemüüri seadete rakendamine nurjus',
           saved: 'Tulemüüri seaded rakendatud',
-          cancel: 'Tühista',
           refresh: 'Värskenda',
           backends: 'Backendid',
           enableHttpsFirst: 'Luba HTTPS enne tulemüüri režiimi Piiratud või Paranoiline lubamist',
@@ -1042,7 +1044,6 @@ const et = {
         available: 'Uuendus on saadaval. Kas soovid nüüd uuendada?',
         updating: 'Uuendamine algas',
         confirm: 'Kinnita',
-        cancel: 'Tühista',
         badge: {
           checking: 'Kontrollimine',
           latest: 'Ajakohane',
@@ -1170,7 +1171,6 @@ const et = {
           manualEntry: 'Või sisesta see võti käsitsi:',
           codePlaceholder: 'Kinnitamiseks sisesta 6-kohaline kood',
           confirm: 'Kinnita',
-          cancel: 'Tühista',
           backupTitle: 'Salvesta oma varukoodid kohe',
           backupDescription:
             'Iga kood töötab ainult ühe korra ja seda ei kuvata uuesti. Need on ainus võimalus sisse pääseda, kui kaotad oma autentimisrakenduse, ja need töötavad ka siis, kui seadme kell pole sünkroonitud.',

@@ -108,7 +108,7 @@ export const PasswordDialog = ({
           />
         )}
 
-        {error && <div className="text-red-500">{error}</div>}
+        {error && <div className="text-sm text-red-400">{error}</div>}
       </div>
     </Modal>
   );

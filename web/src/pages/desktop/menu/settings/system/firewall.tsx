@@ -114,7 +114,7 @@ export const FirewallSettings = () => {
         title: t('settings.system.firewall.restricted.confirmTitle'),
         content: t('settings.system.firewall.restricted.confirmDesc'),
         okText: t('settings.system.firewall.restricted.enable'),
-        cancelText: t('settings.system.firewall.cancel'),
+        cancelText: t('common.cancel'),
         onOk: () => applyMode(mode)
       });
       return;
@@ -126,7 +126,7 @@ export const FirewallSettings = () => {
         title: t('settings.system.firewall.paranoid.confirmTitle'),
         content: t('settings.system.firewall.paranoid.confirmDesc'),
         okText: t('settings.system.firewall.paranoid.enable'),
-        cancelText: t('settings.system.firewall.cancel'),
+        cancelText: t('common.cancel'),
         onOk: () => applyMode(mode)
       });
       return;
@@ -137,7 +137,7 @@ export const FirewallSettings = () => {
         title: t('settings.system.firewall.baseline.confirmTitle'),
         content: t('settings.system.firewall.baseline.confirmDesc'),
         okText: t('settings.system.firewall.baseline.apply'),
-        cancelText: t('settings.system.firewall.cancel'),
+        cancelText: t('common.cancel'),
         onOk: () => applyMode(mode)
       });
       return;
@@ -147,7 +147,7 @@ export const FirewallSettings = () => {
       title: modeApplyLabel(t, mode),
       content: option.description,
       okText: modeApplyLabel(t, mode),
-      cancelText: t('settings.system.firewall.cancel'),
+      cancelText: t('common.cancel'),
       onOk: () => applyMode(mode)
     });
   }

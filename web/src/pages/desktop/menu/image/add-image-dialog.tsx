@@ -196,7 +196,7 @@ export const AddImageDialog = ({ transfer, storage, onClose }: AddImageDialogPro
               setIsDragging(false);
             }}
           >
-            <CloudUploadIcon size={26} />
+            <CloudUploadIcon size={24} />
             <span className="max-w-full truncate">
               {selectedFile ? selectedFile.name : t('download.uploadbox')}
             </span>
@@ -235,7 +235,7 @@ export const AddImageDialog = ({ transfer, storage, onClose }: AddImageDialogPro
             className="mt-3 flex cursor-pointer items-center gap-1 self-start text-neutral-400 enabled:hover:text-neutral-200 disabled:cursor-not-allowed disabled:opacity-50"
             onClick={() => setShowSha(!showSha)}
           >
-            {showSha || sha256sum ? <ChevronDownIcon size={14} /> : <ChevronRightIcon size={14} />}
+            {showSha || sha256sum ? <ChevronDownIcon size={12} /> : <ChevronRightIcon size={12} />}
             {t('download.sha256')}
           </button>
           {(showSha || sha256sum) && (

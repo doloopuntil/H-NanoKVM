@@ -1,16 +1,18 @@
 import { ChangeEvent, useRef, useState } from 'react';
-import { Button, Input } from 'antd';
+import { Button, Input, Popconfirm } from 'antd';
 import type { InputRef } from 'antd';
-import clsx from 'clsx';
 import { useSetAtom } from 'jotai';
 import { Eye, EyeClosed, NetworkIcon, Pencil, SendIcon, Trash2Icon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { deleteWolMac, getWolMacs, setWolMacName, wol } from '@/api/network.ts';
-import { attempt } from '@/lib/feedback.ts';
+import { attempt, toast } from '@/lib/feedback.ts';
 import { isKeyboardEnableAtom } from '@/jotai/keyboard.ts';
+import { usePopconfirmColor } from '@/hooks/usePopconfirmColor.ts';
 import { MenuItem } from '@/components/menu-item.tsx';
 import { MenuHeader } from '@/components/menu-rows.tsx';
+import { confirmOkProps } from '@/components/popconfirm-ok.ts';
+import { RowAction } from '@/components/row-action.tsx';
 
 interface MacItem {
   name: string;
@@ -22,12 +24,12 @@ interface MacItem {
 
 export const Wol = () => {
   const { t } = useTranslation();
+  const popconfirmColor = usePopconfirmColor();
 
   const setIsKeyboardEnable = useSetAtom(isKeyboardEnableAtom);
 
   const [input, setInput] = useState('');
-  const [status, setStatus] = useState('');
-  const [log, setLog] = useState('');
+  const [isWaking, setIsWaking] = useState(false);
 
   const [macList, setMacList] = useState<MacItem[]>([]);
 
@@ -39,8 +41,6 @@ export const Wol = () => {
       setIsKeyboardEnable(false);
     } else {
       setInput('');
-      setStatus('');
-      setLog('');
       setIsKeyboardEnable(true);
     }
   }
@@ -99,118 +99,98 @@ export const Wol = () => {
   }
 
   function wake(mac?: string) {
-    if (status === 'loading') return;
+    if (isWaking) return;
 
     const value = (mac ? mac : input).trim();
     if (!value) return;
 
-    setStatus('loading');
-    setLog(t('wol.sending'));
+    setIsWaking(true);
 
-    wol(value)
+    attempt(() => wol(value))
       .then((rsp) => {
-        if (rsp.code !== 0) {
-          setStatus('failed');
-          setLog(rsp.msg);
-          return;
-        }
+        if (!rsp) return;
 
-        setStatus('success');
-        setLog(t('wol.sent'));
+        toast.success(t('wol.sent'));
         getMacs();
         setInput('');
       })
-      .catch(() => {
-        setStatus('failed');
-        setLog(t('auth.error'));
-      });
+      .finally(() => setIsWaking(false));
   }
 
   const content = (
     <div className="min-w-75">
       <MenuHeader title={t('wol.title')} />
 
-      <div className="w-full space-y-1 pb-3">
-        <div className="flex items-center gap-2">
-          <Input
-            ref={inputRef}
-            value={input}
-            placeholder={t('wol.input')}
-            onChange={handleChange}
-            onPressEnter={() => wake()}
-          />
-          <Button type="primary" onClick={() => wake()}>
-            {t('wol.ok')}
-          </Button>
-        </div>
-
-        {status && (
-          <div
-            className={clsx(
-              'max-w-75 text-sm wrap-break-word',
-              status === 'failed' ? 'text-red-500' : 'text-green-500'
-            )}
-          >
-            {log}
-          </div>
-        )}
+      <div className="flex items-center gap-2 pb-3">
+        <Input
+          ref={inputRef}
+          value={input}
+          placeholder={t('wol.input')}
+          onChange={handleChange}
+          onPressEnter={() => wake()}
+        />
+        <Button type="primary" loading={isWaking} onClick={() => wake()}>
+          {t('wol.wake')}
+        </Button>
       </div>
 
-      {macList.length > 0 && (
-        <div>
-          {macList.map((item) => (
-            <div
-              key={item.mac}
-              className="flex w-full items-center justify-between border-b border-white/6 py-3 last:border-b-0"
-            >
-              <div className="h-6 max-w-50">
-                {item.isEdit ? (
-                  <Input
-                    placeholder={item.mac}
-                    onFocus={() => setIsKeyboardEnable(false)}
-                    onBlur={() => setIsKeyboardEnable(true)}
-                    defaultValue={item.name}
-                    onPressEnter={(e) => setMacName(e, item.mac)}
-                  />
-                ) : item.isShow ? (
-                  item.mac
-                ) : (
-                  item.name
-                )}
-              </div>
+      {macList.map((item) => (
+        <div
+          key={item.mac}
+          className="flex min-h-8 items-center justify-between gap-2 rounded-sm px-2 hover:bg-neutral-700/70"
+        >
+          <div className="h-6 max-w-50 min-w-0 truncate">
+            {item.isEdit ? (
+              <Input
+                placeholder={item.mac}
+                onFocus={() => setIsKeyboardEnable(false)}
+                onBlur={() => setIsKeyboardEnable(true)}
+                defaultValue={item.name}
+                onPressEnter={(e) => setMacName(e, item.mac)}
+              />
+            ) : item.isShow ? (
+              item.mac
+            ) : (
+              item.name
+            )}
+          </div>
 
-              <div className="flex items-center gap-1">
-                {item.isName && (
-                  <div
-                    className="flex size-6 cursor-pointer items-center justify-center rounded-sm hover:bg-neutral-700/80"
-                    onClick={() => toggleShow(item.mac)}
-                  >
-                    {item.isShow ? <EyeClosed size={16} /> : <Eye size={16} />}
-                  </div>
-                )}
-                <div
-                  className="flex size-6 cursor-pointer items-center justify-center rounded-sm hover:bg-neutral-700"
-                  onClick={() => editMac(item.mac, item.isEdit)}
-                >
-                  <Pencil size={16} />
-                </div>
-                <div
-                  className="flex size-6 cursor-pointer items-center justify-center rounded-sm text-green-500 hover:bg-neutral-700/80"
-                  onClick={() => wake(item.mac)}
-                >
-                  <SendIcon size={16} />
-                </div>
-                <div
-                  className="flex size-6 cursor-pointer items-center justify-center rounded-sm text-red-500 hover:bg-neutral-700"
-                  onClick={() => deleteMac(item.mac)}
-                >
-                  <Trash2Icon size={16} />
-                </div>
-              </div>
-            </div>
-          ))}
+          <div className="flex items-center gap-1">
+            {item.isName && (
+              <RowAction
+                label={item.isShow ? t('wol.showName') : t('wol.showAddress')}
+                onClick={() => toggleShow(item.mac)}
+              >
+                {item.isShow ? <EyeClosed size={16} /> : <Eye size={16} />}
+              </RowAction>
+            )}
+            <RowAction label={t('wol.rename')} onClick={() => editMac(item.mac, item.isEdit)}>
+              <Pencil size={16} />
+            </RowAction>
+            <RowAction
+              label={t('wol.wake')}
+              className="text-green-500"
+              disabled={isWaking}
+              onClick={() => wake(item.mac)}
+            >
+              <SendIcon size={16} />
+            </RowAction>
+            <Popconfirm
+              color={popconfirmColor}
+              placement="bottomRight"
+              title={t('wol.deleteConfirm')}
+              okText={t('common.delete')}
+              cancelText={t('common.cancel')}
+              okButtonProps={confirmOkProps}
+              onConfirm={() => deleteMac(item.mac)}
+            >
+              <RowAction label={t('common.delete')} className="text-red-500">
+                <Trash2Icon size={16} />
+              </RowAction>
+            </Popconfirm>
+          </div>
         </div>
-      )}
+      ))}
     </div>
   );
 

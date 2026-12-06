@@ -157,7 +157,8 @@ const pl = {
         save: 'Zapisz',
         captureTips:
           'Przechwytywanie klawiszy systemowych, takich jak klawisz Windows, wymaga uprawnienia do pełnego ekranu',
-        enterFullScreen: 'Przełącz tryb pełnoekranowy'
+        enterFullScreen: 'Przełącz tryb pełnoekranowy',
+        deleteConfirm: 'Czy na pewno chcesz usunąć ten skrót?'
       },
       leaderKey: {
         title: 'Klawisz Leader',
@@ -327,10 +328,13 @@ const pl = {
     },
     wol: {
       title: 'Wake-on-LAN',
-      sending: 'Wysyłanie komendy...',
       sent: 'Komenda wysłana',
       input: 'Adres MAC',
-      ok: 'OK'
+      wake: 'Wybudź',
+      showAddress: 'Pokaż adres',
+      showName: 'Pokaż nazwę',
+      rename: 'Zmień nazwę',
+      deleteConfirm: 'Czy na pewno chcesz usunąć ten adres?'
     },
     download: {
       input: 'Adres URL zdalnego obrazu',
@@ -557,8 +561,7 @@ const pl = {
           connected: 'Połączono',
           ssid: 'Nazwa',
           password: 'Hasło',
-          joinBtn: 'Połącz',
-          cancelBtn: 'Anuluj'
+          joinBtn: 'Połącz'
         },
         tls: {
           description: 'Włącz protokół HTTPS',
@@ -781,7 +784,6 @@ const pl = {
         firewall: {
           saveFailed: 'Nie udało się zastosować ustawień zapory',
           saved: 'Ustawienia zapory zastosowane',
-          cancel: 'Anuluj',
           refresh: 'Odśwież',
           backends: 'Backendy',
           enableHttpsFirst: 'Włącz HTTPS przed włączeniem trybu Ograniczony lub Paranoidalny',
@@ -1055,7 +1057,6 @@ const pl = {
         available: 'Aktualizacja jest dostępna. Czy na pewno chcesz dokonać aktualizacji?',
         updating: 'Aktualizacja rozpoczęta',
         confirm: 'Potwierdź',
-        cancel: 'Anuluj',
         badge: {
           checking: 'Sprawdzanie',
           latest: 'Aktualne',
@@ -1186,7 +1187,6 @@ const pl = {
           manualEntry: 'Lub wpisz ten klucz ręcznie:',
           codePlaceholder: 'Wpisz 6-cyfrowy kod, aby potwierdzić',
           confirm: 'Potwierdź',
-          cancel: 'Anuluj',
           backupTitle: 'Zapisz teraz swoje kody zapasowe',
           backupDescription:
             'Każdy kod działa tylko raz i nie zostanie wyświetlony ponownie. To jedyny sposób na odzyskanie dostępu po utracie aplikacji uwierzytelniającej, a działają one także wtedy, gdy zegar urządzenia nie jest zsynchronizowany.',

@@ -1,7 +1,8 @@
-import { MousePointer2Icon, TabletSmartphoneIcon } from 'lucide-react';
+import { TabletSmartphoneIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { useIsTouchLayout } from '@/hooks/useResponsiveLayout.ts';
+import { MenuRow } from '@/components/menu-rows.tsx';
 
 export const MobilePointerMode = () => {
   const { t } = useTranslation();
@@ -12,22 +13,11 @@ export const MobilePointerMode = () => {
   }
 
   return (
-    <div
-      data-menu-keep-open
-      className="flex min-h-12 items-start rounded-sm px-3 py-2 text-neutral-300"
-    >
-      <div className="mt-0.5 mr-2 flex size-4.5 shrink-0 items-center justify-center text-blue-400">
-        <TabletSmartphoneIcon size={16} />
+    <MenuRow data-menu-keep-open plain active icon={<TabletSmartphoneIcon size={16} />}>
+      <div>{t('mouse.mobile.touchSync')}</div>
+      <div className="mt-0.5 text-xs leading-4 whitespace-normal text-neutral-500">
+        {t('mouse.mobile.touchSyncDesc')}
       </div>
-      <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-1.5 text-sm text-neutral-100">
-          <MousePointer2Icon size={16} />
-          <span>{t('mouse.mobile.touchSync')}</span>
-        </div>
-        <div className="mt-0.5 text-xs leading-4 whitespace-normal text-neutral-500">
-          {t('mouse.mobile.touchSyncDesc')}
-        </div>
-      </div>
-    </div>
+    </MenuRow>
   );
 };

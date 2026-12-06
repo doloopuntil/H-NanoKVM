@@ -18,7 +18,7 @@ export const Hostname = ({ tip }: { tip?: string }) => {
   return (
     <InfoRow
       label={<HostnameLabel rebootRequired={rebootRequired} tip={tip} />}
-      value={hostname ? <span className="break-all">{hostname}</span> : undefined}
+      value={hostname ? <span className="wrap-anywhere">{hostname}</span> : undefined}
     />
   );
 };

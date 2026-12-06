@@ -156,7 +156,8 @@ const pt_br = {
         save: 'Salvar',
         captureTips:
           'Capturar teclas do sistema, como a tecla Windows, requer permissão de tela cheia',
-        enterFullScreen: 'Alternar modo de tela cheia'
+        enterFullScreen: 'Alternar modo de tela cheia',
+        deleteConfirm: 'Tem certeza de que deseja excluir este atalho?'
       },
       leaderKey: {
         title: 'Tecla Leader',
@@ -326,10 +327,13 @@ const pt_br = {
     },
     wol: {
       title: 'Wake-on-LAN',
-      sending: 'Enviando comando...',
       sent: 'Comando enviado',
       input: 'Endereço MAC',
-      ok: 'OK'
+      wake: 'Despertar',
+      showAddress: 'Mostrar endereço',
+      showName: 'Mostrar nome',
+      rename: 'Renomear',
+      deleteConfirm: 'Tem certeza de que deseja excluir este endereço?'
     },
     download: {
       input: 'URL da imagem remota',
@@ -556,8 +560,7 @@ const pt_br = {
           connected: 'Conectado',
           ssid: 'Nome',
           password: 'Senha',
-          joinBtn: 'Entrar',
-          cancelBtn: 'Cancelar'
+          joinBtn: 'Entrar'
         },
         tls: {
           description: 'Habilitar protocolo HTTPS',
@@ -781,7 +784,6 @@ const pt_br = {
         firewall: {
           saveFailed: 'Falha ao aplicar as configurações do firewall',
           saved: 'Configurações do firewall aplicadas',
-          cancel: 'Cancelar',
           refresh: 'Atualizar',
           backends: 'Backends',
           enableHttpsFirst:
@@ -1055,7 +1057,6 @@ const pt_br = {
         available: 'Uma atualização está disponível. Tem certeza de que deseja atualizar agora?',
         updating: 'Atualização iniciada',
         confirm: 'Confirmar',
-        cancel: 'Cancelar',
         badge: {
           checking: 'Verificando',
           latest: 'Atualizado',
@@ -1184,7 +1185,6 @@ const pt_br = {
           manualEntry: 'Ou digite esta chave manualmente:',
           codePlaceholder: 'Digite o código de 6 dígitos para confirmar',
           confirm: 'Confirmar',
-          cancel: 'Cancelar',
           backupTitle: 'Salve agora os seus códigos de backup',
           backupDescription:
             'Cada código funciona uma única vez e não será mostrado novamente. Eles são a única forma de voltar a entrar se você perder o app autenticador, e continuam funcionando quando o relógio do dispositivo não está sincronizado.',

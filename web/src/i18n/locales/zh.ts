@@ -147,7 +147,8 @@ const zh = {
         clear: '清空',
         save: '保存',
         captureTips: '捕获系统级按键，如 Windows 键，需要全屏权限',
-        enterFullScreen: '切换全屏模式'
+        enterFullScreen: '切换全屏模式',
+        deleteConfirm: '确定要删除该快捷键吗？'
       },
       leaderKey: {
         title: '引导键',
@@ -308,10 +309,13 @@ const zh = {
     },
     wol: {
       title: 'Wake-on-LAN',
-      sending: '指令发送中...',
       sent: '指令已发送',
       input: 'MAC 地址',
-      ok: '确定'
+      wake: '唤醒',
+      showAddress: '显示地址',
+      showName: '显示名称',
+      rename: '重命名',
+      deleteConfirm: '确定要删除该地址吗？'
     },
     download: {
       input: '远程镜像 URL',
@@ -529,8 +533,7 @@ const zh = {
           connected: '已连接',
           ssid: '名称',
           password: '密码',
-          joinBtn: '加入',
-          cancelBtn: '取消'
+          joinBtn: '加入'
         },
         tls: {
           description: '启用 HTTPS 协议',
@@ -743,7 +746,6 @@ const zh = {
         firewall: {
           saveFailed: '应用防火墙设置失败',
           saved: '防火墙设置已应用',
-          cancel: '取消',
           refresh: '刷新',
           backends: '后端',
           enableHttpsFirst: '请先启用 HTTPS，再启用受限或偏执防火墙模式',
@@ -1008,7 +1010,6 @@ const zh = {
         available: '有新的可用版本，确定要更新吗？',
         updating: '更新中',
         confirm: '确定',
-        cancel: '取消',
         badge: {
           checking: '检查中',
           latest: '已是最新',
@@ -1127,7 +1128,6 @@ const zh = {
           manualEntry: '或手动输入此密钥：',
           codePlaceholder: '输入 6 位验证码以确认',
           confirm: '确认',
-          cancel: '取消',
           backupTitle: '请立即保存您的备份码',
           backupDescription:
             '每个备份码只能使用一次，并且不会再次显示。如果您丢失了验证器应用，这是重新登录的唯一方式；即使设备时钟未同步，它们也能使用。',

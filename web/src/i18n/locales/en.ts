@@ -156,7 +156,8 @@ const en = {
         save: 'Save',
         captureTips:
           'Capturing system-level keys, such as the Windows key, requires full-screen permission',
-        enterFullScreen: 'Toggle full-screen mode'
+        enterFullScreen: 'Toggle full-screen mode',
+        deleteConfirm: 'Are you sure you want to delete this shortcut?'
       },
       leaderKey: {
         title: 'Leader key',
@@ -324,10 +325,13 @@ const en = {
     },
     wol: {
       title: 'Wake-on-LAN',
-      sending: 'Sending command...',
       sent: 'Command sent',
       input: 'MAC address',
-      ok: 'OK'
+      wake: 'Wake up',
+      showAddress: 'Show address',
+      showName: 'Show name',
+      rename: 'Rename',
+      deleteConfirm: 'Are you sure you want to delete this address?'
     },
     download: {
       input: 'Remote image URL',
@@ -549,8 +553,7 @@ const en = {
           connected: 'Connected',
           ssid: 'Name',
           password: 'Password',
-          joinBtn: 'Join',
-          cancelBtn: 'Cancel'
+          joinBtn: 'Join'
         },
         tls: {
           description: 'Enable HTTPS protocol',
@@ -772,7 +775,6 @@ const en = {
         firewall: {
           saveFailed: 'Failed to apply firewall settings',
           saved: 'Firewall settings applied',
-          cancel: 'Cancel',
           refresh: 'Refresh',
           backends: 'Backends',
           enableHttpsFirst: 'Enable HTTPS before enabling Restricted or Paranoid Firewall mode',
@@ -1042,7 +1044,6 @@ const en = {
         available: 'An update is available. Are you sure you want to update now?',
         updating: 'Update started',
         confirm: 'Confirm',
-        cancel: 'Cancel',
         badge: {
           checking: 'Checking',
           latest: 'Up to date',
@@ -1171,7 +1172,6 @@ const en = {
           manualEntry: 'Or enter this key manually:',
           codePlaceholder: 'Enter the 6-digit code to confirm',
           confirm: 'Confirm',
-          cancel: 'Cancel',
           backupTitle: 'Save your backup codes now',
           backupDescription:
             'Each code works once and will not be shown again. They are the only way back in if you lose your authenticator, and they keep working when the device clock is not synchronized.',

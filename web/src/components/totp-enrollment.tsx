@@ -308,7 +308,7 @@ export const TotpEnrollment = ({ setIsLocked, onEnrolled }: Props) => {
           <Button type="primary" loading={isBusy} onClick={confirmEnrollment}>
             {t('settings.account.totp.confirm')}
           </Button>
-          <Button onClick={cancelEnrollment}>{t('settings.account.totp.cancel')}</Button>
+          <Button onClick={cancelEnrollment}>{t('common.cancel')}</Button>
         </div>
       </div>
     );
@@ -329,7 +329,7 @@ export const TotpEnrollment = ({ setIsLocked, onEnrolled }: Props) => {
           <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
             {t('settings.account.totp.authenticator')}
             {status?.required && !status.enabled && (
-              <Tag color="blue" className="me-0">
+              <Tag color="blue" className="m-0">
                 {t('settings.account.totp.required')}
               </Tag>
             )}
@@ -388,7 +388,7 @@ export const TotpEnrollment = ({ setIsLocked, onEnrolled }: Props) => {
         afterOpenChange={(open) => focusWhenOpen(enrolPasswordRef, open)}
         title={t('settings.account.totp.enableTitle')}
         okText={t('settings.account.totp.continue')}
-        cancelText={t('settings.account.totp.cancel')}
+        cancelText={t('common.cancel')}
         okButtonProps={{ loading: isBusy, disabled: !password }}
         onOk={startEnrollment}
         onCancel={() => {
@@ -416,7 +416,7 @@ export const TotpEnrollment = ({ setIsLocked, onEnrolled }: Props) => {
         afterOpenChange={(open) => focusWhenOpen(regeneratePasswordRef, open)}
         title={t('settings.account.totp.regenerateTitle')}
         okText={t('settings.account.totp.generate')}
-        cancelText={t('settings.account.totp.cancel')}
+        cancelText={t('common.cancel')}
         okButtonProps={{ loading: isBusy, disabled: !password || !stepCode.trim() }}
         onOk={regenerate}
         onCancel={() => {
@@ -453,7 +453,7 @@ export const TotpEnrollment = ({ setIsLocked, onEnrolled }: Props) => {
         afterOpenChange={(open) => focusWhenOpen(disablePasswordRef, open)}
         title={t('settings.account.totp.disableTitle')}
         okText={t('settings.account.totp.disable')}
-        cancelText={t('settings.account.totp.cancel')}
+        cancelText={t('common.cancel')}
         okButtonProps={{ danger: true, loading: isBusy, disabled: !password || !stepCode.trim() }}
         onOk={disable}
         onCancel={() => {

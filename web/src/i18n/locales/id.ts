@@ -157,7 +157,8 @@ const id = {
         save: 'Simpan',
         captureTips:
           'Menangkap tombol tingkat sistem, seperti tombol Windows, memerlukan izin layar penuh',
-        enterFullScreen: 'Beralih ke mode layar penuh'
+        enterFullScreen: 'Beralih ke mode layar penuh',
+        deleteConfirm: 'Apakah Anda yakin ingin menghapus pintasan ini?'
       },
       leaderKey: {
         title: 'Tombol Leader',
@@ -326,10 +327,13 @@ const id = {
     },
     wol: {
       title: 'Wake-on-LAN',
-      sending: 'Mengirim perintah...',
       sent: 'Perintah terkirim',
       input: 'Alamat MAC',
-      ok: 'OK'
+      wake: 'Bangunkan',
+      showAddress: 'Tampilkan alamat',
+      showName: 'Tampilkan nama',
+      rename: 'Ganti nama',
+      deleteConfirm: 'Apakah Anda yakin ingin menghapus alamat ini?'
     },
     download: {
       input: 'URL image jarak jauh',
@@ -557,8 +561,7 @@ const id = {
           connected: 'Terhubung',
           ssid: 'Nama',
           password: 'Kata sandi',
-          joinBtn: 'Gabung',
-          cancelBtn: 'Batal'
+          joinBtn: 'Gabung'
         },
         tls: {
           description: 'Aktifkan protokol HTTPS',
@@ -781,7 +784,6 @@ const id = {
         firewall: {
           saveFailed: 'Gagal menerapkan pengaturan firewall',
           saved: 'Pengaturan firewall diterapkan',
-          cancel: 'Batal',
           refresh: 'Segarkan',
           backends: 'Backend',
           enableHttpsFirst:
@@ -1055,7 +1057,6 @@ const id = {
         available: 'Ada pembaruan baru. Apakah Anda mau memperbarui?',
         updating: 'Pembaruan dimulai',
         confirm: 'Konfirmasi',
-        cancel: 'Batalkan',
         badge: {
           checking: 'Memeriksa',
           latest: 'Terbaru',
@@ -1185,7 +1186,6 @@ const id = {
           manualEntry: 'Atau masukkan kunci ini secara manual:',
           codePlaceholder: 'Masukkan kode 6 digit untuk konfirmasi',
           confirm: 'Konfirmasi',
-          cancel: 'Batal',
           backupTitle: 'Simpan kode cadangan Anda sekarang',
           backupDescription:
             'Setiap kode hanya berlaku sekali dan tidak akan ditampilkan lagi. Kode ini satu-satunya jalan masuk jika Anda kehilangan aplikasi autentikator, dan tetap berfungsi saat jam perangkat tidak tersinkronisasi.',

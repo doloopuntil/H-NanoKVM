@@ -39,23 +39,21 @@ export const FrameDetect = () => {
   }
 
   return (
-    <Tooltip placement="rightTop" title={t('screen.frameDetectTip')} color="#262626" arrow>
+    <Tooltip placement="rightTop" title={t('screen.frameDetectTip')} arrow>
       <MenuRow
-        className="group"
+        active={isEnabled}
         icon={
           isLoading ? (
             <LoaderCircleIcon className="animate-spin" size={16} />
           ) : isEnabled ? (
-            <ScanEyeIcon color="#22c55e" size={16} />
+            <ScanEyeIcon size={16} />
           ) : (
             <ScanIcon size={16} />
           )
         }
         onClick={update}
       >
-        <span className={isEnabled ? 'group-hover:text-red-500' : 'group-hover:text-green-500'}>
-          {t('screen.frameDetect')}
-        </span>
+        {t('screen.frameDetect')}
       </MenuRow>
     </Tooltip>
   );

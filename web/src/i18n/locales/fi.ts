@@ -157,7 +157,8 @@ const fi = {
         save: 'Tallenna',
         captureTips:
           'Järjestelmätason näppäinten, kuten Windows-näppäimen, tallennus vaatii koko näytön luvan',
-        enterFullScreen: 'Vaihda koko näytön tilaa'
+        enterFullScreen: 'Vaihda koko näytön tilaa',
+        deleteConfirm: 'Haluatko varmasti poistaa tämän pikanäppäimen?'
       },
       leaderKey: {
         title: 'Leader-näppäin',
@@ -328,10 +329,13 @@ const fi = {
     },
     wol: {
       title: 'Wake-on-LAN',
-      sending: 'Lähetetään komentoa...',
       sent: 'Komento lähetetty',
       input: 'MAC-osoite',
-      ok: 'OK'
+      wake: 'Herätä',
+      showAddress: 'Näytä osoite',
+      showName: 'Näytä nimi',
+      rename: 'Nimeä uudelleen',
+      deleteConfirm: 'Haluatko varmasti poistaa tämän osoitteen?'
     },
     download: {
       input: 'Etälevykuvan URL',
@@ -558,8 +562,7 @@ const fi = {
           connected: 'Yhdistetty',
           ssid: 'Nimi',
           password: 'Salasana',
-          joinBtn: 'Liity',
-          cancelBtn: 'Peruuta'
+          joinBtn: 'Liity'
         },
         tls: {
           description: 'Ota HTTPS-protokolla käyttöön',
@@ -783,7 +786,6 @@ const fi = {
         firewall: {
           saveFailed: 'Palomuuriasetusten käyttöönotto epäonnistui',
           saved: 'Palomuuriasetukset otettu käyttöön',
-          cancel: 'Peruuta',
           refresh: 'Päivitä',
           backends: 'Backendit',
           enableHttpsFirst:
@@ -1056,7 +1058,6 @@ const fi = {
         available: 'Päivitys on saatavilla. Haluatko päivittää nyt?',
         updating: 'Päivitys käynnistyi',
         confirm: 'Vahvista',
-        cancel: 'Peruuta',
         badge: {
           checking: 'Tarkistetaan',
           latest: 'Ajan tasalla',
@@ -1185,7 +1186,6 @@ const fi = {
           manualEntry: 'Tai anna tämä avain käsin:',
           codePlaceholder: 'Vahvista antamalla 6-numeroinen koodi',
           confirm: 'Vahvista',
-          cancel: 'Peruuta',
           backupTitle: 'Tallenna varakoodisi nyt',
           backupDescription:
             'Jokainen koodi toimii vain kerran, eikä sitä näytetä uudelleen. Ne ovat ainoa tapa päästä takaisin sisään, jos menetät todennussovelluksesi, ja ne toimivat myös silloin, kun laitteen kelloa ei ole synkronoitu.',

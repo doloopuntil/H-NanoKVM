@@ -153,7 +153,8 @@ const th = {
         clear: 'ล้าง',
         save: 'บันทึก',
         captureTips: 'การจับปุ่มระดับระบบ เช่น ปุ่ม Windows ต้องได้รับสิทธิ์โหมดเต็มหน้าจอ',
-        enterFullScreen: 'สลับโหมดเต็มหน้าจอ'
+        enterFullScreen: 'สลับโหมดเต็มหน้าจอ',
+        deleteConfirm: 'คุณแน่ใจที่จะลบปุ่มลัดนี้หรือไม่?'
       },
       leaderKey: {
         title: 'ปุ่ม Leader',
@@ -320,10 +321,13 @@ const th = {
     },
     wol: {
       title: 'Wake-on-LAN',
-      sending: 'กำลังส่งคำสั่ง...',
       sent: 'ส่งคำสั่งแล้ว',
       input: 'MAC Address',
-      ok: 'ยืนยัน'
+      wake: 'ปลุก',
+      showAddress: 'แสดงที่อยู่',
+      showName: 'แสดงชื่อ',
+      rename: 'เปลี่ยนชื่อ',
+      deleteConfirm: 'คุณแน่ใจที่จะลบที่อยู่นี้หรือไม่?'
     },
     download: {
       input: 'URL ของอิมเมจระยะไกล',
@@ -544,8 +548,7 @@ const th = {
           connected: 'เชื่อมต่อแล้ว',
           ssid: 'ชื่อ',
           password: 'รหัสผ่าน',
-          joinBtn: 'เข้าร่วม',
-          cancelBtn: 'ยกเลิก'
+          joinBtn: 'เข้าร่วม'
         },
         tls: {
           description: 'เปิดใช้งานโปรโตคอล HTTPS',
@@ -767,7 +770,6 @@ const th = {
         firewall: {
           saveFailed: 'ใช้การตั้งค่าไฟร์วอลล์ไม่สำเร็จ',
           saved: 'ใช้การตั้งค่าไฟร์วอลล์แล้ว',
-          cancel: 'ยกเลิก',
           refresh: 'รีเฟรช',
           backends: 'แบ็กเอนด์',
           enableHttpsFirst: 'เปิดใช้งาน HTTPS ก่อนเปิดโหมดไฟร์วอลล์ จำกัด หรือ หวาดระแวง',
@@ -1037,7 +1039,6 @@ const th = {
         available: 'มีการอัปเดตใหม่ คุณแน่ใจที่จะอัปเดตหรือไม่?',
         updating: 'กำลังเริ่มอัปเดต',
         confirm: 'ยืนยัน',
-        cancel: 'ยกเลิก',
         badge: {
           checking: 'กำลังตรวจสอบ',
           latest: 'เป็นปัจจุบัน',
@@ -1160,7 +1161,6 @@ const th = {
           manualEntry: 'หรือกรอกคีย์นี้ด้วยตนเอง:',
           codePlaceholder: 'กรอกรหัส 6 หลักเพื่อยืนยัน',
           confirm: 'ยืนยัน',
-          cancel: 'ยกเลิก',
           backupTitle: 'บันทึกรหัสสำรองของคุณตอนนี้',
           backupDescription:
             'แต่ละรหัสใช้ได้เพียงครั้งเดียวและจะไม่แสดงอีก เป็นทางเดียวที่จะกลับเข้ามาได้หากคุณทำแอปยืนยันตัวตนหาย และยังใช้ได้แม้นาฬิกาของอุปกรณ์ยังไม่ซิงค์',

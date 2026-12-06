@@ -316,7 +316,7 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
         t('settings.update.system.installConfirmDesc')
       ),
       okText: t('settings.update.system.install'),
-      cancelText: t('settings.update.cancel'),
+      cancelText: t('common.cancel'),
       onOk: installSystemUpdate
     });
   }
@@ -357,7 +357,7 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
       title: t('settings.update.system.rollbackConfirmTitle'),
       content: t('settings.update.system.rollbackConfirmDesc'),
       okText: t('settings.update.system.rollback'),
-      cancelText: t('settings.update.cancel'),
+      cancelText: t('common.cancel'),
       onOk: rollbackSystemUpdate
     });
   }
@@ -434,7 +434,7 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
       title: t('settings.update.offline.installTitle'),
       content: t('settings.update.offline.installDesc'),
       okText: t('settings.update.system.install'),
-      cancelText: t('settings.update.cancel'),
+      cancelText: t('common.cancel'),
       onOk: installStagedApplication
     });
   }

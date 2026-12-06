@@ -83,7 +83,7 @@ export const Information = () => {
               <div className="flex min-w-0 flex-col gap-1">
                 {information.ips.map((ip) => (
                   <div key={ip.addr} className="flex min-w-0 items-center justify-end gap-2">
-                    <span className="min-w-0 break-all">{ip.addr}</span>
+                    <span className="min-w-0 wrap-anywhere">{ip.addr}</span>
                     <div className="size-4 shrink-0 text-neutral-500">
                       {ip.type === 'Wireless' ? (
                         <WifiIcon size={16} />

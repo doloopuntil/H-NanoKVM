@@ -8,6 +8,7 @@ import * as authApi from '@/api/auth.ts';
 import * as vmApi from '@/api/vm.ts';
 import { attempt } from '@/lib/feedback.ts';
 import { isKeyboardEnableAtom } from '@/jotai/keyboard.ts';
+import { DialogHint } from '@/components/dialog-parts.tsx';
 
 type UnlockProps = {
   onUnlock: (ticket: string) => void;
@@ -80,8 +81,9 @@ export const Unlock = ({ onUnlock, onCancel }: UnlockProps) => {
       onOk={unlock}
       onCancel={onCancel}
     >
-      <div className="flex flex-col gap-4 py-2">
-        <p className="m-0">{t('script.unlockDesc')}</p>
+      <DialogHint>{t('script.unlockDesc')}</DialogHint>
+
+      <div className="flex flex-col gap-4">
         <Input.Password
           autoFocus
           value={password}
@@ -100,7 +102,7 @@ export const Unlock = ({ onUnlock, onCancel }: UnlockProps) => {
             onPressEnter={unlock}
           />
         )}
-        {msg && <div className="text-sm text-red-500">{msg}</div>}
+        {msg && <div className="text-sm text-red-400">{msg}</div>}
       </div>
     </Modal>
   );

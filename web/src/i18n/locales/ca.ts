@@ -157,7 +157,8 @@ const ca = {
         save: 'Desa',
         captureTips:
           'Capturar tecles del sistema, com la tecla Windows, requereix permís de pantalla completa',
-        enterFullScreen: 'Canvia el mode de pantalla completa'
+        enterFullScreen: 'Canvia el mode de pantalla completa',
+        deleteConfirm: 'Estàs segur que vols eliminar aquesta drecera?'
       },
       leaderKey: {
         title: 'Tecla líder',
@@ -325,10 +326,13 @@ const ca = {
     },
     wol: {
       title: 'Wake-on-LAN',
-      sending: 'Enviant comanda...',
       sent: 'Comanda enviada',
       input: 'Adreça MAC',
-      ok: "D'acord"
+      wake: 'Desperta',
+      showAddress: "Mostra l'adreça",
+      showName: 'Mostra el nom',
+      rename: 'Canvia el nom',
+      deleteConfirm: 'Estàs segur que vols eliminar aquesta adreça?'
     },
     download: {
       input: 'URL de la imatge remota',
@@ -557,8 +561,7 @@ const ca = {
           connected: 'Connectat',
           ssid: 'Nom',
           password: 'Contrasenya',
-          joinBtn: 'Connecta',
-          cancelBtn: 'Cancel·la'
+          joinBtn: 'Connecta'
         },
         tls: {
           description: 'Activa el protocol HTTPS',
@@ -783,7 +786,6 @@ const ca = {
         firewall: {
           saveFailed: "No s'han pogut aplicar els paràmetres del tallafoc",
           saved: 'Paràmetres del tallafoc aplicats',
-          cancel: 'Cancel·la',
           refresh: 'Actualitza',
           backends: 'Backends',
           enableHttpsFirst:
@@ -1059,7 +1061,6 @@ const ca = {
         available: 'Hi ha una actualització disponible. Vols actualitzar ara?',
         updating: 'Actualització iniciada',
         confirm: 'Confirma',
-        cancel: 'Cancel·la',
         badge: {
           checking: 'Comprovant',
           latest: 'Actualitzat',
@@ -1190,7 +1191,6 @@ const ca = {
           manualEntry: 'O introdueix aquesta clau manualment:',
           codePlaceholder: 'Introdueix el codi de 6 dígits per confirmar',
           confirm: 'Confirma',
-          cancel: 'Cancel·la',
           backupTitle: 'Desa ara els codis de còpia de seguretat',
           backupDescription:
             "Cada codi funciona una sola vegada i no es tornarà a mostrar. Són l'única manera de tornar a entrar si perdeu l'aplicació d'autenticació, i continuen funcionant quan el rellotge del dispositiu no està sincronitzat.",

@@ -28,27 +28,37 @@ type MenuRowProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
   // an entry that destroys something shows in red
   danger?: boolean;
   disabled?: boolean;
+  // a row that only shows something: no pointer, no hover; a second line may sit in the children
+  plain?: boolean;
   children: ReactNode;
 };
 
 // A row that does something, or opens something: a 16px icon in an 18px box and a label, 30px tall.
 export const MenuRow = forwardRef<HTMLDivElement, MenuRowProps>(
-  ({ icon, active, danger, disabled, className, children, ...props }, ref) => (
+  ({ icon, active, danger, disabled, plain, className, children, ...props }, ref) => (
     <div
       ref={ref}
       className={clsx(
-        'flex min-h-7.5 items-center rounded-sm px-3 py-1 text-sm select-none',
+        'flex min-h-7.5 rounded-sm px-3 py-1 text-sm select-none',
+        plain ? 'items-start' : 'items-center',
         disabled
           ? 'cursor-not-allowed text-neutral-500'
           : [
-              'cursor-pointer hover:bg-neutral-700/70',
+              !plain && 'cursor-pointer hover:bg-neutral-700/70',
               danger ? 'text-red-500' : active ? 'text-blue-400' : 'text-neutral-300'
             ],
         className
       )}
       {...props}
     >
-      <div className="mr-2 flex size-4.5 shrink-0 items-center justify-center">{icon}</div>
+      <div
+        className={clsx(
+          'mr-2 flex size-4.5 shrink-0 items-center justify-center',
+          plain && 'mt-0.5'
+        )}
+      >
+        {icon}
+      </div>
       <span className="min-w-0 flex-1">{children}</span>
     </div>
   )

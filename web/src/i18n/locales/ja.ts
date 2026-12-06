@@ -156,7 +156,8 @@ const ja = {
         save: '保存',
         captureTips:
           'Windows キーなどのシステムレベルのキーを取得するには、全画面表示の許可が必要です',
-        enterFullScreen: '全画面モードに切り替えます'
+        enterFullScreen: '全画面モードに切り替えます',
+        deleteConfirm: 'このショートカットを削除してもよろしいですか？'
       },
       leaderKey: {
         title: 'リーダーキー',
@@ -327,10 +328,13 @@ const ja = {
     },
     wol: {
       title: 'Wake-on-LAN',
-      sending: 'コマンドを送信中...',
       sent: 'コマンドを送信しました',
       input: 'MAC アドレス',
-      ok: 'OK'
+      wake: '起動',
+      showAddress: 'アドレスを表示',
+      showName: '名前を表示',
+      rename: '名前を変更',
+      deleteConfirm: 'このアドレスを削除してもよろしいですか？'
     },
     download: {
       input: 'リモートイメージの URL',
@@ -558,8 +562,7 @@ const ja = {
           connected: '接続済み',
           ssid: 'SSID',
           password: 'パスワード',
-          joinBtn: '接続',
-          cancelBtn: 'キャンセル'
+          joinBtn: '接続'
         },
         tls: {
           description: 'HTTPS プロトコルを有効にする',
@@ -780,7 +783,6 @@ const ja = {
         firewall: {
           saveFailed: 'ファイアウォール設定の適用に失敗しました',
           saved: 'ファイアウォール設定を適用しました',
-          cancel: 'キャンセル',
           refresh: '更新',
           backends: 'バックエンド',
           enableHttpsFirst:
@@ -1055,7 +1057,6 @@ const ja = {
         available: '新しいバージョンが利用可能です。アップデートしてもよろしいですか？',
         updating: 'アップデート中',
         confirm: 'はい',
-        cancel: 'いいえ',
         badge: {
           checking: '確認中',
           latest: '最新',
@@ -1184,7 +1185,6 @@ const ja = {
           manualEntry: 'または、このキーを手動で入力してください:',
           codePlaceholder: '確認のため 6 桁のコードを入力',
           confirm: '確認',
-          cancel: 'キャンセル',
           backupTitle: 'バックアップコードを今すぐ保存してください',
           backupDescription:
             '各コードは 1 回だけ使用でき、再表示されません。認証アプリを紛失した場合に再びログインできる唯一の手段で、デバイスの時計が同期されていなくても使用できます。',

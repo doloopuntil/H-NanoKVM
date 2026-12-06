@@ -158,7 +158,8 @@ const es = {
         save: 'Guardar',
         captureTips:
           'Capturar teclas del sistema, como la tecla Windows, requiere permiso de pantalla completa',
-        enterFullScreen: 'Alternar el modo de pantalla completa'
+        enterFullScreen: 'Alternar el modo de pantalla completa',
+        deleteConfirm: '¿Estás seguro de que deseas eliminar este atajo?'
       },
       leaderKey: {
         title: 'Tecla líder',
@@ -328,10 +329,13 @@ const es = {
     },
     wol: {
       title: 'Wake-on-LAN',
-      sending: 'Enviando comando...',
       sent: 'Comando enviado',
       input: 'Dirección MAC',
-      ok: 'Aceptar'
+      wake: 'Despertar',
+      showAddress: 'Mostrar dirección',
+      showName: 'Mostrar nombre',
+      rename: 'Renombrar',
+      deleteConfirm: '¿Estás seguro de que deseas eliminar esta dirección?'
     },
     download: {
       input: 'URL de la imagen remota',
@@ -560,8 +564,7 @@ const es = {
           connected: 'Conectado',
           ssid: 'Nombre',
           password: 'Contraseña',
-          joinBtn: 'Unirse',
-          cancelBtn: 'Cancelar'
+          joinBtn: 'Unirse'
         },
         tls: {
           description: 'Habilitar protocolo HTTPS',
@@ -785,7 +788,6 @@ const es = {
         firewall: {
           saveFailed: 'No se pudieron aplicar los ajustes del firewall',
           saved: 'Ajustes del firewall aplicados',
-          cancel: 'Cancelar',
           refresh: 'Actualizar',
           backends: 'Backends',
           enableHttpsFirst:
@@ -1061,7 +1063,6 @@ const es = {
         available: 'Hay una actualización disponible. ¿Estás seguro de que quieres actualizar?',
         updating: 'Actualización iniciada',
         confirm: 'Confirmar',
-        cancel: 'Cancelar',
         badge: {
           checking: 'Comprobando',
           latest: 'Actualizado',
@@ -1192,7 +1193,6 @@ const es = {
           manualEntry: 'O introduce esta clave manualmente:',
           codePlaceholder: 'Introduce el código de 6 dígitos para confirmar',
           confirm: 'Confirmar',
-          cancel: 'Cancelar',
           backupTitle: 'Guarda ahora tus códigos de respaldo',
           backupDescription:
             'Cada código funciona una sola vez y no se volverá a mostrar. Son la única forma de volver a entrar si pierdes tu aplicación de autenticación, y siguen funcionando cuando el reloj del dispositivo no está sincronizado.',

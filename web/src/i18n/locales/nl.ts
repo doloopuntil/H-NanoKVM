@@ -159,7 +159,8 @@ const nl = {
         save: 'Opslaan',
         captureTips:
           'Voor het vastleggen van systeemtoetsen, zoals de Windows-toets, is toestemming voor volledig scherm vereist',
-        enterFullScreen: 'Schakelen naar volledig scherm'
+        enterFullScreen: 'Schakelen naar volledig scherm',
+        deleteConfirm: 'Weet u zeker dat u deze sneltoets wilt verwijderen?'
       },
       leaderKey: {
         title: 'Leader-toets',
@@ -330,10 +331,13 @@ const nl = {
     },
     wol: {
       title: 'Wake-on-LAN',
-      sending: 'Commando wordt verzonden...',
       sent: 'Commando verzonden',
       input: 'MAC-adres',
-      ok: 'OK'
+      wake: 'Wakker maken',
+      showAddress: 'Adres tonen',
+      showName: 'Naam tonen',
+      rename: 'Hernoemen',
+      deleteConfirm: 'Weet u zeker dat u dit adres wilt verwijderen?'
     },
     download: {
       input: 'URL van externe image',
@@ -562,8 +566,7 @@ const nl = {
           connected: 'Verbonden',
           ssid: 'Naam',
           password: 'Wachtwoord',
-          joinBtn: 'Verbinden',
-          cancelBtn: 'Annuleren'
+          joinBtn: 'Verbinden'
         },
         tls: {
           description: 'HTTPS-protocol inschakelen',
@@ -787,7 +790,6 @@ const nl = {
         firewall: {
           saveFailed: 'Kan firewallinstellingen niet toepassen',
           saved: 'Firewallinstellingen toegepast',
-          cancel: 'Annuleren',
           refresh: 'Vernieuwen',
           backends: 'Backends',
           enableHttpsFirst:
@@ -1062,7 +1064,6 @@ const nl = {
         available: 'Er is een update beschikbaar. Weet u zeker dat u wilt updaten?',
         updating: 'Update gestart',
         confirm: 'Bevestigen',
-        cancel: 'Annuleren',
         badge: {
           checking: 'Controleren',
           latest: 'Up-to-date',
@@ -1192,7 +1193,6 @@ const nl = {
           manualEntry: 'Of voer deze sleutel handmatig in:',
           codePlaceholder: 'Voer de 6-cijferige code in om te bevestigen',
           confirm: 'Bevestigen',
-          cancel: 'Annuleren',
           backupTitle: 'Bewaar nu uw back-upcodes',
           backupDescription:
             'Elke code werkt maar één keer en wordt niet opnieuw getoond. Ze zijn de enige weg terug als u uw authenticator-app kwijtraakt, en ze blijven werken als de klok van het apparaat niet is gesynchroniseerd.',

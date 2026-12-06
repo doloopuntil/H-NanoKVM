@@ -8,10 +8,16 @@ import { InfoRow } from '@/components/setting-rows.tsx';
 
 const DASH = '-';
 
-const OverdriveTag = ({ text }: { text: string }) => (
-  <Tag color="orange" className="me-0 ml-2">
+// The badge sits after the label, in a span that wraps it under a long translation.
+const ClockLabel = ({ text, overdrive }: { text: string; overdrive: string | null }) => (
+  <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
     {text}
-  </Tag>
+    {overdrive && (
+      <Tag color="orange" className="m-0">
+        {overdrive}
+      </Tag>
+    )}
+  </span>
 );
 
 // The clocks the device booted with. The boot fixes them, so they are read once.
@@ -27,27 +33,17 @@ export const Clocks = () => {
     setOverdrive(!!rsp.data?.overdrive);
   });
 
-  const tag = overdrive ? <OverdriveTag text={t('settings.system.monitor.overdrive')} /> : null;
+  const badge = overdrive ? t('settings.system.monitor.overdrive') : null;
 
   return (
     <div className="space-y-3">
       <InfoRow
-        label={
-          <>
-            {t('settings.system.monitor.processorClock')}
-            {tag}
-          </>
-        }
+        label={<ClockLabel text={t('settings.system.monitor.processorClock')} overdrive={badge} />}
         description={t('settings.system.monitor.cpuClockCaption')}
         value={cpuMhz !== null ? `${cpuMhz} MHz` : DASH}
       />
       <InfoRow
-        label={
-          <>
-            {t('settings.system.monitor.videoClock')}
-            {tag}
-          </>
-        }
+        label={<ClockLabel text={t('settings.system.monitor.videoClock')} overdrive={badge} />}
         description={t('settings.system.monitor.videoClockCaption')}
         value={videoMhz !== null ? `${videoMhz} MHz` : DASH}
       />

@@ -8,6 +8,7 @@ import * as api from '@/api/vm.ts';
 import { attempt } from '@/lib/feedback.ts';
 import { usePopconfirmColor } from '@/hooks/usePopconfirmColor.ts';
 import { useSettingsLoad } from '@/hooks/useSettingsLoad.ts';
+import { DialogHint } from '@/components/dialog-parts.tsx';
 import { confirmOkProps } from '@/components/popconfirm-ok.ts';
 import { InfoRow, SettingRow } from '@/components/setting-rows.tsx';
 
@@ -56,12 +57,7 @@ export const SshKeys = ({ onLockoutChange }: SshKeysProps) => {
   async function add() {
     setSaving(true);
     const rsp = await attempt(() =>
-      api.addSshKey(
-        password,
-        publicKey.trim(),
-        label.trim() || undefined,
-        code.trim() || undefined
-      )
+      api.addSshKey(password, publicKey.trim(), label.trim() || undefined, code.trim() || undefined)
     );
     setSaving(false);
     if (!rsp) return;
@@ -149,8 +145,9 @@ export const SshKeys = ({ onLockoutChange }: SshKeysProps) => {
         onOk={add}
         onCancel={close}
       >
-        <div className="flex flex-col gap-3">
-          <span className="text-sm text-neutral-400">{t('settings.device.sshKeys.addHelp')}</span>
+        <DialogHint>{t('settings.device.sshKeys.addHelp')}</DialogHint>
+
+        <div className="flex flex-col gap-4">
           <Input.TextArea
             rows={4}
             value={publicKey}
