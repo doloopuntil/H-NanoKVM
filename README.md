@@ -16,8 +16,8 @@ updates, and a locked-down default configuration. It builds on
 [woffko/Hardened_NanoKVM](https://github.com/woffko/Hardened_NanoKVM).
 
 > [!NOTE]
-> This is beta firmware. The current version is **application 1.0.4**; no system
-> update is published yet. Updates are published as [releases of this repository](https://github.com/doloopuntil/H-NanoKVM/releases).
+> This is beta firmware. The current versions are **application 1.0.5 and system 1.0.5**,
+> published as [releases of this repository](https://github.com/doloopuntil/H-NanoKVM/releases).
 > The releases carry updates only, not an SD image: build the image in CI and flash it
 > ([Install](docs/guide/install.md)). A device on a 6.18 image of this project updates from
 > **Settings > System > Updates** ([Updates](docs/guide/updates.md)); one on an older system or
