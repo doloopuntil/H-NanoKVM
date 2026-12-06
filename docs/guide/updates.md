@@ -35,9 +35,9 @@ In **Settings > System > Updates**:
   matches the SHA-512 in it.
 - **Application bundle** (under **Local updates**, at the bottom of the page) takes one
   signed bundle from this computer through its **Upload** button and shows the upload
-  progress. It stays disabled until you set a local update key in the same section. The device checks the
-  signature with the same keys as the system bundle, including the local update
-  key, then runs the package checks. A bundle signed by a release key must be
+  progress. It stays disabled until you set a key on the **Public key** row of the same
+  section (the local update key). The device checks the signature with the same keys as the
+  system bundle, including the local update key, then runs the package checks. A bundle signed by a release key must be
   newer than the installed application. Nothing is installed yet: the verified
   bundle appears as the latest version with an amber **Local** badge, next to
   **Discard** and **Install**, and stays staged across restarts. Discarding checks
@@ -112,8 +112,8 @@ with a key of your own and upload it.
 1. Create a key pair on your computer and keep the private half there:
    `openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out local.pem`, then
    `openssl pkey -in local.pem -pubout -out local.pub.pem`.
-2. In **Settings > System > Updates**, choose **Set key** under **Local update key**,
-   paste `local.pub.pem` and enter your password. The device now trusts that key
+2. In **Settings > System > Updates**, choose **Set key** on the **Public key** row under
+   **Local updates**, paste `local.pub.pem` and enter your password. The device now trusts that key
    for uploaded bundles only; the online channels never use it. Wrong passwords
    count against the same lockout as the terminal unlock, and an account with
    two-factor also enters a fresh code (one that just signed you in cannot be
@@ -146,7 +146,9 @@ system changes (kernel, media drivers, rootfs).
 The two check each other:
 
 - A system bundle can require a minimum application version, because the running application
-  performs the update. Install the application update first when both are offered.
+  performs the update. The **System** section shows it as **Required application version**,
+  and under **Latest version** when an update is available. Install the application update
+  first when both are offered.
 - An application update can require a minimum system version, because its native libraries
   talk to the kernel media drivers. The device refuses it with "system update required" and the
   system has to be updated first.
