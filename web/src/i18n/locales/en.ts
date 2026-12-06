@@ -926,7 +926,7 @@ const en = {
         description: 'Reach this KVM through a WireGuard tunnel',
         unavailable: 'WireGuard is not installed on this device',
         blocked: 'Paranoid firewall mode blocks WireGuard',
-        needsKey: 'Set a private key before turning WireGuard on',
+        needsKey: 'Set or generate a private key before turning WireGuard on',
         saved: 'WireGuard settings saved',
         save: 'Save changes',
         unsaved: 'Unsaved changes',
@@ -949,14 +949,13 @@ const en = {
           notSet: 'Not set',
           setBtn: 'Set',
           generate: 'Generate',
-          remove: 'Remove',
           modalTitle: 'Set the private key',
           modalDescription: 'The key is stored on this device and is never shown again',
           placeholder: 'Paste the private key',
           generateConfirmTitle: 'Generate a new private key?',
           generateConfirmDesc:
             'The current key stops working. Add the new public key to the peer afterwards.',
-          removeConfirmTitle: 'Remove the private key?',
+          removeConfirmTitle: 'Delete the private key?',
           removeConfirmDesc: 'WireGuard is turned off and stays off until a new key is set.'
         },
         publicKey: {

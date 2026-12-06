@@ -931,7 +931,7 @@ const cz = {
         description: 'Přistupujte k tomuto KVM přes tunel WireGuard',
         unavailable: 'WireGuard není na tomto zařízení nainstalován',
         blocked: 'Režim firewallu Paranoidní blokuje WireGuard',
-        needsKey: 'Před zapnutím WireGuardu nastavte privátní klíč',
+        needsKey: 'Před zapnutím WireGuardu nastavte nebo vygenerujte privátní klíč',
         saved: 'Nastavení WireGuardu bylo uloženo',
         save: 'Uložit změny',
         unsaved: 'Neuložené změny',
@@ -954,14 +954,13 @@ const cz = {
           notSet: 'Nenastaven',
           setBtn: 'Nastavit',
           generate: 'Vygenerovat',
-          remove: 'Odebrat',
           modalTitle: 'Nastavit privátní klíč',
           modalDescription: 'Klíč se uloží v tomto zařízení a už se nikdy nezobrazí',
           placeholder: 'Vložte privátní klíč',
           generateConfirmTitle: 'Vygenerovat nový privátní klíč?',
           generateConfirmDesc:
             'Stávající klíč přestane fungovat. Poté přidejte nový veřejný klíč do peeru.',
-          removeConfirmTitle: 'Odebrat privátní klíč?',
+          removeConfirmTitle: 'Smazat privátní klíč?',
           removeConfirmDesc: 'WireGuard se vypne a zůstane vypnutý, dokud nenastavíte nový klíč.'
         },
         publicKey: {

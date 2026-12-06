@@ -895,7 +895,7 @@ const zh = {
         description: '通过 WireGuard 隧道访问此 KVM',
         unavailable: '此设备上未安装 WireGuard',
         blocked: '防火墙偏执模式会阻止 WireGuard',
-        needsKey: '开启 WireGuard 之前请先设置私钥',
+        needsKey: '开启 WireGuard 之前请先设置或生成私钥',
         saved: 'WireGuard 设置已保存',
         save: '保存更改',
         unsaved: '未保存的更改',
@@ -918,13 +918,12 @@ const zh = {
           notSet: '未设置',
           setBtn: '设置',
           generate: '生成',
-          remove: '移除',
           modalTitle: '设置私钥',
           modalDescription: '密钥保存在此设备上，不会再次显示',
           placeholder: '粘贴私钥',
           generateConfirmTitle: '生成新的私钥？',
           generateConfirmDesc: '当前密钥将失效。之后请将新的公钥添加到对端。',
-          removeConfirmTitle: '移除私钥？',
+          removeConfirmTitle: '删除私钥？',
           removeConfirmDesc: 'WireGuard 将被关闭，并保持关闭，直到设置新的密钥。'
         },
         publicKey: {

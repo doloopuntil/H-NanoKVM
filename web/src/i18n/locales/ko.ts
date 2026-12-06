@@ -922,7 +922,7 @@ const ko = {
         description: 'WireGuard 터널을 통해 이 KVM에 접속합니다',
         unavailable: '이 장치에 WireGuard가 설치되어 있지 않습니다',
         blocked: '방화벽 파라노이드 모드에서는 WireGuard가 차단됩니다',
-        needsKey: 'WireGuard를 켜기 전에 개인 키를 설정하세요',
+        needsKey: 'WireGuard를 켜기 전에 개인 키를 설정하거나 생성하세요',
         saved: 'WireGuard 설정이 저장되었습니다',
         save: '변경사항 저장',
         unsaved: '저장되지 않은 변경사항',
@@ -945,14 +945,13 @@ const ko = {
           notSet: '설정 안 됨',
           setBtn: '설정',
           generate: '생성',
-          remove: '제거',
           modalTitle: '개인 키 설정',
           modalDescription: '키는 이 장치에 저장되며 다시 표시되지 않습니다',
           placeholder: '개인 키 붙여넣기',
           generateConfirmTitle: '새 개인 키를 생성할까요?',
           generateConfirmDesc:
             '현재 키는 더 이상 작동하지 않습니다. 이후 새 공개 키를 피어에 추가하세요.',
-          removeConfirmTitle: '개인 키를 제거할까요?',
+          removeConfirmTitle: '개인 키를 삭제할까요?',
           removeConfirmDesc: 'WireGuard가 꺼지며, 새 키를 설정할 때까지 꺼진 상태로 유지됩니다.'
         },
         publicKey: {

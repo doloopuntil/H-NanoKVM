@@ -943,7 +943,7 @@ const hu = {
         description: 'Érje el ezt a KVM-et WireGuard-alagúton keresztül',
         unavailable: 'A WireGuard nincs telepítve ezen az eszközön',
         blocked: 'A Paranoid tűzfal mód blokkolja a WireGuardot',
-        needsKey: 'Állítson be privát kulcsot a WireGuard bekapcsolása előtt',
+        needsKey: 'Állítson be vagy generáljon privát kulcsot a WireGuard bekapcsolása előtt',
         saved: 'A WireGuard beállításai mentve',
         save: 'Módosítások mentése',
         unsaved: 'Nem mentett módosítások',
@@ -966,14 +966,13 @@ const hu = {
           notSet: 'Nincs beállítva',
           setBtn: 'Beállítás',
           generate: 'Generálás',
-          remove: 'Eltávolítás',
           modalTitle: 'Privát kulcs beállítása',
           modalDescription: 'A kulcs ezen az eszközön tárolódik, és soha többé nem jelenik meg',
           placeholder: 'Illessze be a privát kulcsot',
           generateConfirmTitle: 'Új privát kulcs generálása?',
           generateConfirmDesc:
             'A jelenlegi kulcs nem fog működni. Utána adja hozzá az új nyilvános kulcsot a partnerhez.',
-          removeConfirmTitle: 'Eltávolítja a privát kulcsot?',
+          removeConfirmTitle: 'Törli a privát kulcsot?',
           removeConfirmDesc:
             'A WireGuard kikapcsol, és kikapcsolva marad, amíg új kulcsot nem állít be.'
         },

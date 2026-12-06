@@ -936,7 +936,7 @@ const pl = {
         description: 'Połącz się z tym KVM przez tunel WireGuard',
         unavailable: 'WireGuard nie jest zainstalowany na tym urządzeniu',
         blocked: 'Tryb zapory Paranoidalny blokuje WireGuard',
-        needsKey: 'Ustaw klucz prywatny przed włączeniem WireGuard',
+        needsKey: 'Ustaw lub wygeneruj klucz prywatny przed włączeniem WireGuard',
         saved: 'Zapisano ustawienia WireGuard',
         save: 'Zapisz zmiany',
         unsaved: 'Niezapisane zmiany',
@@ -959,7 +959,6 @@ const pl = {
           notSet: 'Nie ustawiono',
           setBtn: 'Ustaw',
           generate: 'Generuj',
-          remove: 'Usuń',
           modalTitle: 'Ustaw klucz prywatny',
           modalDescription:
             'Klucz jest zapisywany na tym urządzeniu i nigdy więcej nie jest wyświetlany',

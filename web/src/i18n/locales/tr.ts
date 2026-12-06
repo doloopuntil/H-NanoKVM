@@ -935,7 +935,7 @@ const tr = {
         description: "Bu KVM'ye bir WireGuard tüneli üzerinden erişin",
         unavailable: 'WireGuard bu cihazda yüklü değil',
         blocked: "Güvenlik duvarının Paranoyak modu WireGuard'ı engeller",
-        needsKey: "WireGuard'ı açmadan önce bir özel anahtar ayarlayın",
+        needsKey: "WireGuard'ı açmadan önce bir özel anahtar ayarlayın veya oluşturun",
         saved: 'WireGuard ayarları kaydedildi',
         save: 'Değişiklikleri kaydet',
         unsaved: 'Kaydedilmemiş değişiklikler',
@@ -958,14 +958,13 @@ const tr = {
           notSet: 'Ayarlanmadı',
           setBtn: 'Ayarla',
           generate: 'Oluştur',
-          remove: 'Kaldır',
           modalTitle: 'Özel anahtarı ayarla',
           modalDescription: 'Anahtar bu cihazda saklanır ve bir daha gösterilmez',
           placeholder: 'Özel anahtarı yapıştırın',
           generateConfirmTitle: 'Yeni bir özel anahtar oluşturulsun mu?',
           generateConfirmDesc:
             'Mevcut anahtar çalışmayı durdurur. Ardından yeni genel anahtarı eşe ekleyin.',
-          removeConfirmTitle: 'Özel anahtar kaldırılsın mı?',
+          removeConfirmTitle: 'Özel anahtar silinsin mi?',
           removeConfirmDesc:
             'WireGuard kapatılır ve yeni bir anahtar ayarlanana kadar kapalı kalır.'
         },

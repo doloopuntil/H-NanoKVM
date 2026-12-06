@@ -941,7 +941,7 @@ const ca = {
         description: 'Accedeix a aquest KVM mitjançant un túnel WireGuard',
         unavailable: 'WireGuard no està instal·lat en aquest dispositiu',
         blocked: 'El mode del tallafoc Paranoic bloqueja WireGuard',
-        needsKey: "Defineix una clau privada abans d'activar WireGuard",
+        needsKey: "Defineix o genera una clau privada abans d'activar WireGuard",
         saved: "S'ha desat la configuració de WireGuard",
         save: 'Desa els canvis',
         unsaved: 'Canvis no desats',
@@ -964,14 +964,13 @@ const ca = {
           notSet: 'No definida',
           setBtn: 'Defineix',
           generate: 'Genera',
-          remove: 'Elimina',
           modalTitle: 'Defineix la clau privada',
           modalDescription: 'La clau es desa en aquest dispositiu i no es torna a mostrar mai',
           placeholder: 'Enganxa la clau privada',
           generateConfirmTitle: 'Generar una clau privada nova?',
           generateConfirmDesc:
             'La clau actual deixa de funcionar. Afegeix després la nova clau pública al peer.',
-          removeConfirmTitle: 'Eliminar la clau privada?',
+          removeConfirmTitle: 'Voleu esborrar la clau privada?',
           removeConfirmDesc:
             "WireGuard s'apaga i continua apagat fins que es defineixi una clau nova."
         },

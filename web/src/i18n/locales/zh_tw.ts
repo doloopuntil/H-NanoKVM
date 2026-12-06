@@ -897,7 +897,7 @@ const zh_tw = {
         description: '透過 WireGuard 通道存取此 KVM',
         unavailable: '此裝置上未安裝 WireGuard',
         blocked: '防火牆偏執模式會封鎖 WireGuard',
-        needsKey: '開啟 WireGuard 之前請先設定私鑰',
+        needsKey: '開啟 WireGuard 之前請先設定或產生私鑰',
         saved: 'WireGuard 設定已儲存',
         save: '儲存變更',
         unsaved: '未儲存的變更',
@@ -920,13 +920,12 @@ const zh_tw = {
           notSet: '未設定',
           setBtn: '設定',
           generate: '產生',
-          remove: '移除',
           modalTitle: '設定私鑰',
           modalDescription: '金鑰會儲存在此裝置上，不會再次顯示',
           placeholder: '貼上私鑰',
           generateConfirmTitle: '產生新的私鑰？',
           generateConfirmDesc: '目前的金鑰將失效。之後請將新的公開金鑰加入對端。',
-          removeConfirmTitle: '移除私鑰？',
+          removeConfirmTitle: '刪除私鑰？',
           removeConfirmDesc: 'WireGuard 將被關閉，並保持關閉，直到設定新的金鑰。'
         },
         publicKey: {

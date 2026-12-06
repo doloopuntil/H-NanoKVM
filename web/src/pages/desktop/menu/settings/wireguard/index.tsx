@@ -184,6 +184,7 @@ export const Wireguard = () => {
     confirm({
       title: t('settings.wireguard.privateKey.removeConfirmTitle'),
       content: t('settings.wireguard.privateKey.removeConfirmDesc'),
+      okText: t('common.delete'),
       danger: true,
       onOk: () => void runKeyAction(() => api.removePrivateKey())
     });
@@ -201,19 +202,27 @@ export const Wireguard = () => {
     <>
       <PageHeader title={t('settings.wireguard.title')} />
 
+      {status && !status.toolInstalled && (
+        <Alert
+          className="mb-6"
+          type="warning"
+          showIcon
+          title={t('settings.wireguard.unavailable')}
+        />
+      )}
+      {status?.firewallBlocked && (
+        <Alert className="mb-6" type="warning" showIcon title={t('settings.wireguard.blocked')} />
+      )}
+      {status && !status.privateKeySet && (
+        <Alert className="mb-6" type="info" showIcon title={t('settings.wireguard.needsKey')} />
+      )}
+
       <ConfigProvider componentDisabled={isUnavailable}>
         <div
           className="flex min-w-0 flex-col gap-6"
           onKeyDown={discardOnEscape(hasPending || hasInvalid, discard)}
         >
           <Section title={t('settings.network.connection')}>
-            {status && !status.toolInstalled && (
-              <Alert type="warning" showIcon title={t('settings.wireguard.unavailable')} />
-            )}
-            {status?.firewallBlocked && (
-              <Alert type="warning" showIcon title={t('settings.wireguard.blocked')} />
-            )}
-
             <SettingRow
               label={t('settings.wireguard.tunnel')}
               description={t('settings.wireguard.description')}
@@ -226,10 +235,6 @@ export const Wireguard = () => {
                 onChange={(enabled) => void toggle(enabled)}
               />
             </SettingRow>
-
-            {status && !status.privateKeySet && (
-              <Alert type="info" showIcon title={t('settings.wireguard.needsKey')} />
-            )}
 
             {saved.enabled && status && <StatusCard status={status} />}
           </Section>
@@ -271,7 +276,7 @@ export const Wireguard = () => {
                   disabled={isKeyBusy || !status?.privateKeySet}
                   onClick={removeKey}
                 >
-                  {t('settings.wireguard.privateKey.remove')}
+                  {t('common.delete')}
                 </Button>
               </div>
             </SettingRow>
@@ -294,7 +299,7 @@ export const Wireguard = () => {
               inline
             >
               <Input
-                className="w-32 text-right sm:w-40"
+                className="w-36 text-right sm:w-56"
                 value={draft.address}
                 placeholder="10.0.0.1/24"
                 status={errors.address ? 'error' : undefined}

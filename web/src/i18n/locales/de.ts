@@ -947,7 +947,7 @@ const de = {
         description: 'Greifen Sie über einen WireGuard-Tunnel auf diesen KVM zu',
         unavailable: 'WireGuard ist auf diesem Gerät nicht installiert',
         blocked: 'Der Firewallmodus Paranoid blockiert WireGuard',
-        needsKey: 'Legen Sie einen privaten Schlüssel fest, bevor Sie WireGuard einschalten',
+        needsKey: 'Legen Sie einen privaten Schlüssel fest oder erzeugen Sie einen, bevor Sie WireGuard einschalten',
         saved: 'WireGuard-Einstellungen gespeichert',
         save: 'Änderungen speichern',
         unsaved: 'Ungespeicherte Änderungen',
@@ -970,7 +970,6 @@ const de = {
           notSet: 'Nicht festgelegt',
           setBtn: 'Festlegen',
           generate: 'Erzeugen',
-          remove: 'Entfernen',
           modalTitle: 'Privaten Schlüssel festlegen',
           modalDescription:
             'Der Schlüssel wird auf diesem Gerät gespeichert und nie wieder angezeigt',
@@ -978,7 +977,7 @@ const de = {
           generateConfirmTitle: 'Neuen privaten Schlüssel erzeugen?',
           generateConfirmDesc:
             'Der aktuelle Schlüssel funktioniert dann nicht mehr. Tragen Sie anschließend den neuen öffentlichen Schlüssel beim Peer ein.',
-          removeConfirmTitle: 'Privaten Schlüssel entfernen?',
+          removeConfirmTitle: 'Privaten Schlüssel löschen?',
           removeConfirmDesc:
             'WireGuard wird ausgeschaltet und bleibt aus, bis ein neuer Schlüssel festgelegt wird.'
         },

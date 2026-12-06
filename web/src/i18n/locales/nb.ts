@@ -938,7 +938,7 @@ const nb = {
         description: 'Nå denne KVM-en gjennom en WireGuard-tunnel',
         unavailable: 'WireGuard er ikke installert på denne enheten',
         blocked: 'Brannmurmodusen Paranoid blokkerer WireGuard',
-        needsKey: 'Angi en privat nøkkel før du slår på WireGuard',
+        needsKey: 'Angi eller generer en privat nøkkel før du slår på WireGuard',
         saved: 'WireGuard-innstillingene er lagret',
         save: 'Lagre endringer',
         unsaved: 'Ulagrede endringer',
@@ -961,14 +961,13 @@ const nb = {
           notSet: 'Ikke angitt',
           setBtn: 'Angi',
           generate: 'Generer',
-          remove: 'Fjern',
           modalTitle: 'Angi den private nøkkelen',
           modalDescription: 'Nøkkelen lagres på denne enheten og vises aldri igjen',
           placeholder: 'Lim inn den private nøkkelen',
           generateConfirmTitle: 'Generere en ny privat nøkkel?',
           generateConfirmDesc:
             'Den gjeldende nøkkelen slutter å fungere. Legg deretter den nye offentlige nøkkelen til peeren.',
-          removeConfirmTitle: 'Fjerne den private nøkkelen?',
+          removeConfirmTitle: 'Slette den private nøkkelen?',
           removeConfirmDesc: 'WireGuard slås av og forblir av til en ny nøkkel er angitt.'
         },
         publicKey: {

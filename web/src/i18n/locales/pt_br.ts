@@ -937,7 +937,7 @@ const pt_br = {
         description: 'Acesse este KVM por um túnel WireGuard',
         unavailable: 'O WireGuard não está instalado neste dispositivo',
         blocked: 'O modo Paranoico do firewall bloqueia o WireGuard',
-        needsKey: 'Defina uma chave privada antes de ativar o WireGuard',
+        needsKey: 'Defina ou gere uma chave privada antes de ativar o WireGuard',
         saved: 'Configurações do WireGuard salvas',
         save: 'Salvar alterações',
         unsaved: 'Alterações não salvas',
@@ -960,14 +960,13 @@ const pt_br = {
           notSet: 'Não definida',
           setBtn: 'Definir',
           generate: 'Gerar',
-          remove: 'Remover',
           modalTitle: 'Definir a chave privada',
           modalDescription: 'A chave é salva neste dispositivo e nunca é exibida novamente',
           placeholder: 'Cole a chave privada',
           generateConfirmTitle: 'Gerar uma nova chave privada?',
           generateConfirmDesc:
             'A chave atual deixa de funcionar. Depois, adicione a nova chave pública ao peer.',
-          removeConfirmTitle: 'Remover a chave privada?',
+          removeConfirmTitle: 'Excluir a chave privada?',
           removeConfirmDesc:
             'O WireGuard é desligado e permanece desligado até que uma nova chave seja definida.'
         },

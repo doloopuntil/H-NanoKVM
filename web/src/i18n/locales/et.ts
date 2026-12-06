@@ -926,7 +926,7 @@ const et = {
         description: 'Pääse sellele KVM-ile ligi WireGuardi tunneli kaudu',
         unavailable: 'WireGuard ei ole sellesse seadmesse installitud',
         blocked: 'Tulemüüri režiim Paranoiline blokeerib WireGuardi',
-        needsKey: 'Määra privaatvõti enne WireGuardi sisselülitamist',
+        needsKey: 'Määra või loo privaatvõti enne WireGuardi sisselülitamist',
         saved: 'WireGuardi seaded salvestatud',
         save: 'Salvesta muudatused',
         unsaved: 'Salvestamata muudatused',
@@ -949,14 +949,13 @@ const et = {
           notSet: 'Määramata',
           setBtn: 'Määra',
           generate: 'Loo',
-          remove: 'Eemalda',
           modalTitle: 'Määra privaatvõti',
           modalDescription: 'Võti salvestatakse sellesse seadmesse ja seda ei näidata enam kunagi',
           placeholder: 'Kleebi privaatvõti',
           generateConfirmTitle: 'Kas luua uus privaatvõti?',
           generateConfirmDesc:
             'Praegune võti lakkab töötamast. Lisa pärast uus avalik võti peerile.',
-          removeConfirmTitle: 'Kas eemaldada privaatvõti?',
+          removeConfirmTitle: 'Kas kustutada privaatvõti?',
           removeConfirmDesc: 'WireGuard lülitatakse välja ja jääb välja, kuni määratakse uus võti.'
         },
         publicKey: {
