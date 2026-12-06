@@ -116,12 +116,10 @@ export const SettingRow = ({
 // title included: its rows are components that render nothing when their hardware is missing.
 export const SettingSection = ({
   title,
-  description,
   busy = false,
   children
 }: {
   title: string;
-  description?: string;
   busy?: boolean;
   children: ReactNode;
 }) => {
@@ -142,18 +140,10 @@ export const SettingSection = ({
   return (
     // the hidden attribute, not a class, so that index.css can hide the hairline next to it
     <div className="flex min-w-0 flex-col gap-6 [[hidden]]:hidden" hidden={isEmpty}>
-      <div className="flex min-w-0 flex-col gap-1">
-        <div className="flex items-center gap-2 text-neutral-400">
-          {title}
-          {busy && (
-            <Spin
-              size="small"
-              indicator={<LoaderCircleIcon size="1em" className="animate-spin" />}
-            />
-          )}
-        </div>
-        {description && (
-          <div className="text-xs wrap-break-word text-neutral-500">{description}</div>
+      <div className="flex items-center gap-2 text-neutral-400">
+        {title}
+        {busy && (
+          <Spin size="small" indicator={<LoaderCircleIcon size="1em" className="animate-spin" />} />
         )}
       </div>
       <div ref={body} className="contents">

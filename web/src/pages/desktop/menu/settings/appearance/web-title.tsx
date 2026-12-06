@@ -4,6 +4,7 @@ import { useAtom, useAtomValue } from 'jotai';
 import { useTranslation } from 'react-i18next';
 
 import * as api from '@/api/vm.ts';
+import { fieldWidth } from '@/lib/antd-styles.ts';
 import { attempt } from '@/lib/feedback.ts';
 import { HNANOKVM_NAME } from '@/lib/hnanokvm.ts';
 import { roleAtLeast } from '@/lib/role.ts';
@@ -48,7 +49,7 @@ export const WebTitle = () => {
     >
       <Input
         disabled={isLoading || !isReady || !isAdmin}
-        className="w-36 max-w-full text-right sm:w-48"
+        className={fieldWidth}
         value={webTitle}
         onChange={(e) => setWebTitle(e.target.value)}
         onPressEnter={submit}

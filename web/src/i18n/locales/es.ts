@@ -183,6 +183,7 @@ const es = {
         shiftRight: 'Shift derecho',
         ctrlRight: 'Ctrl derecho',
         metaRight: 'Win derecho',
+        metaRightMac: 'Cmd derecho',
         recorder: {
           rec: 'REC',
           activate: 'Activar teclas',
@@ -425,7 +426,6 @@ const es = {
           keyboardLedStatusDesc:
             'Mostrar el estado de Bloq Num, Bloq Mayús y Bloq Despl del equipo remoto',
           icons: 'Iconos del submenú',
-          iconsDesc: 'Mostrar iconos de submenú en la barra de menú',
           terminalWarningTitle: '¿Activar terminal web?',
           terminalWarningDesc:
             'El terminal abre una shell root en el navegador. Actívalo solo en una red de confianza y desactívalo al terminar.',

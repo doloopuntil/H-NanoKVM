@@ -182,6 +182,7 @@ const ca = {
         shiftRight: 'Maj dreta',
         ctrlRight: 'Ctrl dret',
         metaRight: 'Win dret',
+        metaRightMac: 'Cmd dret',
         recorder: {
           rec: 'REC',
           activate: 'Activa les tecles',
@@ -422,7 +423,6 @@ const ca = {
           keyboardLedStatusDesc:
             "Mostra l'estat de Bloq Num, Bloq Maj i Bloq Despl de l'ordinador remot",
           icons: 'Icones del submenú',
-          iconsDesc: 'Mostra les icones del submenú a la barra de menús',
           terminalWarningTitle: 'Vols activar el terminal web?',
           terminalWarningDesc:
             "El terminal obre una shell root al navegador. Activa'l només en una xarxa de confiança i desactiva'l en acabar.",

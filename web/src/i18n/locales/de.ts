@@ -184,6 +184,7 @@ const de = {
         shiftRight: 'Rechts Shift',
         ctrlRight: 'Rechts Ctrl',
         metaRight: 'Rechts Win',
+        metaRightMac: 'Rechts Cmd',
         recorder: {
           rec: 'REC',
           activate: 'Tasten aktivieren',
@@ -427,7 +428,6 @@ const de = {
           keyboardLedStatusDesc:
             'Num-Lock-, Feststell- und Rollen-Status des Remote-Computers anzeigen',
           icons: 'Untermenüsymbole',
-          iconsDesc: 'Untermenüsymbole in der Menüleiste anzeigen',
           terminalWarningTitle: 'Webterminal aktivieren?',
           terminalWarningDesc:
             'Das Terminal öffnet eine Root-Shell im Browser. Nur in einem vertrauenswürdigen Netzwerk aktivieren und danach wieder ausschalten.',

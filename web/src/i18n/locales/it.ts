@@ -184,6 +184,7 @@ const it = {
         shiftRight: 'Shift destro',
         ctrlRight: 'Ctrl destro',
         metaRight: 'Win destro',
+        metaRightMac: 'Cmd destro',
         recorder: {
           rec: 'REC',
           activate: 'Attiva i tasti',
@@ -426,7 +427,6 @@ const it = {
           keyboardLedStatusDesc:
             'Mostra lo stato di Bloc Num, Bloc Maiusc e Bloc Scorr del computer remoto',
           icons: 'Icone dei sottomenu',
-          iconsDesc: 'Visualizza le icone dei sottomenu nella barra dei menu',
           terminalWarningTitle: 'Abilitare il terminale web?',
           terminalWarningDesc:
             'Il terminale apre una shell root nel browser. Abilitalo solo su una rete affidabile e disattivalo al termine.',

@@ -183,6 +183,7 @@ const pl = {
         shiftRight: 'Prawy Shift',
         ctrlRight: 'Prawy Ctrl',
         metaRight: 'Prawy Win',
+        metaRightMac: 'Prawy Cmd',
         recorder: {
           rec: 'NAGR',
           activate: 'Aktywuj klawisze',
@@ -425,7 +426,6 @@ const pl = {
           keyboardLedStatusDesc:
             'Wyświetl stan Num Lock, Caps Lock i Scroll Lock zdalnego komputera',
           icons: 'Ikony podmenu',
-          iconsDesc: 'Wyświetla ikony podmenu na pasku menu',
           terminalWarningTitle: 'Włączyć terminal web?',
           terminalWarningDesc:
             'Terminal otwiera powłokę roota w przeglądarce. Włączaj go tylko w zaufanej sieci i wyłącz po zakończeniu pracy.',

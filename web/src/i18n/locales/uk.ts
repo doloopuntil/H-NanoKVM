@@ -184,6 +184,7 @@ const uk = {
         shiftRight: 'Правий Shift',
         ctrlRight: 'Правий Ctrl',
         metaRight: 'Правий Win',
+        metaRightMac: 'Правий Cmd',
         recorder: {
           rec: 'REC',
           activate: 'Активувати клавіші',
@@ -427,7 +428,6 @@ const uk = {
           keyboardLedStatusDesc:
             "Показувати стан Num Lock, Caps Lock і Scroll Lock віддаленого комп'ютера",
           icons: 'Значки підменю',
-          iconsDesc: 'Відображення значків підменю на панелі меню',
           terminalWarningTitle: 'Увімкнути вебтермінал?',
           terminalWarningDesc:
             'Термінал відкриває root shell у браузері. Увімкніть лише в довіреній мережі та вимкніть після завершення.',

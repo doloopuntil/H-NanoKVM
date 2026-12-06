@@ -185,6 +185,7 @@ const fr = {
         shiftRight: 'Shift droit',
         ctrlRight: 'Ctrl droit',
         metaRight: 'Win droit',
+        metaRightMac: 'Cmd droit',
         recorder: {
           rec: 'REC',
           activate: 'Activer les touches',
@@ -426,7 +427,6 @@ const fr = {
           keyboardLedStatusDesc:
             "Afficher l'état de Verr Num, Verr Maj et Arrêt défil du poste distant",
           icons: 'Icônes du sous-menu',
-          iconsDesc: 'Afficher les icônes des sous-menus dans la barre de menus',
           terminalWarningTitle: 'Activer le terminal web?',
           terminalWarningDesc:
             'Le terminal ouvre un shell root dans le navigateur. Activez-le seulement sur un réseau de confiance et désactivez-le ensuite.',

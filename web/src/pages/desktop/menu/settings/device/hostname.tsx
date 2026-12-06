@@ -3,6 +3,7 @@ import { Input } from 'antd';
 import { useTranslation } from 'react-i18next';
 
 import * as api from '@/api/vm.ts';
+import { fieldWidth } from '@/lib/antd-styles.ts';
 import { discardOnEscape } from '@/lib/discard.ts';
 import { useSettingsLoad } from '@/hooks/useSettingsLoad.ts';
 import { HostnameLabel } from '@/components/hostname-label.tsx';
@@ -29,7 +30,7 @@ export const Hostname = ({ form }: { form: HostnameForm }) => {
       inline
     >
       <Input
-        className="w-44 text-right sm:w-72"
+        className={fieldWidth}
         status={form.isInvalid && form.isReady ? 'error' : undefined}
         maxLength={HOSTNAME_MAX_LENGTH}
         value={form.input}

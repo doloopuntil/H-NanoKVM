@@ -172,6 +172,7 @@ const zh_tw = {
         shiftRight: '右 Shift',
         ctrlRight: '右 Ctrl',
         metaRight: '右 Win',
+        metaRightMac: '右 Cmd',
         recorder: {
           rec: '記錄',
           activate: '啟用按鍵',
@@ -403,7 +404,6 @@ const zh_tw = {
           keyboardLedStatus: '鍵盤鎖定狀態指示燈',
           keyboardLedStatusDesc: '顯示遠端電腦的 Num Lock、Caps Lock 與 Scroll Lock 狀態',
           icons: '選單圖示',
-          iconsDesc: '是否在選單欄中顯示子選單圖示',
           terminalWarningTitle: '啟用網頁終端機？',
           terminalWarningDesc:
             '終端機會在瀏覽器中開啟 root shell。僅在可信網路中啟用，完成後請關閉。',

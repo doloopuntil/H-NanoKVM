@@ -182,6 +182,7 @@ const id = {
         shiftRight: 'Shift kanan',
         ctrlRight: 'Ctrl kanan',
         metaRight: 'Win kanan',
+        metaRightMac: 'Cmd kanan',
         recorder: {
           rec: 'REKAM',
           activate: 'Aktifkan tombol',
@@ -423,7 +424,6 @@ const id = {
           keyboardLedStatusDesc:
             'Tampilkan status Num Lock, Caps Lock, dan Scroll Lock komputer jarak jauh',
           icons: 'Ikon submenu',
-          iconsDesc: 'Menampilkan ikon submenu di bilah menu',
           terminalWarningTitle: 'Aktifkan terminal web?',
           terminalWarningDesc:
             'Terminal membuka shell root melalui browser. Aktifkan hanya di jaringan tepercaya dan matikan setelah selesai.',

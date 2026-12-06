@@ -184,6 +184,7 @@ const nl = {
         shiftRight: 'Rechter Shift',
         ctrlRight: 'Rechter Ctrl',
         metaRight: 'Rechter Win',
+        metaRightMac: 'Rechter Cmd',
         recorder: {
           rec: 'OPN',
           activate: 'Toetsen activeren',
@@ -427,7 +428,6 @@ const nl = {
           keyboardLedStatusDesc:
             'Toon de Num Lock-, Caps Lock- en Scroll Lock-status van de externe computer',
           icons: 'Submenupictogrammen',
-          iconsDesc: 'Submenupictogrammen weergeven in de menubalk',
           terminalWarningTitle: 'Webterminal inschakelen?',
           terminalWarningDesc:
             'De terminal opent een root-shell in de browser. Schakel alleen in op een vertrouwd netwerk en schakel daarna weer uit.',

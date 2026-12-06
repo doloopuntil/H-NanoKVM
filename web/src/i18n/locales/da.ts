@@ -181,6 +181,7 @@ const da = {
         shiftRight: 'Højre Shift',
         ctrlRight: 'Højre Ctrl',
         metaRight: 'Højre Win',
+        metaRightMac: 'Højre Cmd',
         recorder: {
           rec: 'REC',
           activate: 'Aktiver taster',
@@ -421,7 +422,6 @@ const da = {
           keyboardLedStatusDesc:
             'Vis Num Lock-, Caps Lock- og Scroll Lock-status for fjerncomputeren',
           icons: 'Undermenuikoner',
-          iconsDesc: 'Vis undermenuikoner i menulinjen',
           terminalWarningTitle: 'Aktivér webterminal?',
           terminalWarningDesc:
             'Terminalen åbner en root-shell i browseren. Aktivér kun på et betroet netværk og slå den fra, når du er færdig.',

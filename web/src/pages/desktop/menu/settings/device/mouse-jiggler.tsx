@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import * as api from '@/api/vm.ts';
 import { setMouseJiggler } from '@/api/vm.ts';
+import { fieldWidth } from '@/lib/antd-styles.ts';
 import { attempt } from '@/lib/feedback.ts';
 import { useSettingsLoad } from '@/hooks/useSettingsLoad.ts';
 import { SettingRow } from '@/components/setting-rows.tsx';
@@ -52,7 +53,7 @@ export const MouseJiggler = () => {
       inline
     >
       <Select
-        className="w-40 text-right"
+        className={fieldWidth}
         value={enabled ? mode : 'disable'}
         options={options}
         loading={isLoading}

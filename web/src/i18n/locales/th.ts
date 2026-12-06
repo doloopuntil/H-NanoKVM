@@ -177,6 +177,7 @@ const th = {
         shiftRight: 'Shift ขวา',
         ctrlRight: 'Ctrl ขวา',
         metaRight: 'Win ขวา',
+        metaRightMac: 'Cmd ขวา',
         recorder: {
           rec: 'บันทึก',
           activate: 'เปิดใช้งานปุ่ม',
@@ -415,7 +416,6 @@ const th = {
           keyboardLedStatusDesc:
             'แสดงสถานะ Num Lock, Caps Lock และ Scroll Lock ของคอมพิวเตอร์ระยะไกล',
           icons: 'ไอคอนเมนูย่อย',
-          iconsDesc: 'แสดงไอคอนเมนูย่อยในแถบเมนู',
           terminalWarningTitle: 'เปิดใช้เทอร์มินัลเว็บ?',
           terminalWarningDesc:
             'เทอร์มินัลจะเปิด root shell ผ่านเบราว์เซอร์ เปิดใช้เฉพาะบนเครือข่ายที่เชื่อถือได้และปิดเมื่อใช้งานเสร็จ',

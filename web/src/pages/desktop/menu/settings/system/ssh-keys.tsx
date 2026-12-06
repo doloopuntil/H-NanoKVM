@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Button, Input, Modal, Popconfirm, Tag } from 'antd';
-import { Trash2Icon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import * as totpApi from '@/api/auth-totp.ts';
@@ -111,13 +110,9 @@ export const SshKeys = ({ onLockoutChange }: SshKeysProps) => {
             okButtonProps={confirmOkProps}
             onConfirm={() => remove(key.fingerprint)}
           >
-            <Button
-              danger
-              icon={<Trash2Icon size={16} />}
-              loading={removing === key.fingerprint}
-              disabled={!!removing}
-              aria-label={t('settings.device.sshKeys.remove')}
-            />
+            <Button danger loading={removing === key.fingerprint} disabled={!!removing}>
+              {t('settings.device.sshKeys.remove')}
+            </Button>
           </Popconfirm>
         </SettingRow>
       ))}

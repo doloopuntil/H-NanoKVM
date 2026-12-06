@@ -40,8 +40,8 @@ export const Appearance = () => {
         <SectionDivider />
 
         <SettingSection title={t('settings.appearance.keyboard')}>
-          <LeaderKeySetting />
           <KeyboardLayoutSetting />
+          <LeaderKeySetting />
         </SettingSection>
       </div>
     </>

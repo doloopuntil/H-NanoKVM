@@ -181,6 +181,7 @@ const pt_br = {
         shiftRight: 'Shift direito',
         ctrlRight: 'Ctrl direito',
         metaRight: 'Win direito',
+        metaRightMac: 'Cmd direito',
         recorder: {
           rec: 'REC',
           activate: 'Ativar teclas',
@@ -423,7 +424,6 @@ const pt_br = {
           keyboardLedStatusDesc:
             'Exibir o estado de Num Lock, Caps Lock e Scroll Lock do computador remoto',
           icons: 'Ícones do submenu',
-          iconsDesc: 'Exibir ícones de submenus na barra de menu',
           terminalWarningTitle: 'Ativar terminal web?',
           terminalWarningDesc:
             'O terminal abre um shell root no navegador. Ative apenas em uma rede confiável e desative ao terminar.',

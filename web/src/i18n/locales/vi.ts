@@ -180,6 +180,7 @@ const vi = {
         shiftRight: 'Shift phải',
         ctrlRight: 'Ctrl phải',
         metaRight: 'Win phải',
+        metaRightMac: 'Cmd phải',
         recorder: {
           rec: 'REC',
           activate: 'Kích hoạt phím',
@@ -417,7 +418,6 @@ const vi = {
           keyboardLedStatusDesc:
             'Hiển thị trạng thái Num Lock, Caps Lock và Scroll Lock của máy tính từ xa',
           icons: 'Biểu tượng menu con',
-          iconsDesc: 'Hiển thị biểu tượng menu con trên thanh menu',
           terminalWarningTitle: 'Bật terminal web?',
           terminalWarningDesc:
             'Terminal mở root shell trong trình duyệt. Chỉ bật trên mạng tin cậy và tắt khi hoàn tất.',

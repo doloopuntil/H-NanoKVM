@@ -184,6 +184,7 @@ const nb = {
         shiftRight: 'Høyre Shift',
         ctrlRight: 'Høyre Ctrl',
         metaRight: 'Høyre Win',
+        metaRightMac: 'Høyre Cmd',
         recorder: {
           rec: 'REC',
           activate: 'Aktiver taster',
@@ -424,7 +425,6 @@ const nb = {
           keyboardLedStatusDesc:
             'Vis Num Lock-, Caps Lock- og Scroll Lock-status for den eksterne datamaskinen',
           icons: 'Undermenyikoner',
-          iconsDesc: 'Vis undermenyikoner i menylinjen',
           terminalWarningTitle: 'Aktivere webterminal?',
           terminalWarningDesc:
             'Terminalen åpner et root-shell i nettleseren. Aktiver bare på et klarert nettverk og slå av når du er ferdig.',

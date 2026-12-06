@@ -2,13 +2,7 @@ import type { ReactNode } from 'react';
 import { useMemo, useState } from 'react';
 import { Button, Spin, Tag } from 'antd';
 import type { TFunction } from 'i18next';
-import {
-  LockKeyholeIcon,
-  RefreshCwIcon,
-  ShieldCheckIcon,
-  ShieldIcon,
-  ShieldOffIcon
-} from 'lucide-react';
+import { LockKeyholeIcon, ShieldCheckIcon, ShieldIcon, ShieldOffIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import * as api from '@/api/system-firewall.ts';
@@ -239,7 +233,7 @@ export const FirewallSettings = () => {
       <SectionDivider />
 
       <div className="flex min-w-0 flex-wrap justify-end gap-2">
-        <Button icon={<RefreshCwIcon size={16} />} loading={isLoading} onClick={reload}>
+        <Button loading={isLoading} onClick={reload}>
           {t('settings.system.firewall.refresh')}
         </Button>
       </div>

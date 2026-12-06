@@ -7,7 +7,7 @@ import { Button, type ButtonProps } from 'antd';
 
 // A line of grey text under the title, for what the dialog is about.
 export const DialogHint = ({ children }: { children: ReactNode }) => (
-  <div className="mb-4 text-xs text-neutral-500">{children}</div>
+  <div className="mb-4 text-sm text-neutral-500">{children}</div>
 );
 
 // The one main button of a dialog, centred under the content and named after what it does.

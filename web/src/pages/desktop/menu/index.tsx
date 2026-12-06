@@ -146,8 +146,8 @@ export const Menu = () => {
               )}
               <Divider orientation="vertical" />
 
-              {showImage && <Image />}
               {showTerminal && <Terminal />}
+              {showImage && <Image />}
               {showScript && <Script />}
               {showWol && <Wol />}
 

@@ -183,6 +183,7 @@ const fi = {
         shiftRight: 'Oikea Shift',
         ctrlRight: 'Oikea Ctrl',
         metaRight: 'Oikea Win',
+        metaRightMac: 'Oikea Cmd',
         recorder: {
           rec: 'REC',
           activate: 'Aktivoi näppäimet',
@@ -425,7 +426,6 @@ const fi = {
           keyboardLedStatus: 'Näppäimistön lukitusilmaisimet',
           keyboardLedStatusDesc: 'Näytä etäkoneen Num Lock-, Caps Lock- ja Scroll Lock -tila',
           icons: 'Alavalikon kuvakkeet',
-          iconsDesc: 'Näytä alavalikon kuvakkeet valikkopalkissa',
           terminalWarningTitle: 'Otetaanko webterminaali käyttöön?',
           terminalWarningDesc:
             'Terminaali avaa root-shellin selaimessa. Ota käyttöön vain luotetussa verkossa ja poista käytöstä lopuksi.',

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import * as api from '@/api/extensions/tailscale.ts';
 import { attempt } from '@/lib/feedback.ts';
-import { SettingSection } from '@/components/setting-rows.tsx';
+import { SettingRow, SettingSection } from '@/components/setting-rows.tsx';
 
 type RunProps = {
   onSuccess: () => void;
@@ -29,15 +29,12 @@ export const Run = ({ onSuccess }: RunProps) => {
   }
 
   return (
-    <SettingSection
-      title={t('settings.network.connection')}
-      description={t('settings.tailscale.notRunning')}
-    >
-      <div className="flex justify-end">
+    <SettingSection title={t('settings.network.connection')}>
+      <SettingRow label={t('settings.tailscale.notRunning')} inline>
         <Button type="primary" loading={isLoading} onClick={run}>
           {t('settings.tailscale.run')}
         </Button>
-      </div>
+      </SettingRow>
     </SettingSection>
   );
 };

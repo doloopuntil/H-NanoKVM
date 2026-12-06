@@ -2,6 +2,7 @@ import { Select } from 'antd';
 import { useTranslation } from 'react-i18next';
 
 import languages from '@/i18n/languages.ts';
+import { fieldWidth } from '@/lib/antd-styles.ts';
 import { setLanguage } from '@/lib/localstorage.ts';
 import { savePreferences } from '@/lib/preferences.ts';
 import { SettingRow } from '@/components/setting-rows.tsx';
@@ -30,7 +31,7 @@ export const Language = () => {
     >
       <Select
         defaultValue={i18n.language}
-        className="w-36 max-w-full text-right sm:w-48"
+        className={fieldWidth}
         options={options}
         onSelect={changeLanguage}
       />

@@ -178,6 +178,7 @@ const ko = {
         shiftRight: '오른쪽 Shift',
         ctrlRight: '오른쪽 Ctrl',
         metaRight: '오른쪽 Win',
+        metaRightMac: '오른쪽 Cmd',
         recorder: {
           rec: 'REC',
           activate: '키 활성화',
@@ -416,7 +417,6 @@ const ko = {
           keyboardLedStatus: '키보드 잠금 표시기',
           keyboardLedStatusDesc: '원격 컴퓨터의 Num Lock, Caps Lock, Scroll Lock 상태 표시',
           icons: '하위 메뉴 아이콘',
-          iconsDesc: '메뉴 바에 하위 메뉴 아이콘을 표시합니다',
           terminalWarningTitle: '웹 터미널을 활성화할까요?',
           terminalWarningDesc:
             '터미널은 브라우저에서 root shell을 엽니다. 신뢰할 수 있는 네트워크에서만 활성화하고 사용 후 끄세요.',

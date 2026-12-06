@@ -178,6 +178,7 @@ const et = {
         shiftRight: 'Parem Shift',
         ctrlRight: 'Parem Ctrl',
         metaRight: 'Parem Win',
+        metaRightMac: 'Parem Cmd',
         recorder: {
           rec: 'REC',
           activate: 'Aktiveeri klahvid',
@@ -415,7 +416,6 @@ const et = {
           keyboardLedStatus: 'Klaviatuuri lukustusnäidikud',
           keyboardLedStatusDesc: 'Kuva kaugarvuti Num Locki, Caps Locki ja Scroll Locki olek',
           icons: 'Alammenüü ikoonid',
-          iconsDesc: 'Kuva menüüribal alammenüü ikoone',
           terminalWarningTitle: 'Kas lubada veebiterminal?',
           terminalWarningDesc:
             'Terminal avab brauseris root-shelli. Luba see ainult usaldusväärses võrgus ja keela pärast kasutamist.',

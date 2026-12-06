@@ -1,6 +1,5 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useState } from 'react';
 import { Alert, Button, ConfigProvider, Input, InputNumber, Select, Space, Switch } from 'antd';
-import { RefreshCwIcon, SendIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import * as api from '@/api/system-log.ts';
@@ -339,7 +338,6 @@ export const SystemLog = forwardRef<SystemActionHandle, SystemLogProps>(
                 <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
                   <Button
                     className="w-full sm:w-auto"
-                    icon={<SendIcon size={16} />}
                     loading={isTesting}
                     onClick={sendTestMessage}
                   >
@@ -363,7 +361,6 @@ export const SystemLog = forwardRef<SystemActionHandle, SystemLogProps>(
                     </Space.Compact>
                     <Button
                       className="flex-1 basis-0 sm:flex-none sm:basis-auto"
-                      icon={<RefreshCwIcon size={16} />}
                       loading={isLogLoading}
                       onClick={() => refreshLog()}
                     >

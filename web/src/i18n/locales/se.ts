@@ -181,6 +181,7 @@ const se = {
         shiftRight: 'Höger Shift',
         ctrlRight: 'Höger Ctrl',
         metaRight: 'Höger Win',
+        metaRightMac: 'Höger Cmd',
         recorder: {
           rec: 'REC',
           activate: 'Aktivera tangenter',
@@ -422,7 +423,6 @@ const se = {
           keyboardLedStatusDesc:
             'Visa Num Lock-, Caps Lock- och Scroll Lock-status för fjärrdatorn',
           icons: 'Undermenyikoner',
-          iconsDesc: 'Visa undermenyikoner i menyraden',
           terminalWarningTitle: 'Aktivera webbterminal?',
           terminalWarningDesc:
             'Terminalen öppnar ett root-shell i webbläsaren. Aktivera endast på ett betrott nätverk och stäng av när du är klar.',

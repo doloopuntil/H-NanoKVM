@@ -181,6 +181,7 @@ const cz = {
         shiftRight: 'Pravý Shift',
         ctrlRight: 'Pravý Ctrl',
         metaRight: 'Pravý Win',
+        metaRightMac: 'Pravý Cmd',
         recorder: {
           rec: 'REC',
           activate: 'Aktivovat klávesy',
@@ -420,7 +421,6 @@ const cz = {
           keyboardLedStatusDesc:
             'Zobrazit stav Num Lock, Caps Lock a Scroll Lock vzdáleného počítače',
           icons: 'Ikony podnabídky',
-          iconsDesc: 'Zobrazení ikon podnabídky na liště nabídek',
           terminalWarningTitle: 'Povolit webový terminál?',
           terminalWarningDesc:
             'Terminál otevře root shell v prohlížeči. Povolujte jen v důvěryhodné síti a po dokončení ho vypněte.',

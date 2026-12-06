@@ -2,6 +2,7 @@ import { Segmented, Select } from 'antd';
 import { useAtom } from 'jotai';
 import { useTranslation } from 'react-i18next';
 
+import { fieldWidth } from '@/lib/antd-styles.ts';
 import * as storage from '@/lib/localstorage.ts';
 import { savePreferences } from '@/lib/preferences.ts';
 import { keyboardLanguageAtom, keyboardSystemAtom } from '@/jotai/keyboard.ts';
@@ -45,7 +46,7 @@ export const KeyboardLayoutSetting = () => {
       >
         <Select
           value={language}
-          className="w-36 max-w-full text-right sm:w-48"
+          className={fieldWidth}
           options={LANGUAGES.map((item) => ({ value: item.value, label: t(item.label) }))}
           onSelect={selectLanguage}
         />

@@ -29,7 +29,10 @@ and the dialog and toast helpers in `web/src/lib/feedback.ts`.
    header's cover does not hide it.
 2. A page is a column of titled sections with the same faded hairline between
    them. A section is `SettingSection`: a grey sentence-case title
-   (`text-neutral-400`), then its rows 24px apart.
+   (`text-neutral-400`), then its rows 24px apart. A section has no caption under its title: the
+   title says what it is, and what a setting does goes in the caption of its row. A state
+   message that leads to an action, such as Tailscale's "not installed", is the label of a row
+   with the button that fixes it.
 3. No frames, cards or bordered boxes, and no result panels with icons. The
    exceptions are the viewers of text that comes from the system (the System
    log and the Current rules of the firewall, a dark box with monospace text)
@@ -61,12 +64,15 @@ and the dialog and toast helpers in `web/src/lib/feedback.ts`.
    are its own blocks. They sit in two columns only from `lg` (1024px) up: the
    narrowest desktop layout, 850px, leaves each column about 216px, too narrow
    for a value beside its label.
-8. Values are right-aligned, including the text inside inputs and tag fields.
+8. Values are right-aligned, including the text inside inputs and tag fields. `fieldWidth`
+   aligns a plain input; an input with a clear button, a prefix or a suffix (`allowClear`)
+   wraps the text, so it takes `styles={{ input: { textAlign: 'right' } }}` as well.
    Every field has a caption except the editable address fields of Network
    (IP address, subnet mask, router, prefix), whose meaning is well understood.
 9. Inputs are sized to their content with standard Tailwind widths (`w-20`,
    `w-24`, `sm:w-36`, `sm:w-72`). The one accepted exception is the WireGuard
-   public key. A unit is a fixed label beside the box (`Space.Compact` with
+   public key. The select and the text input of one page share one width (`fieldWidth`,
+   `lib/antd-styles.ts`), so that they line up. A unit is a fixed label beside the box (`Space.Compact` with
    `Space.Addon`), never part of the value.
 10. A field that depends on a switch stays visible and is disabled while the
    switch is off. Nothing appears or disappears with a switch.
@@ -136,6 +142,11 @@ and the dialog and toast helpers in `web/src/lib/feedback.ts`.
     `lib/discard.ts`): an open select or a dialog keeps its own Escape, and with
     nothing to discard Escape closes the Settings dialog as usual. The System
     pages discard by remounting their content, which loads the settings again.
+20a. Buttons in the Settings pages have a text label and no icon, so there is no icon-only
+    button either (a row's remove action is a `Remove` button). The `loading` spinner of
+    a button is not an icon. Icons stay on the tabs of the Settings menu, on status
+    marks and tiles, and in the menu bar's popovers and dialogs, which follow their own
+    rules below.
 
 ## Status and feedback
 21. A state message is the caption of the field it describes: "downloaded and
@@ -303,7 +314,7 @@ surface from the Settings pages and are built from `components/menu-rows.tsx`:
 The dialogs that the entries open follow the same idea (`components/dialog-parts.tsx`):
 
 - The title is the dialog's own `title`, never a hand-made heading. What the dialog
-  is about goes under it as a `DialogHint`, in small grey text.
+  is about goes under it as a `DialogHint`, in grey text of the size of the dialog's other text.
 - The width is antd's default. There are two exceptions: the output of a script is
   600px wide because it shows log text, and the Serial Port form is 420px because
   it is a short column of labels and small controls.

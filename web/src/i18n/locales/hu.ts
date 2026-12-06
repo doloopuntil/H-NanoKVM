@@ -182,6 +182,7 @@ const hu = {
         shiftRight: 'Jobb Shift',
         ctrlRight: 'Jobb Ctrl',
         metaRight: 'Jobb Win',
+        metaRightMac: 'Jobb Cmd',
         recorder: {
           rec: 'REC',
           activate: 'Billentyűk aktiválása',
@@ -425,7 +426,6 @@ const hu = {
           keyboardLedStatusDesc:
             'A távoli számítógép Num Lock, Caps Lock és Scroll Lock állapotának megjelenítése',
           icons: 'Almenü ikonok',
-          iconsDesc: 'Almenüikonok megjelenítése a menüsorban',
           terminalWarningTitle: 'Engedélyezi a webes terminált?',
           terminalWarningDesc:
             'A terminál root shellt nyit a böngészőben. Csak megbízható hálózaton engedélyezze, és használat után kapcsolja ki.',

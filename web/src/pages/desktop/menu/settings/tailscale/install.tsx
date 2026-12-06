@@ -3,7 +3,7 @@ import { Button } from 'antd';
 import { useTranslation } from 'react-i18next';
 
 import * as api from '@/api/extensions/tailscale.ts';
-import { SettingSection } from '@/components/setting-rows.tsx';
+import { SettingRow, SettingSection } from '@/components/setting-rows.tsx';
 
 type InstallProps = {
   setIsLocked: (setIsLocked: boolean) => void;
@@ -41,10 +41,8 @@ export const Install = ({ setIsLocked, onSuccess }: InstallProps) => {
 
   if (state === 'failed') {
     return (
-      <SettingSection
-        title={t('settings.tailscale.failed')}
-        description={t('settings.tailscale.retry')}
-      >
+      <SettingSection title={t('settings.tailscale.failed')}>
+        <span className="text-sm text-neutral-300">{t('settings.tailscale.retry')}</span>
         <ol className="list-decimal space-y-1 pl-10 text-sm text-neutral-300">
           <li>
             {t('settings.tailscale.download')}
@@ -66,17 +64,14 @@ export const Install = ({ setIsLocked, onSuccess }: InstallProps) => {
   }
 
   return (
-    <SettingSection
-      title={t('settings.network.connection')}
-      description={t('settings.tailscale.notInstall')}
-    >
-      <div className="flex justify-end">
+    <SettingSection title={t('settings.network.connection')}>
+      <SettingRow label={t('settings.tailscale.notInstall')} inline>
         <Button type="primary" loading={state === 'installing'} onClick={install}>
           {state === 'installing'
             ? t('settings.tailscale.installing')
             : t('settings.tailscale.install')}
         </Button>
-      </div>
+      </SettingRow>
     </SettingSection>
   );
 };

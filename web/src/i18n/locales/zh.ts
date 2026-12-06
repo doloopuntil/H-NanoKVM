@@ -171,6 +171,7 @@ const zh = {
         shiftRight: '右 Shift',
         ctrlRight: '右 Ctrl',
         metaRight: '右 Win',
+        metaRightMac: '右 Cmd',
         recorder: {
           rec: '录制中',
           activate: '激活按键',
@@ -402,7 +403,6 @@ const zh = {
           keyboardLedStatus: '键盘锁定状态指示灯',
           keyboardLedStatusDesc: '显示远程主机的 Num Lock、Caps Lock 和 Scroll Lock 状态',
           icons: '菜单图标',
-          iconsDesc: '是否在菜单栏中显示子菜单图标',
           terminalWarningTitle: '启用网页终端？',
           terminalWarningDesc:
             '终端会在浏览器中打开 root shell。仅在可信网络中启用，用完后请关闭。',

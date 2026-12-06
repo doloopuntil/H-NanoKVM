@@ -185,6 +185,7 @@ const ru = {
         shiftRight: 'Правый Shift',
         ctrlRight: 'Правый Ctrl',
         metaRight: 'Правый Win',
+        metaRightMac: 'Правый Cmd',
         recorder: {
           rec: 'ЗАП',
           activate: 'Активировать клавиши',
@@ -426,7 +427,6 @@ const ru = {
           keyboardLedStatusDesc:
             'Показывать состояние Num Lock, Caps Lock и Scroll Lock удалённого компьютера',
           icons: 'Значки подменю',
-          iconsDesc: 'Отображение значков подменю в строке меню',
           terminalWarningTitle: 'Включить веб-терминал?',
           terminalWarningDesc:
             'Терминал открывает root shell через браузер. Включайте его только в доверенной сети и выключайте после использования.',

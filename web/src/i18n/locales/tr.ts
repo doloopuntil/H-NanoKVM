@@ -180,6 +180,7 @@ const tr = {
         shiftRight: 'Sağ Shift',
         ctrlRight: 'Sağ Ctrl',
         metaRight: 'Sağ Win',
+        metaRightMac: 'Sağ Cmd',
         recorder: {
           rec: 'KAYIT',
           activate: 'Tuşları etkinleştir',
@@ -420,7 +421,6 @@ const tr = {
           keyboardLedStatusDesc:
             'Uzak bilgisayarın Num Lock, Caps Lock ve Scroll Lock durumunu göster',
           icons: 'Alt menü simgeleri',
-          iconsDesc: 'Menü çubuğunda alt menü simgelerini görüntüle',
           terminalWarningTitle: 'Web terminali etkinleştirilsin mi?',
           terminalWarningDesc:
             'Terminal tarayıcıda root shell açar. Yalnızca güvenilir ağda etkinleştirin ve işiniz bitince kapatın.',

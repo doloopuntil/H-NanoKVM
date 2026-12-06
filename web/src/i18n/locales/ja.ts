@@ -181,6 +181,7 @@ const ja = {
         shiftRight: '右 Shift',
         ctrlRight: '右 Ctrl',
         metaRight: '右 Win',
+        metaRightMac: '右 Cmd',
         recorder: {
           rec: 'REC',
           activate: 'キーを有効化',
@@ -425,7 +426,6 @@ const ja = {
           keyboardLedStatusDesc:
             'リモートコンピューターの Num Lock、Caps Lock、Scroll Lock の状態を表示',
           icons: 'メニューアイコン',
-          iconsDesc: 'メニューバーでのサブメニューアイコンの表示',
           terminalWarningTitle: 'Web ターミナルを有効にしますか?',
           terminalWarningDesc:
             'ターミナルはブラウザで root shell を開きます。信頼できるネットワークでのみ有効にし、終了後は無効にしてください。',

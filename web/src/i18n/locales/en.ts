@@ -181,6 +181,7 @@ const en = {
         shiftRight: 'Right Shift',
         ctrlRight: 'Right Ctrl',
         metaRight: 'Right Win',
+        metaRightMac: 'Right Cmd',
         recorder: {
           rec: 'REC',
           activate: 'Activate keys',
@@ -418,7 +419,6 @@ const en = {
           keyboardLedStatus: 'Keyboard lock indicators',
           keyboardLedStatusDesc: 'Display remote Num Lock, Caps Lock, and Scroll Lock status',
           icons: 'Submenu icons',
-          iconsDesc: 'Display submenu icons in the menu bar',
           terminalWarningTitle: 'Enable web terminal?',
           terminalWarningDesc:
             'The terminal opens a root shell through the browser. Enable it only on a trusted network and turn it off when you are done.',

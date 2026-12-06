@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import * as api from '@/api/extensions/tailscale.ts';
 import { attempt } from '@/lib/feedback.ts';
-import { SettingSection } from '@/components/setting-rows.tsx';
+import { SettingRow, SettingSection } from '@/components/setting-rows.tsx';
 
 type LoginProps = {
   onSuccess: () => void;
@@ -40,17 +40,16 @@ export const Login = ({ onSuccess }: LoginProps) => {
   }
 
   return (
-    <SettingSection
-      title={t('settings.network.connection')}
-      description={t('settings.tailscale.notLogin')}
-    >
-      {loginUrl === '' ? (
-        <div className="flex justify-end">
+    <SettingSection title={t('settings.network.connection')}>
+      <SettingRow label={t('settings.tailscale.notLogin')} inline>
+        {loginUrl === '' && (
           <Button type="primary" loading={isLoading} onClick={login}>
             {t('settings.tailscale.login')}
           </Button>
-        </div>
-      ) : (
+        )}
+      </SettingRow>
+
+      {loginUrl !== '' && (
         <>
           <div className="flex min-w-0 flex-col gap-1">
             <a className="text-sm break-all" href={loginUrl} target="_blank" rel="noreferrer">

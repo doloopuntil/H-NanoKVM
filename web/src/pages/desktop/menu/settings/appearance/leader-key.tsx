@@ -3,6 +3,8 @@ import { Input, Radio } from 'antd';
 import { useAtom } from 'jotai';
 import { useTranslation } from 'react-i18next';
 
+import { fieldWidth } from '@/lib/antd-styles.ts';
+import { getOperatingSystem } from '@/lib/browser.ts';
 import * as storage from '@/lib/localstorage.ts';
 import { savePreferences } from '@/lib/preferences.ts';
 import { leaderKeyAtom } from '@/jotai/keyboard.ts';
@@ -11,6 +13,9 @@ import { LabelHelp } from '@/components/label-help.tsx';
 import { SettingRow } from '@/components/setting-rows.tsx';
 
 const MODES = ['simultaneous', 'sequential'];
+
+// The key is named after this browser's keyboard, not the on-screen keyboard's system.
+const isMac = getOperatingSystem() === 'macOS';
 
 // The key that starts a shortcut. It is switched on and off in the menu bar's Keyboard menu.
 export const LeaderKeySetting = () => {
@@ -21,7 +26,10 @@ export const LeaderKeySetting = () => {
   const optionalKeys = [
     { value: 'ShiftRight', label: t('keyboard.leaderKey.shiftRight') },
     { value: 'ControlRight', label: t('keyboard.leaderKey.ctrlRight') },
-    { value: 'MetaRight', label: t('keyboard.leaderKey.metaRight') }
+    {
+      value: 'MetaRight',
+      label: t(isMac ? 'keyboard.leaderKey.metaRightMac' : 'keyboard.leaderKey.metaRight')
+    }
   ];
 
   function update(code: string) {
@@ -73,7 +81,8 @@ export const LeaderKeySetting = () => {
         inline
       >
         <Input
-          className="w-44 text-right"
+          className={fieldWidth}
+          styles={{ input: { textAlign: 'right' } }}
           value={leaderKey}
           allowClear
           placeholder={t('keyboard.leaderKey.placeholder')}
@@ -86,12 +95,14 @@ export const LeaderKeySetting = () => {
         />
       </SettingRow>
 
-      <Radio.Group
-        className="-mt-3 flex flex-wrap justify-end gap-y-1"
-        value={leaderKey}
-        options={optionalKeys}
-        onChange={(e) => update(e.target.value)}
-      />
+      <div className="flex justify-end">
+        <Radio.Group
+          optionType="button"
+          value={leaderKey}
+          options={optionalKeys}
+          onChange={(e) => update(e.target.value)}
+        />
+      </div>
     </>
   );
 };

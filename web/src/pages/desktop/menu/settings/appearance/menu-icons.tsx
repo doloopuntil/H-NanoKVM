@@ -54,14 +54,14 @@ export const MenuIcons = () => {
   const [isRemoteDownloadDialogOpen, setIsRemoteDownloadDialogOpen] = useState(false);
 
   const allItems = [
-    { key: 'image', icon: <DiscIcon size={16} /> },
+    { key: 'terminal', icon: <SquareTerminalIcon size={16} />, deviceWide: true },
     {
       key: 'remoteDownload',
       icon: <DownloadIcon size={16} />,
       label: 'settings.appearance.menuBar.remoteDownload',
       deviceWide: true
     },
-    { key: 'terminal', icon: <SquareTerminalIcon size={16} />, deviceWide: true },
+    { key: 'image', icon: <DiscIcon size={16} /> },
     { key: 'script', icon: <FileJsonIcon size={16} /> },
     { key: 'wol', icon: <NetworkIcon size={16} /> },
     { key: 'picoclaw', icon: <BotIcon size={16} /> },
@@ -184,10 +184,7 @@ export const MenuIcons = () => {
 
   return (
     <>
-      <SettingSection
-        title={t('settings.appearance.menuBar.icons')}
-        description={t('settings.appearance.menuBar.iconsDesc')}
-      >
+      <SettingSection title={t('settings.appearance.menuBar.icons')}>
         {items.map((item) => (
           <SettingRow
             key={item.key}
