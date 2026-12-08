@@ -46,6 +46,9 @@ const se = {
       setupDescription:
         'Det finns inget webbkonto på den här enheten ännu. Skapa det första administratörskontot för att fortsätta.',
       setupRecovery: 'Om lösenordet förloras kräver återställning att SD-kortet skrivs om',
+      setupPressButton:
+        'Tryck kort på användarknappen på enheten för att tillåta första installationen.',
+      setupApproved: 'Godkänt. Skapa kontot inom 5 minuter.',
       setupButtonText: 'Skapa konto',
       tips: {
         noPasswordReset:

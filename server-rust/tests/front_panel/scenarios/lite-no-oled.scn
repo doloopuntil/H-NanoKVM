@@ -16,7 +16,7 @@ vi 60
 iface eth0 running 192.168.1.20
 route eth0 192.168.1.1
 at 2050
-key press 2000
+key press 3100
 at 5500
 file /kvmapp/kvm/wifi_try_connect
 at 8000

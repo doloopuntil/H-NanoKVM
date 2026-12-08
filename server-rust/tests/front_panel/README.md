@@ -5,9 +5,10 @@ What the C++ `kvm_system` did at its hardware edges, recorded so the Rust front 
 
 - `scenarios/*.scn` are the inputs, `golden/*.trace` the outputs the C++ program produced.
 - `../front_panel_golden.rs` replays every scenario against the Rust code through a simulated
-  `Platform` and compares the traces. `full-wifi-ap-press-connecting` differs on purpose: the
-  C++ counted a short press during "Connecting..." as long (it timed the press after waiting
-  for its status thread). `FRONT_PANEL_TRACE_DIR=DIR` writes the Rust traces there.
+  `Platform` and compares the traces. The long press is 3 s here (C++: 1.5 s; first setup needs the shorter press), so the
+  scenarios with a long press (`key press 3100`) were re-recorded from the Rust output and
+  the others are the C++ traces. Keys are timed by their event timestamps, where the C++
+  timed them after waiting for its status thread. `FRONT_PANEL_TRACE_DIR=DIR` writes the Rust traces there.
 - `golden/qr-matrices.txt` is libqr's 29x29 matrix (`qrInit(3, QR_EM_8BIT, 1, 4)`: version 3,
   byte mode, level M, mask 4) for each line of `qr-strings.txt`; `ERROR` means over 42 bytes.
   The unit test `qr_matches_libqr` compares the `qrcodegen` crate against it.

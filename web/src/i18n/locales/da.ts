@@ -46,6 +46,8 @@ const da = {
       setupDescription:
         'Der findes endnu ingen webkonto på denne enhed. Opret den første administratorkonto for at fortsætte.',
       setupRecovery: 'Hvis adgangskoden mistes, kræver gendannelse at SD-kortet skrives igen',
+      setupPressButton: 'Tryk kort på brugerknappen på enheden for at tillade første opsætning.',
+      setupApproved: 'Godkendt. Opret kontoen inden for 5 minutter.',
       setupButtonText: 'Opret konto',
       tips: {
         noPasswordReset:

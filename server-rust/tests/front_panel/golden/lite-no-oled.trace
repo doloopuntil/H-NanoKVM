@@ -14,7 +14,7 @@
 @0 i2c 5:3d NACK C ae
 @0 unlink /etc/kvm/oled_exist
 @0 unlink /etc/kvm/wifi_exist
-@2050 > key press 2000
+@2050 > key press 3100
 @5500 > file /kvmapp/kvm/wifi_try_connect
 @6000 unlink /kvmapp/kvm/wifi_try_connect
 @6000 run /etc/init.d/S30wifi restart

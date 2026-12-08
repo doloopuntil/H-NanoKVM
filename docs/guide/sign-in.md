@@ -9,7 +9,9 @@ last-checked: 2026-12-04
 ## The account
 
 There is one administrator account. A freshly flashed card asks you to create
-it on first visit; there is no default `admin/admin`. Its password is also set as
+it on first visit; there is no default `admin/admin`. On a unit with a user button, press it
+briefly (under 3 s) first: the form stays disabled until you do, and the press is valid for
+five minutes and for one account. Its password is also set as
 the `root` password, which SSH accepts until an SSH key is registered or two-factor
 sign-in is on ([SSH keys](#ssh-keys)).
 

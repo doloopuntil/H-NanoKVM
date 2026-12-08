@@ -1022,109 +1022,108 @@
 @1000 i2c 5:3d D 00 00 42 7f 40 00
 @1000 i2c 5:3d C b1 16 08
 @1000 i2c 5:3d D 3e 41 77 77 41 7f 41 5d 5d 63 7f 43 7d 73 7d 43 7f 5d 41 5d 3e
-@2050 > key press 2000
-@5000 i2c 5:3d C b0 00 10
-@5000 i2c 5:3d D 00*128
-@5000 i2c 5:3d C b1 00 10
-@5000 i2c 5:3d D 00*128
-@5000 i2c 5:3d C b2 00 10
-@5000 i2c 5:3d D 00*128
-@5000 i2c 5:3d C b3 00 10
-@5000 i2c 5:3d D 00*128
-@5000 i2c 5:3d C b4 00 10
-@5000 i2c 5:3d D 00*128
-@5000 i2c 5:3d C b5 00 10
-@5000 i2c 5:3d D 00*128
-@5000 i2c 5:3d C b6 00 10
-@5000 i2c 5:3d D 00*128
-@5000 i2c 5:3d C b7 00 10
-@5000 i2c 5:3d D 00*128
-@5000 i2c 5:3d C b1 10 00
-@5000 i2c 5:3d D 00 3f 40 38 40 3f
-@5000 i2c 5:3d C b1 10 06
-@5000 i2c 5:3d D 00 00 44 7d 40 00
-@5000 i2c 5:3d C b1 10 0c
-@5000 i2c 5:3d D 00 7f 09 09 09 01
-@5000 i2c 5:3d C b1 11 02
-@5000 i2c 5:3d D 00 00 44 7d 40 00
-@5000 i2c 5:3d C b1 11 08
-@5000 i2c 5:3d D 00*6
-@5000 i2c 5:3d C b1 11 0e
-@5000 i2c 5:3d D 00 7c 12 11 12 7c
-@5000 i2c 5:3d C b1 12 04
-@5000 i2c 5:3d D 00 7f 09 09 09 06
-@5000 i2c 5:3d C b1 12 0a
-@5000 i2c 5:3d D 00*6
-@5000 i2c 5:3d C b1 13 00
-@5000 i2c 5:3d D 00 00 44 7d 40 00
-@5000 i2c 5:3d C b1 13 06
-@5000 i2c 5:3d D 00 48 54 54 54 20
-@5000 i2c 5:3d C b2 10 00
-@5000 i2c 5:3d D 00 46 49 49 49 31
-@5000 i2c 5:3d C b2 10 06
-@5000 i2c 5:3d D 00 04 3f 44 40 20
-@5000 i2c 5:3d C b2 10 0c
-@5000 i2c 5:3d D 00 20 54 54 54 78
-@5000 i2c 5:3d C b2 11 02
-@5000 i2c 5:3d D 00 7c 08 04 04 08
-@5000 i2c 5:3d C b2 11 08
-@5000 i2c 5:3d D 00 04 3f 44 40 20
-@5000 i2c 5:3d C b2 11 0e
-@5000 i2c 5:3d D 00 00 44 7d 40 00
-@5000 i2c 5:3d C b2 12 04
-@5000 i2c 5:3d D 00 7c 08 04 04 78
-@5000 i2c 5:3d C b2 12 0a
-@5000 i2c 5:3d D 00 18 a4 a4 a4 7c
-@5000 i2c 5:3d C b2 13 00
-@5000 i2c 5:3d D 00 00 60 60 00 00
-@5000 i2c 5:3d C b2 13 06
-@5000 i2c 5:3d D 00 00 60 60 00 00
-@6000 write /kvmapp/kvm/ap.ssid "NanoKVM\n"
-@6000 create /kvmapp/kvm/ap.pass.new 0600
-@6000 chmod /kvmapp/kvm/ap.pass.new 0600
-@6000 write /kvmapp/kvm/ap.pass.new "ah92ugmvan"
-@6000 rename /kvmapp/kvm/ap.pass.new /kvmapp/kvm/ap.pass
-@6000 run /etc/init.d/S30wifi ap
+@2050 > key press 3100
 @6000 i2c 5:3d C b0 00 10
-@6000 i2c 5:3d D ff*128
+@6000 i2c 5:3d D 00*128
 @6000 i2c 5:3d C b1 00 10
-@6000 i2c 5:3d D ff*128
+@6000 i2c 5:3d D 00*128
 @6000 i2c 5:3d C b2 00 10
-@6000 i2c 5:3d D ff*128
+@6000 i2c 5:3d D 00*128
 @6000 i2c 5:3d C b3 00 10
-@6000 i2c 5:3d D ff*128
+@6000 i2c 5:3d D 00*128
 @6000 i2c 5:3d C b4 00 10
-@6000 i2c 5:3d D ff*128
+@6000 i2c 5:3d D 00*128
 @6000 i2c 5:3d C b5 00 10
-@6000 i2c 5:3d D ff*128
+@6000 i2c 5:3d D 00*128
 @6000 i2c 5:3d C b6 00 10
-@6000 i2c 5:3d D ff*128
+@6000 i2c 5:3d D 00*128
 @6000 i2c 5:3d C b7 00 10
-@6000 i2c 5:3d D ff*128
-@6000 i2c 5:3d C b0 11 0d
-@6000 i2c 5:3d D ff ff 03 fb 8b 8b 8b fb 03 ff 1b 6f 8b 3f a7 2f 1b bf 67 2f 77 43 9f ff 03 fb 8b 8b 8b fb 03 ff ff
-@6000 i2c 5:3d C b1 11 0d
-@6000 i2c 5:3d D ff ff 12 fe 56 8e 22 5e aa 3b d0 ad e8 61 b2 0b 68 23 68 09 56 17 d8 63 6a 92 42 62 fe 9e ea ff ff
-@6000 i2c 5:3d C b2 11 0d
-@6000 i2c 5:3d D ff ff b3 b1 c2 84 98 da aa 89 69 79 3c 1a 36 0b 69 64 25 80 9b 55 0a 98 bf 98 36 7d f2 3f e8 ff ff
-@6000 i2c 5:3d C b3 11 0d
-@6000 i2c 5:3d D ff ff 80 be a2 a2 a2 be 80 ff ba da fb e1 fe f3 c9 e0 f7 89 cf e0 88 83 da db b0 cd a2 89 c4 ff ff
-@6000 i2c 5:3d C b1 10 03
-@6000 i2c 5:3d D ff c0 bf c7 bf c0
-@6000 i2c 5:3d C b1 10 09
-@6000 i2c 5:3d D ff ff bb 82 bf ff
-@6000 i2c 5:3d C b1 10 0f
-@6000 i2c 5:3d D ff 80 f6 f6 f6 fe
-@6000 i2c 5:3d C b1 11 05
-@6000 i2c 5:3d D ff ff bb 82 bf ff
-@6000 i2c 5:3d C b2 10 03
-@6000 i2c 5:3d D ff 83 ed ee ed 83
-@6000 i2c 5:3d C b2 10 09
-@6000 i2c 5:3d D ff 80 f6 f6 f6 f9
-@6000 i2c 5:3d C b2 10 0f
-@6000 i2c 5:3d D ff ff c9 c9 ff ff
+@6000 i2c 5:3d D 00*128
+@6000 i2c 5:3d C b1 10 00
+@6000 i2c 5:3d D 00 3f 40 38 40 3f
+@6000 i2c 5:3d C b1 10 06
+@6000 i2c 5:3d D 00 00 44 7d 40 00
+@6000 i2c 5:3d C b1 10 0c
+@6000 i2c 5:3d D 00 7f 09 09 09 01
+@6000 i2c 5:3d C b1 11 02
+@6000 i2c 5:3d D 00 00 44 7d 40 00
+@6000 i2c 5:3d C b1 11 08
+@6000 i2c 5:3d D 00*6
+@6000 i2c 5:3d C b1 11 0e
+@6000 i2c 5:3d D 00 7c 12 11 12 7c
+@6000 i2c 5:3d C b1 12 04
+@6000 i2c 5:3d D 00 7f 09 09 09 06
+@6000 i2c 5:3d C b1 12 0a
+@6000 i2c 5:3d D 00*6
+@6000 i2c 5:3d C b1 13 00
+@6000 i2c 5:3d D 00 00 44 7d 40 00
+@6000 i2c 5:3d C b1 13 06
+@6000 i2c 5:3d D 00 48 54 54 54 20
+@6000 i2c 5:3d C b2 10 00
+@6000 i2c 5:3d D 00 46 49 49 49 31
+@6000 i2c 5:3d C b2 10 06
+@6000 i2c 5:3d D 00 04 3f 44 40 20
+@6000 i2c 5:3d C b2 10 0c
+@6000 i2c 5:3d D 00 20 54 54 54 78
+@6000 i2c 5:3d C b2 11 02
+@6000 i2c 5:3d D 00 7c 08 04 04 08
+@6000 i2c 5:3d C b2 11 08
+@6000 i2c 5:3d D 00 04 3f 44 40 20
+@6000 i2c 5:3d C b2 11 0e
+@6000 i2c 5:3d D 00 00 44 7d 40 00
+@6000 i2c 5:3d C b2 12 04
+@6000 i2c 5:3d D 00 7c 08 04 04 78
+@6000 i2c 5:3d C b2 12 0a
+@6000 i2c 5:3d D 00 18 a4 a4 a4 7c
+@6000 i2c 5:3d C b2 13 00
+@6000 i2c 5:3d D 00 00 60 60 00 00
+@6000 i2c 5:3d C b2 13 06
+@6000 i2c 5:3d D 00 00 60 60 00 00
 @6500 > iface wlan0 running 10.20.30.1
-@7000 run hostapd_cli all sta
+@7000 write /kvmapp/kvm/ap.ssid "NanoKVM\n"
+@7000 create /kvmapp/kvm/ap.pass.new 0600
+@7000 chmod /kvmapp/kvm/ap.pass.new 0600
+@7000 write /kvmapp/kvm/ap.pass.new "ah92ugmvan"
+@7000 rename /kvmapp/kvm/ap.pass.new /kvmapp/kvm/ap.pass
+@7000 run /etc/init.d/S30wifi ap
+@7000 i2c 5:3d C b0 00 10
+@7000 i2c 5:3d D ff*128
+@7000 i2c 5:3d C b1 00 10
+@7000 i2c 5:3d D ff*128
+@7000 i2c 5:3d C b2 00 10
+@7000 i2c 5:3d D ff*128
+@7000 i2c 5:3d C b3 00 10
+@7000 i2c 5:3d D ff*128
+@7000 i2c 5:3d C b4 00 10
+@7000 i2c 5:3d D ff*128
+@7000 i2c 5:3d C b5 00 10
+@7000 i2c 5:3d D ff*128
+@7000 i2c 5:3d C b6 00 10
+@7000 i2c 5:3d D ff*128
+@7000 i2c 5:3d C b7 00 10
+@7000 i2c 5:3d D ff*128
+@7000 i2c 5:3d C b0 11 0d
+@7000 i2c 5:3d D ff ff 03 fb 8b 8b 8b fb 03 ff 1b 6f 8b 3f a7 2f 1b bf 67 2f 77 43 9f ff 03 fb 8b 8b 8b fb 03 ff ff
+@7000 i2c 5:3d C b1 11 0d
+@7000 i2c 5:3d D ff ff 12 fe 56 8e 22 5e aa 3b d0 ad e8 61 b2 0b 68 23 68 09 56 17 d8 63 6a 92 42 62 fe 9e ea ff ff
+@7000 i2c 5:3d C b2 11 0d
+@7000 i2c 5:3d D ff ff b3 b1 c2 84 98 da aa 89 69 79 3c 1a 36 0b 69 64 25 80 9b 55 0a 98 bf 98 36 7d f2 3f e8 ff ff
+@7000 i2c 5:3d C b3 11 0d
+@7000 i2c 5:3d D ff ff 80 be a2 a2 a2 be 80 ff ba da fb e1 fe f3 c9 e0 f7 89 cf e0 88 83 da db b0 cd a2 89 c4 ff ff
+@7000 i2c 5:3d C b1 10 03
+@7000 i2c 5:3d D ff c0 bf c7 bf c0
+@7000 i2c 5:3d C b1 10 09
+@7000 i2c 5:3d D ff ff bb 82 bf ff
+@7000 i2c 5:3d C b1 10 0f
+@7000 i2c 5:3d D ff 80 f6 f6 f6 fe
+@7000 i2c 5:3d C b1 11 05
+@7000 i2c 5:3d D ff ff bb 82 bf ff
+@7000 i2c 5:3d C b2 10 03
+@7000 i2c 5:3d D ff 83 ed ee ed 83
+@7000 i2c 5:3d C b2 10 09
+@7000 i2c 5:3d D ff 80 f6 f6 f6 f9
+@7000 i2c 5:3d C b2 10 0f
+@7000 i2c 5:3d D ff ff c9 c9 ff ff
 @7050 > key press 100
 @8000 run hostapd_cli all sta
 @8000 i2c 5:3d C b0 00 10

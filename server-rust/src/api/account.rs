@@ -17,6 +17,7 @@ use crate::{
         totp::{self, ReplayGuard},
     },
     error::ApiResponse,
+    front_panel::{approval, monotonic_ms},
     http::{
         cookie::{
             PENDING_TOTP_COOKIE_NAME, expired_pending_totp_cookie, expired_session_cookie,
@@ -117,6 +118,10 @@ pub struct PasswordUpdatedRsp {
 #[derive(Debug, Serialize)]
 pub struct SetupStateRsp {
     pub required: bool,
+    /// The user button must be pressed first, and whether it was.
+    #[serde(rename = "approvalRequired")]
+    pub approval_required: bool,
+    pub approved: bool,
 }
 
 /// Above any name an account can have.
@@ -557,6 +562,11 @@ pub async fn setup_first_account(
         ));
     }
     validate_account_credentials(&req.username, &req.password)?;
+    if approval::required() && !approval::consume(monotonic_ms()) {
+        return Err(AppError::Forbidden(
+            "first setup needs a press of the user button".to_string(),
+        ));
+    }
     change_root_password(&req.password).await?;
     state.accounts.set_account(&req.username, &req.password)?;
     Ok(Json(ApiResponse::<()>::ok_empty()))
@@ -565,6 +575,8 @@ pub async fn setup_first_account(
 pub async fn get_setup_state(State(state): State<AppState>) -> Result<impl IntoResponse> {
     Ok(Json(ApiResponse::ok(SetupStateRsp {
         required: !state.accounts.exists(),
+        approval_required: approval::required(),
+        approved: approval::approved(monotonic_ms()),
     })))
 }
 

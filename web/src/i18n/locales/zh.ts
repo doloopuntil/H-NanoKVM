@@ -44,6 +44,8 @@ const zh = {
       setupTitle: '创建管理员账户',
       setupDescription: '此设备尚无网页账户。请创建第一个管理员账户以继续。',
       setupRecovery: '如果此密码丢失，恢复需要重新写入 SD 卡',
+      setupPressButton: '请短按设备上的用户按钮，以允许首次设置。',
+      setupApproved: '已批准。请在 5 分钟内创建账户。',
       setupButtonText: '创建账户',
       tips: {
         noPasswordReset:

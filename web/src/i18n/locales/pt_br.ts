@@ -46,6 +46,9 @@ const pt_br = {
       setupDescription:
         'Ainda não há conta web neste dispositivo. Crie a primeira conta de administrador para continuar.',
       setupRecovery: 'Se esta senha for perdida, a recuperação exige regravar o cartão SD',
+      setupPressButton:
+        'Pressione brevemente o botão do usuário no dispositivo para permitir a primeira configuração.',
+      setupApproved: 'Aprovado. Crie a conta em até 5 minutos.',
       setupButtonText: 'Criar conta',
       tips: {
         noPasswordReset:

@@ -20,6 +20,7 @@ export const Login = (): ReactElement => {
   const [isLoading, setIsloading] = useState(false);
   const [msg, setMsg] = useState('');
   const [setupRequired, setSetupRequired] = useState<boolean | null>(null);
+  const [approval, setApproval] = useState({ required: false, approved: false });
   const [totpRequired, setTotpRequired] = useState(false);
   const [useBackupCode, setUseBackupCode] = useState(false);
   const [displayVersion, setDisplayVersion] = useState('');
@@ -37,6 +38,10 @@ export const Login = (): ReactElement => {
       .then((rsp: any) => {
         if (rsp.code === 0) {
           setSetupRequired(Boolean(rsp.data?.required));
+          setApproval({
+            required: Boolean(rsp.data?.approvalRequired),
+            approved: Boolean(rsp.data?.approved)
+          });
           return;
         }
         setSetupRequired(false);
@@ -55,6 +60,26 @@ export const Login = (): ReactElement => {
     // runs once, when the page opens; navigate changes with the location
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // While the form waits for the button, ask again until it is pressed.
+  const waitingForButton = setupRequired === true && approval.required && !approval.approved;
+  useEffect(() => {
+    if (!waitingForButton) return;
+    const timer = window.setInterval(() => {
+      api
+        .getSetupState()
+        .then((rsp: any) => {
+          if (rsp.code === 0) {
+            setApproval({
+              required: Boolean(rsp.data?.approvalRequired),
+              approved: Boolean(rsp.data?.approved)
+            });
+          }
+        })
+        .catch(() => undefined);
+    }, 2000);
+    return () => window.clearInterval(timer);
+  }, [waitingForButton]);
 
   useEffect(() => {
     if (msg) {
@@ -257,6 +282,11 @@ export const Login = (): ReactElement => {
               <h1 className="text-lg font-semibold text-neutral-100">{t('auth.setupTitle')}</h1>
               <p className="text-sm text-neutral-400">{t('auth.setupDescription')}</p>
               <p className="text-xs text-red-400">{t('auth.setupRecovery')}</p>
+              {approval.required && (
+                <p className="text-sm text-neutral-200">
+                  {approval.approved ? t('auth.setupApproved') : t('auth.setupPressButton')}
+                </p>
+              )}
             </div>
           )}
           {totpRequired && (
@@ -346,7 +376,7 @@ export const Login = (): ReactElement => {
               htmlType="submit"
               className="w-full"
               loading={isLoading || isCheckingSetup}
-              disabled={isCheckingSetup}
+              disabled={isCheckingSetup || (isSetup && waitingForButton)}
             >
               {totpRequired
                 ? t('auth.totp.verifyButtonText', { defaultValue: 'Verify' })

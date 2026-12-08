@@ -15,8 +15,8 @@ route eth0 192.168.1.1
 iface wlan0 up -
 random fail
 at 2050
-key press 2000
+key press 3100
 at 9050
-key press 2000
+key press 3100
 at 14000
 end

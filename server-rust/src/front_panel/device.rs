@@ -116,7 +116,7 @@ impl Device {
     }
 }
 
-fn monotonic_ms() -> u64 {
+pub fn monotonic_ms() -> u64 {
     clock_gettime(ClockId::CLOCK_MONOTONIC)
         .map(|ts| ts.tv_sec() as u64 * 1000 + ts.tv_nsec() as u64 / 1_000_000)
         .unwrap_or(0)
@@ -220,6 +220,7 @@ impl Platform for Device {
             drop(fds);
             if key_ready.intersects(PollFlags::POLLERR | PollFlags::POLLHUP | PollFlags::POLLNVAL) {
                 warn!("front panel button device failed; ignoring the button");
+                super::approval::set_present(false);
                 self.key = None;
                 continue;
             }

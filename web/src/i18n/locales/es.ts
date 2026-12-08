@@ -48,6 +48,9 @@ const es = {
         'Este dispositivo aún no tiene una cuenta web. Crea la primera cuenta de administrador para continuar.',
       setupRecovery:
         'Si se pierde esta contraseña, la recuperación requiere volver a grabar la tarjeta SD',
+      setupPressButton:
+        'Pulse brevemente el botón de usuario del dispositivo para permitir la primera configuración.',
+      setupApproved: 'Aprobado. Cree la cuenta en un plazo de 5 minutos.',
       setupButtonText: 'Crear cuenta',
       tips: {
         noPasswordReset:

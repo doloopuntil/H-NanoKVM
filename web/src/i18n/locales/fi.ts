@@ -46,6 +46,8 @@ const fi = {
       setupDescription:
         'Tällä laitteella ei ole vielä verkkotiliä. Luo ensimmäinen ylläpitäjätili jatkaaksesi.',
       setupRecovery: 'Jos tämä salasana katoaa, palautus vaatii SD-kortin kirjoittamisen uudelleen',
+      setupPressButton: 'Paina laitteen käyttäjäpainiketta lyhyesti salliaksesi ensiasetuksen.',
+      setupApproved: 'Hyväksytty. Luo tili 5 minuutin kuluessa.',
       setupButtonText: 'Luo tili',
       tips: {
         noPasswordReset:

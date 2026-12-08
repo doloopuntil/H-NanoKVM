@@ -1,5 +1,5 @@
 ---
-status: Phases 0 to 7 done and on main (the 6.18 line). Open, in this order: the 24 h soak, first setup approved by the user key, the power-cut durability test
+status: Phases 0 to 7 done and on main (the 6.18 line). Open, in this order: the 24 h soak, the power-cut durability test
 applies-to: the last 5.10 system -> system 1.0.0 on Linux 6.18
 last-checked: 2026-12-04
 ---
@@ -1267,7 +1267,7 @@ and `vendor-sdk` are gone from `system-image-6x.yml`; `system-image.yml` keeps t
 
 Exit: a CI-built image flashes, boots and passes the Phase 1-3 checks unattended.
 
-**Added step: first setup approved by the user key** (decided 2026-11-08; not started;
+**Added step: first setup approved by the user key** (decided 2026-11-08; built 2026-12-08 on `feat/first-setup-user-key`, device check pending; the front-panel thread's own button reader serves it, so there is no second `/dev/input` reader;
 the last step of the whole migration, after Phase 7).
 Until the first account exists, anyone who can reach the device can create it, and the
 account is root-equivalent. woffko's claim token (`b50fefe5`) was not taken because it is

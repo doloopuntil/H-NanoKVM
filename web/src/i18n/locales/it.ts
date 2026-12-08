@@ -48,6 +48,9 @@ const it = {
         'Su questo dispositivo non esiste ancora un account web. Crea il primo account amministratore per continuare.',
       setupRecovery:
         'Se questa password viene persa, il recupero richiede la riscrittura della scheda SD',
+      setupPressButton:
+        'Premere brevemente il pulsante utente sul dispositivo per consentire la prima configurazione.',
+      setupApproved: "Approvato. Creare l'account entro 5 minuti.",
       setupButtonText: 'Crea account',
       tips: {
         noPasswordReset:

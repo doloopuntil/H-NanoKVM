@@ -46,6 +46,9 @@ const hu = {
       setupDescription:
         'Ezen az eszközön még nincs webes fiók. A folytatáshoz hozza létre az első adminisztrátori fiókot.',
       setupRecovery: 'Ha ez a jelszó elveszik, a helyreállításhoz újra kell írni az SD-kártyát',
+      setupPressButton:
+        'Nyomja meg röviden az eszköz felhasználói gombját az első beállítás engedélyezéséhez.',
+      setupApproved: 'Jóváhagyva. Hozza létre a fiókot 5 percen belül.',
       setupButtonText: 'Fiók létrehozása',
       tips: {
         noPasswordReset:

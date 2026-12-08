@@ -45,6 +45,8 @@ const ko = {
       setupDescription:
         '이 장치에는 아직 웹 계정이 없습니다. 계속하려면 첫 관리자 계정을 만드세요.',
       setupRecovery: '이 비밀번호를 잃어버리면 복구를 위해 SD 카드를 다시 기록해야 합니다',
+      setupPressButton: '첫 설정을 허용하려면 장치의 사용자 버튼을 짧게 누르세요.',
+      setupApproved: '승인되었습니다. 5분 안에 계정을 만드세요.',
       setupButtonText: '계정 만들기',
       tips: {
         noPasswordReset:

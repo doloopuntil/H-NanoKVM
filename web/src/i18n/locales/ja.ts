@@ -45,6 +45,8 @@ const ja = {
       setupDescription:
         'このデバイスにはまだ Web アカウントがありません。続行するには最初の管理者アカウントを作成してください。',
       setupRecovery: 'このパスワードを失った場合、復旧には SD カードの再書き込みが必要です',
+      setupPressButton: '初回設定を許可するには、デバイスのユーザーボタンを短く押してください。',
+      setupApproved: '承認されました。5 分以内にアカウントを作成してください。',
       setupButtonText: 'アカウントを作成',
       tips: {
         noPasswordReset:

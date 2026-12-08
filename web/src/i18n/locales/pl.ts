@@ -47,6 +47,9 @@ const pl = {
         'Na tym urządzeniu nie ma jeszcze konta web. Utwórz pierwsze konto administratora, aby kontynuować.',
       setupRecovery:
         'Jeśli to hasło zostanie utracone, odzyskanie dostępu wymaga ponownego zapisania karty SD',
+      setupPressButton:
+        'Naciśnij krótko przycisk użytkownika na urządzeniu, aby zezwolić na pierwszą konfigurację.',
+      setupApproved: 'Zatwierdzono. Utwórz konto w ciągu 5 minut.',
       setupButtonText: 'Utwórz konto',
       tips: {
         noPasswordReset:

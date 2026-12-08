@@ -2,6 +2,7 @@
 //! over an access point, and the status files the server reads. Ported from the C++
 //! kvm_system; tests/front_panel/golden holds the behaviour it must keep.
 
+pub mod approval;
 mod device;
 mod font;
 mod oled;
@@ -10,12 +11,12 @@ mod status;
 mod ui;
 mod wifi;
 
-pub use device::{start, stop};
+pub use device::{monotonic_ms, start, stop};
 pub use platform::{Command, IfaceFlags, KeyEvent, Platform};
 
 const STATE_DELAY_MS: u64 = 1000;
 const OLED_DELAY_MS: u64 = 1000;
-const KEY_LONG_PRESS_MS: u64 = 1500;
+const KEY_LONG_PRESS_MS: u64 = 3000;
 
 /// /etc/kvm/hw: no file (or anything else) is the first board, "beta" Full, "pcie" PCIe.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -179,6 +180,7 @@ impl<P: Platform> System<P> {
             next_oled = self.p.now_ms() + OLED_DELAY_MS;
         }
         let keys = self.p.open_key_device();
+        approval::set_present(keys);
 
         loop {
             let deadline = next_sys.min(next_oled);
@@ -270,6 +272,7 @@ impl<P: Platform> System<P> {
             }
             return;
         }
+        approval::approve(self.p.now_ms());
         let sub = self.sys.sub_page;
         match (self.sys.page, self.sys.wifi_config_process) {
             (0, _) => self.sys.sub_page = if sub == 0 { 1 } else { 0 },

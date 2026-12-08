@@ -36,8 +36,9 @@ with or without PoE, and the HDMI bridge (`cat /etc/kvm/hdmi_version`).
    PC on, a long press forces it off, and Reset restarts it.
 8. **Power LED.** The web UI shows the PC's power state, and it changes when the PC
    turns on or off.
-9. **User key.** A long press (over 1.5 s) opens the Wi-Fi setup page on boards with
-   Wi-Fi.
+9. **User key.** A long press (3 s or more) opens the Wi-Fi setup page on boards with
+   Wi-Fi. On a fresh card, the first-setup form stays disabled until a short press, and
+   creating the account then works once within five minutes.
 
 ## PCIe
 

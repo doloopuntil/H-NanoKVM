@@ -11,10 +11,7 @@ use std::path::{Path, PathBuf};
 use hnanokvm_server::front_panel::{Command, IfaceFlags, KeyEvent, Platform, System};
 
 /// Scenarios where the port deliberately differs from the C++, and why.
-const EXPECTED_DIFFERENCES: &[(&str, &str)] = &[(
-    "full-wifi-ap-press-connecting",
-    "keys are timed by their event timestamps, not after waiting for the status thread",
-)];
+const EXPECTED_DIFFERENCES: &[(&str, &str)] = &[];
 
 #[derive(Default, Clone)]
 struct Iface {

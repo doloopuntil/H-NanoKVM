@@ -47,6 +47,9 @@ const de = {
         'Auf diesem Gerät gibt es noch kein Webkonto. Erstellen Sie das erste Administratorkonto, um fortzufahren.',
       setupRecovery:
         'Wenn dieses Passwort verloren geht, muss zur Wiederherstellung die SD-Karte neu geschrieben werden',
+      setupPressButton:
+        'Drücken Sie kurz die Benutzertaste am Gerät, um die Ersteinrichtung zu erlauben.',
+      setupApproved: 'Freigegeben. Erstellen Sie das Konto innerhalb von 5 Minuten.',
       setupButtonText: 'Konto erstellen',
       tips: {
         noPasswordReset:

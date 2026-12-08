@@ -48,6 +48,9 @@ const fr = {
         "Aucun compte web n'existe encore sur cet appareil. Créez le premier compte administrateur pour continuer.",
       setupRecovery:
         'Si ce mot de passe est perdu, la récupération nécessite de réécrire la carte SD',
+      setupPressButton:
+        "Appuyez brièvement sur le bouton utilisateur de l'appareil pour autoriser la première configuration.",
+      setupApproved: 'Autorisé. Créez le compte dans les 5 minutes.',
       setupButtonText: 'Créer le compte',
       tips: {
         noPasswordReset:

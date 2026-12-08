@@ -46,6 +46,8 @@ const et = {
       setupDescription:
         'Selles seadmes pole veel veebikontot. Jätkamiseks loo esimene administraatori konto.',
       setupRecovery: 'Kui see parool kaob, nõuab taastamine SD-kaardi uuesti kirjutamist',
+      setupPressButton: 'Vajutage seadmel korraks kasutajanuppu, et lubada esmane seadistus.',
+      setupApproved: 'Kinnitatud. Looge konto 5 minuti jooksul.',
       setupButtonText: 'Loo konto',
       tips: {
         noPasswordReset:

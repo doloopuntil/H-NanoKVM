@@ -47,6 +47,9 @@ const ca = {
         'Aquest dispositiu encara no té cap compte web. Crea el primer compte administrador per continuar.',
       setupRecovery:
         'Si es perd aquesta contrasenya, la recuperació requereix tornar a gravar la targeta SD',
+      setupPressButton:
+        "Premeu breument el botó d'usuari del dispositiu per permetre la configuració inicial.",
+      setupApproved: 'Aprovat. Creeu el compte en 5 minuts.',
       setupButtonText: 'Crea el compte',
       tips: {
         noPasswordReset:

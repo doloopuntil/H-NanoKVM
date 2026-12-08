@@ -44,6 +44,8 @@ const zh_tw = {
       setupTitle: '建立管理員帳戶',
       setupDescription: '此裝置尚無網頁帳戶。請建立第一個管理員帳戶以繼續。',
       setupRecovery: '如果此密碼遺失，復原需要重新寫入 SD 卡',
+      setupPressButton: '請短按裝置上的使用者按鈕，以允許首次設定。',
+      setupApproved: '已核准。請在 5 分鐘內建立帳戶。',
       setupButtonText: '建立帳戶',
       tips: {
         noPasswordReset:

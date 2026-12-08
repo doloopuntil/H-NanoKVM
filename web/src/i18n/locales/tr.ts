@@ -46,6 +46,8 @@ const tr = {
       setupDescription:
         'Bu cihazda henüz web hesabı yok. Devam etmek için ilk yönetici hesabını oluşturun.',
       setupRecovery: 'Bu parola kaybolursa kurtarma için SD kartın yeniden yazılması gerekir',
+      setupPressButton: 'İlk kurulumu onaylamak için cihazdaki kullanıcı düğmesine kısa basın.',
+      setupApproved: 'Onaylandı. Hesabı 5 dakika içinde oluşturun.',
       setupButtonText: 'Hesap oluştur',
       tips: {
         noPasswordReset:

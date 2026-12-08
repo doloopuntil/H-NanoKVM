@@ -48,6 +48,8 @@ const nb = {
         'Det finnes ingen webkonto på denne enheten ennå. Opprett den første administratorkontoen for å fortsette.',
       setupRecovery:
         'Hvis dette passordet mistes, krever gjenoppretting at SD-kortet skrives på nytt',
+      setupPressButton: 'Trykk kort på brukerknappen på enheten for å tillate første oppsett.',
+      setupApproved: 'Godkjent. Opprett kontoen innen 5 minutter.',
       setupButtonText: 'Opprett konto',
       tips: {
         noPasswordReset:

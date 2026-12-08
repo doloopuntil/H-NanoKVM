@@ -46,6 +46,8 @@ const vi = {
       setupDescription:
         'Thiết bị này chưa có tài khoản web. Tạo tài khoản quản trị đầu tiên để tiếp tục.',
       setupRecovery: 'Nếu mất mật khẩu này, việc khôi phục cần ghi lại thẻ SD',
+      setupPressButton: 'Nhấn nhanh nút người dùng trên thiết bị để cho phép thiết lập lần đầu.',
+      setupApproved: 'Đã phê duyệt. Hãy tạo tài khoản trong vòng 5 phút.',
       setupButtonText: 'Tạo tài khoản',
       tips: {
         noPasswordReset:

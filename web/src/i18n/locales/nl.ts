@@ -48,6 +48,9 @@ const nl = {
         'Er bestaat nog geen webaccount op dit apparaat. Maak het eerste beheerdersaccount om door te gaan.',
       setupRecovery:
         'Als dit wachtwoord verloren gaat, moet de SD-kaart opnieuw worden geschreven voor herstel',
+      setupPressButton:
+        'Druk kort op de gebruikersknop op het apparaat om de eerste installatie toe te staan.',
+      setupApproved: 'Goedgekeurd. Maak het account binnen 5 minuten aan.',
       setupButtonText: 'Account maken',
       tips: {
         noPasswordReset:

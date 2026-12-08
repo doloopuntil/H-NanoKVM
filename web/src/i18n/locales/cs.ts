@@ -46,6 +46,9 @@ const cz = {
       setupDescription:
         'Na tomto zařízení ještě není webový účet. Pro pokračování vytvořte první účet správce.',
       setupRecovery: 'Pokud toto heslo ztratíte, obnova vyžaduje přepsání SD karty',
+      setupPressButton:
+        'Krátce stiskněte uživatelské tlačítko na zařízení, čímž povolíte první nastavení.',
+      setupApproved: 'Schváleno. Vytvořte účet do 5 minut.',
       setupButtonText: 'Vytvořit účet',
       tips: {
         noPasswordReset:

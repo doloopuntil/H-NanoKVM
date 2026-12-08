@@ -45,7 +45,7 @@ as authentication, CSRF, origin, malformed uploads, or internal errors.
 | GET      | `/api/health`              | Implemented; returns Rust backend health.                                                                                                             |
 | POST     | `/api/auth/login`          | Implemented with opaque session token, CSRF token, login lockout, and configurable session duration. Returns `totpRequired` instead of a session when the account has a second factor enrolled. |
 | POST     | `/api/auth/login/totp`     | Implemented; second login step. Exchanges the pending-ticket cookie plus a TOTP or backup code for a session. Public because the caller holds a ticket, not a session. |
-| GET/POST | `/api/auth/setup`          | Implemented for first-account setup flow; GET reports whether setup is required, POST creates the first account only while `/etc/kvm/pwd` is missing. |
+| GET/POST | `/api/auth/setup`          | Implemented for first-account setup flow; GET reports whether setup is required, whether the user button must be pressed first (`approvalRequired`) and whether it was (`approved`); POST creates the first account only while `/etc/kvm/pwd` is missing, and on a unit with a button only after a short press (refused with 403 otherwise). |
 | POST     | `/api/network/wifi`        | Implemented for AP-mode no-auth Wi-Fi flow with AP key verification. Wrong keys lock out: 5 per source and 20 in all, for 10 minutes (`-5`).         |
 | POST     | `/api/network/wifi/verify` | Implemented for AP-mode verification.                                                                                                                 |
 

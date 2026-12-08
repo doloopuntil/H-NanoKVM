@@ -46,6 +46,9 @@ const id = {
       setupDescription:
         'Belum ada akun web pada perangkat ini. Buat akun administrator pertama untuk melanjutkan.',
       setupRecovery: 'Jika kata sandi ini hilang, pemulihan memerlukan penulisan ulang kartu SD',
+      setupPressButton:
+        'Tekan singkat tombol pengguna pada perangkat untuk mengizinkan penyiapan pertama.',
+      setupApproved: 'Disetujui. Buat akun dalam 5 menit.',
       setupButtonText: 'Buat akun',
       tips: {
         noPasswordReset:
