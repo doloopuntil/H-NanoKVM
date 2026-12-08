@@ -4,7 +4,13 @@
 //! The server owns `authorized_keys`: it lists every key there, appends validated keys and
 //! removes them by fingerprint. Lines it cannot read stay as they are.
 
-use std::{fs, os::unix::fs::PermissionsExt, path::Path, sync::Mutex, time::Duration};
+use std::{
+    fs,
+    os::unix::fs::PermissionsExt,
+    path::Path,
+    sync::Mutex,
+    time::{Duration, SystemTime, UNIX_EPOCH},
+};
 
 use axum::{Extension, Json, extract::State, response::IntoResponse};
 use base64::{
@@ -77,6 +83,8 @@ pub struct RemoveSshKeyReq {
 }
 
 pub async fn list_keys(State(state): State<AppState>) -> Result<impl IntoResponse> {
+    // Keys added by hand (ssh-copy-id) count at once, not at the next watch tick.
+    sync_keys_only(&state).await;
     let path = state.config.paths.ssh_authorized_keys.clone();
     let keys =
         blocking(move || Ok(read_lines(&path)?.iter().filter_map(Line::info).collect())).await?;
@@ -188,7 +196,7 @@ pub async fn sync_keys_only(state: &AppState) {
     }
     match run_allowed(
         AllowedCommand::ServiceSshd,
-        ["restart"],
+        ["relisten"],
         Duration::from_secs(5),
     )
     .await
@@ -205,6 +213,36 @@ pub async fn sync_keys_only(state: &AppState) {
         ),
         Err(err) => warn!(error = %err, "sshd restart failed"),
     }
+}
+
+/// How often `authorized_keys` is checked for keys added outside the web UI.
+const KEYS_FILE_POLL: Duration = Duration::from_secs(5);
+
+/// Length and modification time of the keys file; `None` while it does not exist.
+fn keys_file_stamp(path: &Path) -> Option<(u64, SystemTime)> {
+    let meta = fs::metadata(path).ok()?;
+    Some((meta.len(), meta.modified().unwrap_or(UNIX_EPOCH)))
+}
+
+/// Syncs the keys-only flag when `authorized_keys` changes outside the web UI, for instance
+/// through ssh-copy-id.
+pub fn spawn_keys_file_watch(state: &AppState) {
+    let state = state.clone();
+    tokio::spawn(async move {
+        let path = state.config.paths.ssh_authorized_keys.clone();
+        let mut last = keys_file_stamp(&path);
+        loop {
+            tokio::time::sleep(KEYS_FILE_POLL).await;
+            let watched = path.clone();
+            let Ok(now) = blocking(move || Ok(keys_file_stamp(&watched))).await else {
+                continue;
+            };
+            if now != last {
+                last = now;
+                sync_keys_only(&state).await;
+            }
+        }
+    });
 }
 
 /// Creates or removes the flag; true when it changed.
@@ -657,6 +695,18 @@ mod tests {
         write_lines(&keys, &[Line::Other("# not a key".into())]).unwrap();
         sync_keys_only(&state).await;
         assert!(!flag.exists());
+    }
+
+    #[test]
+    fn the_keys_file_stamp_follows_the_file() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("authorized_keys");
+        assert_eq!(keys_file_stamp(&path), None);
+        fs::write(&path, "# a\n").unwrap();
+        let first = keys_file_stamp(&path);
+        assert_eq!(first.map(|stamp| stamp.0), Some(4));
+        fs::write(&path, "# a\n# b\n").unwrap();
+        assert_ne!(keys_file_stamp(&path), first);
     }
 
     #[test]

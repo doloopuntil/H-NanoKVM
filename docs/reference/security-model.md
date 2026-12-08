@@ -200,7 +200,7 @@ Known exceptions:
   first, until the operator creates `/etc/kvm/usb_management`. A new SD card no longer ships
   the `usb.rndis0` default, so USB networking is opt-in.
 - SSH takes keys only once a key is registered or the web account has two-factor auth: the
-  server keeps `/etc/kvm/ssh_keys_only` in step and `S50sshd` then starts sshd without password
+  server keeps `/etc/kvm/ssh_keys_only` in step (it checks `authorized_keys` every five seconds, so a key added by hand counts too) and `S50sshd` then starts sshd without password
   or keyboard-interactive login, so the web password alone no longer opens a root shell. Keys
   are added from the web UI with the password and the second factor asked again, checked
   strictly (key type, structure, RSA of 3072 bits or more, no options) and written to

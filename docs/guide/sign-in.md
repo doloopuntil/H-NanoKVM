@@ -80,8 +80,10 @@ over SSH as `root`, with their fingerprints, and adds and removes them.
   two-factor sign-in is on. SSH then accepts keys only. Removing the last key with
   two-factor sign-in off turns password login back on.
 - The keys live in `/root/.ssh/authorized_keys`. Keys added there by hand, for
-  example with `ssh-copy-id`, are listed too and count the same way; lines the web
-  UI cannot read are kept as they are.
+  example with `ssh-copy-id`, are listed too and count the same way; the server
+  notices them within a few seconds and turns password login off then, without
+  ending SSH sessions that are already open. Lines the web UI cannot read are kept
+  as they are.
 - With two-factor sign-in on and no key registered, nobody can log in over SSH. The
   Services page warns about it.
 

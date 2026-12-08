@@ -283,6 +283,7 @@ async fn run_https(config: Config) -> Result<(), Box<dyn std::error::Error>> {
 /// SSH password logins follow the account's two-factor state, also after a restore or reset.
 fn spawn_ssh_keys_only_sync(state: &AppState) {
     let state = state.clone();
+    ssh_keys::spawn_keys_file_watch(&state);
     tokio::spawn(async move { ssh_keys::sync_keys_only(&state).await });
 }
 
