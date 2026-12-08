@@ -62,17 +62,36 @@ case "$1" in
                     --port=${PORT} \
                     $FLAGS
                 if [ $? = 0 ]; then
-                    sleep 5
-                    echo "OK"
-                    tailscale set --accept-dns=false
+                    # wait up to 10 s for tailscaled to open its socket, and stop if it died
+                    n=0
+                    until [ -S /var/run/tailscale/tailscaled.sock ]; do
+                        n=$((n + 1))
+                        [ "$n" -ge 50 ] && break
+                        kill -0 "$(cat "$PIDFILE" 2>/dev/null)" 2>/dev/null || break
+                        sleep 0.2
+                    done
+                    if kill -0 "$(cat "$PIDFILE" 2>/dev/null)" 2>/dev/null; then
+                        echo "OK"
+                        tailscale set --accept-dns=false
+                    else
+                        echo "FAIL"
+                    fi
                 else
                     echo "FAIL"
                 fi
                 ;;
         stop)
                 printf "Stopping $DAEMON: "
+                pid=$(cat "$PIDFILE" 2>/dev/null)
                 start-stop-daemon -K -p "$PIDFILE"
-                [ $? = 0 ]  && (echo "OK"; rm -f "$PIDFILE") || echo "FAIL"
+                rc=$?
+                # tailscaled holds the tailscale0 device until it exits; wait up to 10 s for that
+                n=0
+                while [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null && [ "$n" -lt 50 ]; do
+                    n=$((n + 1))
+                    sleep 0.2
+                done
+                [ $rc = 0 ]  && (echo "OK"; rm -f "$PIDFILE") || echo "FAIL"
                 printf "cleaning tailscaled: "
                 /usr/sbin/$DAEMON --cleanup >/dev/null 2>&1
                 [ $? = 0 ] && echo "OK" || echo "FAIL"
