@@ -8,14 +8,16 @@ import { InfoRow, SettingRow, SettingSection } from '@/components/setting-rows.t
 
 import { Login } from './login.tsx';
 import { Logout } from './logout.tsx';
-import type { Status } from './types.ts';
+import type { State, Status } from './types.ts';
 
 type DeviceProps = {
   status: Status;
   onSuccess: () => void;
+  // reads the status again once the tunnel has been switched to the given state
+  onSwitched: (expected: State) => Promise<void>;
 };
 
-export const Device = ({ status, onSuccess }: DeviceProps) => {
+export const Device = ({ status, onSuccess, onSwitched }: DeviceProps) => {
   const { t } = useTranslation();
 
   const isSignedIn = status.state === 'stopped' || status.state === 'running';
@@ -35,7 +37,10 @@ export const Device = ({ status, onSuccess }: DeviceProps) => {
     setIsUpdating(true);
 
     const rsp = await attempt(() => (isRunning ? api.down() : api.up()));
-    if (rsp) setIsRunning(!isRunning);
+    if (rsp) {
+      setIsRunning(!isRunning);
+      await onSwitched(isRunning ? 'stopped' : 'running');
+    }
 
     setIsUpdating(false);
   }
