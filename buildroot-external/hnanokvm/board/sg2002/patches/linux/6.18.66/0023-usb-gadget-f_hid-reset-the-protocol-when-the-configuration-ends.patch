@@ -1,0 +1,38 @@
+From: Gleb Pesin <dormancygrace@gmail.com>
+Subject: [PATCH] usb: gadget: f_hid: start each configuration in the report protocol
+
+A boot keyboard or mouse gadget answers SET_PROTOCOL and GET_PROTOCOL. A
+host selects the boot protocol when it does not parse the report
+descriptor (typically firmware such as a BIOS or UEFI setup). Until now
+only binding the function set the protocol back to report, so after
+firmware selected the boot protocol, GET_PROTOCOL kept answering boot to
+the host that enumerated the device next.
+
+Set the protocol back to report when the configuration ends: on a bus
+reset, a disconnect or a new SET_CONFIGURATION (HID 1.11, section 7.2.6: a
+device starts in the report protocol when it is initialized). SET_INTERFACE
+on the configured interface keeps the selected protocol.
+
+From NanoKVM-OS platform/kernel 0094-usb-gadget-hid-report-the-selected-protocol
+(commits 737275fd and b08bfbd6), without its GADGET_HID_READ_PROTOCOL ioctl,
+which nothing here reads.
+
+---
+--- a/drivers/usb/gadget/function/f_hid.c
++++ b/drivers/usb/gadget/function/f_hid.c
+@@ -1004,6 +1004,15 @@
+ 	}
+ 	spin_unlock_irqrestore(&hidg->get_report_spinlock, flags);
+ 
++	/*
++	 * The configuration ends here (a bus reset, a disconnect or a new
++	 * SET_CONFIGURATION), not on SET_INTERFACE: the next configuration starts
++	 * in the report protocol (HID 1.11, section 7.2.6), so a boot protocol
++	 * selected by firmware does not stay for the host that enumerates the
++	 * device next.
++	 */
++	hidg->protocol = HID_REPORT_PROTOCOL;
++
+ 	spin_lock_irqsave(&hidg->read_spinlock, flags);
+ 	hidg->disabled = true;
+ 	spin_unlock_irqrestore(&hidg->read_spinlock, flags);
