@@ -1218,6 +1218,7 @@ const de = {
           noBackupCodes:
             'Es sind keine Backup-Codes mehr übrig. Wählen Sie „Erzeugen“, um einen neuen Satz auszustellen.',
           regenerate: 'Neue Backup-Codes',
+          regenerateOff: 'Verfügbar, sobald die Authenticator-App aktiviert ist',
           generate: 'Erzeugen',
           regenerateTitle: 'Neue Backup-Codes ausstellen?',
           regenerateDescription:
@@ -1229,6 +1230,7 @@ const de = {
           requireDescription:
             'Ein Konto ohne Zwei-Faktor-Authentifizierung muss sie einrichten, bevor es das Gerät nutzen kann',
           requireFailed: 'Die Anforderung konnte nicht geändert werden',
+          requireOff: 'Aktivieren Sie zuerst die Authenticator-App',
           requiredTitle: 'Zwei-Faktor-Authentifizierung ist erforderlich',
           requiredDescription:
             'Dieses Gerät verlangt einen zweiten Faktor, aber Ihr Konto hat noch keinen eingerichtet. Richten Sie ihn jetzt ein, um fortzufahren.'

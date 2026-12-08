@@ -1192,6 +1192,7 @@ const cz = {
             'Hodiny zařízení ještě nejsou synchronizované. Před nastavením synchronizujte čas v Nastavení > Systém > Čas.',
           noBackupCodes: 'Nezbývají žádné záložní kódy. Novou sadu vydáte tlačítkem Vygenerovat.',
           regenerate: 'Nové záložní kódy',
+          regenerateOff: 'Dostupné po zapnutí ověřovací aplikace',
           generate: 'Vygenerovat',
           regenerateTitle: 'Vydat nové záložní kódy?',
           regenerateDescription:
@@ -1203,6 +1204,7 @@ const cz = {
           requireDescription:
             'Účet bez dvoufázového ověření si ho musí před použitím zařízení nastavit',
           requireFailed: 'Požadavek se nepodařilo změnit',
+          requireOff: 'Nejprve zapněte ověřovací aplikaci',
           requiredTitle: 'Dvoufázové ověření je vyžadováno',
           requiredDescription:
             'Toto zařízení vyžaduje druhý faktor, ale váš účet ho dosud nemá nastavený. Nastavte jej nyní a pokračujte.'

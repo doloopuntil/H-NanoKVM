@@ -1209,6 +1209,7 @@ const es = {
           noBackupCodes:
             'No quedan códigos de respaldo. Selecciona Generar para crear un conjunto nuevo.',
           regenerate: 'Nuevos códigos de respaldo',
+          regenerateOff: 'Disponible cuando la aplicación de autenticación está activada',
           generate: 'Generar',
           regenerateTitle: '¿Generar nuevos códigos de respaldo?',
           regenerateDescription:
@@ -1220,6 +1221,7 @@ const es = {
           requireDescription:
             'Una cuenta sin autenticación en dos pasos deberá configurarla antes de usar el dispositivo',
           requireFailed: 'No se pudo cambiar el requisito',
+          requireOff: 'Activa primero la aplicación de autenticación',
           requiredTitle: 'Se requiere autenticación en dos pasos',
           requiredDescription:
             'Este dispositivo está configurado para exigir un segundo factor, pero tu cuenta todavía no tiene ninguno. Configúralo ahora para continuar.'

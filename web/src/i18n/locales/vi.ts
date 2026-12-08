@@ -1189,6 +1189,7 @@ const vi = {
             'Đồng hồ thiết bị chưa được đồng bộ. Hãy đồng bộ thời gian tại Cài đặt > Hệ thống > Thời gian trước khi thiết lập.',
           noBackupCodes: 'Không còn mã dự phòng nào. Chọn Tạo để cấp một bộ mới.',
           regenerate: 'Mã dự phòng mới',
+          regenerateOff: 'Có sẵn khi ứng dụng xác thực được bật',
           generate: 'Tạo',
           regenerateTitle: 'Cấp mã dự phòng mới?',
           regenerateDescription:
@@ -1200,6 +1201,7 @@ const vi = {
           requireDescription:
             'Tài khoản chưa có xác thực hai yếu tố phải thiết lập trước khi dùng thiết bị',
           requireFailed: 'Không thể thay đổi yêu cầu',
+          requireOff: 'Hãy bật ứng dụng xác thực trước',
           requiredTitle: 'Cần xác thực hai yếu tố',
           requiredDescription:
             'Thiết bị này được cấu hình để yêu cầu yếu tố thứ hai, nhưng tài khoản của bạn chưa thiết lập. Hãy thiết lập ngay để tiếp tục.'

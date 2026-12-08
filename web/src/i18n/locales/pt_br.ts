@@ -1200,6 +1200,7 @@ const pt_br = {
           noBackupCodes:
             'Não restam códigos de backup. Selecione Gerar para criar um novo conjunto.',
           regenerate: 'Novos códigos de backup',
+          regenerateOff: 'Disponível quando o app autenticador está ativado',
           generate: 'Gerar',
           regenerateTitle: 'Gerar novos códigos de backup?',
           regenerateDescription:
@@ -1211,6 +1212,7 @@ const pt_br = {
           requireDescription:
             'Uma conta sem autenticação em duas etapas precisa configurá-la antes de usar o dispositivo',
           requireFailed: 'Não foi possível alterar a exigência',
+          requireOff: 'Ative primeiro o app autenticador',
           requiredTitle: 'A autenticação em duas etapas é obrigatória',
           requiredDescription:
             'Este dispositivo está configurado para exigir uma segunda etapa, mas a sua conta ainda não configurou nenhuma. Configure agora para continuar.'

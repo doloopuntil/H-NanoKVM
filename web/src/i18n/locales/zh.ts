@@ -1141,6 +1141,7 @@ const zh = {
           clockUnsynced: '设备时钟尚未同步。设置前请先在 设置 > 系统 > 时间 中同步时间。',
           noBackupCodes: '已没有备份码。请选择“生成”以重新生成一组。',
           regenerate: '新备份码',
+          regenerateOff: '开启验证器应用后可用',
           generate: '生成',
           regenerateTitle: '生成新备份码？',
           regenerateDescription: '当前的备份码将失效。请用密码确认以继续。',
@@ -1150,6 +1151,7 @@ const zh = {
           requireTitle: '强制第二因素',
           requireDescription: '未设置两步验证的账号必须先设置才能使用设备',
           requireFailed: '无法更改该要求',
+          requireOff: '请先开启验证器应用',
           requiredTitle: '需要两步验证',
           requiredDescription: '此设备要求第二重验证，但您的账号尚未设置。请立即设置以继续。'
         }

@@ -1209,6 +1209,7 @@ const nl = {
           noBackupCodes:
             'Er zijn geen back-upcodes meer. Kies Genereren om een nieuwe set uit te geven.',
           regenerate: 'Nieuwe back-upcodes',
+          regenerateOff: 'Beschikbaar zodra de Authenticator-app aan staat',
           generate: 'Genereren',
           regenerateTitle: 'Nieuwe back-upcodes uitgeven?',
           regenerateDescription:
@@ -1220,6 +1221,7 @@ const nl = {
           requireDescription:
             'Een account zonder tweefactorauthenticatie moet die instellen voordat het apparaat wordt gebruikt',
           requireFailed: 'De vereiste kon niet worden gewijzigd',
+          requireOff: 'Zet eerst de Authenticator-app aan',
           requiredTitle: 'Tweefactorauthenticatie is vereist',
           requiredDescription:
             'Dit apparaat is ingesteld om een tweede factor te vereisen, maar uw account heeft er nog geen ingesteld. Stel die nu in om door te gaan.'

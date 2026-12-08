@@ -1176,6 +1176,7 @@ const ko = {
             '장치 시계가 아직 동기화되지 않았습니다. 설정하기 전에 설정 > 시스템 > 시간에서 시간을 동기화하세요.',
           noBackupCodes: '남은 백업 코드가 없습니다. 생성을 선택해 새로 발급하세요.',
           regenerate: '새 백업 코드',
+          regenerateOff: '인증 앱을 켜면 사용할 수 있습니다',
           generate: '생성',
           regenerateTitle: '새 백업 코드를 발급할까요?',
           regenerateDescription:
@@ -1186,6 +1187,7 @@ const ko = {
           requireTitle: '필수 두 번째 인증 요소',
           requireDescription: '2단계 인증이 없는 계정은 장치를 사용하기 전에 설정해야 합니다',
           requireFailed: '요구 사항을 변경할 수 없습니다',
+          requireOff: '먼저 인증 앱을 켜세요',
           requiredTitle: '2단계 인증이 필요합니다',
           requiredDescription:
             '이 장치는 두 번째 인증 요소를 요구하도록 설정되어 있지만, 계정에 아직 설정되어 있지 않습니다. 계속하려면 지금 설정하세요.'

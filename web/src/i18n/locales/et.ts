@@ -1185,6 +1185,7 @@ const et = {
             'Seadme kell pole veel sünkroonitud. Enne seadistamist sünkrooni aeg menüüs Seaded > Süsteem > Aeg.',
           noBackupCodes: 'Varukoode ei ole alles. Uue komplekti väljastamiseks vali Loo.',
           regenerate: 'Uued varukoodid',
+          regenerateOff: 'Saadaval, kui autentimisrakendus on sisse lülitatud',
           generate: 'Loo',
           regenerateTitle: 'Kas väljastada uued varukoodid?',
           regenerateDescription:
@@ -1196,6 +1197,7 @@ const et = {
           requireDescription:
             'Konto, millel pole kaheastmelist autentimist, peab selle enne seadme kasutamist seadistama',
           requireFailed: 'Nõuet ei õnnestunud muuta',
+          requireOff: 'Lülita esmalt sisse autentimisrakendus',
           requiredTitle: 'Kaheastmeline autentimine on nõutav',
           requiredDescription:
             'See seade nõuab teist autentimisastet, aga sinu kontol see veel puudub. Seadista see nüüd, et jätkata.'

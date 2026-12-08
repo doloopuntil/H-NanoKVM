@@ -1208,6 +1208,7 @@ const hu = {
           noBackupCodes:
             'Nem maradt tartalék kód. Új készlet kiadásához válassza a Generálás gombot.',
           regenerate: 'Új tartalék kódok',
+          regenerateOff: 'Elérhető, ha a hitelesítő alkalmazás be van kapcsolva',
           generate: 'Generálás',
           regenerateTitle: 'Kiad új tartalék kódokat?',
           regenerateDescription:
@@ -1219,6 +1220,7 @@ const hu = {
           requireDescription:
             'Az a fiók, amelynek nincs kétfaktoros hitelesítése, az eszköz használata előtt köteles beállítani',
           requireFailed: 'A követelményt nem sikerült módosítani',
+          requireOff: 'Először kapcsolja be a hitelesítő alkalmazást',
           requiredTitle: 'Kétfaktoros hitelesítés szükséges',
           requiredDescription:
             'Ez az eszköz második faktort követel meg, de a fiókjához még nincs beállítva. A folytatáshoz állítsa be most.'

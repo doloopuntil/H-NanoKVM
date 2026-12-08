@@ -278,7 +278,11 @@ export const TotpEnrollment = ({ setIsLocked, onEnrolled }: Props) => {
       {isAdmin && (
         <SettingRow
           label={t('settings.account.totp.requireTitle')}
-          description={t('settings.account.totp.requireDescription')}
+          description={t(
+            !status || isEnabled
+              ? 'settings.account.totp.requireDescription'
+              : 'settings.account.totp.requireOff'
+          )}
           isSwitch
         >
           <Switch
@@ -297,7 +301,9 @@ export const TotpEnrollment = ({ setIsLocked, onEnrolled }: Props) => {
             ? // Not named `count`: that would make i18next look for plural
               // key variants that the fork's extras mechanism does not add.
               t('settings.account.totp.remaining', { remaining: status?.backupCodesRemaining })
-            : undefined
+            : status
+              ? t('settings.account.totp.regenerateOff')
+              : undefined
         }
         inline
       >

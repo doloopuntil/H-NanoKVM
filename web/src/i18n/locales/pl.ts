@@ -1202,6 +1202,7 @@ const pl = {
           noBackupCodes:
             'Nie pozostały żadne kody zapasowe. Wybierz Wygeneruj, aby utworzyć nowy zestaw.',
           regenerate: 'Nowe kody zapasowe',
+          regenerateOff: 'Dostępne po włączeniu aplikacji uwierzytelniającej',
           generate: 'Wygeneruj',
           regenerateTitle: 'Wygenerować nowe kody zapasowe?',
           regenerateDescription:
@@ -1213,6 +1214,7 @@ const pl = {
           requireDescription:
             'Konto bez uwierzytelniania dwuskładnikowego musi je skonfigurować przed użyciem urządzenia',
           requireFailed: 'Nie udało się zmienić wymagania',
+          requireOff: 'Najpierw włącz aplikację uwierzytelniającą',
           requiredTitle: 'Wymagane jest uwierzytelnianie dwuskładnikowe',
           requiredDescription:
             'To urządzenie wymaga drugiego składnika, ale Twoje konto jeszcze go nie skonfigurowało. Skonfiguruj go teraz, aby kontynuować.'

@@ -1197,6 +1197,7 @@ const tr = {
             'Cihaz saati henüz senkronize edilmedi. Kurulumdan önce Ayarlar > Sistem > Saat bölümünde saati senkronize edin.',
           noBackupCodes: "Hiç yedek kod kalmadı. Yeni bir set oluşturmak için Oluştur'u seçin.",
           regenerate: 'Yeni yedek kodlar',
+          regenerateOff: 'Kimlik doğrulama uygulaması açıldığında kullanılabilir',
           generate: 'Oluştur',
           regenerateTitle: 'Yeni yedek kodlar oluşturulsun mu?',
           regenerateDescription:
@@ -1208,6 +1209,7 @@ const tr = {
           requireDescription:
             'İki adımlı doğrulaması olmayan bir hesabın cihazı kullanmadan önce kurması gerekir',
           requireFailed: 'Gereksinim değiştirilemedi',
+          requireOff: 'Önce kimlik doğrulama uygulamasını açın',
           requiredTitle: 'İki adımlı doğrulama gerekli',
           requiredDescription:
             'Bu cihaz ikinci bir adım gerektirecek şekilde yapılandırılmış, ancak hesabınızda henüz kurulu değil. Devam etmek için şimdi kurun.'

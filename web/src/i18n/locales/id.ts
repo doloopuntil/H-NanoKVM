@@ -1200,6 +1200,7 @@ const id = {
             'Jam perangkat belum tersinkronisasi. Sinkronkan waktu di Pengaturan > Sistem > Waktu sebelum melakukan penyiapan.',
           noBackupCodes: 'Tidak ada kode cadangan tersisa. Pilih Buat untuk membuat satu set baru.',
           regenerate: 'Kode cadangan baru',
+          regenerateOff: 'Tersedia setelah aplikasi autentikator aktif',
           generate: 'Buat',
           regenerateTitle: 'Buat kode cadangan baru?',
           regenerateDescription:
@@ -1211,6 +1212,7 @@ const id = {
           requireDescription:
             'Akun tanpa autentikasi dua faktor harus menyiapkannya sebelum menggunakan perangkat',
           requireFailed: 'Tidak dapat mengubah persyaratan',
+          requireOff: 'Aktifkan aplikasi autentikator terlebih dahulu',
           requiredTitle: 'Autentikasi dua faktor diwajibkan',
           requiredDescription:
             'Perangkat ini dikonfigurasi untuk mewajibkan faktor kedua, tetapi akun Anda belum menyiapkannya. Siapkan sekarang untuk melanjutkan.'

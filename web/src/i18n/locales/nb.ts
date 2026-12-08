@@ -1200,6 +1200,7 @@ const nb = {
           noBackupCodes:
             'Det er ingen reservekoder igjen. Velg Generer for å utstede et nytt sett.',
           regenerate: 'Nye reservekoder',
+          regenerateOff: 'Tilgjengelig når autentiseringsappen er slått på',
           generate: 'Generer',
           regenerateTitle: 'Utstede nye reservekoder?',
           regenerateDescription:
@@ -1211,6 +1212,7 @@ const nb = {
           requireDescription:
             'En konto uten tofaktorautentisering må sette den opp før enheten kan brukes',
           requireFailed: 'Kunne ikke endre kravet',
+          requireOff: 'Slå på autentiseringsappen først',
           requiredTitle: 'Tofaktorautentisering er påkrevd',
           requiredDescription:
             'Denne enheten er satt opp til å kreve en andre faktor, men kontoen din har ikke satt opp noen ennå. Sett den opp nå for å fortsette.'

@@ -1197,6 +1197,7 @@ const da = {
           noBackupCodes:
             'Der er ingen backupkoder tilbage. Vælg Generér for at udstede et nyt sæt.',
           regenerate: 'Nye backupkoder',
+          regenerateOff: 'Tilgængelig, når godkendelsesappen er slået til',
           generate: 'Generér',
           regenerateTitle: 'Udsted nye backupkoder?',
           regenerateDescription:
@@ -1208,6 +1209,7 @@ const da = {
           requireDescription:
             'En konto uden totrinsgodkendelse skal opsætte den, før enheden kan bruges',
           requireFailed: 'Kravet kunne ikke ændres',
+          requireOff: 'Slå først godkendelsesappen til',
           requiredTitle: 'Totrinsgodkendelse er påkrævet',
           requiredDescription:
             'Denne enhed er sat til at kræve en anden faktor, men din konto har endnu ikke opsat en. Opsæt den nu for at fortsætte.'

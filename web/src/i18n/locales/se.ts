@@ -1200,6 +1200,7 @@ const se = {
           noBackupCodes:
             'Det finns inga reservkoder kvar. Välj Skapa för att utfärda en ny uppsättning.',
           regenerate: 'Nya reservkoder',
+          regenerateOff: 'Tillgängligt när autentiseringsappen är på',
           generate: 'Skapa',
           regenerateTitle: 'Utfärda nya reservkoder?',
           regenerateDescription:
@@ -1211,6 +1212,7 @@ const se = {
           requireDescription:
             'Ett konto utan tvåfaktorsautentisering måste konfigurera den innan enheten kan användas',
           requireFailed: 'Det gick inte att ändra kravet',
+          requireOff: 'Slå på autentiseringsappen först',
           requiredTitle: 'Tvåfaktorsautentisering krävs',
           requiredDescription:
             'Den här enheten är inställd på att kräva en andra faktor, men ditt konto har inte konfigurerat någon än. Konfigurera den nu för att fortsätta.'

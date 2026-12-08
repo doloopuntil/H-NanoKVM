@@ -1214,6 +1214,7 @@ const fr = {
           noBackupCodes:
             'Il ne reste aucun code de secours. Sélectionnez Générer pour en émettre un nouveau jeu.',
           regenerate: 'Nouveaux codes de secours',
+          regenerateOff: "Disponible une fois l'application d'authentification activée",
           generate: 'Générer',
           regenerateTitle: 'Émettre de nouveaux codes de secours?',
           regenerateDescription:
@@ -1225,6 +1226,7 @@ const fr = {
           requireDescription:
             "Un compte sans authentification à deux facteurs doit la configurer avant d'utiliser l'appareil",
           requireFailed: "Impossible de modifier l'exigence",
+          requireOff: "Activez d'abord l'application d'authentification",
           requiredTitle: "L'authentification à deux facteurs est requise",
           requiredDescription:
             "Cet appareil est configuré pour exiger un second facteur, mais votre compte n'en a pas encore. Configurez-le maintenant pour continuer."

@@ -1212,6 +1212,7 @@ const it = {
           noBackupCodes:
             'Non è rimasto alcun codice di backup. Seleziona Genera per creare un nuovo set.',
           regenerate: 'Nuovi codici di backup',
+          regenerateOff: "Disponibile quando l'app di autenticazione è attiva",
           generate: 'Genera',
           regenerateTitle: 'Generare nuovi codici di backup?',
           regenerateDescription:
@@ -1223,6 +1224,7 @@ const it = {
           requireDescription:
             'Un account senza autenticazione a due fattori deve configurarla prima di usare il dispositivo',
           requireFailed: 'Impossibile modificare il requisito',
+          requireOff: "Attiva prima l'app di autenticazione",
           requiredTitle: "L'autenticazione a due fattori è obbligatoria",
           requiredDescription:
             'Questo dispositivo è configurato per richiedere un secondo fattore, ma il tuo account non ne ha ancora configurato uno. Configuralo ora per continuare.'

@@ -1200,6 +1200,7 @@ const fi = {
             'Laitteen kelloa ei ole vielä synkronoitu. Synkronoi aika kohdassa Asetukset > Järjestelmä > Aika ennen käyttöönottoa.',
           noBackupCodes: 'Varakoodeja ei ole jäljellä. Luo uusi sarja valitsemalla Luo.',
           regenerate: 'Uudet varakoodit',
+          regenerateOff: 'Käytettävissä, kun todennussovellus on päällä',
           generate: 'Luo',
           regenerateTitle: 'Luodaanko uudet varakoodit?',
           regenerateDescription:
@@ -1211,6 +1212,7 @@ const fi = {
           requireDescription:
             'Tilin, jolla ei ole kaksivaiheista tunnistautumista, on otettava se käyttöön ennen laitteen käyttöä',
           requireFailed: 'Vaatimuksen muuttaminen epäonnistui',
+          requireOff: 'Kytke todennussovellus ensin päälle',
           requiredTitle: 'Kaksivaiheinen tunnistautuminen vaaditaan',
           requiredDescription:
             'Tämä laite vaatii toisen vaiheen, mutta tililläsi sitä ei ole vielä otettu käyttöön. Ota se käyttöön nyt jatkaaksesi.'

@@ -1186,6 +1186,7 @@ const en = {
             'The device clock is not synchronized yet. Synchronize time in Settings > System > Time before enrolling.',
           noBackupCodes: 'No backup codes remain. Select Generate to issue a new set.',
           regenerate: 'New backup codes',
+          regenerateOff: 'Available once the authenticator app is on',
           generate: 'Generate',
           regenerateTitle: 'Issue new backup codes?',
           regenerateDescription:
@@ -1197,6 +1198,7 @@ const en = {
           requireDescription:
             'An account without two-factor authentication must set it up before using the device',
           requireFailed: 'Could not change the requirement',
+          requireOff: 'Turn on the authenticator app first',
           requiredTitle: 'Two-factor authentication is required',
           requiredDescription:
             'This device is configured to require a second factor, but your account has not enrolled one yet. Set it up now to continue.'

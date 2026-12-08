@@ -1200,6 +1200,7 @@ const ja = {
           noBackupCodes:
             'バックアップコードが残っていません。「生成」を選択して新しいセットを発行してください。',
           regenerate: '新しいバックアップコード',
+          regenerateOff: '認証アプリがオンのときに利用できます',
           generate: '生成',
           regenerateTitle: '新しいバックアップコードを発行しますか?',
           regenerateDescription:
@@ -1211,6 +1212,7 @@ const ja = {
           requireDescription:
             '二要素認証を設定していないアカウントは、デバイスを使用する前に設定する必要があります',
           requireFailed: '要件を変更できませんでした',
+          requireOff: '先に認証アプリをオンにしてください',
           requiredTitle: '二要素認証が必要です',
           requiredDescription:
             'このデバイスは第 2 要素を必須としていますが、お使いのアカウントはまだ設定していません。続行するには今すぐ設定してください。'

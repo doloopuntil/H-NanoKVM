@@ -1143,6 +1143,7 @@ const zh_tw = {
           clockUnsynced: '裝置時鐘尚未同步。設定前請先在 設定 > 系統 > 時間 中同步時間。',
           noBackupCodes: '已沒有備用碼。請選擇「產生」以重新產生一組。',
           regenerate: '新備用碼',
+          regenerateOff: '開啟驗證器 App 後可用',
           generate: '產生',
           regenerateTitle: '產生新備用碼？',
           regenerateDescription: '目前的備用碼將失效。請以密碼確認以繼續。',
@@ -1152,6 +1153,7 @@ const zh_tw = {
           requireTitle: '強制第二因素',
           requireDescription: '尚未設定兩步驟驗證的帳號必須先設定才能使用裝置',
           requireFailed: '無法變更該要求',
+          requireOff: '請先開啟驗證器 App',
           requiredTitle: '需要兩步驟驗證',
           requiredDescription: '此裝置要求第二重驗證，但您的帳號尚未設定。請立即設定以繼續。'
         }

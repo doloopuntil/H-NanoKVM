@@ -1207,6 +1207,7 @@ const ca = {
           noBackupCodes:
             'No queda cap codi de còpia de seguretat. Fes clic a Genera per crear-ne un joc nou.',
           regenerate: 'Codis de còpia de seguretat nous',
+          regenerateOff: "Disponible quan l'aplicació d'autenticació està activada",
           generate: 'Genera',
           regenerateTitle: 'Vols generar codis de còpia de seguretat nous?',
           regenerateDescription:
@@ -1218,6 +1219,7 @@ const ca = {
           requireDescription:
             "Un compte sense autenticació de dos factors l'haurà de configurar abans d'utilitzar el dispositiu",
           requireFailed: "No s'ha pogut canviar l'exigència",
+          requireOff: "Activa primer l'aplicació d'autenticació",
           requiredTitle: "Cal l'autenticació de dos factors",
           requiredDescription:
             "Aquest dispositiu està configurat per exigir un segon factor, però el teu compte encara no en té cap. Configura'l ara per continuar."
