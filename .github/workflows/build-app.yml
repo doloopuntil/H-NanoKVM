@@ -111,10 +111,7 @@ jobs:
             echo "the archive does not carry application $EXPECTED_KVMAPP_VERSION" >&2
             exit 1
           }
-          mkdir -p build/application-update
-          cp "$ARCHIVE" build/application-update/
-          printf 'VERSION=%s\nNATIVE_ABI=%s\n' "$EXPECTED_KVMAPP_VERSION" "$(sh scripts/native-abi.sh)" \
-            > build/application-update/update-info.env
+          scripts/package-local-application-update.sh "$ARCHIVE" build/application-update
 
       - name: Upload the application update
         uses: actions/upload-artifact@v7

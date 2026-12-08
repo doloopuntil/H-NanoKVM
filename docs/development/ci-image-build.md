@@ -1,7 +1,7 @@
 ---
 status: current
 applies-to: system 1.0.0 / app 1.0.0 (Linux 6.18)
-last-checked: 2026-12-06
+last-checked: 2026-12-08
 source: .github/workflows/build-system.yml, .github/workflows/build-app.yml
 ---
 
@@ -21,7 +21,9 @@ The run takes about 30 minutes with warm caches and about an hour from cold. Whe
 - `hnanokvm-system-update` (14 days) holds the unsigned system-update archive made from the
   same image.
 - `hnanokvm-application-update` (14 days) holds `hnanokvm-kvmapp-<version>.tar.gz`, the
-  application alone, and the version in `update-info.env`. `build-app.yml` makes the same
+  application alone, the version in `update-info.env`, and the signing helper
+  `sign-local-application-update.sh` with its README, as the system artifact does
+  (`scripts/package-local-application-update.sh`). `build-app.yml` makes the same
   artifact without the image ([below](#application-only-build)).
 
 Flash the `.img.xz` as described in [Install](../guide/install.md).

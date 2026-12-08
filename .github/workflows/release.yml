@@ -117,10 +117,10 @@ jobs:
             APP_UPDATE_SIGNING_KEY="$KEY_FILE" \
             APP_UPDATE_SIGNATURE_KEY_ID="$KEY_ID" \
             APP_UPDATE_REQUIRED_SYSTEM_VERSION="$REQUIRED_SYSTEM_VERSION" \
-              sh scripts/create-update-metadata.sh \
+              sh scripts/create-application-update-metadata.sh \
               "$VERSION" "hnanokvm-app-$VERSION" "$ARCHIVE" build/release/latest.json
             rm -f "$KEY_FILE"
-            sh scripts/verify-update-metadata.sh \
+            sh scripts/verify-application-update-metadata.sh \
               build/release/latest.json build/release/latest.json.sig "$PUBLIC_KEY"
             cp "$ARCHIVE" build/release/
             cat build/release/latest.json

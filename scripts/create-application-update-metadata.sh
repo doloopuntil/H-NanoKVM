@@ -98,11 +98,16 @@ ${REQUIRED_SYSTEM_LINE}  "signature_algorithm": "$SIGNATURE_ALGORITHM",
 }
 EOF
 
-sha256sum "$OUTPUT" > "$OUTPUT.sha256"
+# sha256sum is missing on macOS, which has shasum instead.
+if command -v sha256sum >/dev/null 2>&1; then
+  sha256sum "$OUTPUT" > "$OUTPUT.sha256"
+else
+  shasum -a 256 "$OUTPUT" > "$OUTPUT.sha256"
+fi
 
 if [ -n "$SIGNING_KEY" ]; then
   openssl dgst -sha256 -sign "$SIGNING_KEY" -out "$OUTPUT.sig" "$OUTPUT"
-  base64 "$OUTPUT.sig" | tr -d '\n' > "$OUTPUT.sig.base64"
+  base64 < "$OUTPUT.sig" | tr -d '\n' > "$OUTPUT.sig.base64"
 fi
 
 echo "$OUTPUT"

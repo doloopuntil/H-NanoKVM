@@ -89,6 +89,13 @@ the Buildroot userspace or the init scripts installed in the root filesystem.
 
 ### Updating from a CI build
 
+An application update needs less. Each application build, and each image build,
+publishes the unsigned application as the `hnanokvm-application-update` artifact of
+the workflow run. With a local update key set (steps 1 and 2 below), unpack it, run
+`sh sign-local-application-update.sh /path/to/local.pem` in the folder, and upload the
+`hnanokvm-application-<version>.bundle.tar` it writes on **Application bundle** under **Local updates**.
+The `.tar.gz` inside the artifact is not an upload bundle: the device refuses it.
+
 Each image build also publishes an unsigned system-update archive, as the
 `hnanokvm-system-update` artifact of the workflow run. Its version is the base
 system version with the run number as the last part, such as `0.4.57`, so each
@@ -99,7 +106,7 @@ build is newer than the one before. To install it without an SD-card reflash:
 2. Download the `hnanokvm-system-update` artifact and unpack it.
 3. In the unpacked folder, run `sh sign-local-system-update.sh /path/to/local.pem`.
    It needs only `sh`, `openssl` and `tar`, so it works on macOS without Docker,
-   and writes `<version>.bundle.tar` next to the script.
+   and writes `hnanokvm-system-<version>.bundle.tar` next to the script.
 4. Under **Local updates**, choose **Upload** on **System bundle** and select that file. Install it as usual.
 
 The archive holds raw boot and rootfs images, which have no automatic rollback.
@@ -126,7 +133,7 @@ with a key of your own and upload it.
    `SYSTEM_UPDATE_SIGNING_KEY=local.pem SYSTEM_UPDATE_SIGNATURE_KEY_ID=local CHANNEL=dev scripts/create-system-update-metadata.sh <version> hnanokvm-system-<version> <archive> system-latest.json`.
    This also writes `system-latest.json.sig`.
 4. Wrap the three files into one bundle with
-   `scripts/create-system-update-bundle.sh <archive> system-latest.json system-latest.json.sig <version>.bundle.tar`.
+   `scripts/create-system-update-bundle.sh <archive> system-latest.json system-latest.json.sig hnanokvm-system-<version>.bundle.tar`.
 5. Under **Local updates**, choose **Upload** on **System bundle** and select the `.bundle.tar`. The device
    verifies the signature, the archive digests and every payload hash, then
    stages the bundle. Install it as usual.

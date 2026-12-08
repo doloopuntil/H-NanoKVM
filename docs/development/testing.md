@@ -1,7 +1,7 @@
 ---
 status: current
 applies-to: system 1.0.0 / app 1.0.0
-last-checked: 2026-12-05
+last-checked: 2026-12-08
 ---
 
 # Testing
@@ -30,6 +30,8 @@ Clippy is clean; `-D warnings` makes any new warning an error locally (CI does n
 node scripts/test-wifi-provisioning-result.cjs
 node scripts/test-web-input-hygiene.cjs
 sh scripts/test-patch-series.sh
+sh scripts/test-application-update-metadata.sh
+sh scripts/test-local-application-update.sh
 ```
 
 The first runs the real handler of the AP setup page against synthetic responses: only

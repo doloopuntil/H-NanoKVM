@@ -50,4 +50,4 @@ SYSTEM_UPDATE_REQUIRED_APP_VERSION="$REQUIRED_APP_VERSION" \
 
 sh "$DIR/create-system-update-bundle.sh" \
   "$ARCHIVE" "$WORK/system-latest.json" "$WORK/system-latest.json.sig" \
-  "$OUT_DIR/$VERSION.bundle.tar"
+  "$OUT_DIR/hnanokvm-system-$VERSION.bundle.tar"

@@ -101,7 +101,7 @@ a plain or gzip-compressed tar with exactly `latest.json`, `latest.json.sig`
 (omitted for unsigned metadata) and the kvmapp archive
 (`hnanokvm-kvmapp-<version>.tar.gz`), built by
 `scripts/create-application-update-bundle.sh` from the output of
-`scripts/create-update-metadata.sh`. `signature_key_id` selects the verifier as
+`scripts/create-application-update-metadata.sh`. `signature_key_id` selects the verifier as
 for system bundles: `local` is the key registered for system updates, any other id
 comes from the bundled keyring, and `unsigned` needs
 `security.allow_unsigned_updates`. The `url` field is ignored. A bundle whose metadata names

@@ -58,7 +58,7 @@ Local update key, then upload the result with "Upload system bundle":
 
   sh sign-local-system-update.sh /path/to/local.pem
 
-This writes $SYSTEM_VERSION.bundle.tar next to the script. It needs only sh, openssl and tar.
+This writes hnanokvm-system-$SYSTEM_VERSION.bundle.tar next to the script. It needs only sh, openssl and tar.
 A raw update has no automatic rollback; keep a way to reflash the SD card.
 EOF
 
