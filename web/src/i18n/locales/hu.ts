@@ -401,9 +401,9 @@ const hu = {
         title: 'Preferenciák',
         display: 'Kijelző',
         language: 'Nyelv',
-        languageDesc: 'Válassza ki a felület nyelvét',
+        languageDesc: 'A felület nyelve',
         webTitle: 'Webcím',
-        webTitleDesc: 'A weboldal címének testreszabása',
+        webTitleDesc: 'A böngészőfülön megjelenő cím',
         deviceWide: 'Az egész eszközre vonatkozik, nem csak az Ön fiókjára',
         layoutMode: 'Felület elrendezése',
         layoutModeDesc: 'Telefonos/érintéses elrendezés használata ebben a böngészőben',
@@ -417,7 +417,7 @@ const hu = {
         menuBar: {
           title: 'Menüsor',
           mode: 'Megjelenítési mód',
-          modeDesc: 'Menüsor megjelenítése a képernyőn',
+          modeDesc: 'A menüsor megjelenítési módja',
           modeOff: 'Ki',
           modeAuto: 'Automatikus elrejtés',
           modeAlways: 'Mindig látható',
@@ -465,7 +465,7 @@ const hu = {
           keepOnDescription: 'Az OLED képernyő sosem kapcsol ki'
         },
         ssh: {
-          description: 'Engedélyezze a SSH távoli hozzáférést',
+          description: 'Távoli bejelentkezés engedélyezése SSH-n',
           tip: 'Az opció engedélyezése előtt állítson be erős jelszót itt: Fiók > Jelszó'
         },
         sshKeys: {
@@ -495,7 +495,7 @@ const hu = {
           title: 'Swap',
           description: 'Swap fájl használata, ha fogy a memória',
           size: 'Swap mérete',
-          sizeDescription: 'Állítsa be a swap fájl méretét',
+          sizeDescription: 'A swap fájl mérete',
           tip: 'Ennek a funkciónak az engedélyezése lerövidítheti az SD-kártya élettartamát'
         },
         mouseJiggler: {
@@ -573,7 +573,7 @@ const hu = {
           joinBtn: 'Csatlakozás'
         },
         tls: {
-          description: 'HTTPS protokoll engedélyezése',
+          description: 'A felület kiszolgálása HTTPS-en',
           tip: 'Figyelem: A HTTPS használata növelheti a késleltetést, különösen MJPEG videó módban',
           restartTitle: 'A szerver újraindul',
           restartDesc:

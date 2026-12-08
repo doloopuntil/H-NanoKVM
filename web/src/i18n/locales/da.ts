@@ -397,9 +397,9 @@ const da = {
         title: 'Præferencer',
         display: 'Visning',
         language: 'Sprog',
-        languageDesc: 'Vælg sproget til grænsefladen',
+        languageDesc: 'Grænsefladens sprog',
         webTitle: 'Webtitel',
-        webTitleDesc: 'Tilpas websidens titel',
+        webTitleDesc: 'Titel vist i browserfanen',
         deviceWide: 'Gælder for hele enheden, ikke kun din konto',
         layoutMode: 'Grænsefladelayout',
         layoutModeDesc: 'Brug telefon-/touchlayout i denne browser',
@@ -413,7 +413,7 @@ const da = {
         menuBar: {
           title: 'Menulinje',
           mode: 'Visningstilstand',
-          modeDesc: 'Vis menulinje på skærmen',
+          modeDesc: 'Hvordan menulinjen vises',
           modeOff: 'Fra',
           modeAuto: 'Skjul automatisk',
           modeAlways: 'Altid synlig',
@@ -461,7 +461,7 @@ const da = {
           keepOnDescription: 'Sluk aldrig OLED-skærmen'
         },
         ssh: {
-          description: 'Aktiver SSH fjernadgang',
+          description: 'Tillad fjernlogin via SSH',
           tip: 'Indstil en stærk adgangskode under Konto > Adgangskode, før du aktiverer denne indstilling'
         },
         sshKeys: {
@@ -490,7 +490,7 @@ const da = {
           title: 'Swap',
           description: 'Brug en swap-fil, når hukommelsen er ved at slippe op',
           size: 'Swap-størrelse',
-          sizeDescription: 'Indstil swap-filstørrelsen',
+          sizeDescription: 'Størrelsen på swap-filen',
           tip: 'Aktivering af denne funktion kan forkorte dit SD-korts brugbare levetid'
         },
         mouseJiggler: {
@@ -566,7 +566,7 @@ const da = {
           joinBtn: 'Tilslut'
         },
         tls: {
-          description: 'Aktiver HTTPS-protokol',
+          description: 'Server grænsefladen via HTTPS',
           tip: 'Bemærk: Brug af HTTPS kan øge forsinkelsen, især med MJPEG-videotilstand',
           restartTitle: 'Serveren genstarter',
           restartDesc:

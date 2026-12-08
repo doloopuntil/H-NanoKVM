@@ -398,9 +398,9 @@ const ca = {
         title: 'Preferències',
         display: 'Pantalla',
         language: 'Idioma',
-        languageDesc: "Selecciona l'idioma per a la interfície",
+        languageDesc: 'Idioma de la interfície',
         webTitle: 'Títol web',
-        webTitleDesc: 'Personalitza el títol de la pàgina',
+        webTitleDesc: 'Títol que es mostra a la pestanya del navegador',
         deviceWide: 'S\'aplica a tot el dispositiu, no només al teu compte',
         layoutMode: 'Disseny de la interfície',
         layoutModeDesc: 'Utilitza el disseny de mòbil/tàctil en aquest navegador',
@@ -414,7 +414,7 @@ const ca = {
         menuBar: {
           title: 'Barra de menús',
           mode: 'Mode de visualització',
-          modeDesc: 'Mostra la barra de menús a la pantalla',
+          modeDesc: 'Com es mostra la barra de menús',
           modeOff: 'Apagat',
           modeAuto: 'Ocultació automàtica',
           modeAlways: 'Sempre visible',
@@ -462,7 +462,7 @@ const ca = {
           keepOnDescription: 'No apaguis mai la pantalla OLED'
         },
         ssh: {
-          description: 'Activa accés remot per SSH',
+          description: "Permet l'inici de sessió remot per SSH",
           tip: "Configura una contrasenya segura a Compte > Contrasenya abans d'activar aquesta opció"
         },
         sshKeys: {
@@ -491,7 +491,7 @@ const ca = {
           title: 'Swap',
           description: "Utilitza un fitxer swap quan la memòria s'esgota",
           size: 'Mida del swap',
-          sizeDescription: 'Defineix la mida del fitxer swap',
+          sizeDescription: 'Mida del fitxer swap',
           tip: 'Pot reduir la vida útil de la targeta SD'
         },
         mouseJiggler: {
@@ -568,7 +568,7 @@ const ca = {
           joinBtn: 'Connecta'
         },
         tls: {
-          description: 'Activa el protocol HTTPS',
+          description: 'Serveix la interfície per HTTPS',
           tip: 'Atenció: Usar HTTPS pot augmentar la latència, sobretot amb vídeo MJPEG',
           restartTitle: 'El servidor es reiniciarà',
           restartDesc:

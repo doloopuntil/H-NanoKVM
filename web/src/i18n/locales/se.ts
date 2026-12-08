@@ -398,9 +398,9 @@ const se = {
         title: 'Preferenser',
         display: 'Visning',
         language: 'Språk',
-        languageDesc: 'Välj språk för gränssnittet',
+        languageDesc: 'Gränssnittets språk',
         webTitle: 'Webbtitel',
-        webTitleDesc: 'Anpassa webbsidans titel',
+        webTitleDesc: 'Titel som visas i webbläsarfliken',
         deviceWide: 'Gäller hela enheten, inte bara ditt konto',
         layoutMode: 'Gränssnittslayout',
         layoutModeDesc: 'Använd telefon-/touchlayout i den här webbläsaren',
@@ -414,7 +414,7 @@ const se = {
         menuBar: {
           title: 'Menyrad',
           mode: 'Visningsläge',
-          modeDesc: 'Visa menyraden på skärmen',
+          modeDesc: 'Hur menyraden visas',
           modeOff: 'Av',
           modeAuto: 'Dölj automatiskt',
           modeAlways: 'Alltid synlig',
@@ -462,7 +462,7 @@ const se = {
           keepOnDescription: 'Stäng aldrig av OLED-skärmen'
         },
         ssh: {
-          description: 'Aktivera SSH-fjärråtkomst',
+          description: 'Tillåt fjärrinloggning via SSH',
           tip: 'Ställ in ett starkt lösenord under Konto > Lösenord innan du aktiverar det här alternativet'
         },
         sshKeys: {
@@ -491,7 +491,7 @@ const se = {
           title: 'Swap',
           description: 'Använd en swap-fil när minnet börjar ta slut',
           size: 'Swap-storlek',
-          sizeDescription: 'Ange swap-filens storlek',
+          sizeDescription: 'Swap-filens storlek',
           tip: 'Aktivering av denna funktion kan förkorta livslängden på ditt SD-kort'
         },
         mouseJiggler: {
@@ -568,7 +568,7 @@ const se = {
           joinBtn: 'Anslut'
         },
         tls: {
-          description: 'Aktivera HTTPS-protokoll',
+          description: 'Servera gränssnittet över HTTPS',
           tip: 'Observera: Användning av HTTPS kan öka fördröjningen, särskilt med MJPEG-läge',
           restartTitle: 'Servern startar om',
           restartDesc:

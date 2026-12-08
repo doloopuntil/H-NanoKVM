@@ -393,9 +393,9 @@ const vi = {
         title: 'Tùy chọn',
         display: 'Hiển thị',
         language: 'Ngôn ngữ',
-        languageDesc: 'Chọn ngôn ngữ cho giao diện',
+        languageDesc: 'Ngôn ngữ của giao diện',
         webTitle: 'Tiêu đề trang web',
-        webTitleDesc: 'Tùy chỉnh tiêu đề trang web',
+        webTitleDesc: 'Tiêu đề hiển thị trên tab trình duyệt',
         deviceWide: 'Áp dụng cho toàn bộ thiết bị, không chỉ tài khoản của bạn',
         layoutMode: 'Bố cục giao diện',
         layoutModeDesc: 'Dùng bố cục điện thoại/cảm ứng trong trình duyệt này',
@@ -409,7 +409,7 @@ const vi = {
         menuBar: {
           title: 'Thanh menu',
           mode: 'Chế độ hiển thị',
-          modeDesc: 'Hiển thị thanh menu trên màn hình',
+          modeDesc: 'Cách thanh menu được hiển thị',
           modeOff: 'Tắt',
           modeAuto: 'Tự động ẩn',
           modeAlways: 'Luôn hiển thị',
@@ -457,7 +457,7 @@ const vi = {
           keepOnDescription: 'Không bao giờ tắt màn hình OLED'
         },
         ssh: {
-          description: 'Kích hoạt SSH truy cập từ xa',
+          description: 'Cho phép đăng nhập từ xa qua SSH',
           tip: 'Đặt mật khẩu mạnh trong Tài khoản > Mật khẩu trước khi bật tùy chọn này'
         },
         sshKeys: {
@@ -485,7 +485,7 @@ const vi = {
           title: 'Swap',
           description: 'Dùng tệp hoán đổi khi bộ nhớ sắp hết',
           size: 'Kích thước Swap',
-          sizeDescription: 'Đặt kích thước tệp hoán đổi',
+          sizeDescription: 'Kích thước tệp hoán đổi',
           tip: 'Kích hoạt tính năng này có thể rút ngắn thời gian sử dụng thẻ SD của bạn'
         },
         mouseJiggler: {
@@ -561,7 +561,7 @@ const vi = {
           joinBtn: 'Tham gia'
         },
         tls: {
-          description: 'Bật giao thức HTTPS',
+          description: 'Phục vụ giao diện qua HTTPS',
           tip: 'Lưu ý: Sử dụng HTTPS có thể tăng độ trễ, đặc biệt trong chế độ video MJPEG',
           restartTitle: 'Máy chủ sẽ khởi động lại',
           restartDesc:

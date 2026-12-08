@@ -391,9 +391,9 @@ const th = {
         title: 'ค่ากำหนด',
         display: 'การแสดงผล',
         language: 'ภาษา',
-        languageDesc: 'เลือกภาษาสำหรับอินเทอร์เฟซ',
+        languageDesc: 'ภาษาของอินเทอร์เฟซ',
         webTitle: 'ชื่อเว็บ',
-        webTitleDesc: 'ปรับแต่งชื่อหน้าเว็บ',
+        webTitleDesc: 'ชื่อที่แสดงบนแท็บเบราว์เซอร์',
         deviceWide: 'ใช้กับทั้งอุปกรณ์ ไม่ใช่เฉพาะบัญชีของคุณ',
         layoutMode: 'เลย์เอาต์อินเทอร์เฟซ',
         layoutModeDesc: 'ใช้เลย์เอาต์โทรศัพท์/สัมผัสในเบราว์เซอร์นี้',
@@ -407,7 +407,7 @@ const th = {
         menuBar: {
           title: 'แถบเมนู',
           mode: 'โหมดการแสดงผล',
-          modeDesc: 'แสดงแถบเมนูบนหน้าจอ',
+          modeDesc: 'วิธีแสดงแถบเมนู',
           modeOff: 'ปิด',
           modeAuto: 'ซ่อนอัตโนมัติ',
           modeAlways: 'มองเห็นได้เสมอ',
@@ -455,7 +455,7 @@ const th = {
           keepOnDescription: 'ไม่ปิดหน้าจอ OLED เลย'
         },
         ssh: {
-          description: 'เปิดใช้งาน SSH',
+          description: 'อนุญาตการเข้าสู่ระบบระยะไกลผ่าน SSH',
           tip: 'ตั้งรหัสผ่านที่ปลอดภัยใน บัญชี > รหัสผ่าน ก่อนเปิดใช้งานตัวเลือกนี้'
         },
         sshKeys: {
@@ -483,7 +483,7 @@ const th = {
           title: 'Swap',
           description: 'ใช้ไฟล์สลับเมื่อหน่วยความจำเหลือน้อย',
           size: 'ขนาด Swap',
-          sizeDescription: 'กำหนดขนาดไฟล์สลับ',
+          sizeDescription: 'ขนาดไฟล์สลับ',
           tip: 'การเปิดใช้งานคุณลักษณะนี้อาจทำให้อายุการใช้งานของการ์ด SD สั้นลง'
         },
         mouseJiggler: {
@@ -555,7 +555,7 @@ const th = {
           joinBtn: 'เข้าร่วม'
         },
         tls: {
-          description: 'เปิดใช้งานโปรโตคอล HTTPS',
+          description: 'ให้บริการอินเทอร์เฟซผ่าน HTTPS',
           tip: 'โปรดทราบ: การใช้ HTTPS อาจเพิ่มความหน่วง โดยเฉพาะในโหมดวิดีโอ MJPEG',
           restartTitle: 'เซิร์ฟเวอร์จะเริ่มต้นใหม่',
           restartDesc:

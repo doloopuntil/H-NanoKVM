@@ -396,9 +396,9 @@ const tr = {
         title: 'Tercihler',
         display: 'Ekran',
         language: 'Dil',
-        languageDesc: 'Arayüz için dili seçin',
+        languageDesc: 'Arayüz dili',
         webTitle: 'Site başlığı',
-        webTitleDesc: 'Görünen site başlığını güncelleyin',
+        webTitleDesc: 'Tarayıcı sekmesinde gösterilen başlık',
         deviceWide: 'Yalnızca hesabınız için değil, tüm cihaz için geçerlidir',
         layoutMode: 'Arayüz yerleşimi',
         layoutModeDesc: 'Bu tarayıcıda telefon/dokunmatik yerleşimi kullan',
@@ -412,7 +412,7 @@ const tr = {
         menuBar: {
           title: 'Menü çubuğu',
           mode: 'Görüntüleme modu',
-          modeDesc: 'Ekranda menü çubuğunu görüntüle',
+          modeDesc: 'Menü çubuğunun gösterilme şekli',
           modeOff: 'Kapalı',
           modeAuto: 'Otomatik gizle',
           modeAlways: 'Her zaman görünür',
@@ -460,7 +460,7 @@ const tr = {
           keepOnDescription: 'OLED ekranı hiç kapatma'
         },
         ssh: {
-          description: 'SSH uzaktan erişimini etkinleştir',
+          description: 'SSH ile uzaktan girişe izin ver',
           tip: 'Bu seçeneği etkinleştirmeden önce Hesap > Şifre bölümünde güçlü bir şifre belirleyin'
         },
         sshKeys: {
@@ -489,7 +489,7 @@ const tr = {
           title: 'Swap',
           description: 'Bellek azaldığında bir swap dosyası kullan',
           size: 'Swap boyutu',
-          sizeDescription: 'Swap dosyasının boyutunu belirle',
+          sizeDescription: 'Swap dosyasının boyutu',
           tip: 'Bu özelliği aktifleştirmek micro SD kartınızın ömrünü kısaltabilir'
         },
         mouseJiggler: {
@@ -564,7 +564,7 @@ const tr = {
           joinBtn: 'Katıl'
         },
         tls: {
-          description: 'HTTPS protokolünü etkinleştir',
+          description: 'Arayüzü HTTPS üzerinden sun',
           tip: 'HTTPS protokolü bağlantıda gecikmeye sebep olabilir, özellikle MJPEG görüntü modu ile',
           restartTitle: 'Sunucu yeniden başlatılacak',
           restartDesc:

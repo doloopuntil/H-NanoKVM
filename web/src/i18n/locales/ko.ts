@@ -393,9 +393,9 @@ const ko = {
         title: '환경설정',
         display: '표시',
         language: '언어',
-        languageDesc: '인터페이스 언어를 선택하세요',
+        languageDesc: '인터페이스 언어',
         webTitle: '웹 제목',
-        webTitleDesc: '웹 페이지 제목 사용자 지정',
+        webTitleDesc: '브라우저 탭에 표시되는 제목',
         deviceWide: '내 계정만이 아니라 장치 전체에 적용됩니다',
         layoutMode: '인터페이스 레이아웃',
         layoutModeDesc: '이 브라우저에서 휴대폰/터치 레이아웃 사용',
@@ -409,7 +409,7 @@ const ko = {
         menuBar: {
           title: '메뉴 바',
           mode: '표시 모드',
-          modeDesc: '메뉴 바를 화면에 표시합니다',
+          modeDesc: '메뉴 바 표시 방식',
           modeOff: '꺼짐',
           modeAuto: '자동 숨기기',
           modeAlways: '항상 보이기',
@@ -456,7 +456,7 @@ const ko = {
           keepOnDescription: 'OLED 화면을 끄지 않습니다'
         },
         ssh: {
-          description: 'SSH 원격 접속 활성화',
+          description: 'SSH 원격 로그인 허용',
           tip: '이 옵션을 활성화하기 전에 계정 > 비밀번호에서 강력한 비밀번호를 설정하세요'
         },
         sshKeys: {
@@ -484,7 +484,7 @@ const ko = {
           title: '스왑',
           description: '메모리가 부족할 때 스왑 파일을 사용합니다',
           size: '스왑 크기',
-          sizeDescription: '스왑 파일 크기 설정',
+          sizeDescription: '스왑 파일 크기',
           tip: '이 기능을 활성화하면 SD 카드의 수명이 단축될 수 있습니다'
         },
         mouseJiggler: {
@@ -557,7 +557,7 @@ const ko = {
           joinBtn: '연결'
         },
         tls: {
-          description: 'HTTPS 프로토콜 활성화',
+          description: 'HTTPS로 인터페이스 제공',
           tip: '주의: HTTPS 사용 시 특히 MJPEG 비디오 모드에서 지연 시간이 증가할 수 있습니다',
           restartTitle: '서버가 다시 시작됩니다',
           restartDesc:

@@ -396,9 +396,9 @@ const cz = {
         title: 'Předvolby',
         display: 'Zobrazení',
         language: 'Jazyk',
-        languageDesc: 'Vyberte jazyk rozhraní',
+        languageDesc: 'Jazyk rozhraní',
         webTitle: 'Název webu',
-        webTitleDesc: 'Přizpůsobte název webové stránky',
+        webTitleDesc: 'Název zobrazený na kartě prohlížeče',
         deviceWide: 'Platí pro celé zařízení, ne jen pro váš účet',
         layoutMode: 'Rozvržení rozhraní',
         layoutModeDesc: 'Použít v tomto prohlížeči rozvržení pro telefon/dotykové ovládání',
@@ -412,7 +412,7 @@ const cz = {
         menuBar: {
           title: 'Panel nabídek',
           mode: 'Režim zobrazení',
-          modeDesc: 'Zobrazení panelu nabídek na obrazovce',
+          modeDesc: 'Způsob zobrazení panelu nabídek',
           modeOff: 'Vypnuto',
           modeAuto: 'Automatické skrytí',
           modeAlways: 'Vždy viditelné',
@@ -460,7 +460,7 @@ const cz = {
           keepOnDescription: 'Nikdy nevypínat obrazovku OLED'
         },
         ssh: {
-          description: 'Povolit vzdálený přístup SSH',
+          description: 'Povolit vzdálené přihlášení přes SSH',
           tip: 'Před zapnutím této možnosti nastavte silné heslo v Účet > Heslo'
         },
         sshKeys: {
@@ -489,7 +489,7 @@ const cz = {
           title: 'Swap',
           description: 'Používat odkládací soubor, když dochází paměť',
           size: 'Velikost swapu',
-          sizeDescription: 'Nastavte velikost odkládacího souboru',
+          sizeDescription: 'Velikost odkládacího souboru',
           tip: 'Povolení této funkce může zkrátit životnost vaší SD karty'
         },
         mouseJiggler: {
@@ -564,7 +564,7 @@ const cz = {
           joinBtn: 'Připojit'
         },
         tls: {
-          description: 'Povolit protokol HTTPS',
+          description: 'Poskytovat rozhraní přes HTTPS',
           tip: 'Upozornění: Použití HTTPS může zvýšit latenci, zejména v režimu videa MJPEG',
           restartTitle: 'Server se restartuje',
           restartDesc:

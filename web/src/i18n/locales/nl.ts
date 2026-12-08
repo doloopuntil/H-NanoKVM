@@ -403,9 +403,9 @@ const nl = {
         title: 'Voorkeuren',
         display: 'Beeldscherm',
         language: 'Taal',
-        languageDesc: 'Selecteer de taal voor de interface',
+        languageDesc: 'Taal van de interface',
         webTitle: 'Webtitel',
-        webTitleDesc: 'Pas de titel van de webpagina aan',
+        webTitleDesc: 'Titel die in het browsertabblad wordt getoond',
         deviceWide: 'Geldt voor het hele apparaat, niet alleen voor uw account',
         layoutMode: 'Interface-indeling',
         layoutModeDesc: 'Gebruik de telefoon-/touch-indeling in deze browser',
@@ -419,7 +419,7 @@ const nl = {
         menuBar: {
           title: 'Menubalk',
           mode: 'Weergavemodus',
-          modeDesc: 'Geef de menubalk weer op het scherm',
+          modeDesc: 'Hoe de menubalk wordt weergegeven',
           modeOff: 'Uit',
           modeAuto: 'Automatisch verbergen',
           modeAlways: 'Altijd zichtbaar',
@@ -467,7 +467,7 @@ const nl = {
           keepOnDescription: 'Het OLED-scherm nooit uitschakelen'
         },
         ssh: {
-          description: 'Schakel SSH externe toegang in',
+          description: 'Inloggen op afstand via SSH toestaan',
           tip: 'Stel een sterk wachtwoord in via Account > Wachtwoord voordat u deze optie inschakelt'
         },
         sshKeys: {
@@ -496,7 +496,7 @@ const nl = {
           title: 'Swap',
           description: 'Een wisselbestand gebruiken als het geheugen opraakt',
           size: 'Swap-grootte',
-          sizeDescription: 'Stel de grootte van het wisselbestand in',
+          sizeDescription: 'Grootte van het wisselbestand',
           tip: 'Het inschakelen van deze functie kan de bruikbare levensduur van uw SD-kaart verkorten'
         },
         mouseJiggler: {
@@ -573,7 +573,7 @@ const nl = {
           joinBtn: 'Verbinden'
         },
         tls: {
-          description: 'HTTPS-protocol inschakelen',
+          description: 'De interface aanbieden via HTTPS',
           tip: 'Let op: HTTPS gebruiken kan de latentie verhogen, vooral in MJPEG-videomodus',
           restartTitle: 'De server wordt opnieuw opgestart',
           restartDesc:

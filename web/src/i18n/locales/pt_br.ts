@@ -399,9 +399,9 @@ const pt_br = {
         title: 'Preferências',
         display: 'Exibição',
         language: 'Idioma',
-        languageDesc: 'Selecione o idioma da interface',
+        languageDesc: 'Idioma da interface',
         webTitle: 'Título da web',
-        webTitleDesc: 'Personalizar o título da página web',
+        webTitleDesc: 'Título exibido na aba do navegador',
         deviceWide: 'Vale para todo o dispositivo, não só para a sua conta',
         layoutMode: 'Layout da interface',
         layoutModeDesc: 'Usar o layout de celular/toque neste navegador',
@@ -415,7 +415,7 @@ const pt_br = {
         menuBar: {
           title: 'Barra de menu',
           mode: 'Modo de exibição',
-          modeDesc: 'Exibir barra de menu na tela',
+          modeDesc: 'Como a barra de menu é exibida',
           modeOff: 'Desligado',
           modeAuto: 'Ocultar automaticamente',
           modeAlways: 'Sempre visível',
@@ -463,7 +463,7 @@ const pt_br = {
           keepOnDescription: 'Nunca desligar a tela OLED'
         },
         ssh: {
-          description: 'Habilitar acesso remoto SSH',
+          description: 'Permitir login remoto por SSH',
           tip: 'Defina uma senha forte em Conta > Senha antes de habilitar esta opção'
         },
         sshKeys: {
@@ -492,7 +492,7 @@ const pt_br = {
           title: 'Swap',
           description: 'Use um arquivo de swap quando a memória estiver acabando',
           size: 'Tamanho do swap',
-          sizeDescription: 'Defina o tamanho do arquivo de swap',
+          sizeDescription: 'Tamanho do arquivo de swap',
           tip: 'Habilitar esta função pode encurtar a vida útil do seu cartão SD'
         },
         mouseJiggler: {
@@ -567,7 +567,7 @@ const pt_br = {
           joinBtn: 'Entrar'
         },
         tls: {
-          description: 'Habilitar protocolo HTTPS',
+          description: 'Servir a interface por HTTPS',
           tip: 'Atenção: O uso de HTTPS pode aumentar a latência, especialmente com o modo de vídeo MJPEG',
           restartTitle: 'O servidor será reiniciado',
           restartDesc:

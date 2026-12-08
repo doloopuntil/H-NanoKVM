@@ -380,9 +380,9 @@ const zh_tw = {
         title: '偏好設定',
         display: '顯示',
         language: '語言',
-        languageDesc: '選擇介面語言',
+        languageDesc: '介面語言',
         webTitle: '網頁標題',
-        webTitleDesc: '自訂網頁標題',
+        webTitleDesc: '瀏覽器分頁顯示的標題',
         deviceWide: '適用於整個裝置，而不只是你的帳號',
         layoutMode: '介面佈局',
         layoutModeDesc: '在此瀏覽器中使用手機/觸控佈局',
@@ -396,7 +396,7 @@ const zh_tw = {
         menuBar: {
           title: '選單列',
           mode: '顯示方式',
-          modeDesc: '選單欄在螢幕上的顯示方式',
+          modeDesc: '選單欄的顯示方式',
           modeOff: '關閉',
           modeAuto: '自動隱藏',
           modeAlways: '始終顯示',
@@ -443,7 +443,7 @@ const zh_tw = {
           keepOnDescription: '從不關閉 OLED 螢幕'
         },
         ssh: {
-          description: '啟用 SSH 伺服器',
+          description: '允許透過 SSH 遠端登入',
           tip: '啟用此選項前，請在 帳號 > 密碼 中設定強密碼'
         },
         sshKeys: {
@@ -469,7 +469,7 @@ const zh_tw = {
           title: 'Swap',
           description: '記憶體不足時使用 Swap 檔',
           size: 'Swap 大小',
-          sizeDescription: '設定 Swap 檔大小',
+          sizeDescription: 'Swap 檔的大小',
           tip: '啟用此功能可能會減少SD卡的使用壽命'
         },
         mouseJiggler: {
@@ -541,7 +541,7 @@ const zh_tw = {
           joinBtn: '加入'
         },
         tls: {
-          description: '啟用 HTTPS 協議',
+          description: '透過 HTTPS 提供介面',
           tip: '啟用 HTTPS 可以提高安全性，但可能會增加傳輸延遲，特別是使用 MJPEG 格式傳輸時',
           restartTitle: '伺服器將重新啟動',
           restartDesc: '通訊協定變更會重新啟動伺服器。瀏覽器將在 {{seconds}} 秒後切換到新位址：',

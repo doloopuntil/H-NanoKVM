@@ -379,9 +379,9 @@ const zh = {
         title: '偏好设置',
         display: '显示',
         language: '语言',
-        languageDesc: '选择界面语言',
+        languageDesc: '界面语言',
         webTitle: '网页标题',
-        webTitleDesc: '自定义网站页面标题',
+        webTitleDesc: '浏览器标签页显示的标题',
         deviceWide: '适用于整个设备，而不只是你的账户',
         layoutMode: '界面布局',
         layoutModeDesc: '在此浏览器中使用手机/触控布局',
@@ -395,7 +395,7 @@ const zh = {
         menuBar: {
           title: '菜单栏',
           mode: '显示方式',
-          modeDesc: '菜单栏在屏幕上的显示方式',
+          modeDesc: '菜单栏的显示方式',
           modeOff: '关闭',
           modeAuto: '自动隐藏',
           modeAlways: '始终显示',
@@ -442,7 +442,7 @@ const zh = {
           keepOnDescription: '从不关闭 OLED 屏幕'
         },
         ssh: {
-          description: '启用 SSH 远程访问',
+          description: '允许通过 SSH 远程登录',
           tip: '启用此选项前，请在 帐号 > 密码 中设置强密码'
         },
         sshKeys: {
@@ -468,7 +468,7 @@ const zh = {
           title: 'Swap',
           description: '内存不足时使用交换文件',
           size: 'Swap 大小',
-          sizeDescription: '设置交换文件大小',
+          sizeDescription: '交换文件的大小',
           tip: '启用该功能可能会减少SD卡使用寿命'
         },
         mouseJiggler: {
@@ -540,7 +540,7 @@ const zh = {
           joinBtn: '加入'
         },
         tls: {
-          description: '启用 HTTPS 协议',
+          description: '通过 HTTPS 提供界面',
           tip: '注意：使用 HTTPS 可能导致延迟增加，特别是在 MJPEG 视频模式下',
           restartTitle: '服务器将重启',
           restartDesc: '协议更改会重启服务器。浏览器将在 {{seconds}} 秒后切换到新地址：',

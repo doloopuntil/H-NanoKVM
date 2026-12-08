@@ -395,9 +395,9 @@ const en = {
         title: 'Preferences',
         display: 'Display',
         language: 'Language',
-        languageDesc: 'Select the language for the interface',
+        languageDesc: 'Language of the interface',
         webTitle: 'Web title',
-        webTitleDesc: 'Customize the web page title',
+        webTitleDesc: 'Title shown in the browser tab',
         deviceWide: 'Applies to the whole device, not only your account',
         layoutMode: 'Interface layout',
         layoutModeDesc: 'Use the phone/touch layout in this browser',
@@ -411,7 +411,7 @@ const en = {
         menuBar: {
           title: 'Menu bar',
           mode: 'Display mode',
-          modeDesc: 'Display menu bar on the screen',
+          modeDesc: 'How the menu bar is shown',
           modeOff: 'Off',
           modeAuto: 'Auto hide',
           modeAlways: 'Always visible',
@@ -458,7 +458,7 @@ const en = {
           keepOnDescription: 'Never turn off the OLED screen'
         },
         ssh: {
-          description: 'Enable SSH remote access',
+          description: 'Allow remote login over SSH',
           tip: 'Set a strong password in Account > Password before enabling this option'
         },
         sshKeys: {
@@ -486,7 +486,7 @@ const en = {
           title: 'Swap',
           description: 'Use a swap file when memory runs low',
           size: 'Swap size',
-          sizeDescription: 'Set the swap file size',
+          sizeDescription: 'Size of the swap file',
           tip: 'Enabling this feature could shorten the usable life of your SD card'
         },
         mouseJiggler: {
@@ -560,7 +560,7 @@ const en = {
           joinBtn: 'Join'
         },
         tls: {
-          description: 'Enable HTTPS protocol',
+          description: 'Serve the interface over HTTPS',
           tip: 'Be aware: Using HTTPS can increase latency, especially with MJPEG video mode',
           restartTitle: 'The server will restart',
           restartDesc:

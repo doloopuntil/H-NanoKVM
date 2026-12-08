@@ -392,9 +392,9 @@ const et = {
         title: 'Eelistused',
         display: 'Kuva',
         language: 'Keel',
-        languageDesc: 'Vali kasutajaliidese keel',
+        languageDesc: 'Kasutajaliidese keel',
         webTitle: 'Veebi pealkiri',
-        webTitleDesc: 'Kohanda veebilehe pealkirja',
+        webTitleDesc: 'Brauseri kaardil kuvatav pealkiri',
         deviceWide: 'Kehtib kogu seadmele, mitte ainult sinu kontole',
         layoutMode: 'Liidese paigutus',
         layoutModeDesc: 'Kasuta selles brauseris telefoni-/puutepaigutust',
@@ -408,7 +408,7 @@ const et = {
         menuBar: {
           title: 'Menüüriba',
           mode: 'Kuvarežiim',
-          modeDesc: 'Kuva menüüriba ekraanil',
+          modeDesc: 'Kuidas menüüriba kuvatakse',
           modeOff: 'Väljas',
           modeAuto: 'Automaatne peitmine',
           modeAlways: 'Alati nähtav',
@@ -455,7 +455,7 @@ const et = {
           keepOnDescription: 'Ära lülita OLED-ekraani kunagi välja'
         },
         ssh: {
-          description: 'Luba SSH kaugjuurdepääs',
+          description: 'Luba kaugsisselogimine SSH kaudu',
           tip: 'Määra enne selle valiku lubamist kohas Konto > Parool tugev parool'
         },
         sshKeys: {
@@ -484,7 +484,7 @@ const et = {
           title: 'Swap',
           description: 'Kasuta swap-faili, kui mälu hakkab otsa saama',
           size: 'Swapi suurus',
-          sizeDescription: 'Määra swap-faili suurus',
+          sizeDescription: 'Swap-faili suurus',
           tip: 'Selle funktsiooni lubamine võib lühendada SD-kaardi kasutusiga'
         },
         mouseJiggler: {
@@ -558,7 +558,7 @@ const et = {
           joinBtn: 'Liitu'
         },
         tls: {
-          description: 'Luba HTTPS protokoll',
+          description: 'Edasta liides HTTPS-i kaudu',
           tip: 'Pane tähele: HTTPS kasutamine võib suurendada latentsust, eriti MJPEG videorežiimis',
           restartTitle: 'Server taaskäivitub',
           restartDesc:

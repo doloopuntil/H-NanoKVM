@@ -401,9 +401,9 @@ const es = {
         title: 'Preferencias',
         display: 'Pantalla',
         language: 'Idioma',
-        languageDesc: 'Seleccionar el idioma de la interfaz',
+        languageDesc: 'Idioma de la interfaz',
         webTitle: 'Título web',
-        webTitleDesc: 'Personaliza el título de la página web',
+        webTitleDesc: 'Título que se muestra en la pestaña del navegador',
         deviceWide: 'Se aplica a todo el dispositivo, no solo a tu cuenta',
         layoutMode: 'Diseño de la interfaz',
         layoutModeDesc: 'Usar el diseño de móvil/táctil en este navegador',
@@ -417,7 +417,7 @@ const es = {
         menuBar: {
           title: 'Barra de menú',
           mode: 'Modo de visualización',
-          modeDesc: 'Mostrar barra de menú en la pantalla',
+          modeDesc: 'Cómo se muestra la barra de menú',
           modeOff: 'Apagado',
           modeAuto: 'Ocultar automáticamente',
           modeAlways: 'Siempre visible',
@@ -465,7 +465,7 @@ const es = {
           keepOnDescription: 'No apagar nunca la pantalla OLED'
         },
         ssh: {
-          description: 'Habilitar acceso remoto SSH',
+          description: 'Permitir el inicio de sesión remoto por SSH',
           tip: 'Establece una contraseña segura en Cuenta > Contraseña antes de activar esta opción'
         },
         sshKeys: {
@@ -495,7 +495,7 @@ const es = {
           title: 'Memoria swap',
           description: 'Usa un archivo swap cuando se agota la memoria',
           size: 'Tamaño de la memoria swap',
-          sizeDescription: 'Establece el tamaño del archivo swap',
+          sizeDescription: 'Tamaño del archivo swap',
           tip: 'Habilitar esta función podría acortar la vida útil de tu tarjeta SD'
         },
         mouseJiggler: {
@@ -571,7 +571,7 @@ const es = {
           joinBtn: 'Unirse'
         },
         tls: {
-          description: 'Habilitar protocolo HTTPS',
+          description: 'Servir la interfaz por HTTPS',
           tip: 'Aviso: Usar HTTPS puede aumentar la latencia, especialmente en modo de vídeo MJPEG',
           restartTitle: 'El servidor se reiniciará',
           restartDesc:

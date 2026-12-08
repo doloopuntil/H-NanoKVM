@@ -401,9 +401,9 @@ const ja = {
         title: '環境設定',
         display: '表示',
         language: '言語',
-        languageDesc: 'インターフェース言語の選択',
+        languageDesc: 'インターフェースの言語',
         webTitle: 'ウェブページタイトル',
-        webTitleDesc: 'ウェブページタイトルのカスタマイズ',
+        webTitleDesc: 'ブラウザのタブに表示されるタイトル',
         deviceWide: 'アカウントだけでなく、デバイス全体に適用されます',
         layoutMode: 'インターフェースのレイアウト',
         layoutModeDesc: 'このブラウザーでスマートフォン/タッチ用レイアウトを使用します',
@@ -417,7 +417,7 @@ const ja = {
         menuBar: {
           title: 'メニューバー',
           mode: '表示モード',
-          modeDesc: 'メニューバーの画面表示方法',
+          modeDesc: 'メニューバーの表示方法',
           modeOff: 'オフ',
           modeAuto: '自動非表示',
           modeAlways: '常に表示',
@@ -465,7 +465,7 @@ const ja = {
           keepOnDescription: 'OLED 画面を消灯しません'
         },
         ssh: {
-          description: 'SSH リモートアクセスを有効にする',
+          description: 'SSH によるリモートログインを許可する',
           tip: 'このオプションを有効にする前に、アカウント > パスワード で強力なパスワードを設定してください'
         },
         sshKeys: {
@@ -493,7 +493,7 @@ const ja = {
           title: 'スワップ',
           description: 'メモリが不足したときにスワップファイルを使用します',
           size: 'スワップのサイズ',
-          sizeDescription: 'スワップファイルのサイズを設定する',
+          sizeDescription: 'スワップファイルのサイズ',
           tip: 'この機能を有効にすると、SD カードの寿命が短くなる可能性があります'
         },
         mouseJiggler: {
@@ -569,7 +569,7 @@ const ja = {
           joinBtn: '接続'
         },
         tls: {
-          description: 'HTTPS プロトコルを有効にする',
+          description: 'HTTPS でインターフェースを提供する',
           tip: '注意：HTTPS を使用すると、特に MJPEG ビデオモードで遅延が増加する可能性があります',
           restartTitle: 'サーバーを再起動します',
           restartDesc:

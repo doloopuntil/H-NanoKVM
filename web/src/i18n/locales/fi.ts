@@ -402,9 +402,9 @@ const fi = {
         title: 'Mieltymykset',
         display: 'Näyttö',
         language: 'Kieli',
-        languageDesc: 'Valitse käyttöliittymän kieli',
+        languageDesc: 'Käyttöliittymän kieli',
         webTitle: 'Verkkosivun otsikko',
-        webTitleDesc: 'Mukauta verkkosivun otsikkoa',
+        webTitleDesc: 'Selainvälilehdessä näkyvä otsikko',
         deviceWide: 'Koskee koko laitetta, ei vain tiliäsi',
         layoutMode: 'Käyttöliittymän asettelu',
         layoutModeDesc: 'Käytä tässä selaimessa puhelin-/kosketusasettelua',
@@ -418,7 +418,7 @@ const fi = {
         menuBar: {
           title: 'Valikkopalkki',
           mode: 'Näyttötila',
-          modeDesc: 'Näytä valikkopalkki näytöllä',
+          modeDesc: 'Valikkopalkin näyttötapa',
           modeOff: 'Pois',
           modeAuto: 'Piilota automaattisesti',
           modeAlways: 'Aina näkyvissä',
@@ -465,7 +465,7 @@ const fi = {
           keepOnDescription: 'Älä sammuta OLED-näyttöä koskaan'
         },
         ssh: {
-          description: 'Ota SSH-etäkäyttö käyttöön',
+          description: 'Salli etäkirjautuminen SSH:n kautta',
           tip: 'Aseta vahva salasana kohdassa Tili > Salasana ennen tämän asetuksen käyttöönottoa'
         },
         sshKeys: {
@@ -494,7 +494,7 @@ const fi = {
           title: 'Swap',
           description: 'Käytä swap-tiedostoa, kun muisti on vähissä',
           size: 'Swapin koko',
-          sizeDescription: 'Aseta swap-tiedoston koko',
+          sizeDescription: 'Swap-tiedoston koko',
           tip: 'Tämän ominaisuuden käyttö voi lyhentää SD-kortin käyttöikää'
         },
         mouseJiggler: {
@@ -569,7 +569,7 @@ const fi = {
           joinBtn: 'Liity'
         },
         tls: {
-          description: 'Ota HTTPS-protokolla käyttöön',
+          description: 'Tarjoa käyttöliittymä HTTPS:n kautta',
           tip: 'Huomaa: HTTPS voi lisätä viivettä, erityisesti MJPEG-videotilassa',
           restartTitle: 'Palvelin käynnistyy uudelleen',
           restartDesc:

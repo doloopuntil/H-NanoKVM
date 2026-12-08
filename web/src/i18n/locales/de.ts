@@ -403,9 +403,9 @@ const de = {
         title: 'Voreinstellungen',
         display: 'Bildschirm',
         language: 'Sprache',
-        languageDesc: 'Wählen Sie die Sprache für die Benutzeroberfläche aus',
+        languageDesc: 'Sprache der Benutzeroberfläche',
         webTitle: 'Webtitel',
-        webTitleDesc: 'Passen Sie den Web-Seite Titel an',
+        webTitleDesc: 'Titel im Browser-Tab',
         deviceWide: 'Gilt für das ganze Gerät, nicht nur für Ihr Konto',
         layoutMode: 'Oberflächenlayout',
         layoutModeDesc: 'Smartphone-/Touch-Layout in diesem Browser verwenden',
@@ -419,7 +419,7 @@ const de = {
         menuBar: {
           title: 'Menüleiste',
           mode: 'Anzeigemodus',
-          modeDesc: 'Menüleiste auf dem Bildschirm anzeigen',
+          modeDesc: 'Wie die Menüleiste angezeigt wird',
           modeOff: 'Aus',
           modeAuto: 'Automatisch ausblenden',
           modeAlways: 'Immer sichtbar',
@@ -467,7 +467,7 @@ const de = {
           keepOnDescription: 'Den OLED-Bildschirm nie ausschalten'
         },
         ssh: {
-          description: 'Entfernten SSH-Zugang aktivieren',
+          description: 'Fernanmeldung über SSH erlauben',
           tip: 'Legen Sie unter Konto > Passwort ein starkes Passwort fest, bevor Sie diese Option aktivieren'
         },
         sshKeys: {
@@ -496,7 +496,7 @@ const de = {
           title: 'Swap',
           description: 'Eine Swap-Datei nutzen, wenn der Speicher knapp wird',
           size: 'Swap-Größe',
-          sizeDescription: 'Grösse der Swap-Datei festlegen',
+          sizeDescription: 'Grösse der Swap-Datei',
           tip: 'Das Aktivieren dieser Funktion kann die Lebensdauer Ihrer SD-Karte verkürzen'
         },
         mouseJiggler: {
@@ -574,7 +574,7 @@ const de = {
           joinBtn: 'Verbinden'
         },
         tls: {
-          description: 'HTTPS-Protokoll aktivieren',
+          description: 'Oberfläche über HTTPS bereitstellen',
           tip: 'Hinweis: Die Verwendung von HTTPS kann die Latenz erhöhen, besonders im MJPEG-Videomodus',
           restartTitle: 'Der Server wird neu gestartet',
           restartDesc:

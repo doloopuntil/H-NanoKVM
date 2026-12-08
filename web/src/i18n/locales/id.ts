@@ -399,9 +399,9 @@ const id = {
         title: 'Preferensi',
         display: 'Layar',
         language: 'Bahasa',
-        languageDesc: 'Pilih bahasa untuk antarmuka',
+        languageDesc: 'Bahasa antarmuka',
         webTitle: 'Judul web',
-        webTitleDesc: 'Menyesuaikan judul halaman web',
+        webTitleDesc: 'Judul yang ditampilkan di tab browser',
         deviceWide: 'Berlaku untuk seluruh perangkat, bukan hanya akun Anda',
         layoutMode: 'Tata letak antarmuka',
         layoutModeDesc: 'Gunakan tata letak ponsel/sentuh di browser ini',
@@ -415,7 +415,7 @@ const id = {
         menuBar: {
           title: 'Bilah menu',
           mode: 'Mode tampilan',
-          modeDesc: 'Menampilkan bilah menu di layar',
+          modeDesc: 'Cara bilah menu ditampilkan',
           modeOff: 'Mati',
           modeAuto: 'Sembunyikan otomatis',
           modeAlways: 'Selalu terlihat',
@@ -463,7 +463,7 @@ const id = {
           keepOnDescription: 'Jangan pernah mematikan layar OLED'
         },
         ssh: {
-          description: 'Aktifkan akses jarak jauh SSH',
+          description: 'Izinkan login jarak jauh lewat SSH',
           tip: 'Tetapkan kata sandi yang kuat di Akun > Kata sandi sebelum mengaktifkan opsi ini'
         },
         sshKeys: {
@@ -492,7 +492,7 @@ const id = {
           title: 'Swap',
           description: 'Gunakan file swap saat memori hampir habis',
           size: 'Ukuran swap',
-          sizeDescription: 'Atur ukuran file swap',
+          sizeDescription: 'Ukuran file swap',
           tip: 'Mengaktifkan fitur ini dapat mempersingkat masa pakai kartu SD Anda'
         },
         mouseJiggler: {
@@ -568,7 +568,7 @@ const id = {
           joinBtn: 'Gabung'
         },
         tls: {
-          description: 'Aktifkan protokol HTTPS',
+          description: 'Sajikan antarmuka lewat HTTPS',
           tip: 'Perhatian: Menggunakan HTTPS dapat meningkatkan latensi, terutama pada mode video MJPEG',
           restartTitle: 'Server akan dimulai ulang',
           restartDesc:

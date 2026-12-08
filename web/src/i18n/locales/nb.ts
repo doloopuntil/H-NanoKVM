@@ -400,9 +400,9 @@ const nb = {
         title: 'Preferanser',
         display: 'Skjerm',
         language: 'Språk',
-        languageDesc: 'Velg språket for grensesnittet',
+        languageDesc: 'Språket i grensesnittet',
         webTitle: 'Netttittel',
-        webTitleDesc: 'Tilpass nettsidetittelen',
+        webTitleDesc: 'Tittel som vises i nettleserfanen',
         deviceWide: 'Gjelder hele enheten, ikke bare kontoen din',
         layoutMode: 'Grensesnittoppsett',
         layoutModeDesc: 'Bruk telefon-/berøringsoppsett i denne nettleseren',
@@ -416,7 +416,7 @@ const nb = {
         menuBar: {
           title: 'Menylinje',
           mode: 'Visningsmodus',
-          modeDesc: 'Vis menylinje på skjermen',
+          modeDesc: 'Hvordan menylinjen vises',
           modeOff: 'Av',
           modeAuto: 'Skjul automatisk',
           modeAlways: 'Alltid synlig',
@@ -464,7 +464,7 @@ const nb = {
           keepOnDescription: 'Slå aldri av OLED-skjermen'
         },
         ssh: {
-          description: 'Aktiver SSH ekstern tilgang',
+          description: 'Tillat ekstern pålogging via SSH',
           tip: 'Angi et sterkt passord under Konto > Passord før du aktiverer dette alternativet'
         },
         sshKeys: {
@@ -493,7 +493,7 @@ const nb = {
           title: 'Swap',
           description: 'Bruk en byttefil når minnet begynner å ta slutt',
           size: 'Swap-størrelse',
-          sizeDescription: 'Angi størrelsen på byttefilen',
+          sizeDescription: 'Størrelsen på byttefilen',
           tip: 'Aktivering av denne funksjonen kan forkorte SD-kortets brukbare levetid'
         },
         mouseJiggler: {
@@ -569,7 +569,7 @@ const nb = {
           joinBtn: 'Koble til'
         },
         tls: {
-          description: 'Aktiver HTTPS-protokoll',
+          description: 'Server grensesnittet over HTTPS',
           tip: 'Merk: Bruk av HTTPS kan øke forsinkelsen, spesielt i MJPEG-videomodus',
           restartTitle: 'Serveren starter på nytt',
           restartDesc:

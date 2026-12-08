@@ -402,9 +402,9 @@ const fr = {
         title: 'Préférences',
         display: 'Affichage',
         language: 'Langue',
-        languageDesc: "Sélectionnez la langue de l'interface",
+        languageDesc: "Langue de l'interface",
         webTitle: 'Titre web',
-        webTitleDesc: 'Personnaliser le titre de la page Web',
+        webTitleDesc: "Titre affiché dans l'onglet du navigateur",
         deviceWide: 'S\'applique à tout l\'appareil, pas seulement à votre compte',
         layoutMode: "Disposition de l'interface",
         layoutModeDesc: 'Utiliser la disposition téléphone/tactile dans ce navigateur',
@@ -418,7 +418,7 @@ const fr = {
         menuBar: {
           title: 'Barre de menus',
           mode: "Mode d'affichage",
-          modeDesc: "Afficher la barre de menu sur l'écran",
+          modeDesc: "Mode d'affichage de la barre de menu",
           modeOff: 'Désactivé',
           modeAuto: 'Masquer automatiquement',
           modeAlways: 'Toujours visible',
@@ -466,7 +466,7 @@ const fr = {
           keepOnDescription: "Ne jamais éteindre l'écran OLED"
         },
         ssh: {
-          description: "Activer l'accès à distance SSH",
+          description: 'Autoriser la connexion à distance par SSH',
           tip: "Définissez un mot de passe fort dans Compte > Mot de passe avant d'activer cette option"
         },
         sshKeys: {
@@ -496,7 +496,7 @@ const fr = {
           title: 'Swap',
           description: "Utiliser un fichier d'échange quand la mémoire manque",
           size: "Taille du fichier d'échange",
-          sizeDescription: "Définir la taille du fichier d'échange",
+          sizeDescription: "Taille du fichier d'échange",
           tip: "L'activation de cette fonctionnalité pourrait réduire la durée de vie de votre carte SD"
         },
         mouseJiggler: {
@@ -572,7 +572,7 @@ const fr = {
           joinBtn: 'Rejoindre'
         },
         tls: {
-          description: 'Activer le protocole HTTPS',
+          description: "Servir l'interface en HTTPS",
           tip: "Attention : l'utilisation de HTTPS peut augmenter la latence, surtout en mode vidéo MJPEG",
           restartTitle: 'Le serveur va redémarrer',
           restartDesc:
