@@ -196,7 +196,7 @@ const BundleUpload = ({
       {sent && (
         <div className="flex min-w-0 flex-col gap-1">
           <Progress percent={percent} size="small" showInfo={false} status="active" />
-          <span className="text-xs text-neutral-500">
+          <span className="text-sm text-neutral-500">
             {isVerifying
               ? t('settings.update.local.verifying')
               : `${t('settings.update.local.uploading')} ${t('settings.system.monitor.sizeOf', {

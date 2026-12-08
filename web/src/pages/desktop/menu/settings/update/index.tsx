@@ -944,7 +944,7 @@ const StatusRow = ({ busy = false, error = false, title, text, buttons }: Status
         {title && <span className="text-sm text-neutral-300">{title}</span>}
         {(busy || text) && (
           <span
-            className={`flex items-center gap-2 text-xs wrap-break-word ${error ? 'text-red-400' : 'text-neutral-500'}`}
+            className={`flex items-center gap-2 text-sm wrap-break-word ${error ? 'text-red-400' : 'text-neutral-500'}`}
           >
             {busy && (
               <Spin
