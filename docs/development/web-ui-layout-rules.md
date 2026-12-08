@@ -111,7 +111,9 @@ and the dialog and toast helpers in `web/src/lib/feedback.ts`.
 17. An action that runs something is a row with a caption and a button
     (Restart, Stop). Destructive, irreversible or disruptive actions (Logout,
     Reboot, Uninstall) go in a bar at the end of the page, under a hairline, as
-    red outline buttons (`danger`, not `type="primary"`).
+    red outline buttons (`danger`, not `type="primary"`). While an upload runs, its
+    progress bar and "Uploading 9 MB of 41 MB" are the caption of the row, and the
+    button is disabled.
 18. A primary (blue) button is the one main positive action of a page or state.
     An action that needs a confirmation uses one of two forms, by how much there is to say:
     - `Popconfirm`, a popover on the button, when the question fits on one line (Restart

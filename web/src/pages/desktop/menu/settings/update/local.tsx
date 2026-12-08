@@ -78,6 +78,13 @@ const BundleUpload = ({
   const [error, setError] = useState('');
   // bytes sent so far, or undefined while nothing is being uploaded
   const [sent, setSent] = useState<{ loaded: number; total: number }>();
+  // from the file choice to the end of the upload, so the button cannot start a second one
+  const [working, setWorking] = useState(false);
+
+  function markBusy(busy: boolean) {
+    setWorking(busy);
+    setBusy(busy);
+  }
 
   async function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -110,16 +117,16 @@ const BundleUpload = ({
   }
 
   async function turnDiskOffAndUpload(file: File) {
-    setBusy(true);
+    markBusy(true);
     // The button toggles, so only press it while the disk is still on.
     const state = await attempt(() => getVirtualDevice(), { quiet: true });
     const rsp = state?.data?.disk ? await attempt(() => updateVirtualDevice('disk')) : state;
-    setBusy(false);
+    markBusy(false);
     if (rsp) await upload(file);
   }
 
   async function upload(file: File) {
-    setBusy(true);
+    markBusy(true);
     const data = new FormData();
     data.append('file', file);
 
@@ -128,7 +135,7 @@ const BundleUpload = ({
     const refusal = await check(file.size);
     if (refusal) {
       showFailure(refusal);
-      setBusy(false);
+      markBusy(false);
       return;
     }
 
@@ -150,7 +157,7 @@ const BundleUpload = ({
       showFailure(err instanceof Error ? err.message : undefined);
     } finally {
       setSent(undefined);
-      setBusy(false);
+      markBusy(false);
     }
   }
 
@@ -176,7 +183,23 @@ const BundleUpload = ({
             )}
           </span>
         }
-        description={error || description}
+        description={
+          sent ? (
+            <div className="flex flex-col gap-1 pt-1">
+              <Progress percent={percent} size="small" showInfo={false} status="active" />
+              <span>
+                {isVerifying
+                  ? t('settings.update.local.verifying')
+                  : `${t('settings.update.local.uploading')} ${t('settings.system.monitor.sizeOf', {
+                      used: megabytes(sent.loaded),
+                      total: megabytes(sent.total)
+                    })}`}
+              </span>
+            </div>
+          ) : (
+            error || description
+          )
+        }
         inline
       >
         <input
@@ -187,25 +210,12 @@ const BundleUpload = ({
           className="hidden"
         />
         <Button
-          disabled={disabled || !localKey?.configured}
+          disabled={disabled || working || !localKey?.configured}
           onClick={() => inputRef.current?.click()}
         >
           {t('settings.update.local.choose')}
         </Button>
       </SettingRow>
-      {sent && (
-        <div className="flex min-w-0 flex-col gap-1">
-          <Progress percent={percent} size="small" showInfo={false} status="active" />
-          <span className="text-sm text-neutral-500">
-            {isVerifying
-              ? t('settings.update.local.verifying')
-              : `${t('settings.update.local.uploading')} ${t('settings.system.monitor.sizeOf', {
-                  used: megabytes(sent.loaded),
-                  total: megabytes(sent.total)
-                })}`}
-          </span>
-        </div>
-      )}
     </>
   );
 };
@@ -267,8 +277,7 @@ export const LocalKeyRow = ({
         inline
       >
         <div className="flex gap-2">
-          <Button onClick={() => setOpen(true)}>{t('settings.update.local.keySet')}</Button>
-          {key?.configured && (
+          {key?.configured ? (
             <Button
               danger
               onClick={() => {
@@ -278,6 +287,8 @@ export const LocalKeyRow = ({
             >
               {t('common.remove')}
             </Button>
+          ) : (
+            <Button onClick={() => setOpen(true)}>{t('settings.update.local.keySet')}</Button>
           )}
         </div>
       </SettingRow>

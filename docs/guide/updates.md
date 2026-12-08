@@ -120,7 +120,8 @@ with a key of your own and upload it.
    two-factor also enters a fresh code (one that just signed you in cannot be
    used again, so wait for the next). Without a key, the
    device refuses every bundle upload and every install of an uploaded bundle,
-   whoever signed it.
+   whoever signed it. While a key is set the row shows **Remove** instead of **Set key**;
+   remove the key to set another.
 3. Build the metadata with
    `SYSTEM_UPDATE_SIGNING_KEY=local.pem SYSTEM_UPDATE_SIGNATURE_KEY_ID=local CHANNEL=dev scripts/create-system-update-metadata.sh <version> hnanokvm-system-<version> <archive> system-latest.json`.
    This also writes `system-latest.json.sig`.

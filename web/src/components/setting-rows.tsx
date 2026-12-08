@@ -78,7 +78,7 @@ export const SettingRow = ({
   children
 }: {
   label: ReactNode;
-  description?: string;
+  description?: ReactNode;
   error?: string;
   isSwitch?: boolean;
   // keeps a narrow control on the label's row on a phone instead of under it
@@ -93,7 +93,7 @@ export const SettingRow = ({
     <div className="flex min-w-0 flex-col gap-0.5 sm:flex-1">
       <span className="text-sm text-neutral-300">{label}</span>
       {description && (
-        <span className="text-xs leading-snug wrap-break-word text-neutral-500">{description}</span>
+        <div className="text-xs leading-snug wrap-break-word text-neutral-500">{description}</div>
       )}
     </div>
     <div
