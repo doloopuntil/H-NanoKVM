@@ -436,8 +436,8 @@ const zh = {
         },
         oled: {
           title: 'OLED 超时',
-          description: '设置 OLED 屏幕自动休眠时间',
-          keepOn: '保持 OLED 常亮',
+          description: 'OLED 屏幕熄灭前的空闲时间',
+          keepOn: 'OLED 常亮',
           keepOnDescription: '从不关闭 OLED 屏幕'
         },
         ssh: {
@@ -478,7 +478,7 @@ const zh = {
           relative: '相对模式'
         },
         sessionLock: {
-          title: '闲置时锁定会话',
+          title: '会话锁定',
           description: '超过此时间后要求重新登录'
         },
         mdns: {
@@ -488,7 +488,7 @@ const zh = {
         hdmi: {
           description: '启用 HDMI/显示器 输出功能',
           idleTimeoutTitle: '无观看者自动停止采集',
-          idleTimeoutDescription: '没有活跃观看者后停止 HDMI 采集，0 表示永不停止'
+          idleTimeoutDescription: 'HDMI 采集停止前无观看者的时间'
         },
         hidOnly: 'HID-Only 模式',
         hidOnlyDesc: '当鼠标或键盘停止响应时，改善与主机的兼容性',
@@ -586,7 +586,7 @@ const zh = {
           lastRenewal: '上次续期',
           renewed: '已续期',
           failed: '失败',
-          renewNow: '立即续期',
+          renewNow: '证书续期',
           renewNowDesc: '无需等待，申请新证书',
           renewBtn: '续期',
           applyTitle: '更改证书',
@@ -658,7 +658,7 @@ const zh = {
             description: '以制造商指定的更高处理器和视频时钟频率启动',
             tip: '如果设备在超频下无法启动，必须重新刷写 SD 卡',
             unavailable: '此系统镜像不包含该选项',
-            keepTitle: '更新后保持超频',
+            keepTitle: '更新后超频',
             keepDescription: '除非开启此项，否则系统更新后设备将恢复为标准时钟',
             confirmTitle: '启用时钟超频？',
             confirmText:
@@ -723,7 +723,7 @@ const zh = {
           invalidServers: '请至少输入一个 NTP 服务器',
           maxServers: '最多允许 {{count}} 个 NTP 服务器',
           refresh: '刷新',
-          syncNowTitle: '服务器同步',
+          syncNowTitle: '时间同步',
           syncNow: '同步',
           syncNowDesc: '立即用 NTP 服务器设置时钟',
           save: '保存',
@@ -814,7 +814,7 @@ const zh = {
         testFailed: '发送测试日志失败',
         remote: {
           title: '远程日志记录',
-          forward: '转发系统日志',
+          forward: '系统日志转发',
           description: '将系统消息转发到远程服务器',
           host: '服务器',
           hostDesc: 'Syslog 服务器的主机名或 IPv4 地址',
@@ -832,12 +832,12 @@ const zh = {
           rotationsDesc: '保留的已轮转日志文件数量',
           compact: '紧凑输出',
           compactDesc: '在每行中省略主机名和 facility',
-          stripTimestamps: '去除时间戳',
+          stripTimestamps: '时间戳移除',
           stripTimestampsDesc: '移除发送方添加的时间戳；syslog 会添加自己的时间戳'
         },
         kernel: {
           title: '内核日志记录',
-          enabled: '转发内核日志',
+          enabled: '内核日志捕获',
           enabledDesc: '将内核消息记录到系统日志',
           consoleLevel: '控制台级别',
           consoleLevelDesc: '内核消息输出到控制台所需的最低紧急程度'
@@ -896,7 +896,7 @@ const zh = {
         description: '通过 WireGuard 隧道访问此 KVM',
         unavailable: '此设备上未安装 WireGuard',
         blocked: '防火墙偏执模式会阻止 WireGuard',
-        needsKey: '开启 WireGuard 之前请先设置或生成私钥',
+        needsKey: 'WireGuard 需要私钥。请先设置或生成。',
         saved: 'WireGuard 设置已保存',
         save: '保存更改',
         unsaved: '未保存的更改',
@@ -938,7 +938,7 @@ const zh = {
         peer: {
           title: '对端',
           publicKey: '公钥',
-          publicKeyDescription: '您所连接的对端的公钥',
+          publicKeyDescription: '远程对端的公钥',
           server: '服务器',
           serverDescription: '对端的主机名或 IP 地址',
           port: '端口',
@@ -963,17 +963,17 @@ const zh = {
           tip: '如果启用内存优化后问题依然存在，可以尝试启用交换文件',
           sizeTip: '这会将文件大小设置为 128MB，可以在「设置 > 系统 > 性能」中修改'
         },
-        restartTitle: '维护重启',
+        restartTitle: '服务重启',
         restartDesc: '应用更改的设置，或在 Tailscale 卡住时重新连接',
         restartBtn: '重启',
         restart: '确定要重启 Tailscale 吗？',
-        bootTitle: '自动启动',
+        bootTitle: '服务自动启动',
         stop: '确定要停止 Tailscale 吗？',
         bootDesc: '立即启动 Tailscale，并在每次设备开机时启动，关闭后会停止',
         stopConfirm: '服务将停止，且不会自动启动。此 KVM 将无法再通过你的 Tailscale 网络访问。',
         startTimeout: 'Tailscale 启动时间过长，请稍后再检查',
         loading: '加载中...',
-        notInstall: '未检测到 Tailscale，请先安装',
+        notInstall: '未安装 Tailscale',
         install: '安装',
         installing: '安装中',
         failed: '安装失败',
@@ -984,8 +984,8 @@ const zh = {
         upTailscale: '将 tailscale 上传到设备的 /usr/bin/ 目录',
         upTailscaled: '将 tailscaled 上传到设备的 /usr/sbin/ 目录',
         refresh: '刷新页面',
-        notRunning: 'Tailscale 未运行。请开启“自动启动”以启动。',
-        notLogin: '该设备尚未绑定，请点击登录并将这台设备绑定到您的账号。',
+        notRunning: 'Tailscale 未运行。请开启“服务自动启动”以启动。',
+        notLogin: '该设备尚未绑定。请登录以将其绑定到您的账号。',
         urlPeriod: '该链接10分钟内有效',
         loginAt: '请在此登录',
         login: '登录',
@@ -1146,7 +1146,7 @@ const zh = {
           regenerateFailed: '无法生成新备份码',
           download: '下载',
           copyFailed: '无法复制。请选中备份码后手动复制。',
-          requireTitle: '强制两步验证',
+          requireTitle: '两步验证要求',
           requireDescription: '未设置两步验证的账号必须先设置才能使用设备',
           requireFailed: '无法更改该要求',
           requiredTitle: '需要两步验证',

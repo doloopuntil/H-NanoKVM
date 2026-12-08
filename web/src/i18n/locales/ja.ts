@@ -459,8 +459,8 @@ const ja = {
         },
         oled: {
           title: 'OLED のタイムアウト',
-          description: 'OLED 画面の自動スリープ時間',
-          keepOn: 'OLED を常にオンにする',
+          description: 'OLED 画面が消灯するまでの待機時間',
+          keepOn: 'OLED 常時オン',
           keepOnDescription: 'OLED 画面を消灯しません'
         },
         ssh: {
@@ -503,7 +503,7 @@ const ja = {
           relative: '相対モード'
         },
         sessionLock: {
-          title: '非アクティブ時にセッションをロック',
+          title: 'セッションロック',
           description: 'この時間後に再ログインを要求します'
         },
         mdns: {
@@ -514,7 +514,7 @@ const ja = {
           description: 'HDMI/モニター 出力機能を有効にする',
           idleTimeoutTitle: 'キャプチャのアイドルタイムアウト',
           idleTimeoutDescription:
-            'アクティブな閲覧者がいない状態が次の時間続いたら HDMI キャプチャを停止'
+            '視聴者がいない状態から HDMI キャプチャが停止するまでの時間'
         },
         hidOnly: 'HID-Only モード',
         hidOnlyDesc: 'マウスやキーボードが反応しなくなった場合に、ホストとの互換性を高めます',
@@ -618,7 +618,7 @@ const ja = {
           lastRenewal: '前回の更新',
           renewed: '更新済み',
           failed: '失敗',
-          renewNow: '今すぐ更新',
+          renewNow: '証明書の更新',
           renewNowDesc: '待たずに新しい証明書を要求',
           renewBtn: '更新',
           applyTitle: '証明書を変更',
@@ -693,7 +693,7 @@ const ja = {
             description: 'メーカー指定の高いプロセッサとビデオのクロックで起動します',
             tip: 'オーバードライブで起動しない場合は、SD カードの書き直しが必要です',
             unavailable: 'このシステムイメージには含まれていません',
-            keepTitle: '更新後もオーバードライブを維持',
+            keepTitle: '更新後のオーバードライブ',
             keepDescription:
               'これをオンにしない限り、システム更新後はデバイスが標準クロックに戻ります',
             confirmTitle: 'クロックのオーバードライブを有効にしますか？',
@@ -759,7 +759,7 @@ const ja = {
           invalidServers: '少なくとも 1 つの NTP サーバーを入力してください',
           maxServers: '最大 {{count}} 個の NTP サーバーを指定できます',
           refresh: '更新',
-          syncNowTitle: 'サーバー同期',
+          syncNowTitle: '時刻同期',
           syncNow: '同期',
           syncNowDesc: 'NTP サーバーから今すぐ時刻を設定します',
           save: '保存',
@@ -854,7 +854,7 @@ const ja = {
         testFailed: 'テストログの送信に失敗しました',
         remote: {
           title: 'リモートログ記録',
-          forward: 'システムログを転送',
+          forward: 'システムログ転送',
           description: 'システムメッセージをリモートサーバーへ転送します',
           host: 'サーバー',
           hostDesc: 'Syslog サーバーのホスト名または IPv4 アドレス',
@@ -873,13 +873,13 @@ const ja = {
           rotationsDesc: '保持するローテーション済みログファイルの数',
           compact: 'コンパクト出力',
           compactDesc: '各行からホスト名とファシリティを省略します',
-          stripTimestamps: 'タイムスタンプを削除',
+          stripTimestamps: 'タイムスタンプの削除',
           stripTimestampsDesc:
             '送信側が付けたタイムスタンプを削除します。syslog が独自のものを付けます'
         },
         kernel: {
           title: 'カーネルログ記録',
-          enabled: 'カーネルログを転送',
+          enabled: 'カーネルログの取得',
           enabledDesc: 'カーネルメッセージをシステムログに記録します',
           consoleLevel: 'コンソールレベル',
           consoleLevelDesc: 'カーネルメッセージをコンソールに出力する最小の緊急度'
@@ -938,7 +938,7 @@ const ja = {
         description: 'WireGuard トンネル経由でこの KVM にアクセスします',
         unavailable: 'このデバイスには WireGuard がインストールされていません',
         blocked: 'ファイアウォールのパラノイドモードでは WireGuard がブロックされます',
-        needsKey: 'WireGuard をオンにする前に秘密鍵を設定または生成してください',
+        needsKey: 'WireGuard には秘密鍵が必要です。先に設定または生成してください。',
         saved: 'WireGuard の設定を保存しました',
         save: '変更を保存',
         unsaved: '未保存の変更',
@@ -981,7 +981,7 @@ const ja = {
         peer: {
           title: 'ピア',
           publicKey: '公開鍵',
-          publicKeyDescription: '接続先のピアの公開鍵',
+          publicKeyDescription: 'リモートピアの公開鍵',
           server: 'サーバー',
           serverDescription: 'ピアのホスト名または IP アドレス',
           port: 'ポート',
@@ -1008,17 +1008,17 @@ const ja = {
           sizeTip:
             'ファイルサイズは 128MB に設定されます。サイズは「設定 > システム > パフォーマンス」で変更できます'
         },
-        restartTitle: 'メンテナンス再起動',
+        restartTitle: 'サービスの再起動',
         restartDesc: '変更した設定を適用します。Tailscale が停止したときは再接続します',
         restartBtn: '再起動',
         restart: 'Tailscale を再起動しますか？',
-        bootTitle: '自動的に開始',
+        bootTitle: 'サービスの自動開始',
         stop: 'Tailscale を停止しますか？',
         bootDesc: 'Tailscale を今すぐ開始し、デバイスの起動のたびに開始します。オフにすると停止します',
         stopConfirm: 'サービスは停止し、自動的には開始されません。この KVM は Tailscale ネットワーク経由で接続できなくなります。',
         startTimeout: 'Tailscale の起動に時間がかかっています。しばらくしてからもう一度確認してください',
         loading: '読み込み中...',
-        notInstall: 'Tailscale が見つかりません、インストールしてください',
+        notInstall: 'Tailscale がインストールされていません',
         install: 'インストール',
         installing: 'インストール中',
         failed: 'インストールに失敗しました',
@@ -1029,7 +1029,7 @@ const ja = {
         upTailscale: 'tailscale ファイルをデバイスの /usr/bin ディレクトリにアップロードします',
         upTailscaled: 'tailscaled ファイルをデバイスの /usr/sbin ディレクトリにアップロードします',
         refresh: 'ページを更新します',
-        notRunning: 'Tailscale は実行されていません。"自動的に開始" をオンにして開始してください。',
+        notRunning: 'Tailscale は実行されていません。"サービスの自動開始" をオンにして開始してください。',
         notLogin:
           'このデバイスはまだバインドされていません。ログインしてデバイスをアカウントにバインドしてください。',
         urlPeriod: 'この URL は 10 分間有効です',
@@ -1163,7 +1163,7 @@ const ja = {
           title: 'セッション'
         },
         logoutOnClose: {
-          title: 'ブラウザを閉じたらログアウト',
+          title: 'ブラウザ終了時のログアウト',
           description: 'セッションを開いたままにせず、ブラウザを閉じたときに終了します'
         },
         totp: {
@@ -1206,7 +1206,7 @@ const ja = {
           regenerateFailed: '新しいバックアップコードを発行できませんでした',
           download: 'ダウンロード',
           copyFailed: 'コピーできませんでした。コードを選択して手動でコピーしてください。',
-          requireTitle: '二要素認証を必須にする',
+          requireTitle: '二要素認証の必須化',
           requireDescription:
             '二要素認証を設定していないアカウントは、デバイスを使用する前に設定する必要があります',
           requireFailed: '要件を変更できませんでした',

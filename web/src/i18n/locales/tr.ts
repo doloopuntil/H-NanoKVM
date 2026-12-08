@@ -454,8 +454,8 @@ const tr = {
         },
         oled: {
           title: 'OLED zaman aşımı',
-          description: 'OLED ekranı şu süreden sonra kapat',
-          keepOn: "OLED'i açık tut",
+          description: 'OLED ekran kapanmadan önceki boşta kalma süresi',
+          keepOn: 'OLED her zaman açık',
           keepOnDescription: 'OLED ekranı hiç kapatma'
         },
         ssh: {
@@ -499,7 +499,7 @@ const tr = {
           relative: 'Bağıl mod'
         },
         sessionLock: {
-          title: 'Etkin değilken oturumu kilitle',
+          title: 'Oturum kilidi',
           description: 'Bu süreden sonra yeniden giriş iste'
         },
         mdns: {
@@ -510,7 +510,7 @@ const tr = {
           description: 'HDMI/Monitör çıktısını aktifleştir',
           idleTimeoutTitle: 'Etkin olmayan yakalama zaman aşımı',
           idleTimeoutDescription:
-            'Etkin görüntüleyici olmadığında HDMI yakalamayı şu süre sonunda durdur:'
+            'HDMI yakalama durmadan önce izleyicisiz geçen süre'
         },
         hidOnly: 'HID-Only modu',
         hidOnlyDesc: 'Fare veya klavye yanıt vermeyi bırakırsa ana bilgisayarla uyumluluğu artırır',
@@ -615,7 +615,7 @@ const tr = {
           lastRenewal: 'Son yenileme',
           renewed: 'Yenilendi',
           failed: 'Başarısız',
-          renewNow: 'Şimdi yenile',
+          renewNow: 'Sertifika yenileme',
           renewNowDesc: 'Beklemeden yeni sertifika iste',
           renewBtn: 'Yenile',
           applyTitle: 'Sertifikayı değiştir',
@@ -691,7 +691,7 @@ const tr = {
               'Üreticinin belirlediği daha yüksek işlemci ve video saat hızlarıyla başlat',
             tip: 'Cihaz hız aşırtmayla başlamazsa SD kartın yeniden yazılması gerekir',
             unavailable: 'Bu sistem imajına dahil değil',
-            keepTitle: 'Güncellemelerden sonra overdrive korunsun',
+            keepTitle: 'Güncellemeler sonrası overdrive',
             keepDescription:
               'Bu seçenek açık değilse sistem güncellemesi cihazı standart saat hızlarına döndürür',
             confirmTitle: 'Saat hız aşırtma etkinleştirilsin mi?',
@@ -757,7 +757,7 @@ const tr = {
           invalidServers: 'En az bir NTP sunucusu girin',
           maxServers: 'En fazla {{count}} NTP sunucusuna izin verilir',
           refresh: 'Yenile',
-          syncNowTitle: 'Sunucu eşitlemesi',
+          syncNowTitle: 'Zaman eşitlemesi',
           syncNow: 'Eşitle',
           syncNowDesc: 'Saati şimdi NTP sunucularından ayarla',
           save: 'Kaydet',
@@ -852,7 +852,7 @@ const tr = {
         testFailed: 'Test günlüğü gönderilemedi',
         remote: {
           title: 'Uzak günlük kaydı',
-          forward: 'Sistem günlüğünü ilet',
+          forward: 'Sistem günlüğü iletimi',
           description: 'Sistem iletilerini uzak bir sunucuya ilet',
           host: 'Sunucu',
           hostDesc: 'Syslog sunucusunun ana bilgisayar adı veya IPv4 adresi',
@@ -871,13 +871,13 @@ const tr = {
           rotationsDesc: 'Saklanan döndürülmüş günlük dosyalarının sayısı',
           compact: 'Kompakt çıktı',
           compactDesc: 'Her satırdan ana bilgisayar adını ve facility değerini çıkar',
-          stripTimestamps: 'Zaman damgalarını kaldır',
+          stripTimestamps: 'Zaman damgası kaldırma',
           stripTimestampsDesc:
             'Gönderenin eklediği zaman damgalarını kaldır; syslog kendisininkini ekler'
         },
         kernel: {
           title: 'Kernel günlük kaydı',
-          enabled: 'Kernel günlüğünü ilet',
+          enabled: 'Kernel günlüğü yakalama',
           enabledDesc: 'Kernel iletilerini sistem günlüğüne kaydet',
           consoleLevel: 'Konsol seviyesi',
           consoleLevelDesc: 'Bir kernel iletisinin konsola yazdırılması için en düşük aciliyet'
@@ -936,7 +936,7 @@ const tr = {
         description: "Bu KVM'ye bir WireGuard tüneli üzerinden erişin",
         unavailable: 'WireGuard bu cihazda yüklü değil',
         blocked: "Güvenlik duvarının Paranoyak modu WireGuard'ı engeller",
-        needsKey: "WireGuard'ı açmadan önce bir özel anahtar ayarlayın veya oluşturun",
+        needsKey: 'WireGuard için bir özel anahtar gerekir. Önce bir tane ayarlayın veya oluşturun.',
         saved: 'WireGuard ayarları kaydedildi',
         save: 'Değişiklikleri kaydet',
         unsaved: 'Kaydedilmemiş değişiklikler',
@@ -980,7 +980,7 @@ const tr = {
         peer: {
           title: 'Eş',
           publicKey: 'Genel anahtar',
-          publicKeyDescription: 'Bağlandığınız eşin genel anahtarı',
+          publicKeyDescription: 'Uzak eşin genel anahtarı',
           server: 'Sunucu',
           serverDescription: 'Eşin ana bilgisayar adı veya IP adresi',
           port: 'Port',
@@ -1007,17 +1007,17 @@ const tr = {
           sizeTip:
             'Bu, dosya boyutunu 128MB olarak ayarlar; Ayarlar > Sistem > Performans bölümünden değiştirebilirsiniz'
         },
-        restartTitle: 'Bakım yeniden başlatması',
+        restartTitle: 'Hizmeti yeniden başlatma',
         restartDesc: 'Değişen ayarları uygular veya Tailscale takılırsa yeniden bağlanır',
         restartBtn: 'Yeniden başlat',
         restart: "Tailscale'i yeniden başlat?",
-        bootTitle: 'Otomatik başlat',
+        bootTitle: 'Hizmetin otomatik başlatılması',
         stop: "Tailscale'i durdur?",
         bootDesc: "Tailscale'i şimdi ve cihaz her açıldığında başlatır, kapatmak durdurur",
         stopConfirm: 'Hizmet durdurulacak ve otomatik olarak başlamayacak. Bu KVM artık Tailscale ağınız üzerinden erişilemeyecek.',
         startTimeout: 'Tailscale çok uzun sürede başlıyor, birazdan tekrar kontrol edin',
         loading: 'Yükleniyor...',
-        notInstall: 'Tailscale bulunamadı, lütfen yükleyin',
+        notInstall: 'Tailscale yüklü değil',
         install: 'Yükle',
         installing: 'Yükleniyor',
         failed: 'Yükleme başarısız oldu',
@@ -1028,10 +1028,10 @@ const tr = {
         upTailscale: 'tailscale dosyasını cihazın /usr/bin dizinine yükleyin',
         upTailscaled: 'tailscaled dosyasını cihazın /usr/sbin dizinine yükleyin',
         refresh: 'İçinde bulunduğunuz sayfayı yenileyin',
-        notRunning: 'Tailscale çalışmıyor. Başlatmak için "Otomatik başlat" seçeneğini açın.',
-        notLogin: 'Cihaz bağlı değil. Lütfen giriş yapıp cihazınızı hesabınıza bağlayın.',
+        notRunning: 'Tailscale çalışmıyor. Başlatmak için "Hizmetin otomatik başlatılması" seçeneğini açın.',
+        notLogin: 'Cihaz henüz bağlanmadı. Hesabınıza bağlamak için giriş yapın.',
         urlPeriod: 'Adres sadece 10 dakika boyunca geçerlidir',
-        loginAt: 'Lütfen şu adreste oturum açın',
+        loginAt: 'Şu adreste oturum açın',
         login: 'Giriş yap',
         loginSuccess: 'Giriş yapıldı',
         deviceName: 'Cihaz adı',
@@ -1160,7 +1160,7 @@ const tr = {
           title: 'Oturum'
         },
         logoutOnClose: {
-          title: 'Tarayıcı kapanınca oturumu kapat',
+          title: 'Tarayıcı kapanınca oturum kapatma',
           description: 'Oturumu açık tutmak yerine tarayıcı kapatıldığında sonlandır'
         },
         totp: {
@@ -1203,7 +1203,7 @@ const tr = {
           regenerateFailed: 'Yeni yedek kodlar oluşturulamadı',
           download: 'İndir',
           copyFailed: 'Kopyalanamadı. Kodları seçip elle kopyalayın.',
-          requireTitle: 'İki adımlı doğrulamayı zorunlu kıl',
+          requireTitle: 'İki adımlı doğrulama zorunluluğu',
           requireDescription:
             'İki adımlı doğrulaması olmayan bir hesabın cihazı kullanmadan önce kurması gerekir',
           requireFailed: 'Gereksinim değiştirilemedi',

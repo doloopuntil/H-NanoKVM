@@ -77,14 +77,14 @@ export const Tailscale = ({ setIsLocked }: TailscaleProps) => {
             <>
               <SectionDivider />
 
+              <Service enabled={status.state !== 'notRunning'} onSuccess={reload} />
+
+              <SectionDivider />
+
               <SettingSection title={t('settings.tailscale.performance')}>
                 <Memory />
                 <Swap />
               </SettingSection>
-
-              <SectionDivider />
-
-              <Service enabled={status.state !== 'notRunning'} onSuccess={reload} />
 
               <SectionDivider />
 

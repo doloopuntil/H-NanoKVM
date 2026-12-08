@@ -456,8 +456,8 @@ const ca = {
         },
         oled: {
           title: "Temps d'espera de l'OLED",
-          description: 'Apagar pantalla OLED després de',
-          keepOn: "Mantén l'OLED encesa",
+          description: "Temps d'inactivitat abans que s'apagui la pantalla OLED",
+          keepOn: 'OLED sempre encesa',
           keepOnDescription: 'No apaguis mai la pantalla OLED'
         },
         ssh: {
@@ -501,7 +501,7 @@ const ca = {
           relative: 'Mode relatiu'
         },
         sessionLock: {
-          title: 'Bloqueja la sessió quan estigui inactiva',
+          title: 'Bloqueig de sessió',
           description: "Demana iniciar sessió de nou després d'aquest temps"
         },
         mdns: {
@@ -512,7 +512,7 @@ const ca = {
           description: 'Activa la sortida HDMI',
           idleTimeoutTitle: "Temps d'espera d'inactivitat de captura",
           idleTimeoutDescription:
-            'Atura la captura HDMI després de no detectar espectadors actius durant'
+            "Temps sense espectadors abans que s'aturi la captura HDMI"
         },
         hidOnly: 'Mode HID-Only',
         hidOnlyDesc:
@@ -601,7 +601,7 @@ const ca = {
         },
         certificate: {
           title: 'Certificat',
-          desc: "D'on prové el certificat HTTPS",
+          desc: 'Origen del certificat HTTPS',
           requesting: "S'està sol·licitant el certificat",
           selfSigned: 'Autosignat',
           domain: 'Domini',
@@ -618,7 +618,7 @@ const ca = {
           lastRenewal: 'Última renovació',
           renewed: 'Renovat',
           failed: 'Ha fallat',
-          renewNow: 'Renova ara',
+          renewNow: 'Renovació del certificat',
           renewNowDesc: 'Sol·licita un nou certificat sense esperar',
           renewBtn: 'Renova',
           applyTitle: 'Canvia el certificat',
@@ -696,7 +696,7 @@ const ca = {
               'Arrenca amb les freqüències més altes de processador i de vídeo especificades pel fabricant',
             tip: 'Si el dispositiu no arrenca amb el sobreesforç, cal tornar a gravar la targeta SD',
             unavailable: 'No inclòs en aquesta imatge del sistema',
-            keepTitle: "Mantén l'overdrive després d'actualitzar",
+            keepTitle: "Overdrive després d'actualitzar",
             keepDescription:
               'Una actualització del sistema torna el dispositiu als rellotges estàndard si això no està activat',
             confirmTitle: 'Activar el sobreesforç de rellotge?',
@@ -762,7 +762,7 @@ const ca = {
           invalidServers: 'Introdueix almenys un servidor NTP',
           maxServers: 'Es permeten com a màxim {{count}} servidors NTP',
           refresh: 'Actualitza',
-          syncNowTitle: 'Sincronització amb el servidor',
+          syncNowTitle: "Sincronització de l'hora",
           syncNow: 'Sincronitza',
           syncNowDesc: 'Ajusta el rellotge amb els servidors NTP ara',
           save: 'Desa',
@@ -857,7 +857,7 @@ const ca = {
         testFailed: "No s'ha pogut enviar el registre de prova",
         remote: {
           title: 'Registre remot',
-          forward: 'Reenvia el registre del sistema',
+          forward: 'Reenviament del registre del sistema',
           description: 'Reenvia els missatges del sistema a un servidor remot',
           host: 'Servidor',
           hostDesc: "Nom d'amfitrió o adreça IPv4 del servidor syslog",
@@ -876,14 +876,14 @@ const ca = {
           rotationsDesc: 'Nombre de fitxers de registre rotats que es conserven',
           compact: 'Sortida compacta',
           compactDesc: "Ometeix el nom d'amfitrió i la facilitat de cada línia",
-          stripTimestamps: 'Elimina marques de temps',
+          stripTimestamps: 'Eliminació de marques de temps',
           stripTimestampsDesc:
             "Elimina les marques de temps afegides per l'emissor; syslog afegeix les seves"
         },
         kernel: {
           title: 'Registre del kernel',
-          enabled: 'Reenvia el registre del kernel',
-          enabledDesc: 'Captura els missatges del kernel al registre del sistema',
+          enabled: 'Captura del registre del kernel',
+          enabledDesc: 'Escriu els missatges del kernel al registre del sistema',
           consoleLevel: 'Nivell de consola',
           consoleLevelDesc:
             "Urgència mínima perquè un missatge del kernel s'imprimeixi a la consola"
@@ -942,7 +942,7 @@ const ca = {
         description: 'Accedeix a aquest KVM mitjançant un túnel WireGuard',
         unavailable: 'WireGuard no està instal·lat en aquest dispositiu',
         blocked: 'El mode del tallafoc Paranoic bloqueja WireGuard',
-        needsKey: "Defineix o genera una clau privada abans d'activar WireGuard",
+        needsKey: "WireGuard necessita una clau privada. Defineix-ne o genera'n una abans.",
         saved: "S'ha desat la configuració de WireGuard",
         save: 'Desa els canvis',
         unsaved: 'Canvis no desats',
@@ -986,7 +986,7 @@ const ca = {
         peer: {
           title: 'Peer',
           publicKey: 'Clau pública',
-          publicKeyDescription: 'Clau pública del peer al qual et connectes',
+          publicKeyDescription: 'Clau pública del peer remot',
           server: 'Servidor',
           serverDescription: "Nom d'amfitrió o adreça IP del peer",
           port: 'Port',
@@ -1012,17 +1012,17 @@ const ca = {
           sizeTip:
             'Això estableix la mida del fitxer a 128MB; ajusta-la a Configuració > Sistema > Rendiment'
         },
-        restartTitle: 'Reinici de manteniment',
+        restartTitle: 'Reinici del servei',
         restartDesc: 'Aplica els canvis de configuració o reconnecta si Tailscale es queda encallat',
         restartBtn: 'Reinicia',
         restart: 'Reiniciar Tailscale?',
-        bootTitle: 'Inicia automàticament',
+        bootTitle: 'Inici automàtic del servei',
         stop: 'Aturar Tailscale?',
         bootDesc: "Inicia Tailscale ara i cada vegada que s'engega el dispositiu; si el desactives, s'atura",
         stopConfirm: "El servei s'aturarà i no s'iniciarà automàticament. Aquest KVM deixarà de ser accessible a través de la teva xarxa Tailscale.",
         startTimeout: "Tailscale triga massa a iniciar-se, torna-ho a comprovar d'aquí un moment",
         loading: 'Carregant...',
-        notInstall: 'Tailscale no instal·lat, instal·la-ho',
+        notInstall: 'Tailscale no està instal·lat',
         install: 'Instal·la',
         installing: 'Instal·lant',
         failed: 'Error en la instal·lació',
@@ -1033,8 +1033,8 @@ const ca = {
         upTailscale: 'Puja tailscale al directori /usr/bin/ del dispositiu',
         upTailscaled: 'Puja tailscaled al directori /usr/sbin/ del dispositiu',
         refresh: 'Actualitza la pàgina',
-        notRunning: 'Tailscale no s\'està executant. Activa "Inicia automàticament" per iniciar-lo.',
-        notLogin: 'El dispositiu no està vinculat. Inicia sessió per vincular-lo.',
+        notRunning: 'Tailscale no s\'està executant. Activa "Inici automàtic del servei" per iniciar-lo.',
+        notLogin: 'El dispositiu encara no està vinculat. Inicia la sessió per vincular-lo al teu compte.',
         urlPeriod: 'Aquesta URL és vàlida durant 10 minuts',
         loginAt: 'Inicia la sessió a',
         login: 'Inicia sessió',
@@ -1168,7 +1168,7 @@ const ca = {
           title: 'Sessió'
         },
         logoutOnClose: {
-          title: 'Tanca la sessió en tancar el navegador',
+          title: 'Tancament de sessió en tancar el navegador',
           description:
             'Finalitza la sessió quan es tanca el navegador en lloc de mantenir-la oberta'
         },
@@ -1213,7 +1213,7 @@ const ca = {
           regenerateFailed: "No s'han pogut generar codis de còpia de seguretat nous",
           download: 'Baixa',
           copyFailed: "No s'ha pogut copiar. Selecciona els codis i copia'ls manualment.",
-          requireTitle: "Exigeix l'autenticació de dos factors",
+          requireTitle: 'Requisit de dos factors',
           requireDescription:
             "Un compte sense autenticació de dos factors l'haurà de configurar abans d'utilitzar el dispositiu",
           requireFailed: "No s'ha pogut canviar l'exigència",

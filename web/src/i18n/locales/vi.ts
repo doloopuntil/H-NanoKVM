@@ -451,8 +451,8 @@ const vi = {
         },
         oled: {
           title: 'Thời gian chờ OLED',
-          description: 'Tắt màn hình OLED sau',
-          keepOn: 'Giữ OLED luôn bật',
+          description: 'Thời gian không hoạt động trước khi màn hình OLED tắt',
+          keepOn: 'OLED luôn bật',
           keepOnDescription: 'Không bao giờ tắt màn hình OLED'
         },
         ssh: {
@@ -495,7 +495,7 @@ const vi = {
           relative: 'Chế độ tương đối'
         },
         sessionLock: {
-          title: 'Khóa phiên khi không hoạt động',
+          title: 'Khóa phiên',
           description: 'Yêu cầu đăng nhập lại sau thời gian này'
         },
         mdns: {
@@ -506,7 +506,7 @@ const vi = {
           description: 'Kích hoạt HDMI/đầu ra màn hình',
           idleTimeoutTitle: 'Thời gian chờ khi không hoạt động',
           idleTimeoutDescription:
-            'Dừng việc ghi hình HDMI sau khi không có người xem hoạt động trong'
+            'Thời gian không có người xem trước khi ghi hình HDMI dừng'
         },
         hidOnly: 'Chế độ HID-Only',
         hidOnlyDesc:
@@ -610,7 +610,7 @@ const vi = {
           lastRenewal: 'Lần gia hạn gần nhất',
           renewed: 'Đã gia hạn',
           failed: 'Thất bại',
-          renewNow: 'Gia hạn ngay',
+          renewNow: 'Gia hạn chứng chỉ',
           renewNowDesc: 'Yêu cầu chứng chỉ mới mà không cần chờ',
           renewBtn: 'Gia hạn',
           applyTitle: 'Đổi chứng chỉ',
@@ -686,7 +686,7 @@ const vi = {
               'Khởi động với xung nhịp bộ xử lý và video cao hơn do nhà sản xuất quy định',
             tip: 'Nếu thiết bị không khởi động được với overdrive, thẻ SD phải được ghi lại',
             unavailable: 'Không có trong bản hệ thống này',
-            keepTitle: 'Giữ overdrive sau khi cập nhật',
+            keepTitle: 'Overdrive sau khi cập nhật',
             keepDescription:
               'Bản cập nhật hệ thống đưa thiết bị về xung nhịp tiêu chuẩn nếu tùy chọn này không được bật',
             confirmTitle: 'Bật overdrive xung nhịp?',
@@ -752,7 +752,7 @@ const vi = {
           invalidServers: 'Nhập ít nhất một máy chủ NTP',
           maxServers: 'Cho phép tối đa {{count}} máy chủ NTP',
           refresh: 'Làm mới',
-          syncNowTitle: 'Đồng bộ với máy chủ',
+          syncNowTitle: 'Đồng bộ thời gian',
           syncNow: 'Đồng bộ',
           syncNowDesc: 'Đặt đồng hồ theo máy chủ NTP ngay',
           save: 'Lưu',
@@ -870,7 +870,7 @@ const vi = {
         },
         kernel: {
           title: 'Ghi nhật ký kernel',
-          enabled: 'Chuyển tiếp nhật ký kernel',
+          enabled: 'Thu thập nhật ký kernel',
           enabledDesc: 'Ghi các thông báo kernel vào nhật ký hệ thống',
           consoleLevel: 'Mức console',
           consoleLevelDesc: 'Mức khẩn cấp tối thiểu để thông báo kernel được in ra bảng điều khiển'
@@ -929,7 +929,7 @@ const vi = {
         description: 'Truy cập KVM này qua đường hầm WireGuard',
         unavailable: 'WireGuard chưa được cài đặt trên thiết bị này',
         blocked: 'Chế độ tường lửa Hoang tưởng chặn WireGuard',
-        needsKey: 'Hãy đặt hoặc tạo khóa riêng trước khi bật WireGuard',
+        needsKey: 'WireGuard cần một khóa riêng. Hãy đặt hoặc tạo khóa trước.',
         saved: 'Đã lưu cài đặt WireGuard',
         save: 'Lưu thay đổi',
         unsaved: 'Thay đổi chưa lưu',
@@ -973,7 +973,7 @@ const vi = {
         peer: {
           title: 'Peer',
           publicKey: 'Khóa công khai',
-          publicKeyDescription: 'Khóa công khai của peer mà bạn kết nối tới',
+          publicKeyDescription: 'Khóa công khai của peer từ xa',
           server: 'Máy chủ',
           serverDescription: 'Tên máy chủ hoặc địa chỉ IP của peer',
           port: 'Cổng',
@@ -999,17 +999,17 @@ const vi = {
           sizeTip:
             'Việc này đặt kích thước tệp thành 128MB; có thể điều chỉnh trong Cài đặt > Hệ thống > Hiệu năng'
         },
-        restartTitle: 'Khởi động lại bảo trì',
+        restartTitle: 'Khởi động lại dịch vụ',
         restartDesc: 'Áp dụng cài đặt đã thay đổi, hoặc kết nối lại nếu Tailscale bị treo',
         restartBtn: 'Khởi động lại',
         restart: 'Khởi động lại Tailscale?',
-        bootTitle: 'Tự động khởi động',
+        bootTitle: 'Tự động khởi động dịch vụ',
         stop: 'Dừng Tailscale?',
         bootDesc: 'Khởi động Tailscale ngay và mỗi lần thiết bị khởi động, tắt mục này sẽ dừng nó',
         stopConfirm: 'Dịch vụ sẽ bị dừng và không tự động khởi động. KVM này sẽ không còn truy cập được qua mạng Tailscale của bạn.',
         startTimeout: 'Tailscale khởi động quá lâu, hãy kiểm tra lại sau ít phút',
         loading: 'Đang tải...',
-        notInstall: 'Không tìm thấy Tailscale, vui lòng cài đặt',
+        notInstall: 'Tailscale chưa được cài đặt',
         install: 'Cài đặt',
         installing: 'Đang cài đặt',
         failed: 'Cài đặt thất bại',
@@ -1020,11 +1020,11 @@ const vi = {
         upTailscale: 'Tải tailscale lên thư mục /usr/bin/ của thiết bị',
         upTailscaled: 'Tải tailscaled lên thư mục /usr/sbin/ của thiết bị',
         refresh: 'Làm mới trang hiện tại',
-        notRunning: 'Tailscale chưa chạy. Hãy bật "Tự động khởi động" để khởi động.',
+        notRunning: 'Tailscale chưa chạy. Hãy bật "Tự động khởi động dịch vụ" để khởi động.',
         notLogin:
-          'Thiết bị chưa được liên kết. Vui lòng đăng nhập và liên kết thiết bị này với tài khoản của bạn.',
+          'Thiết bị chưa được liên kết. Đăng nhập để liên kết thiết bị với tài khoản của bạn.',
         urlPeriod: 'URL này có hiệu lực trong 10 phút',
-        loginAt: 'Vui lòng đăng nhập tại',
+        loginAt: 'Đăng nhập tại',
         login: 'Đăng nhập',
         loginSuccess: 'Đăng nhập thành công',
         deviceName: 'Tên thiết bị',
@@ -1195,7 +1195,7 @@ const vi = {
           regenerateFailed: 'Không thể cấp mã dự phòng mới',
           download: 'Tải xuống',
           copyFailed: 'Không thể sao chép. Hãy chọn các mã và sao chép thủ công.',
-          requireTitle: 'Bắt buộc xác thực hai yếu tố',
+          requireTitle: 'Yêu cầu xác thực hai yếu tố',
           requireDescription:
             'Tài khoản chưa có xác thực hai yếu tố phải thiết lập trước khi dùng thiết bị',
           requireFailed: 'Không thể thay đổi yêu cầu',

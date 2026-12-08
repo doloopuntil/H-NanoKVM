@@ -456,8 +456,8 @@ const se = {
         },
         oled: {
           title: 'OLED-timeout',
-          description: 'Stäng av OLED-skärmen efter',
-          keepOn: 'Håll OLED på',
+          description: 'Inaktiv tid innan OLED-skärmen stängs av',
+          keepOn: 'OLED alltid på',
           keepOnDescription: 'Stäng aldrig av OLED-skärmen'
         },
         ssh: {
@@ -501,7 +501,7 @@ const se = {
           relative: 'Relativt läge'
         },
         sessionLock: {
-          title: 'Lås session vid inaktivitet',
+          title: 'Sessionslås',
           description: 'Kräv inloggning igen efter denna tid'
         },
         mdns: {
@@ -512,7 +512,7 @@ const se = {
           description: 'Aktivera HDMI/monitorutgång',
           idleTimeoutTitle: 'Tidsgräns för inaktiv inspelning',
           idleTimeoutDescription:
-            'Stoppa HDMI-inspelning efter att det inte har funnits aktiva tittare i'
+            'Tid utan tittare innan HDMI-inspelningen stoppas'
         },
         hidOnly: 'HID-Only-läge',
         hidOnlyDesc:
@@ -601,7 +601,7 @@ const se = {
         },
         certificate: {
           title: 'Certifikat',
-          desc: 'Varifrån HTTPS-certifikatet kommer',
+          desc: 'Källan till HTTPS-certifikatet',
           requesting: 'Begär certifikatet',
           selfSigned: 'Självsignerat',
           domain: 'Domän',
@@ -618,7 +618,7 @@ const se = {
           lastRenewal: 'Senaste förnyelse',
           renewed: 'Förnyat',
           failed: 'Misslyckades',
-          renewNow: 'Förnya nu',
+          renewNow: 'Förnyelse av certifikat',
           renewNowDesc: 'Begär ett nytt certifikat utan att vänta',
           renewBtn: 'Förnya',
           applyTitle: 'Ändra certifikat',
@@ -694,7 +694,7 @@ const se = {
               'Starta med de högre klockfrekvenser för processor och video som tillverkaren har specificerat',
             tip: 'Om enheten inte startar med överklockning måste SD-kortet skrivas om',
             unavailable: 'Ingår inte i den här systemavbilden',
-            keepTitle: 'Behåll overdrive efter uppdateringar',
+            keepTitle: 'Overdrive efter uppdateringar',
             keepDescription:
               'En systemuppdatering återställer enheten till standardklockorna om detta inte är påslaget',
             confirmTitle: 'Aktivera överklockning?',
@@ -760,7 +760,7 @@ const se = {
           invalidServers: 'Ange minst en NTP-server',
           maxServers: 'Högst {{count}} NTP-servrar tillåtna',
           refresh: 'Uppdatera',
-          syncNowTitle: 'Serversynkronisering',
+          syncNowTitle: 'Tidssynkronisering',
           syncNow: 'Synkronisera',
           syncNowDesc: 'Ställ klockan från NTP-servrarna nu',
           save: 'Spara',
@@ -854,7 +854,7 @@ const se = {
         testFailed: 'Kunde inte skicka testlogg',
         remote: {
           title: 'Fjärrloggning',
-          forward: 'Vidarebefordra systemlogg',
+          forward: 'Vidarebefordran av systemlogg',
           description: 'Vidarebefordra systemmeddelanden till en fjärrserver',
           host: 'Server',
           hostDesc: 'Värdnamn eller IPv4-adress till syslog-servern',
@@ -873,14 +873,14 @@ const se = {
           rotationsDesc: 'Antal roterade loggfiler som sparas',
           compact: 'Kompakt utdata',
           compactDesc: 'Utelämna värdnamn och facility från varje rad',
-          stripTimestamps: 'Ta bort tidsstämplar',
+          stripTimestamps: 'Borttagning av tidsstämplar',
           stripTimestampsDesc:
             'Ta bort tidsstämplar som lagts till av avsändaren; syslog lägger till sina egna'
         },
         kernel: {
           title: 'Kärnloggning',
-          enabled: 'Vidarebefordra kärnlogg',
-          enabledDesc: 'Fånga kärnmeddelanden i systemloggen',
+          enabled: 'Insamling av kärnlogg',
+          enabledDesc: 'Skriv kärnmeddelanden till systemloggen',
           consoleLevel: 'Konsolnivå',
           consoleLevelDesc:
             'Lägsta brådskandegrad för att ett kärnmeddelande ska skrivas ut på konsolen'
@@ -939,7 +939,7 @@ const se = {
         description: 'Nå den här KVM:en genom en WireGuard-tunnel',
         unavailable: 'WireGuard är inte installerat på den här enheten',
         blocked: 'Brandväggsläget Paranoid blockerar WireGuard',
-        needsKey: 'Ange eller generera en privat nyckel innan du slår på WireGuard',
+        needsKey: 'WireGuard behöver en privat nyckel. Ange eller generera en först.',
         saved: 'WireGuard-inställningarna sparades',
         save: 'Spara ändringar',
         unsaved: 'Osparade ändringar',
@@ -982,7 +982,7 @@ const se = {
         peer: {
           title: 'Peer',
           publicKey: 'Publik nyckel',
-          publicKeyDescription: 'Publik nyckel för peeren du ansluter till',
+          publicKeyDescription: 'Publik nyckel för den fjärranslutna peeren',
           server: 'Server',
           serverDescription: 'Peerens värdnamn eller IP-adress',
           port: 'Port',
@@ -1009,17 +1009,17 @@ const se = {
           sizeTip:
             'Detta ställer in filstorleken till 128MB; justera den i Inställningar > System > Prestanda'
         },
-        restartTitle: 'Underhållsomstart',
+        restartTitle: 'Omstart av tjänsten',
         restartDesc: 'Tillämpar ändrade inställningar eller återansluter om Tailscale hänger sig',
         restartBtn: 'Starta om',
         restart: 'Starta om Tailscale?',
-        bootTitle: 'Starta automatiskt',
+        bootTitle: 'Automatisk start av tjänsten',
         stop: 'Stoppa Tailscale?',
         bootDesc: 'Startar Tailscale nu och varje gång enheten startar, att stänga av stoppar det',
         stopConfirm: 'Tjänsten stoppas och startar inte automatiskt. Den här KVM:en går inte längre att nå via ditt Tailscale-nätverk.',
         startTimeout: 'Tailscale tar för lång tid att starta, kontrollera igen om en stund',
         loading: 'Laddar...',
-        notInstall: 'Tailscale hittades inte, installera först',
+        notInstall: 'Tailscale är inte installerat',
         install: 'Installera',
         installing: 'Installerar',
         failed: 'Installationen misslyckades',
@@ -1030,8 +1030,8 @@ const se = {
         upTailscale: 'Ladda upp tailscale till katalogen /usr/bin/ på enheten',
         upTailscaled: 'Ladda upp tailscaled till katalogen /usr/sbin/ på enheten',
         refresh: 'Uppdatera sidan',
-        notRunning: 'Tailscale körs inte. Slå på "Starta automatiskt" för att starta det.',
-        notLogin: 'Enheten är ännu inte bunden. Logga in och bind enheten till ditt konto.',
+        notRunning: 'Tailscale körs inte. Slå på "Automatisk start av tjänsten" för att starta det.',
+        notLogin: 'Enheten är ännu inte bunden. Logga in för att binda den till ditt konto.',
         urlPeriod: 'Denna URL är giltig i 10 minuter',
         loginAt: 'Logga in på',
         login: 'Logga in',
@@ -1163,7 +1163,7 @@ const se = {
           title: 'Session'
         },
         logoutOnClose: {
-          title: 'Logga ut när webbläsaren stängs',
+          title: 'Utloggning när webbläsaren stängs',
           description: 'Avsluta sessionen när webbläsaren stängs i stället för att hålla den öppen'
         },
         totp: {
@@ -1206,7 +1206,7 @@ const se = {
           regenerateFailed: 'Det gick inte att utfärda nya reservkoder',
           download: 'Ladda ned',
           copyFailed: 'Det gick inte att kopiera. Markera koderna och kopiera dem manuellt.',
-          requireTitle: 'Kräv tvåfaktorsautentisering',
+          requireTitle: 'Krav på tvåfaktorsautentisering',
           requireDescription:
             'Ett konto utan tvåfaktorsautentisering måste konfigurera den innan enheten kan användas',
           requireFailed: 'Det gick inte att ändra kravet',

@@ -460,8 +460,8 @@ const it = {
         },
         oled: {
           title: 'Timeout OLED',
-          description: 'Spegni lo schermo OLED dopo',
-          keepOn: "Mantieni l'OLED acceso",
+          description: 'Tempo di inattività prima dello spegnimento dello schermo OLED',
+          keepOn: 'OLED sempre acceso',
           keepOnDescription: 'Non spegnere mai lo schermo OLED'
         },
         ssh: {
@@ -505,7 +505,7 @@ const it = {
           relative: 'Modalità relativa'
         },
         sessionLock: {
-          title: 'Blocca sessione quando inattiva',
+          title: 'Blocco della sessione',
           description: 'Richiedi di nuovo il login dopo questo tempo'
         },
         mdns: {
@@ -516,7 +516,7 @@ const it = {
           description: "Abilita l'uscita HDMI/monitor",
           idleTimeoutTitle: 'Timeout cattura inattiva',
           idleTimeoutDescription:
-            'Interrompi la cattura HDMI dopo che non ci sono visualizzatori attivi per'
+            "Tempo senza visualizzatori prima dell'interruzione della cattura HDMI"
         },
         hidOnly: 'Modalità HID-Only',
         hidOnlyDesc:
@@ -604,7 +604,7 @@ const it = {
         },
         certificate: {
           title: 'Certificato',
-          desc: 'Da dove proviene il certificato HTTPS',
+          desc: 'Origine del certificato HTTPS',
           requesting: 'Richiesta del certificato in corso',
           selfSigned: 'Autofirmato',
           domain: 'Dominio',
@@ -622,7 +622,7 @@ const it = {
           lastRenewal: 'Ultimo rinnovo',
           renewed: 'Rinnovato',
           failed: 'Non riuscito',
-          renewNow: 'Rinnova ora',
+          renewNow: 'Rinnovo del certificato',
           renewNowDesc: 'Richiedi un nuovo certificato senza attendere',
           renewBtn: 'Rinnova',
           applyTitle: 'Cambia certificato',
@@ -700,7 +700,7 @@ const it = {
               'Avvia con le frequenze di processore e video più alte specificate dal produttore',
             tip: "Se il dispositivo non si avvia con l'overdrive, la scheda SD va riscritta",
             unavailable: 'Non incluso in questa immagine di sistema',
-            keepTitle: "Mantieni l'overdrive dopo gli aggiornamenti",
+            keepTitle: 'Overdrive dopo gli aggiornamenti',
             keepDescription:
               'Un aggiornamento di sistema riporta il dispositivo ai clock standard se questa opzione non è attiva',
             confirmTitle: "Attivare l'overdrive del clock?",
@@ -766,7 +766,7 @@ const it = {
           invalidServers: 'Inserisci almeno un server NTP',
           maxServers: 'Massimo {{count}} server NTP consentiti',
           refresh: 'Aggiorna',
-          syncNowTitle: 'Sincronizzazione con il server',
+          syncNowTitle: "Sincronizzazione dell'ora",
           syncNow: 'Sincronizza',
           syncNowDesc: "Imposta l'orologio dai server NTP ora",
           save: 'Salva',
@@ -861,7 +861,7 @@ const it = {
         testFailed: 'Impossibile inviare il log di prova',
         remote: {
           title: 'Logging remoto',
-          forward: 'Inoltra il log di sistema',
+          forward: 'Inoltro del log di sistema',
           description: 'Inoltra i messaggi di sistema a un server remoto',
           host: 'Server',
           hostDesc: 'Nome host o indirizzo IPv4 del server syslog',
@@ -880,13 +880,13 @@ const it = {
           rotationsDesc: 'Numero di file di log ruotati da conservare',
           compact: 'Output compatto',
           compactDesc: 'Ometti nome host e facility da ogni riga',
-          stripTimestamps: 'Rimuovi timestamp',
+          stripTimestamps: 'Rimozione dei timestamp',
           stripTimestampsDesc: 'Rimuovi i timestamp aggiunti dal mittente; syslog aggiunge i propri'
         },
         kernel: {
           title: 'Logging del kernel',
-          enabled: 'Inoltra il log del kernel',
-          enabledDesc: 'Acquisisci i messaggi del kernel nel log di sistema',
+          enabled: 'Acquisizione del log del kernel',
+          enabledDesc: 'Scrivi i messaggi del kernel nel log di sistema',
           consoleLevel: 'Livello console',
           consoleLevelDesc:
             'Urgenza minima perché un messaggio del kernel venga stampato sulla console'
@@ -945,7 +945,7 @@ const it = {
         description: 'Raggiungi questo KVM tramite un tunnel WireGuard',
         unavailable: 'WireGuard non è installato su questo dispositivo',
         blocked: 'La modalità firewall Paranoica blocca WireGuard',
-        needsKey: 'Imposta o genera una chiave privata prima di attivare WireGuard',
+        needsKey: 'WireGuard richiede una chiave privata. Imposta o genera prima una chiave.',
         saved: 'Impostazioni di WireGuard salvate',
         save: 'Salva modifiche',
         unsaved: 'Modifiche non salvate',
@@ -990,7 +990,7 @@ const it = {
         peer: {
           title: 'Peer',
           publicKey: 'Chiave pubblica',
-          publicKeyDescription: 'Chiave pubblica del peer a cui ti connetti',
+          publicKeyDescription: 'Chiave pubblica del peer remoto',
           server: 'Server',
           serverDescription: 'Nome host o indirizzo IP del peer',
           port: 'Porta',
@@ -1016,17 +1016,17 @@ const it = {
           sizeTip:
             'Questo imposta la dimensione del file su 128MB; regolala in Impostazioni > Sistema > Prestazioni'
         },
-        restartTitle: 'Riavvio di manutenzione',
+        restartTitle: 'Riavvio del servizio',
         restartDesc: 'Applica le impostazioni modificate o si riconnette se Tailscale si blocca',
         restartBtn: 'Riavvia',
         restart: 'Riavviare Tailscale?',
-        bootTitle: "Avvia automaticamente",
+        bootTitle: 'Avvio automatico del servizio',
         stop: 'Arrestare Tailscale?',
         bootDesc: 'Avvia Tailscale subito e a ogni avvio del dispositivo, disattivandolo lo si ferma',
         stopConfirm: "Il servizio verrà arrestato e non partirà automaticamente. Questo KVM non sarà più raggiungibile tramite la tua rete Tailscale.",
         startTimeout: 'Tailscale impiega troppo ad avviarsi, ricontrolla tra un momento',
         loading: 'Caricamento...',
-        notInstall: 'Tailscale non trovato, per favore, installalo',
+        notInstall: 'Tailscale non è installato',
         install: 'Installa',
         installing: 'Installazione in corso',
         failed: 'Installazione non riuscita',
@@ -1037,9 +1037,9 @@ const it = {
         upTailscale: 'Carica tailscale nella directory /usr/bin/ del dispositivo',
         upTailscaled: 'Carica tailscaled nella directory /usr/sbin/ del dispositivo',
         refresh: 'Aggiorna la pagina corrente',
-        notRunning: 'Tailscale non è in esecuzione. Attiva "Avvia automaticamente" per avviarlo.',
+        notRunning: 'Tailscale non è in esecuzione. Attiva "Avvio automatico del servizio" per avviarlo.',
         notLogin:
-          'Il dispositivo non è ancora stato associato. Effettua il login e associa questo dispositivo al tuo account.',
+          'Il dispositivo non è ancora stato associato. Effettua il login per associarlo al tuo account.',
         urlPeriod: 'Questo URL è valido per 10 minuti',
         loginAt: "Accedi all'indirizzo",
         login: 'Accedi',
@@ -1173,7 +1173,7 @@ const it = {
           title: 'Sessione'
         },
         logoutOnClose: {
-          title: 'Disconnetti alla chiusura del browser',
+          title: 'Disconnessione alla chiusura del browser',
           description:
             'Termina la sessione quando il browser viene chiuso invece di mantenerla aperta'
         },
@@ -1218,7 +1218,7 @@ const it = {
           regenerateFailed: 'Impossibile generare nuovi codici di backup',
           download: 'Scarica',
           copyFailed: 'Impossibile copiare. Seleziona i codici e copiali manualmente.',
-          requireTitle: "Richiedi l'autenticazione a due fattori",
+          requireTitle: 'Obbligo di autenticazione a due fattori',
           requireDescription:
             'Un account senza autenticazione a due fattori deve configurarla prima di usare il dispositivo',
           requireFailed: 'Impossibile modificare il requisito',

@@ -457,8 +457,8 @@ const id = {
         },
         oled: {
           title: 'Batas waktu OLED',
-          description: 'Matikan layar OLED setelah',
-          keepOn: 'Biarkan OLED menyala',
+          description: 'Waktu tidak aktif sebelum layar OLED mati',
+          keepOn: 'OLED selalu menyala',
           keepOnDescription: 'Jangan pernah mematikan layar OLED'
         },
         ssh: {
@@ -502,7 +502,7 @@ const id = {
           relative: 'Mode relatif'
         },
         sessionLock: {
-          title: 'Kunci sesi saat tidak aktif',
+          title: 'Kunci sesi',
           description: 'Minta login lagi setelah waktu ini'
         },
         mdns: {
@@ -512,7 +512,7 @@ const id = {
         hdmi: {
           description: 'Aktifkan keluaran HDMI/monitor',
           idleTimeoutTitle: 'Batas waktu tangkapan tidak aktif',
-          idleTimeoutDescription: 'Hentikan tangkapan HDMI setelah tidak ada penonton aktif selama'
+          idleTimeoutDescription: 'Waktu tanpa penonton sebelum tangkapan HDMI berhenti'
         },
         hidOnly: 'Mode HID-Only',
         hidOnlyDesc:
@@ -601,7 +601,7 @@ const id = {
         },
         certificate: {
           title: 'Sertifikat',
-          desc: 'Asal sertifikat HTTPS',
+          desc: 'Sumber sertifikat HTTPS',
           requesting: 'Meminta sertifikat',
           selfSigned: 'Ditandatangani sendiri',
           domain: 'Domain',
@@ -619,7 +619,7 @@ const id = {
           lastRenewal: 'Pembaruan terakhir',
           renewed: 'Diperbarui',
           failed: 'Gagal',
-          renewNow: 'Perbarui sekarang',
+          renewNow: 'Perpanjangan sertifikat',
           renewNowDesc: 'Minta sertifikat baru tanpa menunggu',
           renewBtn: 'Perbarui',
           applyTitle: 'Ubah sertifikat',
@@ -695,7 +695,7 @@ const id = {
               'Booting dengan kecepatan clock prosesor dan video yang lebih tinggi sesuai spesifikasi pabrikan',
             tip: 'Jika perangkat tidak menyala dengan overdrive, kartu SD harus ditulis ulang',
             unavailable: 'Tidak termasuk dalam image sistem ini',
-            keepTitle: 'Pertahankan overdrive setelah pembaruan',
+            keepTitle: 'Overdrive setelah pembaruan',
             keepDescription:
               'Pembaruan sistem mengembalikan perangkat ke clock standar kecuali opsi ini aktif',
             confirmTitle: 'Aktifkan clock overdrive?',
@@ -761,7 +761,7 @@ const id = {
           invalidServers: 'Masukkan setidaknya satu server NTP',
           maxServers: 'Maksimum {{count}} server NTP diizinkan',
           refresh: 'Segarkan',
-          syncNowTitle: 'Sinkronisasi server',
+          syncNowTitle: 'Sinkronisasi waktu',
           syncNow: 'Sinkronkan',
           syncNowDesc: 'Atur jam dari server NTP sekarang',
           save: 'Simpan',
@@ -855,7 +855,7 @@ const id = {
         testFailed: 'Gagal mengirim log uji',
         remote: {
           title: 'Pencatatan log jarak jauh',
-          forward: 'Teruskan log sistem',
+          forward: 'Penerusan log sistem',
           description: 'Teruskan pesan sistem ke server jarak jauh',
           host: 'Server',
           hostDesc: 'Nama host atau alamat IPv4 server syslog',
@@ -874,14 +874,14 @@ const id = {
           rotationsDesc: 'Jumlah file log hasil rotasi yang disimpan',
           compact: 'Output ringkas',
           compactDesc: 'Hilangkan nama host dan facility dari setiap baris',
-          stripTimestamps: 'Hapus timestamp',
+          stripTimestamps: 'Penghapusan timestamp',
           stripTimestampsDesc:
             'Hapus stempel waktu dari pengirim; syslog menambahkan miliknya sendiri'
         },
         kernel: {
           title: 'Pencatatan log kernel',
-          enabled: 'Teruskan log kernel',
-          enabledDesc: 'Tangkap pesan kernel ke dalam log sistem',
+          enabled: 'Perekaman log kernel',
+          enabledDesc: 'Tulis pesan kernel ke dalam log sistem',
           consoleLevel: 'Level konsol',
           consoleLevelDesc: 'Tingkat urgensi minimum agar pesan kernel dicetak ke konsol'
         },
@@ -939,7 +939,7 @@ const id = {
         description: 'Akses KVM ini melalui terowongan WireGuard',
         unavailable: 'WireGuard tidak terpasang di perangkat ini',
         blocked: 'Mode Firewall Paranoid memblokir WireGuard',
-        needsKey: 'Atur atau buat kunci privat sebelum mengaktifkan WireGuard',
+        needsKey: 'WireGuard membutuhkan kunci privat. Atur atau buat satu terlebih dahulu.',
         saved: 'Pengaturan WireGuard disimpan',
         save: 'Simpan perubahan',
         unsaved: 'Perubahan belum disimpan',
@@ -982,7 +982,7 @@ const id = {
         peer: {
           title: 'Peer',
           publicKey: 'Kunci publik',
-          publicKeyDescription: 'Kunci publik peer yang Anda hubungi',
+          publicKeyDescription: 'Kunci publik peer jarak jauh',
           server: 'Server',
           serverDescription: 'Nama host atau alamat IP peer',
           port: 'Port',
@@ -1008,17 +1008,17 @@ const id = {
           tip: 'Jika masalah terus berlanjut setelah mengaktifkan pengoptimalan memori, coba aktifkan file swap',
           sizeTip: 'Ini menetapkan ukuran file ke 128MB; sesuaikan di Pengaturan > Sistem > Kinerja'
         },
-        restartTitle: 'Mulai ulang pemeliharaan',
+        restartTitle: 'Mulai ulang layanan',
         restartDesc: 'Menerapkan pengaturan yang diubah, atau menyambung ulang jika Tailscale macet',
         restartBtn: 'Mulai ulang',
         restart: 'Mulai ulang Tailscale?',
-        bootTitle: 'Mulai otomatis',
+        bootTitle: 'Mulai otomatis layanan',
         stop: 'Hentikan Tailscale?',
         bootDesc: 'Memulai Tailscale sekarang dan setiap kali perangkat boot, mematikan ini menghentikannya',
         stopConfirm: 'Layanan akan dihentikan dan tidak dimulai otomatis. KVM ini tidak lagi dapat dijangkau melalui jaringan Tailscale Anda.',
         startTimeout: 'Tailscale terlalu lama dimulai, periksa lagi sebentar lagi',
         loading: 'Memuat...',
-        notInstall: 'Tailscale tidak ditemukan, silakan pasang',
+        notInstall: 'Tailscale belum dipasang',
         install: 'Memasang',
         installing: 'Memasangkan',
         failed: 'Gagal memasangkan',
@@ -1029,11 +1029,11 @@ const id = {
         upTailscale: 'Unggah tailscale ke direktori /usr/bin/ di perangkat',
         upTailscaled: 'Unggah tailscaled ke direktori /usr/sbin/ di perangkat',
         refresh: 'Segarkan halaman ini',
-        notRunning: 'Tailscale tidak berjalan. Aktifkan "Mulai otomatis" untuk memulainya.',
+        notRunning: 'Tailscale tidak berjalan. Aktifkan "Mulai otomatis layanan" untuk memulainya.',
         notLogin:
-          'Perangkat belum ditautkan. Silakan masuk dan tautkan perangkat ini ke akun Anda.',
+          'Perangkat belum ditautkan. Masuk untuk menautkannya ke akun Anda.',
         urlPeriod: 'Url ini berlaku selama 10 menit',
-        loginAt: 'Silakan login di',
+        loginAt: 'Login di',
         login: 'Masuk',
         loginSuccess: 'Berhasil masuk',
         deviceName: 'Nama perangkat',
@@ -1206,7 +1206,7 @@ const id = {
           regenerateFailed: 'Tidak dapat membuat kode cadangan baru',
           download: 'Unduh',
           copyFailed: 'Tidak dapat menyalin. Pilih kode lalu salin secara manual.',
-          requireTitle: 'Wajibkan autentikasi dua faktor',
+          requireTitle: 'Persyaratan autentikasi dua faktor',
           requireDescription:
             'Akun tanpa autentikasi dua faktor harus menyiapkannya sebelum menggunakan perangkat',
           requireFailed: 'Tidak dapat mengubah persyaratan',

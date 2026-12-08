@@ -459,8 +459,8 @@ const fi = {
         },
         oled: {
           title: 'OLEDin aikakatkaisu',
-          description: 'Sammuta OLED-näyttö ajan kuluttua',
-          keepOn: 'Pidä OLED päällä',
+          description: 'Joutoaika ennen OLED-näytön sammumista',
+          keepOn: 'OLED aina päällä',
           keepOnDescription: 'Älä sammuta OLED-näyttöä koskaan'
         },
         ssh: {
@@ -504,7 +504,7 @@ const fi = {
           relative: 'Suhteellinen tila'
         },
         sessionLock: {
-          title: 'Lukitse istunto, kun ei käytössä',
+          title: 'Istunnon lukitus',
           description: 'Vaadi kirjautuminen uudelleen tämän ajan jälkeen'
         },
         mdns: {
@@ -514,7 +514,7 @@ const fi = {
         hdmi: {
           description: 'Ota HDMI-/monitorilähtö käyttöön',
           idleTimeoutTitle: 'Kaappauksen joutilasaika',
-          idleTimeoutDescription: 'Pysäytä HDMI-kaappaus, kun aktiivisia katselijoita ei ole'
+          idleTimeoutDescription: 'Aika ilman katselijoita ennen HDMI-kaappauksen pysähtymistä'
         },
         hidOnly: 'HID-Only-tila',
         hidOnlyDesc:
@@ -602,7 +602,7 @@ const fi = {
         },
         certificate: {
           title: 'Varmenne',
-          desc: 'Mistä HTTPS-varmenne tulee',
+          desc: 'HTTPS-varmenteen lähde',
           requesting: 'Varmennetta pyydetään',
           selfSigned: 'Itse allekirjoitettu',
           domain: 'Verkkotunnus',
@@ -620,7 +620,7 @@ const fi = {
           lastRenewal: 'Viimeisin uusinta',
           renewed: 'Uusittu',
           failed: 'Epäonnistui',
-          renewNow: 'Uusi nyt',
+          renewNow: 'Varmenteen uusinta',
           renewNowDesc: 'Pyydä uusi varmenne odottamatta',
           renewBtn: 'Uusi',
           applyTitle: 'Vaihda varmenne',
@@ -696,7 +696,7 @@ const fi = {
               'Käynnistä valmistajan määrittämillä korkeammilla suorittimen ja videon kellotaajuuksilla',
             tip: 'Jos laite ei käynnisty ylikellotuksella, SD-kortti on kirjoitettava uudelleen',
             unavailable: 'Ei sisälly tähän järjestelmäkuvaan',
-            keepTitle: 'Säilytä overdrive päivitysten jälkeen',
+            keepTitle: 'Overdrive päivitysten jälkeen',
             keepDescription:
               'Järjestelmäpäivitys palauttaa laitteen vakiotaajuuksille, ellei tämä ole päällä',
             confirmTitle: 'Otetaanko ylikellotus käyttöön?',
@@ -762,7 +762,7 @@ const fi = {
           invalidServers: 'Syötä vähintään yksi NTP-palvelin',
           maxServers: 'Enintään {{count}} NTP-palvelinta sallittu',
           refresh: 'Päivitä',
-          syncNowTitle: 'Palvelinsynkronointi',
+          syncNowTitle: 'Ajan synkronointi',
           syncNow: 'Synkronoi',
           syncNowDesc: 'Aseta kello NTP-palvelimilta nyt',
           save: 'Tallenna',
@@ -857,7 +857,7 @@ const fi = {
         testFailed: 'Testilokin lähetys epäonnistui',
         remote: {
           title: 'Etälokitus',
-          forward: 'Välitä järjestelmäloki',
+          forward: 'Järjestelmälokin välitys',
           description: 'Välitä järjestelmäviestit etäpalvelimelle',
           host: 'Palvelin',
           hostDesc: 'Syslog-palvelimen isäntänimi tai IPv4-osoite',
@@ -876,12 +876,12 @@ const fi = {
           rotationsDesc: 'Säilytettävien kierrätettyjen lokitiedostojen määrä',
           compact: 'Tiivis tulostus',
           compactDesc: 'Jätä isäntänimi ja facility pois jokaiselta riviltä',
-          stripTimestamps: 'Poista aikaleimat',
+          stripTimestamps: 'Aikaleimojen poisto',
           stripTimestampsDesc: 'Poista lähettäjän lisäämät aikaleimat; syslog lisää omansa'
         },
         kernel: {
           title: 'Kernel-lokitus',
-          enabled: 'Välitä kernel-loki',
+          enabled: 'Kernel-lokin tallennus',
           enabledDesc: 'Tallenna kernel-viestit järjestelmälokiin',
           consoleLevel: 'Konsolitaso',
           consoleLevelDesc: 'Pienin kiireellisyys, jolla kernel-viesti tulostetaan konsoliin'
@@ -940,7 +940,7 @@ const fi = {
         description: 'Ota yhteys tähän KVM-laitteeseen WireGuard-tunnelin kautta',
         unavailable: 'WireGuardia ei ole asennettu tähän laitteeseen',
         blocked: 'Palomuuritila Paranoidi estää WireGuardin',
-        needsKey: 'Aseta tai luo yksityinen avain ennen WireGuardin käynnistämistä',
+        needsKey: 'WireGuard tarvitsee yksityisen avaimen. Aseta tai luo se ensin.',
         saved: 'WireGuard-asetukset tallennettu',
         save: 'Tallenna muutokset',
         unsaved: 'Tallentamattomia muutoksia',
@@ -984,7 +984,7 @@ const fi = {
         peer: {
           title: 'Peer',
           publicKey: 'Julkinen avain',
-          publicKeyDescription: 'Peerin julkinen avain, johon yhdistät',
+          publicKeyDescription: 'Etäpeerin julkinen avain',
           server: 'Palvelin',
           serverDescription: 'Peerin isäntänimi tai IP-osoite',
           port: 'Portti',
@@ -1010,17 +1010,17 @@ const fi = {
           sizeTip:
             'Tämä asettaa tiedoston kooksi 128 Mt; voit muuttaa sitä kohdassa Asetukset > Järjestelmä > Suorituskyky'
         },
-        restartTitle: 'Huoltouudelleenkäynnistys',
+        restartTitle: 'Palvelun uudelleenkäynnistys',
         restartDesc: 'Ottaa muuttuneet asetukset käyttöön tai yhdistää uudelleen, jos Tailscale on jumissa',
         restartBtn: 'Käynnistä uudelleen',
         restart: 'Käynnistetäänkö Tailscale uudelleen?',
-        bootTitle: 'Käynnistä automaattisesti',
+        bootTitle: 'Palvelun automaattinen käynnistys',
         stop: 'Pysäytetäänkö Tailscale?',
         bootDesc: 'Käynnistää Tailscalen nyt ja aina laitteen käynnistyessä, pois kytkeminen pysäyttää sen',
         stopConfirm: 'Palvelu pysäytetään, eikä se käynnisty automaattisesti. Tähän KVM-laitteeseen ei enää pääse Tailscale-verkkosi kautta.',
         startTimeout: 'Tailscalen käynnistyminen kestää liian kauan, tarkista hetken kuluttua uudelleen',
         loading: 'Ladataan...',
-        notInstall: 'Tailscalea ei löytynyt, asenna se',
+        notInstall: 'Tailscalea ei ole asennettu',
         install: 'Asenna',
         installing: 'Asennetaan',
         failed: 'Asennus epäonnistui',
@@ -1031,8 +1031,8 @@ const fi = {
         upTailscale: 'Lataa tailscale laitteen hakemistoon /usr/bin/',
         upTailscaled: 'Lataa tailscaled laitteen hakemistoon /usr/sbin/',
         refresh: 'Päivitä nykyinen sivu',
-        notRunning: 'Tailscale ei ole käynnissä. Käynnistä se kytkemällä päälle "Käynnistä automaattisesti".',
-        notLogin: 'Laitetta ei ole vielä sidottu. Kirjaudu sisään ja sido laite tiliisi.',
+        notRunning: 'Tailscale ei ole käynnissä. Käynnistä se kytkemällä päälle "Palvelun automaattinen käynnistys".',
+        notLogin: 'Laitetta ei ole vielä sidottu. Kirjaudu sisään sitoaksesi sen tiliisi.',
         urlPeriod: 'Tämä URL on voimassa 10 minuuttia',
         loginAt: 'Kirjaudu osoitteessa',
         login: 'Kirjaudu',
@@ -1164,7 +1164,7 @@ const fi = {
           title: 'Istunto'
         },
         logoutOnClose: {
-          title: 'Kirjaudu ulos selaimen sulkeutuessa',
+          title: 'Uloskirjautuminen selaimen sulkeuduttua',
           description: 'Päätä istunto, kun selain suljetaan, sen sijaan että se pidetään auki'
         },
         totp: {
@@ -1206,7 +1206,7 @@ const fi = {
           regenerateFailed: 'Uusien varakoodien luominen epäonnistui',
           download: 'Lataa',
           copyFailed: 'Kopiointi epäonnistui. Valitse koodit ja kopioi ne käsin.',
-          requireTitle: 'Vaadi kaksivaiheinen tunnistautuminen',
+          requireTitle: 'Kaksivaiheisen tunnistautumisen vaatimus',
           requireDescription:
             'Tilin, jolla ei ole kaksivaiheista tunnistautumista, on otettava se käyttöön ennen laitteen käyttöä',
           requireFailed: 'Vaatimuksen muuttaminen epäonnistui',

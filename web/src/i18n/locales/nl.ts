@@ -461,8 +461,8 @@ const nl = {
         },
         oled: {
           title: 'OLED-timeout',
-          description: 'OLED-scherm uitschakelen na',
-          keepOn: 'OLED aanhouden',
+          description: 'Inactieve tijd voordat het OLED-scherm uitgaat',
+          keepOn: 'OLED altijd aan',
           keepOnDescription: 'Het OLED-scherm nooit uitschakelen'
         },
         ssh: {
@@ -506,7 +506,7 @@ const nl = {
           relative: 'Relatieve modus'
         },
         sessionLock: {
-          title: 'Sessie vergrendelen bij inactiviteit',
+          title: 'Sessievergrendeling',
           description: 'Na deze tijd opnieuw aanmelden vereisen'
         },
         mdns: {
@@ -517,7 +517,7 @@ const nl = {
           description: 'Schakel HDMI/monitoruitgang in',
           idleTimeoutTitle: 'Time-out voor inactieve opname',
           idleTimeoutDescription:
-            'HDMI-opname stoppen nadat er gedurende deze tijd geen actieve kijkers zijn:'
+            'Tijd zonder kijkers voordat de HDMI-opname stopt'
         },
         hidOnly: 'HID-Only-modus',
         hidOnlyDesc:
@@ -606,7 +606,7 @@ const nl = {
         },
         certificate: {
           title: 'Certificaat',
-          desc: 'Waar het HTTPS-certificaat vandaan komt',
+          desc: 'Bron van het HTTPS-certificaat',
           requesting: 'Certificaat wordt aangevraagd',
           selfSigned: 'Zelfondertekend',
           domain: 'Domein',
@@ -623,7 +623,7 @@ const nl = {
           lastRenewal: 'Laatste verlenging',
           renewed: 'Verlengd',
           failed: 'Mislukt',
-          renewNow: 'Nu verlengen',
+          renewNow: 'Verlenging van certificaat',
           renewNowDesc: 'Een nieuw certificaat aanvragen zonder te wachten',
           renewBtn: 'Verlengen',
           applyTitle: 'Certificaat wijzigen',
@@ -700,7 +700,7 @@ const nl = {
               'Opstarten met de hogere klokfrequenties voor processor en video die de fabrikant specificeert',
             tip: 'Als het apparaat met overklokken niet start, moet de SD-kaart opnieuw worden beschreven',
             unavailable: 'Niet opgenomen in dit systeemimage',
-            keepTitle: 'Overdrive behouden na updates',
+            keepTitle: 'Overdrive na updates',
             keepDescription:
               'Een systeemupdate zet het apparaat terug op de standaardklokken, tenzij dit is ingeschakeld',
             confirmTitle: 'Overklokken inschakelen?',
@@ -766,7 +766,7 @@ const nl = {
           invalidServers: 'Voer ten minste één NTP-server in',
           maxServers: 'Maximaal {{count}} NTP-servers toegestaan',
           refresh: 'Vernieuwen',
-          syncNowTitle: 'Serversynchronisatie',
+          syncNowTitle: 'Tijdsynchronisatie',
           syncNow: 'Synchroniseren',
           syncNowDesc: 'Stel de klok nu in via de NTP-servers',
           save: 'Opslaan',
@@ -861,7 +861,7 @@ const nl = {
         testFailed: 'Kan testlog niet verzenden',
         remote: {
           title: 'Remote logging',
-          forward: 'Systeemlog doorsturen',
+          forward: 'Doorsturen van systeemlog',
           description: 'Systeemberichten doorsturen naar een externe server',
           host: 'Server',
           hostDesc: 'Hostnaam of IPv4-adres van de syslog-server',
@@ -880,14 +880,14 @@ const nl = {
           rotationsDesc: 'Aantal geroteerde logbestanden dat wordt bewaard',
           compact: 'Compacte uitvoer',
           compactDesc: 'Hostnaam en facility weglaten uit elke regel',
-          stripTimestamps: 'Tijdstempels verwijderen',
+          stripTimestamps: 'Verwijderen van tijdstempels',
           stripTimestampsDesc:
             'Door de afzender toegevoegde tijdstempels verwijderen; syslog voegt zijn eigen toe'
         },
         kernel: {
           title: 'Kernel-logging',
-          enabled: 'Kernellog doorsturen',
-          enabledDesc: 'Kernelberichten vastleggen in de systeemlog',
+          enabled: 'Vastlegging van kernellog',
+          enabledDesc: 'Kernelberichten naar de systeemlog schrijven',
           consoleLevel: 'Consoleniveau',
           consoleLevelDesc: 'Minimale urgentie om een kernelbericht op de console af te drukken'
         },
@@ -945,7 +945,7 @@ const nl = {
         description: 'Open deze KVM via een WireGuard-tunnel',
         unavailable: 'WireGuard is niet geïnstalleerd op dit apparaat',
         blocked: 'De firewallmodus Paranoïde blokkeert WireGuard',
-        needsKey: 'Stel een privésleutel in of genereer er een voordat u WireGuard inschakelt',
+        needsKey: 'WireGuard heeft een privésleutel nodig. Stel er eerst een in of genereer er een.',
         saved: 'WireGuard-instellingen opgeslagen',
         save: 'Wijzigingen opslaan',
         unsaved: 'Niet-opgeslagen wijzigingen',
@@ -989,7 +989,7 @@ const nl = {
         peer: {
           title: 'Peer',
           publicKey: 'Openbare sleutel',
-          publicKeyDescription: 'Openbare sleutel van de peer waarmee u verbinding maakt',
+          publicKeyDescription: 'Openbare sleutel van de externe peer',
           server: 'Server',
           serverDescription: 'Hostnaam of IP-adres van de peer',
           port: 'Poort',
@@ -1015,17 +1015,17 @@ const nl = {
           sizeTip:
             'Hiermee wordt de bestandsgrootte ingesteld op 128MB; pas deze aan via Instellingen > Systeem > Prestaties'
         },
-        restartTitle: 'Onderhoudsherstart',
+        restartTitle: 'Herstart van de service',
         restartDesc: 'Past gewijzigde instellingen toe of verbindt opnieuw als Tailscale vastloopt',
         restartBtn: 'Opnieuw opstarten',
         restart: 'Weet u zeker dat u Tailscale opnieuw wilt opstarten?',
-        bootTitle: 'Automatisch starten',
+        bootTitle: 'Automatische start van de service',
         stop: 'Weet u zeker dat u Tailscale wilt stoppen?',
         bootDesc: 'Start Tailscale nu en bij elke keer dat het apparaat opstart, uitschakelen stopt het',
         stopConfirm: 'De service wordt gestopt en start niet meer automatisch. Deze KVM is dan niet meer bereikbaar via uw Tailscale-netwerk.',
         startTimeout: 'Tailscale doet er te lang over om te starten, controleer het zo opnieuw',
         loading: 'Laden...',
-        notInstall: 'Tailscale niet gevonden, installeer het',
+        notInstall: 'Tailscale is niet geïnstalleerd',
         install: 'Installeren',
         installing: 'Installeren bezig',
         failed: 'Installatie mislukt',
@@ -1036,9 +1036,9 @@ const nl = {
         upTailscale: 'Upload tailscale naar de directory /usr/bin/ op het apparaat',
         upTailscaled: 'Upload tailscaled naar de directory /usr/sbin/ op het apparaat',
         refresh: 'Vernieuw huidige pagina',
-        notRunning: 'Tailscale draait niet. Schakel "Automatisch starten" in om het te starten.',
+        notRunning: 'Tailscale draait niet. Schakel "Automatische start van de service" in om het te starten.',
         notLogin:
-          'Het apparaat is nog niet gekoppeld. Log in en koppel dit apparaat aan uw account.',
+          'Het apparaat is nog niet gekoppeld. Log in om het aan uw account te koppelen.',
         urlPeriod: 'Deze url is 10 minuten geldig',
         loginAt: 'Log in via',
         login: 'Inloggen',
@@ -1171,7 +1171,7 @@ const nl = {
           title: 'Sessie'
         },
         logoutOnClose: {
-          title: 'Uitloggen als de browser wordt gesloten',
+          title: 'Afmelding bij sluiten van de browser',
           description:
             'Beëindig de sessie wanneer de browser wordt gesloten in plaats van haar open te houden'
         },
@@ -1215,7 +1215,7 @@ const nl = {
           regenerateFailed: 'Nieuwe back-upcodes konden niet worden uitgegeven',
           download: 'Downloaden',
           copyFailed: 'Kopiëren is mislukt. Selecteer de codes en kopieer ze handmatig.',
-          requireTitle: 'Tweefactorauthenticatie verplicht stellen',
+          requireTitle: 'Verplichte tweefactorauthenticatie',
           requireDescription:
             'Een account zonder tweefactorauthenticatie moet die instellen voordat het apparaat wordt gebruikt',
           requireFailed: 'De vereiste kon niet worden gewijzigd',

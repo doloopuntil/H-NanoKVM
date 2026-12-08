@@ -207,6 +207,12 @@ and the dialog and toast helpers in `web/src/lib/feedback.ts`.
     full stops.
     The role explanation on the Accounts page is a three-sentence tooltip, the one exception.
 29. Menu paths read "Settings > Device > Virtual disk".
+29a. A row title names the thing, as a noun phrase, never a verb or an instruction ("Kernel log
+    forwarding", not "Forward kernel log"). The control shows the state and the caption says what
+    On does, so a title has no "when" clause and no "keep", "forward" or "start". A switch is
+    titled after what it turns on or off, a select or field after what it holds, and a button row
+    after what the button works on: the row is "Certificate renewal" and the button says
+    "Renew". The button is the verb, and it does not repeat the title.
 30. Every new or changed English string needs all 25 languages. Every language
     is one file in `web/src/i18n/locales/`, with the keys in the order of
     `en.ts`; there are no overlay layers. Compare the effective strings of

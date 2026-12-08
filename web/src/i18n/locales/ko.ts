@@ -450,8 +450,8 @@ const ko = {
         },
         oled: {
           title: 'OLED 시간 제한',
-          description: 'OLED 화면 자동 절전',
-          keepOn: 'OLED 계속 켜두기',
+          description: 'OLED 화면이 꺼지기 전 대기 시간',
+          keepOn: 'OLED 항상 켜기',
           keepOnDescription: 'OLED 화면을 끄지 않습니다'
         },
         ssh: {
@@ -494,7 +494,7 @@ const ko = {
           relative: '상대값 모드'
         },
         sessionLock: {
-          title: '비활성 시 세션 잠금',
+          title: '세션 잠금',
           description: '이 시간이 지나면 다시 로그인을 요구합니다'
         },
         mdns: {
@@ -504,7 +504,7 @@ const ko = {
         hdmi: {
           description: 'HDMI/모니터 출력 활성화',
           idleTimeoutTitle: '캡처 유휴 시간 제한',
-          idleTimeoutDescription: '활성 시청자가 없는 상태가 다음 시간 동안 지속되면 HDMI 캡처 중지'
+          idleTimeoutDescription: '시청자가 없는 상태에서 HDMI 캡처가 중지되기까지의 시간'
         },
         hidOnly: 'HID-Only 모드',
         hidOnlyDesc: '마우스나 키보드가 응답하지 않을 때 호스트와의 호환성을 높입니다',
@@ -606,7 +606,7 @@ const ko = {
           lastRenewal: '마지막 갱신',
           renewed: '갱신됨',
           failed: '실패',
-          renewNow: '지금 갱신',
+          renewNow: '인증서 갱신',
           renewNowDesc: '기다리지 않고 새 인증서 요청',
           renewBtn: '갱신',
           applyTitle: '인증서 변경',
@@ -680,7 +680,7 @@ const ko = {
             description: '제조업체가 지정한 더 높은 프로세서 및 비디오 클럭으로 부팅합니다',
             tip: '오버드라이브로 장치가 시작되지 않으면 SD 카드를 다시 기록해야 합니다',
             unavailable: '이 시스템 이미지에는 포함되어 있지 않습니다',
-            keepTitle: '업데이트 후에도 오버드라이브 유지',
+            keepTitle: '업데이트 후 오버드라이브',
             keepDescription:
               '이 옵션을 켜지 않으면 시스템 업데이트 후 장치가 표준 클럭으로 돌아갑니다',
             confirmTitle: '클럭 오버드라이브를 사용하시겠습니까?',
@@ -746,7 +746,7 @@ const ko = {
           invalidServers: 'NTP 서버를 하나 이상 입력하세요',
           maxServers: '최대 {{count}}개의 NTP 서버가 허용됩니다',
           refresh: '새로 고침',
-          syncNowTitle: '서버 동기화',
+          syncNowTitle: '시간 동기화',
           syncNow: '동기화',
           syncNowDesc: '지금 NTP 서버로 시계를 설정합니다',
           save: '저장',
@@ -864,7 +864,7 @@ const ko = {
         },
         kernel: {
           title: '커널 로깅',
-          enabled: '커널 로그 전달',
+          enabled: '커널 로그 수집',
           enabledDesc: '커널 메시지를 시스템 로그에 기록합니다',
           consoleLevel: '콘솔 레벨',
           consoleLevelDesc: '커널 메시지를 콘솔에 출력하기 위한 최소 긴급도'
@@ -923,7 +923,7 @@ const ko = {
         description: 'WireGuard 터널을 통해 이 KVM에 접속합니다',
         unavailable: '이 장치에 WireGuard가 설치되어 있지 않습니다',
         blocked: '방화벽 파라노이드 모드에서는 WireGuard가 차단됩니다',
-        needsKey: 'WireGuard를 켜기 전에 개인 키를 설정하거나 생성하세요',
+        needsKey: 'WireGuard에는 개인 키가 필요합니다. 먼저 설정하거나 생성하세요.',
         saved: 'WireGuard 설정이 저장되었습니다',
         save: '변경사항 저장',
         unsaved: '저장되지 않은 변경사항',
@@ -966,7 +966,7 @@ const ko = {
         peer: {
           title: '피어',
           publicKey: '공개 키',
-          publicKeyDescription: '연결할 피어의 공개 키',
+          publicKeyDescription: '원격 피어의 공개 키',
           server: '서버',
           serverDescription: '피어의 호스트 이름 또는 IP 주소',
           port: '포트',
@@ -991,17 +991,17 @@ const ko = {
           tip: '메모리 최적화를 활성화한 후에도 문제가 지속되면 스왑 파일을 활성화해 보세요',
           sizeTip: '파일 크기가 128MB로 설정되며, 설정 > 시스템 > 성능에서 조정할 수 있습니다'
         },
-        restartTitle: '유지 보수 재시작',
+        restartTitle: '서비스 재시작',
         restartDesc: '변경한 설정을 적용하거나 Tailscale이 멈췄을 때 다시 연결합니다',
         restartBtn: '다시 시작',
         restart: '정말로 Tailscale을 다시 시작하시겠습니까?',
-        bootTitle: '자동으로 시작',
+        bootTitle: '서비스 자동 시작',
         stop: '정말로 Tailscale을 중지하시겠습니까?',
         bootDesc: '지금 그리고 기기가 부팅될 때마다 Tailscale을 시작하며, 끄면 중지됩니다',
         stopConfirm: '서비스가 중지되고 자동으로 시작되지 않습니다. 이 KVM은 더 이상 Tailscale 네트워크로 접속할 수 없습니다.',
         startTimeout: 'Tailscale 시작이 오래 걸리고 있습니다. 잠시 후 다시 확인하세요',
         loading: '불러오는 중...',
-        notInstall: 'Tailscale이 없습니다, 설치해 주세요',
+        notInstall: 'Tailscale이 설치되어 있지 않습니다',
         install: '설치',
         installing: '설치중',
         failed: '설치 실패',
@@ -1012,8 +1012,8 @@ const ko = {
         upTailscale: 'tailscale을 기기의 /usr/bin/ 경로에 업로드하세요',
         upTailscaled: 'tailscaled를 기기의 /usr/sbin/ 경로에 업로드하세요',
         refresh: '현재 페이지 새로고침',
-        notRunning: 'Tailscale이 실행 중이 아닙니다. 시작하려면 "자동으로 시작" 옵션을 켜세요.',
-        notLogin: '이 기기는 현재 연동 되지 않았습니다. 로그인해서 계정에 이 장치를 연동하세요.',
+        notRunning: 'Tailscale이 실행 중이 아닙니다. 시작하려면 "서비스 자동 시작" 옵션을 켜세요.',
+        notLogin: '이 기기는 아직 연동되지 않았습니다. 로그인하여 계정에 연동하세요.',
         urlPeriod: '이 주소는 10분간 유효합니다',
         loginAt: '다음 주소에서 로그인하세요',
         login: '로그인',
@@ -1141,7 +1141,7 @@ const ko = {
           title: '세션'
         },
         logoutOnClose: {
-          title: '브라우저를 닫으면 로그아웃',
+          title: '브라우저 종료 시 로그아웃',
           description: '세션을 유지하지 않고 브라우저를 닫을 때 종료합니다'
         },
         totp: {

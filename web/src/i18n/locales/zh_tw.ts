@@ -437,8 +437,8 @@ const zh_tw = {
         },
         oled: {
           title: 'OLED 逾時',
-          description: '設定 OLED 螢幕自動睡眠時間',
-          keepOn: '保持 OLED 常亮',
+          description: 'OLED 螢幕熄滅前的閒置時間',
+          keepOn: 'OLED 常亮',
           keepOnDescription: '從不關閉 OLED 螢幕'
         },
         ssh: {
@@ -479,7 +479,7 @@ const zh_tw = {
           relative: '相對模式'
         },
         sessionLock: {
-          title: '閒置時鎖定工作階段',
+          title: '工作階段鎖定',
           description: '超過此時間後要求重新登入'
         },
         mdns: {
@@ -489,7 +489,7 @@ const zh_tw = {
         hdmi: {
           description: '啟用 HDMI/螢幕 輸出',
           idleTimeoutTitle: '擷取閒置逾時',
-          idleTimeoutDescription: '沒有活躍觀看者時，在指定時間後停止 HDMI 擷取'
+          idleTimeoutDescription: 'HDMI 擷取停止前無觀看者的時間'
         },
         hidOnly: 'HID-Only 模式',
         hidOnlyDesc: '當滑鼠或鍵盤停止回應時，改善與主機的相容性',
@@ -587,7 +587,7 @@ const zh_tw = {
           lastRenewal: '上次更新',
           renewed: '已更新',
           failed: '失敗',
-          renewNow: '立即更新',
+          renewNow: '憑證更新',
           renewNowDesc: '無需等待，申請新憑證',
           renewBtn: '更新',
           applyTitle: '變更憑證',
@@ -659,7 +659,7 @@ const zh_tw = {
             description: '以製造商指定的更高處理器與視訊時脈頻率啟動',
             tip: '如果裝置在超頻下無法啟動，必須重新燒錄 SD 卡',
             unavailable: '此系統映像不包含該選項',
-            keepTitle: '更新後保持超頻',
+            keepTitle: '更新後超頻',
             keepDescription: '除非開啟此項，否則系統更新後裝置將恢復為標準時脈',
             confirmTitle: '啟用時脈超頻？',
             confirmText:
@@ -724,7 +724,7 @@ const zh_tw = {
           invalidServers: '請至少輸入一個 NTP 伺服器',
           maxServers: '最多允許 {{count}} 個 NTP 伺服器',
           refresh: '重新整理',
-          syncNowTitle: '伺服器同步',
+          syncNowTitle: '時間同步',
           syncNow: '同步',
           syncNowDesc: '立即以 NTP 伺服器設定時鐘',
           save: '儲存',
@@ -816,7 +816,7 @@ const zh_tw = {
         testFailed: '傳送測試記錄失敗',
         remote: {
           title: '遠端記錄',
-          forward: '轉送系統記錄',
+          forward: '系統記錄轉送',
           description: '將系統訊息轉送到遠端伺服器',
           host: '伺服器',
           hostDesc: 'Syslog 伺服器的主機名稱或 IPv4 位址',
@@ -834,12 +834,12 @@ const zh_tw = {
           rotationsDesc: '保留的已輪替記錄檔數量',
           compact: '精簡輸出',
           compactDesc: '在每一行省略主機名稱和 facility',
-          stripTimestamps: '移除時間戳記',
+          stripTimestamps: '時間戳記移除',
           stripTimestampsDesc: '移除傳送端加入的時間戳記；syslog 會加入自己的時間戳記'
         },
         kernel: {
           title: '核心記錄',
-          enabled: '轉送核心記錄',
+          enabled: '核心記錄擷取',
           enabledDesc: '將核心訊息記錄到系統記錄',
           consoleLevel: '主控台層級',
           consoleLevelDesc: '核心訊息輸出到主控台所需的最低緊急程度'
@@ -898,7 +898,7 @@ const zh_tw = {
         description: '透過 WireGuard 通道存取此 KVM',
         unavailable: '此裝置上未安裝 WireGuard',
         blocked: '防火牆偏執模式會封鎖 WireGuard',
-        needsKey: '開啟 WireGuard 之前請先設定或產生私鑰',
+        needsKey: 'WireGuard 需要私鑰。請先設定或產生。',
         saved: 'WireGuard 設定已儲存',
         save: '儲存變更',
         unsaved: '未儲存的變更',
@@ -940,7 +940,7 @@ const zh_tw = {
         peer: {
           title: '對端',
           publicKey: '公開金鑰',
-          publicKeyDescription: '您所連線的對端的公開金鑰',
+          publicKeyDescription: '遠端對端的公開金鑰',
           server: '伺服器',
           serverDescription: '對端的主機名稱或 IP 位址',
           port: '連接埠',
@@ -965,17 +965,17 @@ const zh_tw = {
           tip: '如果啟用記憶體最佳化後問題依然存在，可以嘗試啟用 Swap 檔',
           sizeTip: '這會將檔案大小設定為 128MB，可以在「設定 > 系統 > 效能」中修改'
         },
-        restartTitle: '維護重啟',
+        restartTitle: '服務重啟',
         restartDesc: '套用變更的設定，或在 Tailscale 卡住時重新連線',
         restartBtn: '重啟',
         restart: '確定要重啟 Tailscale 嗎？',
-        bootTitle: '自動啟動',
+        bootTitle: '服務自動啟動',
         stop: '確定要停止 Tailscale 嗎？',
         bootDesc: '立即啟動 Tailscale，並在每次裝置開機時啟動，關閉後會停止',
         stopConfirm: '服務將停止，且不會自動啟動。此 KVM 將無法再透過你的 Tailscale 網路存取。',
         startTimeout: 'Tailscale 啟動時間過長，請稍後再檢查',
         loading: '載入中...',
-        notInstall: '未找到 Tailscale，請先安裝',
+        notInstall: '未安裝 Tailscale',
         install: '安裝',
         installing: '安裝中',
         failed: '安裝失敗',
@@ -986,8 +986,8 @@ const zh_tw = {
         upTailscale: '將 Tailscale 上傳到裝置的 /usr/bin/ 資料夾',
         upTailscaled: '將 tailscaled 上傳到裝置的 /usr/sbin/ 資料夾',
         refresh: '重新整理頁面',
-        notRunning: 'Tailscale 未執行。請開啟「自動啟動」以啟動。',
-        notLogin: '設備尚未綁定。請登入並將該裝置綁定到您的帳戶。',
+        notRunning: 'Tailscale 未執行。請開啟「服務自動啟動」以啟動。',
+        notLogin: '此裝置尚未綁定。請登入以將其綁定到您的帳戶。',
         urlPeriod: '此網址有效期限為 10 分鐘',
         loginAt: '請在此登入',
         login: '登入',
@@ -1148,7 +1148,7 @@ const zh_tw = {
           regenerateFailed: '無法產生新備用碼',
           download: '下載',
           copyFailed: '無法複製。請選取備用碼後手動複製。',
-          requireTitle: '強制兩步驟驗證',
+          requireTitle: '兩步驟驗證要求',
           requireDescription: '尚未設定兩步驟驗證的帳號必須先設定才能使用裝置',
           requireFailed: '無法變更該要求',
           requiredTitle: '需要兩步驟驗證',

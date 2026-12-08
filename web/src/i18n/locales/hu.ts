@@ -459,8 +459,8 @@ const hu = {
         },
         oled: {
           title: 'OLED időkorlátja',
-          description: 'OLED kijelző kikapcsolása ennyi idő után',
-          keepOn: 'OLED bekapcsolva tartása',
+          description: 'Tétlenségi idő az OLED kijelző kikapcsolása előtt',
+          keepOn: 'OLED mindig bekapcsolva',
           keepOnDescription: 'Az OLED képernyő sosem kapcsol ki'
         },
         ssh: {
@@ -505,7 +505,7 @@ const hu = {
           relative: 'Relatív mód'
         },
         sessionLock: {
-          title: 'Munkamenet zárolása inaktivitáskor',
+          title: 'Munkamenet-zárolás',
           description: 'Ennyi idő után új bejelentkezést kér'
         },
         mdns: {
@@ -515,7 +515,7 @@ const hu = {
         hdmi: {
           description: 'HDMI/monitor kimenet engedélyezése',
           idleTimeoutTitle: 'Inaktív rögzítés időkorlátja',
-          idleTimeoutDescription: 'A HDMI-rögzítés leállítása, ha nincs aktív néző ennyi ideig:'
+          idleTimeoutDescription: 'Néző nélküli idő a HDMI-rögzítés leállítása előtt'
         },
         hidOnly: 'HID-Only mód',
         hidOnlyDesc:
@@ -606,7 +606,7 @@ const hu = {
         },
         certificate: {
           title: 'Tanúsítvány',
-          desc: 'Honnan származik a HTTPS-tanúsítvány',
+          desc: 'A HTTPS-tanúsítvány forrása',
           requesting: 'Tanúsítvány igénylése folyamatban',
           selfSigned: 'Önaláírt',
           domain: 'Tartomány',
@@ -624,7 +624,7 @@ const hu = {
           lastRenewal: 'Utolsó megújítás',
           renewed: 'Megújítva',
           failed: 'Sikertelen',
-          renewNow: 'Megújítás most',
+          renewNow: 'Tanúsítvány megújítása',
           renewNowDesc: 'Új tanúsítvány kérése várakozás nélkül',
           renewBtn: 'Megújítás',
           applyTitle: 'Tanúsítvány módosítása',
@@ -699,7 +699,7 @@ const hu = {
             description: 'Indítás a gyártó által megadott magasabb processzor- és videóórajelekkel',
             tip: 'Ha az eszköz túlhajtással nem indul el, az SD-kártyát újra kell írni',
             unavailable: 'Nem része ennek a rendszerképnek',
-            keepTitle: 'Overdrive megtartása frissítések után',
+            keepTitle: 'Overdrive frissítések után',
             keepDescription:
               'A rendszerfrissítés visszaállítja az eszközt a szabványos órajelekre, ha ez nincs bekapcsolva',
             confirmTitle: 'Bekapcsolja az órajel-túlhajtást?',
@@ -765,7 +765,7 @@ const hu = {
           invalidServers: 'Adjon meg legalább egy NTP-szervert',
           maxServers: 'Legfeljebb {{count}} NTP-szerver engedélyezett',
           refresh: 'Frissítés',
-          syncNowTitle: 'Kiszolgálóval való szinkronizálás',
+          syncNowTitle: 'Idő szinkronizálása',
           syncNow: 'Szinkronizálás',
           syncNowDesc: 'Az óra beállítása az NTP-kiszolgálókról most',
           save: 'Mentés',
@@ -885,8 +885,8 @@ const hu = {
         },
         kernel: {
           title: 'Kernel-naplózás',
-          enabled: 'Kernelnapló továbbítása',
-          enabledDesc: 'A kernelüzenetek rögzítése a rendszernaplóban',
+          enabled: 'Kernelnapló rögzítése',
+          enabledDesc: 'A kernelüzenetek beírása a rendszernaplóba',
           consoleLevel: 'Konzolszint',
           consoleLevelDesc: 'A kernelüzenet konzolra írásához szükséges minimális sürgősség'
         },
@@ -944,7 +944,7 @@ const hu = {
         description: 'Érje el ezt a KVM-et WireGuard-alagúton keresztül',
         unavailable: 'A WireGuard nincs telepítve ezen az eszközön',
         blocked: 'A Paranoid tűzfal mód blokkolja a WireGuardot',
-        needsKey: 'Állítson be vagy generáljon privát kulcsot a WireGuard bekapcsolása előtt',
+        needsKey: 'A WireGuardnak privát kulcsra van szüksége. Először állítson be vagy generáljon egyet.',
         saved: 'A WireGuard beállításai mentve',
         save: 'Módosítások mentése',
         unsaved: 'Nem mentett módosítások',
@@ -988,7 +988,7 @@ const hu = {
         peer: {
           title: 'Partner',
           publicKey: 'Nyilvános kulcs',
-          publicKeyDescription: 'Annak a partnernek a nyilvános kulcsa, amelyhez csatlakozik',
+          publicKeyDescription: 'A távoli partner nyilvános kulcsa',
           server: 'Szerver',
           serverDescription: 'A partner állomásneve vagy IP-címe',
           port: 'Port',
@@ -1015,17 +1015,17 @@ const hu = {
           sizeTip:
             'Ez a fájl méretét 128MB értékre állítja; a Beállítások > Rendszer > Teljesítmény menüpontban módosíthatja'
         },
-        restartTitle: 'Karbantartási újraindítás',
+        restartTitle: 'A szolgáltatás újraindítása',
         restartDesc: 'Alkalmazza a módosított beállításokat, vagy újracsatlakozik, ha a Tailscale elakad',
         restartBtn: 'Újraindítás',
         restart: 'Újraindítja a Tailscale-t?',
-        bootTitle: 'Automatikus indítás',
+        bootTitle: 'A szolgáltatás automatikus indítása',
         stop: 'Leállítja a Tailscale-t?',
         bootDesc: 'Elindítja a Tailscale-t most és az eszköz minden indításakor, kikapcsolva leállítja',
         stopConfirm: 'A szolgáltatás leáll, és nem indul el automatikusan. Ez a KVM többé nem lesz elérhető a Tailscale-hálózaton keresztül.',
         startTimeout: 'A Tailscale túl sokáig indul, ellenőrizze újra egy pillanat múlva',
         loading: 'Betöltés...',
-        notInstall: 'Tailscale nem található, kérem, telepítse',
+        notInstall: 'A Tailscale nincs telepítve',
         install: 'Telepítés',
         installing: 'Telepítés folyamatban',
         failed: 'Telepítés sikertelen',
@@ -1036,9 +1036,9 @@ const hu = {
         upTailscale: 'Töltsön fel tailscale-t az eszköz /usr/bin/ könyvtárába',
         upTailscaled: 'Töltsön fel tailscaled-t az eszköz /usr/sbin/ könyvtárába',
         refresh: 'Frissítse az aktuális oldalt',
-        notRunning: 'A Tailscale nem fut. Az indításhoz kapcsolja be ezt: "Automatikus indítás".',
+        notRunning: 'A Tailscale nem fut. Az indításhoz kapcsolja be ezt: "A szolgáltatás automatikus indítása".',
         notLogin:
-          'Az eszköz még nincs kötve. Kérem, jelentkezzen be és kösse az eszközt a fiókjához.',
+          'Az eszköz még nincs kötve. Jelentkezzen be, hogy a fiókjához kösse.',
         urlPeriod: 'Ez az url 10 percig érvényes',
         loginAt: 'Jelentkezzen be itt',
         login: 'Bejelentkezés',
@@ -1214,7 +1214,7 @@ const hu = {
           regenerateFailed: 'Az új tartalék kódokat nem sikerült kiadni',
           download: 'Letöltés',
           copyFailed: 'A másolás nem sikerült. Jelölje ki a kódokat, és másolja ki kézzel.',
-          requireTitle: 'Kétfaktoros hitelesítés megkövetelése',
+          requireTitle: 'Kétfaktoros hitelesítés kötelezővé tétele',
           requireDescription:
             'Az a fiók, amelynek nincs kétfaktoros hitelesítése, az eszköz használata előtt köteles beállítani',
           requireFailed: 'A követelményt nem sikerült módosítani',

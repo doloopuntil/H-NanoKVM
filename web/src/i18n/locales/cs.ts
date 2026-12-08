@@ -454,8 +454,8 @@ const cz = {
         },
         oled: {
           title: 'Časový limit OLED',
-          description: 'Vypnout OLED displej po',
-          keepOn: 'Nechat OLED zapnutý',
+          description: 'Doba nečinnosti před vypnutím displeje OLED',
+          keepOn: 'OLED trvale zapnutý',
           keepOnDescription: 'Nikdy nevypínat obrazovku OLED'
         },
         ssh: {
@@ -499,7 +499,7 @@ const cz = {
           relative: 'Relativní režim'
         },
         sessionLock: {
-          title: 'Zamknout relaci při nečinnosti',
+          title: 'Zámek relace',
           description: 'Po této době znovu vyžadovat přihlášení'
         },
         mdns: {
@@ -509,7 +509,7 @@ const cz = {
         hdmi: {
           description: 'Povolit výstup HDMI/monitor',
           idleTimeoutTitle: 'Časový limit nečinnosti snímání',
-          idleTimeoutDescription: 'Zastavit snímání HDMI po době bez aktivních diváků'
+          idleTimeoutDescription: 'Doba bez diváků před zastavením snímání HDMI'
         },
         hidOnly: 'Režim HID-Only',
         hidOnlyDesc:
@@ -597,7 +597,7 @@ const cz = {
         },
         certificate: {
           title: 'Certifikát',
-          desc: 'Odkud pochází certifikát HTTPS',
+          desc: 'Zdroj certifikátu HTTPS',
           requesting: 'Žádost o certifikát probíhá',
           selfSigned: 'Podepsaný sám sebou',
           domain: 'Doména',
@@ -614,7 +614,7 @@ const cz = {
           lastRenewal: 'Poslední obnovení',
           renewed: 'Obnoveno',
           failed: 'Selhalo',
-          renewNow: 'Obnovit nyní',
+          renewNow: 'Obnovení certifikátu',
           renewNowDesc: 'Vyžádat nový certifikát bez čekání',
           renewBtn: 'Obnovit',
           applyTitle: 'Změnit certifikát',
@@ -690,7 +690,7 @@ const cz = {
               'Spustit s vyššími frekvencemi procesoru a videa podle specifikace výrobce',
             tip: 'Pokud se zařízení s přetaktováním nespustí, je nutné znovu zapsat kartu SD',
             unavailable: 'Není součástí tohoto systémového obrazu',
-            keepTitle: 'Ponechat overdrive po aktualizaci',
+            keepTitle: 'Overdrive po aktualizaci',
             keepDescription:
               'Aktualizace systému vrátí zařízení ke standardním taktům, pokud to není zapnuto',
             confirmTitle: 'Zapnout přetaktování?',
@@ -756,7 +756,7 @@ const cz = {
           invalidServers: 'Zadejte alespoň jeden server NTP',
           maxServers: 'Povoleno je maximálně {{count}} serverů NTP',
           refresh: 'Obnovit',
-          syncNowTitle: 'Synchronizace se serverem',
+          syncNowTitle: 'Synchronizace času',
           syncNow: 'Synchronizovat',
           syncNowDesc: 'Nastavit hodiny podle serverů NTP hned',
           save: 'Uložit',
@@ -849,7 +849,7 @@ const cz = {
         testFailed: 'Nepodařilo se odeslat testovací protokol',
         remote: {
           title: 'Vzdálené protokolování',
-          forward: 'Předávat systémový protokol',
+          forward: 'Předávání systémového protokolu',
           description: 'Předávat systémové zprávy na vzdálený server',
           host: 'Server',
           hostDesc: 'Název hostitele nebo adresa IPv4 serveru syslog',
@@ -868,12 +868,12 @@ const cz = {
           rotationsDesc: 'Počet uchovávaných rotovaných souborů protokolu',
           compact: 'Kompaktní výstup',
           compactDesc: 'Vynechat z každého řádku název hostitele a facility',
-          stripTimestamps: 'Odstranit časové značky',
+          stripTimestamps: 'Odstranění časových značek',
           stripTimestampsDesc: 'Odebrat časová razítka přidaná odesílatelem; syslog přidá vlastní'
         },
         kernel: {
           title: 'Protokolování kernelu',
-          enabled: 'Předávat protokol kernelu',
+          enabled: 'Zachytávání protokolu kernelu',
           enabledDesc: 'Zaznamenávat zprávy kernelu do systémového protokolu',
           consoleLevel: 'Úroveň konzole',
           consoleLevelDesc: 'Minimální naléhavost zprávy kernelu pro výpis na konzoli'
@@ -932,7 +932,7 @@ const cz = {
         description: 'Přistupujte k tomuto KVM přes tunel WireGuard',
         unavailable: 'WireGuard není na tomto zařízení nainstalován',
         blocked: 'Režim firewallu Paranoidní blokuje WireGuard',
-        needsKey: 'Před zapnutím WireGuardu nastavte nebo vygenerujte privátní klíč',
+        needsKey: 'WireGuard potřebuje privátní klíč. Nejprve ho nastavte nebo vygenerujte.',
         saved: 'Nastavení WireGuardu bylo uloženo',
         save: 'Uložit změny',
         unsaved: 'Neuložené změny',
@@ -975,7 +975,7 @@ const cz = {
         peer: {
           title: 'Peer',
           publicKey: 'Veřejný klíč',
-          publicKeyDescription: 'Veřejný klíč peeru, ke kterému se připojujete',
+          publicKeyDescription: 'Veřejný klíč vzdáleného peeru',
           server: 'Server',
           serverDescription: 'Název hostitele nebo adresa IP peeru',
           port: 'Port',
@@ -1001,17 +1001,17 @@ const cz = {
           sizeTip:
             'Tím se velikost souboru nastaví na 128MB; upravit ji můžete v Nastavení > Systém > Výkon'
         },
-        restartTitle: 'Údržbový restart',
+        restartTitle: 'Restart služby',
         restartDesc: 'Použije změněná nastavení, nebo znovu připojí, pokud Tailscale zamrzne',
         restartBtn: 'Restartovat',
         restart: 'Restartovat Tailscale?',
-        bootTitle: 'Spouštět automaticky',
+        bootTitle: 'Automatické spuštění služby',
         stop: 'Zastavit Tailscale?',
         bootDesc: 'Spustí Tailscale hned a při každém startu zařízení, po vypnutí se zastaví',
         stopConfirm: 'Služba se zastaví a nebude se spouštět automaticky. Tento KVM už nebude dostupný přes vaši síť Tailscale.',
         startTimeout: 'Tailscale se spouští příliš dlouho, za chvíli to zkontrolujte znovu',
         loading: 'Načítání...',
-        notInstall: 'Tailscale nebyl nalezen, prosím nainstalujte jej',
+        notInstall: 'Tailscale není nainstalován',
         install: 'Nainstalovat',
         installing: 'Instalace probíhá',
         failed: 'Instalace se nezdařila',
@@ -1022,9 +1022,9 @@ const cz = {
         upTailscale: 'Nahrajte Tailscale do adresáře /usr/bin/ na zařízení',
         upTailscaled: 'Nahrajte Tailscaled do adresáře /usr/sbin/ na zařízení',
         refresh: 'Obnovit stránku',
-        notRunning: 'Tailscale neběží. Zapněte "Spouštět automaticky", aby se spustil.',
+        notRunning: 'Tailscale neběží. Zapněte "Automatické spuštění služby", aby se spustil.',
         notLogin:
-          'Zařízení nebylo dosud spárováno. Přihlaste se prosím a spárujte toto zařízení s vaším účtem.',
+          'Zařízení nebylo dosud spárováno. Přihlaste se a spárujte ho se svým účtem.',
         urlPeriod: 'Tento odkaz je platný po dobu 10 minut',
         loginAt: 'Přihlaste se na adrese',
         login: 'Přihlášení',
@@ -1157,7 +1157,7 @@ const cz = {
           title: 'Relace'
         },
         logoutOnClose: {
-          title: 'Odhlásit při zavření prohlížeče',
+          title: 'Odhlášení při zavření prohlížeče',
           description: 'Ukončit relaci po zavření prohlížeče místo jejího ponechání otevřené'
         },
         totp: {
@@ -1198,7 +1198,7 @@ const cz = {
           regenerateFailed: 'Nové záložní kódy se nepodařilo vydat',
           download: 'Stáhnout',
           copyFailed: 'Kopírování se nezdařilo. Označte kódy a zkopírujte je ručně.',
-          requireTitle: 'Vyžadovat dvoufázové ověření',
+          requireTitle: 'Požadavek dvoufázového ověření',
           requireDescription:
             'Účet bez dvoufázového ověření si ho musí před použitím zařízení nastavit',
           requireFailed: 'Požadavek se nepodařilo změnit',

@@ -452,8 +452,8 @@ const en = {
         },
         oled: {
           title: 'OLED timeout',
-          description: 'Turn off OLED screen after',
-          keepOn: 'Keep OLED on',
+          description: 'Idle time before the OLED screen turns off',
+          keepOn: 'OLED always on',
           keepOnDescription: 'Never turn off the OLED screen'
         },
         ssh: {
@@ -496,7 +496,7 @@ const en = {
           relative: 'Relative mode'
         },
         sessionLock: {
-          title: 'Lock session when inactive',
+          title: 'Session lock',
           description: 'Require login again after this long without activity'
         },
         mdns: {
@@ -506,7 +506,7 @@ const en = {
         hdmi: {
           description: 'Enable HDMI/monitor output',
           idleTimeoutTitle: 'Capture idle timeout',
-          idleTimeoutDescription: 'Stop HDMI capture after there are no active viewers for'
+          idleTimeoutDescription: 'Time without viewers before HDMI capture stops'
         },
         hidOnly: 'HID-Only mode',
         hidOnlyDesc: 'Improve compatibility with the host if mouse or keyboard stop responding',
@@ -593,7 +593,7 @@ const en = {
         },
         certificate: {
           title: 'Certificate',
-          desc: 'Where the HTTPS certificate comes from',
+          desc: 'Source of the HTTPS certificate',
           requesting: 'Requesting the certificate',
           selfSigned: 'Self-signed',
           domain: 'Domain',
@@ -610,7 +610,7 @@ const en = {
           lastRenewal: 'Last renewal',
           renewed: 'Renewed',
           failed: 'Failed',
-          renewNow: 'Renew now',
+          renewNow: 'Certificate renewal',
           renewNowDesc: 'Request a new certificate without waiting',
           renewBtn: 'Renew',
           applyTitle: 'Change certificate',
@@ -686,7 +686,7 @@ const en = {
               'Boot with higher processor and video clock speeds specified by the manufacturer',
             tip: 'If the device does not start with overdrive, the SD card must be reflashed',
             unavailable: 'Not included in this system image',
-            keepTitle: 'Keep overdrive after updates',
+            keepTitle: 'Overdrive after updates',
             keepDescription:
               'A system update returns the device to the standard clocks unless this is on',
             confirmTitle: 'Enable clock overdrive?',
@@ -752,7 +752,7 @@ const en = {
           invalidServers: 'Enter at least one NTP server',
           maxServers: 'Maximum {{count}} NTP servers allowed',
           refresh: 'Refresh',
-          syncNowTitle: 'Server synchronization',
+          syncNowTitle: 'Time synchronization',
           syncNow: 'Synchronize',
           syncNowDesc: 'Set the clock from the NTP servers now',
           save: 'Save',
@@ -845,7 +845,7 @@ const en = {
         testFailed: 'Failed to send test log',
         remote: {
           title: 'Remote logging',
-          forward: 'Forward system log',
+          forward: 'System log forwarding',
           description: 'Forward system messages to a remote server',
           host: 'Server',
           hostDesc: 'Hostname or IPv4 address of the syslog server',
@@ -863,13 +863,13 @@ const en = {
           rotationsDesc: 'Number of rotated log files to keep',
           compact: 'Compact output',
           compactDesc: 'Omit host name and facility from each line',
-          stripTimestamps: 'Strip timestamps',
+          stripTimestamps: 'Timestamp removal',
           stripTimestampsDesc: 'Remove timestamps added by the sender; syslog adds its own'
         },
         kernel: {
           title: 'Kernel logging',
-          enabled: 'Forward kernel log',
-          enabledDesc: 'Capture kernel messages in the system log',
+          enabled: 'Kernel log capture',
+          enabledDesc: 'Write kernel messages to the system log',
           consoleLevel: 'Console level',
           consoleLevelDesc: 'Minimum urgency for a kernel message to be printed to the console'
         },
@@ -927,7 +927,7 @@ const en = {
         description: 'Reach this KVM through a WireGuard tunnel',
         unavailable: 'WireGuard is not installed on this device',
         blocked: 'Paranoid firewall mode blocks WireGuard',
-        needsKey: 'Set or generate a private key before turning WireGuard on',
+        needsKey: 'WireGuard needs a private key. Set or generate one first.',
         saved: 'WireGuard settings saved',
         save: 'Save changes',
         unsaved: 'Unsaved changes',
@@ -970,7 +970,7 @@ const en = {
         peer: {
           title: 'Peer',
           publicKey: 'Public key',
-          publicKeyDescription: 'Public key of the peer you connect to',
+          publicKeyDescription: 'Public key of the remote peer',
           server: 'Server',
           serverDescription: 'Host name or IP address of the peer',
           port: 'Port',
@@ -995,17 +995,17 @@ const en = {
           tip: 'If issues persist after enabling memory optimization, try enabling the swap file',
           sizeTip: 'This sets the file size to 128MB, adjust it in Settings > System > Performance'
         },
-        restartTitle: 'Maintenance restart',
+        restartTitle: 'Service restart',
         restartDesc: 'Applies changed settings, or reconnects if Tailscale is stuck',
         restartBtn: 'Restart',
         restart: 'Restart Tailscale?',
-        bootTitle: 'Start automatically',
+        bootTitle: 'Automatic service start',
         stop: 'Stop Tailscale?',
         bootDesc: 'Starts Tailscale now and each time the device boots, turning this off stops it',
         stopConfirm: 'The service will be stopped and will not start automatically. This KVM will no longer be reachable through your Tailscale network.',
         startTimeout: 'Tailscale is taking too long to start, check again in a moment',
         loading: 'Loading...',
-        notInstall: 'Tailscale not found, please install it',
+        notInstall: 'Tailscale is not installed',
         install: 'Install',
         installing: 'Installing',
         failed: 'Install failed',
@@ -1016,11 +1016,11 @@ const en = {
         upTailscale: 'Upload tailscale to the device directory /usr/bin/',
         upTailscaled: 'Upload tailscaled to the device directory /usr/sbin/',
         refresh: 'Refresh current page',
-        notRunning: 'Tailscale is not running. Turn on "Start automatically" to start it.',
+        notRunning: 'Tailscale is not running. Turn on "Automatic service start" to start it.',
         notLogin:
-          'The device has not been bound yet. Please login and bind this device to your account.',
+          'The device has not been bound yet. Log in to bind it to your account.',
         urlPeriod: 'This url is valid for 10 minutes',
-        loginAt: 'Please login at',
+        loginAt: 'Log in at',
         login: 'Login',
         loginSuccess: 'Login successful',
         deviceName: 'Device name',
@@ -1149,7 +1149,7 @@ const en = {
           title: 'Session'
         },
         logoutOnClose: {
-          title: 'Log out when the browser closes',
+          title: 'Logout on browser close',
           description: 'End the session when the browser is closed instead of keeping it open'
         },
         totp: {
@@ -1192,7 +1192,7 @@ const en = {
           regenerateFailed: 'Could not issue new backup codes',
           download: 'Download',
           copyFailed: 'Could not copy. Select the codes and copy them manually.',
-          requireTitle: 'Require two-factor authentication',
+          requireTitle: 'Two-factor requirement',
           requireDescription:
             'An account without two-factor authentication must set it up before using the device',
           requireFailed: 'Could not change the requirement',

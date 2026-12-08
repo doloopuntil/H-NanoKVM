@@ -458,8 +458,8 @@ const nb = {
         },
         oled: {
           title: 'OLED-tidsavbrudd',
-          description: 'Slå av OLED-skjermen etter',
-          keepOn: 'Hold OLED på',
+          description: 'Inaktiv tid før OLED-skjermen slås av',
+          keepOn: 'OLED alltid på',
           keepOnDescription: 'Slå aldri av OLED-skjermen'
         },
         ssh: {
@@ -503,7 +503,7 @@ const nb = {
           relative: 'Relativ modus'
         },
         sessionLock: {
-          title: 'Lås økt ved inaktivitet',
+          title: 'Øktlås',
           description: 'Krev innlogging igjen etter denne tiden'
         },
         mdns: {
@@ -513,7 +513,7 @@ const nb = {
         hdmi: {
           description: 'Aktiver HDMI/skjermutgang',
           idleTimeoutTitle: 'Tidsavbrudd for inaktivt opptak',
-          idleTimeoutDescription: 'Stopp HDMI-opptak etter at det ikke har vært aktive seere i'
+          idleTimeoutDescription: 'Tid uten seere før HDMI-opptaket stopper'
         },
         hidOnly: 'HID-Only-modus',
         hidOnlyDesc:
@@ -601,7 +601,7 @@ const nb = {
         },
         certificate: {
           title: 'Sertifikat',
-          desc: 'Hvor HTTPS-sertifikatet kommer fra',
+          desc: 'Kilden til HTTPS-sertifikatet',
           requesting: 'Ber om sertifikatet',
           selfSigned: 'Selvsignert',
           domain: 'Domene',
@@ -618,7 +618,7 @@ const nb = {
           lastRenewal: 'Siste fornyelse',
           renewed: 'Fornyet',
           failed: 'Mislyktes',
-          renewNow: 'Forny nå',
+          renewNow: 'Fornyelse av sertifikat',
           renewNowDesc: 'Be om et nytt sertifikat uten å vente',
           renewBtn: 'Forny',
           applyTitle: 'Endre sertifikat',
@@ -694,7 +694,7 @@ const nb = {
               'Start med den høyere klokkehastigheten for prosessor og video som produsenten har spesifisert',
             tip: 'Hvis enheten ikke starter med overklokking, må SD-kortet flashes på nytt',
             unavailable: 'Ikke med i dette systembildet',
-            keepTitle: 'Behold overdrive etter oppdateringer',
+            keepTitle: 'Overdrive etter oppdateringer',
             keepDescription:
               'En systemoppdatering setter enheten tilbake til standardklokkene med mindre dette er slått på',
             confirmTitle: 'Slå på overklokking?',
@@ -760,7 +760,7 @@ const nb = {
           invalidServers: 'Angi minst én NTP-server',
           maxServers: 'Maksimalt {{count}} NTP-servere tillatt',
           refresh: 'Oppdater',
-          syncNowTitle: 'Serversynkronisering',
+          syncNowTitle: 'Tidssynkronisering',
           syncNow: 'Synkroniser',
           syncNowDesc: 'Still klokken fra NTP-tjenerne nå',
           save: 'Lagre',
@@ -855,7 +855,7 @@ const nb = {
         testFailed: 'Kunne ikke sende testlogg',
         remote: {
           title: 'Ekstern logging',
-          forward: 'Videresend systemlogg',
+          forward: 'Videresending av systemlogg',
           description: 'Videresend systemmeldinger til en ekstern server',
           host: 'Server',
           hostDesc: 'Vertsnavn eller IPv4-adresse til syslog-serveren',
@@ -874,14 +874,14 @@ const nb = {
           rotationsDesc: 'Antall roterte loggfiler som beholdes',
           compact: 'Kompakt utdata',
           compactDesc: 'Utelat vertsnavn og facility fra hver linje',
-          stripTimestamps: 'Fjern tidsstempler',
+          stripTimestamps: 'Fjerning av tidsstempler',
           stripTimestampsDesc:
             'Fjern tidsstempler lagt til av avsenderen; syslog legger til sine egne'
         },
         kernel: {
           title: 'Kjernelogging',
-          enabled: 'Videresend kjernelogg',
-          enabledDesc: 'Fang opp kjernemeldinger i systemloggen',
+          enabled: 'Opptak av kjernelogg',
+          enabledDesc: 'Skriv kjernemeldinger til systemloggen',
           consoleLevel: 'Konsollnivå',
           consoleLevelDesc: 'Minste hastegrad for at en kjernemelding skrives ut på konsollen'
         },
@@ -939,7 +939,7 @@ const nb = {
         description: 'Nå denne KVM-en gjennom en WireGuard-tunnel',
         unavailable: 'WireGuard er ikke installert på denne enheten',
         blocked: 'Brannmurmodusen Paranoid blokkerer WireGuard',
-        needsKey: 'Angi eller generer en privat nøkkel før du slår på WireGuard',
+        needsKey: 'WireGuard trenger en privat nøkkel. Angi eller generer en først.',
         saved: 'WireGuard-innstillingene er lagret',
         save: 'Lagre endringer',
         unsaved: 'Ulagrede endringer',
@@ -982,7 +982,7 @@ const nb = {
         peer: {
           title: 'Peer',
           publicKey: 'Offentlig nøkkel',
-          publicKeyDescription: 'Offentlig nøkkel til peeren du kobler til',
+          publicKeyDescription: 'Offentlig nøkkel til den eksterne peeren',
           server: 'Server',
           serverDescription: 'Peerens vertsnavn eller IP-adresse',
           port: 'Port',
@@ -1009,17 +1009,17 @@ const nb = {
           sizeTip:
             'Dette setter filstørrelsen til 128MB; juster den i Innstillinger > System > Ytelse'
         },
-        restartTitle: 'Vedlikeholdsomstart',
+        restartTitle: 'Omstart av tjenesten',
         restartDesc: 'Bruker endrede innstillinger eller kobler til på nytt hvis Tailscale henger',
         restartBtn: 'Start på nytt',
         restart: 'Starte Tailscale på nytt?',
-        bootTitle: 'Start automatisk',
+        bootTitle: 'Automatisk start av tjenesten',
         stop: 'Stoppe Tailscale?',
         bootDesc: 'Starter Tailscale nå og hver gang enheten starter, å slå av stopper det',
         stopConfirm: 'Tjenesten stoppes og starter ikke automatisk. Denne KVM-en er ikke lenger tilgjengelig via Tailscale-nettverket ditt.',
         startTimeout: 'Tailscale bruker for lang tid på å starte, sjekk igjen om litt',
         loading: 'Laster...',
-        notInstall: 'Tailscale er ikke funnet, vennligst installer',
+        notInstall: 'Tailscale er ikke installert',
         install: 'Installér',
         installing: 'Installerer',
         failed: 'Installering feilet',
@@ -1030,9 +1030,9 @@ const nb = {
         upTailscale: 'Last opp Tailscale til mappen /usr/bin/ på enheten',
         upTailscaled: 'Last opp tailscaled til mappen /usr/sbin/ på enheten',
         refresh: 'Last inn denne siden på nytt',
-        notRunning: 'Tailscale kjører ikke. Slå på "Start automatisk" for å starte det.',
+        notRunning: 'Tailscale kjører ikke. Slå på "Automatisk start av tjenesten" for å starte det.',
         notLogin:
-          'Denne enheten er ikke knyttet til din konto enda. Vennligst logg inn og knytt den til kontoen din..',
+          'Enheten er ikke knyttet til kontoen din ennå. Logg inn for å knytte den til kontoen.',
         urlPeriod: 'Denne lenken er gyldig i 10 minutter',
         loginAt: 'Logg inn på',
         login: 'Logg inn',
@@ -1163,7 +1163,7 @@ const nb = {
           title: 'Økt'
         },
         logoutOnClose: {
-          title: 'Logg ut når nettleseren lukkes',
+          title: 'Utlogging når nettleseren lukkes',
           description: 'Avslutt økten når nettleseren lukkes, i stedet for å holde den åpen'
         },
         totp: {
@@ -1206,7 +1206,7 @@ const nb = {
           regenerateFailed: 'Kunne ikke utstede nye reservekoder',
           download: 'Last ned',
           copyFailed: 'Kunne ikke kopiere. Marker kodene og kopier dem manuelt.',
-          requireTitle: 'Krev tofaktorautentisering',
+          requireTitle: 'Krav om tofaktorautentisering',
           requireDescription:
             'En konto uten tofaktorautentisering må sette den opp før enheten kan brukes',
           requireFailed: 'Kunne ikke endre kravet',

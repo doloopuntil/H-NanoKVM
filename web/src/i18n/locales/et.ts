@@ -449,8 +449,8 @@ const et = {
         },
         oled: {
           title: 'OLED-i ajalõpp',
-          description: 'Lülita OLED-ekraan välja pärast',
-          keepOn: 'Hoia OLED sisselülitatuna',
+          description: 'Tegevusetuse aeg enne OLED-ekraani väljalülitumist',
+          keepOn: 'OLED alati sees',
           keepOnDescription: 'Ära lülita OLED-ekraani kunagi välja'
         },
         ssh: {
@@ -494,7 +494,7 @@ const et = {
           relative: 'Suhteline režiim'
         },
         sessionLock: {
-          title: 'Lukusta seanss, kui ei kasutata',
+          title: 'Seansi lukustus',
           description: 'Nõua pärast seda aega uuesti sisselogimist'
         },
         mdns: {
@@ -504,7 +504,7 @@ const et = {
         hdmi: {
           description: 'Luba HDMI/monitori väljund',
           idleTimeoutTitle: 'Salvestuse jõudeaja piirang',
-          idleTimeoutDescription: 'Peata HDMI salvestus, kui aktiivseid vaatajaid pole'
+          idleTimeoutDescription: 'Vaatajateta aeg enne HDMI salvestuse peatumist'
         },
         hidOnly: 'HID-Only režiim',
         hidOnlyDesc: 'Parandab ühilduvust hostiga, kui hiir või klaviatuur lakkab reageerimast',
@@ -591,7 +591,7 @@ const et = {
         },
         certificate: {
           title: 'Sertifikaat',
-          desc: 'Kust HTTPS-sertifikaat pärineb',
+          desc: 'HTTPS-sertifikaadi allikas',
           requesting: 'Sertifikaati taotletakse',
           selfSigned: 'Iseallkirjastatud',
           domain: 'Domeen',
@@ -609,7 +609,7 @@ const et = {
           lastRenewal: 'Viimane uuendamine',
           renewed: 'Uuendatud',
           failed: 'Ebaõnnestus',
-          renewNow: 'Uuenda kohe',
+          renewNow: 'Sertifikaadi uuendamine',
           renewNowDesc: 'Taotle uus sertifikaat ootamata',
           renewBtn: 'Uuenda',
           applyTitle: 'Muuda sertifikaati',
@@ -684,7 +684,7 @@ const et = {
             description: 'Käivita tootja määratud kõrgemate protsessori ja video taktsagedustega',
             tip: 'Kui seade ülekiirendusega ei käivitu, tuleb SD-kaart uuesti kirjutada',
             unavailable: 'Pole selles süsteemipildis',
-            keepTitle: 'Säilita overdrive pärast värskendusi',
+            keepTitle: 'Overdrive pärast värskendusi',
             keepDescription:
               'Süsteemivärskendus viib seadme tagasi standardsagedustele, kui see pole sisse lülitatud',
             confirmTitle: 'Kas lülitada ülekiirendus sisse?',
@@ -750,7 +750,7 @@ const et = {
           invalidServers: 'Sisesta vähemalt üks NTP-server',
           maxServers: 'Lubatud on kuni {{count}} NTP-serverit',
           refresh: 'Värskenda',
-          syncNowTitle: 'Serveriga sünkroniseerimine',
+          syncNowTitle: 'Aja sünkroniseerimine',
           syncNow: 'Sünkroniseeri',
           syncNowDesc: 'Sea kell NTP-serveritest kohe',
           save: 'Salvesta',
@@ -844,7 +844,7 @@ const et = {
         testFailed: 'Testlogi saatmine nurjus',
         remote: {
           title: 'Kaugloogimine',
-          forward: 'Edasta süsteemilogi',
+          forward: 'Süsteemilogi edastamine',
           description: 'Edasta süsteemiteated kaugserverisse',
           host: 'Server',
           hostDesc: 'Syslog-serveri hostinimi või IPv4-aadress',
@@ -863,12 +863,12 @@ const et = {
           rotationsDesc: 'Säilitatavate pööratud logifailide arv',
           compact: 'Kompaktne väljund',
           compactDesc: 'Jäta igalt realt välja hostinimi ja facility',
-          stripTimestamps: 'Eemalda ajatemplid',
+          stripTimestamps: 'Ajatemplite eemaldamine',
           stripTimestampsDesc: 'Eemalda saatja lisatud ajatemplid; syslog lisab omad'
         },
         kernel: {
           title: 'Kerneli logimine',
-          enabled: 'Edasta kerneli logi',
+          enabled: 'Kerneli logi salvestamine',
           enabledDesc: 'Salvesta kerneli teated süsteemilogisse',
           consoleLevel: 'Konsooli tase',
           consoleLevelDesc: 'Minimaalne kiireloomulisus, et kerneli teade konsooli trükitaks'
@@ -927,7 +927,7 @@ const et = {
         description: 'Pääse sellele KVM-ile ligi WireGuardi tunneli kaudu',
         unavailable: 'WireGuard ei ole sellesse seadmesse installitud',
         blocked: 'Tulemüüri režiim Paranoiline blokeerib WireGuardi',
-        needsKey: 'Määra või loo privaatvõti enne WireGuardi sisselülitamist',
+        needsKey: 'WireGuard vajab privaatvõtit. Määra või loo see esmalt.',
         saved: 'WireGuardi seaded salvestatud',
         save: 'Salvesta muudatused',
         unsaved: 'Salvestamata muudatused',
@@ -970,7 +970,7 @@ const et = {
         peer: {
           title: 'Peer',
           publicKey: 'Avalik võti',
-          publicKeyDescription: 'Peeri avalik võti, millega ühendud',
+          publicKeyDescription: 'Kaugpeeri avalik võti',
           server: 'Server',
           serverDescription: 'Peeri hostinimi või IP-aadress',
           port: 'Port',
@@ -996,17 +996,17 @@ const et = {
           sizeTip:
             'See määrab faili suuruseks 128 MB; seda saab muuta menüüs Seaded > Süsteem > Jõudlus'
         },
-        restartTitle: 'Hooldustaaskäivitus',
+        restartTitle: 'Teenuse taaskäivitus',
         restartDesc: 'Rakendab muudetud seaded või ühendab uuesti, kui Tailscale on kinni jäänud',
         restartBtn: 'Taaskäivita',
         restart: 'Kas taaskäivitada Tailscale?',
-        bootTitle: 'Käivita automaatselt',
+        bootTitle: 'Teenuse automaatne käivitus',
         stop: 'Kas peatada Tailscale?',
         bootDesc: "Käivitab Tailscale'i kohe ja iga kord, kui seade käivitub, väljalülitamine peatab selle",
         stopConfirm: "Teenus peatatakse ega käivitu automaatselt. Seda KVM-i ei saa enam sinu Tailscale'i võrgu kaudu kätte.",
         startTimeout: 'Tailscale käivitub liiga kaua, kontrolli hetke pärast uuesti',
         loading: 'Laadimine...',
-        notInstall: 'Tailscale puudub, palun paigalda',
+        notInstall: 'Tailscale pole paigaldatud',
         install: 'Paigalda',
         installing: 'Paigaldamine',
         failed: 'Paigaldamine nurjus',
@@ -1017,8 +1017,8 @@ const et = {
         upTailscale: 'Laadi tailscale seadme kausta /usr/bin/',
         upTailscaled: 'Laadi tailscaled seadme kausta /usr/sbin/',
         refresh: 'Värskenda praegust lehte',
-        notRunning: 'Tailscale ei tööta. Käivitamiseks lülita sisse "Käivita automaatselt".',
-        notLogin: 'Seade pole veel seotud. Logi sisse ja seo see seade oma kontoga.',
+        notRunning: 'Tailscale ei tööta. Käivitamiseks lülita sisse "Teenuse automaatne käivitus".',
+        notLogin: 'Seade pole veel seotud. Logi sisse, et see oma kontoga siduda.',
         urlPeriod: 'See URL kehtib 10 minutit',
         loginAt: 'Logi sisse aadressil',
         login: 'Logi sisse',
@@ -1149,7 +1149,7 @@ const et = {
           title: 'Seanss'
         },
         logoutOnClose: {
-          title: 'Logi välja, kui brauser suletakse',
+          title: 'Väljalogimine brauseri sulgemisel',
           description: 'Lõpeta seanss brauseri sulgemisel, selle asemel et seda avatuna hoida'
         },
         totp: {
@@ -1191,7 +1191,7 @@ const et = {
           regenerateFailed: 'Uusi varukoode ei õnnestunud väljastada',
           download: 'Laadi alla',
           copyFailed: 'Kopeerimine ebaõnnestus. Vali koodid ja kopeeri need käsitsi.',
-          requireTitle: 'Nõua kaheastmelist autentimist',
+          requireTitle: 'Kaheastmelise autentimise nõue',
           requireDescription:
             'Konto, millel pole kaheastmelist autentimist, peab selle enne seadme kasutamist seadistama',
           requireFailed: 'Nõuet ei õnnestunud muuta',

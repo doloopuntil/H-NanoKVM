@@ -461,8 +461,8 @@ const de = {
         },
         oled: {
           title: 'OLED-Timeout',
-          description: 'OLED-Bildschirm ausschalten nach',
-          keepOn: 'OLED eingeschaltet lassen',
+          description: 'Leerlaufzeit, bevor sich der OLED-Bildschirm ausschaltet',
+          keepOn: 'OLED immer an',
           keepOnDescription: 'Den OLED-Bildschirm nie ausschalten'
         },
         ssh: {
@@ -506,7 +506,7 @@ const de = {
           relative: 'Relativer Modus'
         },
         sessionLock: {
-          title: 'Sitzung bei Inaktivität sperren',
+          title: 'Sitzungssperre',
           description: 'Nach dieser Zeit erneut Login verlangen'
         },
         mdns: {
@@ -517,7 +517,7 @@ const de = {
           description: 'HDMI/Monitor-Ausgabe aktivieren',
           idleTimeoutTitle: 'Zeitlimit für inaktive Aufnahme',
           idleTimeoutDescription:
-            'HDMI-Aufnahme stoppen, wenn keine aktiven Zuschauer vorhanden sind für'
+            'Zeit ohne Zuschauer, bevor die HDMI-Aufnahme stoppt'
         },
         hidOnly: 'HID-Only-Modus',
         hidOnlyDesc:
@@ -607,7 +607,7 @@ const de = {
         },
         certificate: {
           title: 'Zertifikat',
-          desc: 'Woher das HTTPS-Zertifikat stammt',
+          desc: 'Quelle des HTTPS-Zertifikats',
           requesting: 'Zertifikat wird angefordert',
           selfSigned: 'Selbstsigniert',
           domain: 'Domain',
@@ -625,7 +625,7 @@ const de = {
           lastRenewal: 'Letzte Erneuerung',
           renewed: 'Erneuert',
           failed: 'Fehlgeschlagen',
-          renewNow: 'Jetzt erneuern',
+          renewNow: 'Zertifikatserneuerung',
           renewNowDesc: 'Neues Zertifikat ohne Warten anfordern',
           renewBtn: 'Erneuern',
           applyTitle: 'Zertifikat ändern',
@@ -702,7 +702,7 @@ const de = {
               'Mit den höheren, vom Hersteller spezifizierten Prozessor- und Videotaktraten starten',
             tip: 'Startet das Gerät mit Übertaktung nicht, muss die SD-Karte neu beschrieben werden',
             unavailable: 'Nicht in diesem Systemabbild enthalten',
-            keepTitle: 'Overdrive nach Updates beibehalten',
+            keepTitle: 'Overdrive nach Updates',
             keepDescription:
               'Ein Systemupdate setzt das Gerät auf die Standardtakte zurück, sofern dies nicht aktiviert ist',
             confirmTitle: 'Übertaktung aktivieren?',
@@ -768,7 +768,7 @@ const de = {
           invalidServers: 'Mindestens einen NTP-Server eingeben',
           maxServers: 'Maximal {{count}} NTP-Server erlaubt',
           refresh: 'Aktualisieren',
-          syncNowTitle: 'Server-Synchronisierung',
+          syncNowTitle: 'Zeitsynchronisierung',
           syncNow: 'Synchronisieren',
           syncNowDesc: 'Die Uhr jetzt mit den NTP-Servern abgleichen',
           save: 'Speichern',
@@ -863,7 +863,7 @@ const de = {
         testFailed: 'Testprotokoll konnte nicht gesendet werden',
         remote: {
           title: 'Remote-Protokollierung',
-          forward: 'Systemprotokoll weiterleiten',
+          forward: 'Systemprotokoll-Weiterleitung',
           description: 'Systemmeldungen an einen Remote-Server weiterleiten',
           host: 'Server',
           hostDesc: 'Hostname oder IPv4-Adresse des Syslog-Servers',
@@ -882,14 +882,14 @@ const de = {
           rotationsDesc: 'Anzahl der aufbewahrten rotierten Protokolldateien',
           compact: 'Kompakte Ausgabe',
           compactDesc: 'Hostname und Facility in jeder Zeile weglassen',
-          stripTimestamps: 'Zeitstempel entfernen',
+          stripTimestamps: 'Entfernen der Zeitstempel',
           stripTimestampsDesc:
             'Vom Absender hinzugefügte Zeitstempel entfernen; Syslog fügt eigene hinzu'
         },
         kernel: {
           title: 'Kernel-Protokollierung',
-          enabled: 'Kernelprotokoll weiterleiten',
-          enabledDesc: 'Kernel-Meldungen im Systemprotokoll erfassen',
+          enabled: 'Kernelprotokoll-Erfassung',
+          enabledDesc: 'Kernel-Meldungen ins Systemprotokoll schreiben',
           consoleLevel: 'Konsolenstufe',
           consoleLevelDesc:
             'Mindestdringlichkeit, damit eine Kernel-Meldung auf der Konsole ausgegeben wird'
@@ -948,7 +948,7 @@ const de = {
         description: 'Greifen Sie über einen WireGuard-Tunnel auf diesen KVM zu',
         unavailable: 'WireGuard ist auf diesem Gerät nicht installiert',
         blocked: 'Der Firewallmodus Paranoid blockiert WireGuard',
-        needsKey: 'Legen Sie einen privaten Schlüssel fest oder erzeugen Sie einen, bevor Sie WireGuard einschalten',
+        needsKey: 'WireGuard benötigt einen privaten Schlüssel. Legen Sie zuerst einen fest oder erzeugen Sie einen.',
         saved: 'WireGuard-Einstellungen gespeichert',
         save: 'Änderungen speichern',
         unsaved: 'Ungespeicherte Änderungen',
@@ -993,7 +993,7 @@ const de = {
         peer: {
           title: 'Peer',
           publicKey: 'Öffentlicher Schlüssel',
-          publicKeyDescription: 'Öffentlicher Schlüssel des Peers, mit dem Sie sich verbinden',
+          publicKeyDescription: 'Öffentlicher Schlüssel des Remote-Peers',
           server: 'Server',
           serverDescription: 'Hostname oder IP-Adresse des Peers',
           port: 'Port',
@@ -1020,17 +1020,17 @@ const de = {
           sizeTip:
             'Das setzt die Dateigröße auf 128MB; Sie können sie unter Einstellungen > System > Leistung ändern'
         },
-        restartTitle: 'Wartungsneustart',
+        restartTitle: 'Dienst-Neustart',
         restartDesc: 'Übernimmt geänderte Einstellungen oder verbindet neu, wenn Tailscale hängt',
         restartBtn: 'Neu starten',
         restart: 'Tailscale neu starten?',
-        bootTitle: 'Automatisch starten',
+        bootTitle: 'Automatischer Dienststart',
         stop: 'Tailscale stoppen?',
         bootDesc: 'Startet Tailscale jetzt und bei jedem Start des Geräts, beim Ausschalten wird es gestoppt',
         stopConfirm: 'Der Dienst wird gestoppt und nicht mehr automatisch gestartet. Dieses KVM ist dann nicht mehr über Ihr Tailscale-Netzwerk erreichbar.',
         startTimeout: 'Tailscale braucht zu lange zum Starten, prüfen Sie es gleich noch einmal',
         loading: 'Lädt...',
-        notInstall: 'Tailscale nicht gefunden, bitte installieren',
+        notInstall: 'Tailscale ist nicht installiert',
         install: 'Installieren',
         installing: 'Installiere',
         failed: 'Installation fehlgeschlagen',
@@ -1041,11 +1041,11 @@ const de = {
         upTailscale: 'tailscale nach /usr/bin/ auf dem Gerät hochladen',
         upTailscaled: 'tailscaled nach /usr/sbin/ auf dem Gerät hochladen',
         refresh: 'Aktuelle Seite neu laden',
-        notRunning: 'Tailscale läuft nicht. Schalten Sie "Automatisch starten" ein, um es zu starten.',
+        notRunning: 'Tailscale läuft nicht. Schalten Sie "Automatischer Dienststart" ein, um es zu starten.',
         notLogin:
-          'Das Gerät konnte noch nicht gefunden werden. Bitte melden Sie sich an und verknüpfen Sie dieses Gerät mit Ihrem Konto.',
+          'Das Gerät wurde noch nicht verknüpft. Melden Sie sich an, um es mit Ihrem Konto zu verknüpfen.',
         urlPeriod: 'Diese URL ist für 10 Minuten gültig',
-        loginAt: 'Bitte melden Sie sich an unter',
+        loginAt: 'Melden Sie sich an unter',
         login: 'Anmelden',
         loginSuccess: 'Anmeldung erfolgreich',
         deviceName: 'Gerätename',
@@ -1179,7 +1179,7 @@ const de = {
           title: 'Sitzung'
         },
         logoutOnClose: {
-          title: 'Abmelden, wenn der Browser geschlossen wird',
+          title: 'Abmeldung beim Schließen des Browsers',
           description:
             'Sitzung beenden, sobald der Browser geschlossen wird, statt sie offen zu halten'
         },
@@ -1224,7 +1224,7 @@ const de = {
           regenerateFailed: 'Neue Backup-Codes konnten nicht ausgestellt werden',
           download: 'Herunterladen',
           copyFailed: 'Kopieren nicht möglich. Markiere die Codes und kopiere sie manuell.',
-          requireTitle: 'Zwei-Faktor-Authentifizierung erzwingen',
+          requireTitle: 'Zwei-Faktor-Pflicht',
           requireDescription:
             'Ein Konto ohne Zwei-Faktor-Authentifizierung muss sie einrichten, bevor es das Gerät nutzen kann',
           requireFailed: 'Die Anforderung konnte nicht geändert werden',

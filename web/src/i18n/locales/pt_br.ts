@@ -457,8 +457,8 @@ const pt_br = {
         },
         oled: {
           title: 'Tempo limite do OLED',
-          description: 'Desligar tela OLED após',
-          keepOn: 'Manter o OLED ligado',
+          description: 'Tempo de inatividade antes de a tela OLED desligar',
+          keepOn: 'OLED sempre ligado',
           keepOnDescription: 'Nunca desligar a tela OLED'
         },
         ssh: {
@@ -502,7 +502,7 @@ const pt_br = {
           relative: 'Modo relativo'
         },
         sessionLock: {
-          title: 'Bloquear sessão quando inativa',
+          title: 'Bloqueio de sessão',
           description: 'Exigir login novamente após este tempo'
         },
         mdns: {
@@ -512,7 +512,7 @@ const pt_br = {
         hdmi: {
           description: 'Habilitar saída HDMI/monitor',
           idleTimeoutTitle: 'Tempo limite de captura inativa',
-          idleTimeoutDescription: 'Parar a captura HDMI após não haver visualizadores ativos por'
+          idleTimeoutDescription: 'Tempo sem visualizadores antes de a captura HDMI parar'
         },
         hidOnly: 'Modo HID-Only',
         hidOnlyDesc:
@@ -600,7 +600,7 @@ const pt_br = {
         },
         certificate: {
           title: 'Certificado',
-          desc: 'De onde vem o certificado HTTPS',
+          desc: 'Origem do certificado HTTPS',
           requesting: 'Solicitando o certificado',
           selfSigned: 'Autoassinado',
           domain: 'Domínio',
@@ -617,7 +617,7 @@ const pt_br = {
           lastRenewal: 'Última renovação',
           renewed: 'Renovado',
           failed: 'Falhou',
-          renewNow: 'Renovar agora',
+          renewNow: 'Renovação do certificado',
           renewNowDesc: 'Solicitar um novo certificado sem esperar',
           renewBtn: 'Renovar',
           applyTitle: 'Alterar certificado',
@@ -694,7 +694,7 @@ const pt_br = {
               'Iniciar com as frequências mais altas de processador e vídeo especificadas pelo fabricante',
             tip: 'Se o dispositivo não iniciar com overdrive, o cartão SD precisa ser regravado',
             unavailable: 'Não incluído nesta imagem do sistema',
-            keepTitle: 'Manter o overdrive após atualizações',
+            keepTitle: 'Overdrive após atualizações',
             keepDescription:
               'Uma atualização do sistema devolve o dispositivo aos clocks padrão, a menos que isto esteja ativado',
             confirmTitle: 'Ativar o overdrive de clock?',
@@ -760,7 +760,7 @@ const pt_br = {
           invalidServers: 'Informe pelo menos um servidor NTP',
           maxServers: 'Máximo de {{count}} servidores NTP permitido',
           refresh: 'Atualizar',
-          syncNowTitle: 'Sincronização com o servidor',
+          syncNowTitle: 'Sincronização da hora',
           syncNow: 'Sincronizar',
           syncNowDesc: 'Acertar o relógio com os servidores NTP agora',
           save: 'Salvar',
@@ -855,7 +855,7 @@ const pt_br = {
         testFailed: 'Falha ao enviar log de teste',
         remote: {
           title: 'Registro remoto',
-          forward: 'Encaminhar log do sistema',
+          forward: 'Encaminhamento do log do sistema',
           description: 'Encaminha as mensagens do sistema para um servidor remoto',
           host: 'Servidor',
           hostDesc: 'Nome do host ou endereço IPv4 do servidor syslog',
@@ -873,14 +873,14 @@ const pt_br = {
           rotationsDesc: 'Número de arquivos de log rotacionados que são mantidos',
           compact: 'Saída compacta',
           compactDesc: 'Omite o nome do host e a facility de cada linha',
-          stripTimestamps: 'Remover timestamps',
+          stripTimestamps: 'Remoção de timestamps',
           stripTimestampsDesc:
             'Remove os carimbos de data e hora adicionados pelo remetente; o syslog adiciona os seus'
         },
         kernel: {
           title: 'Registro do kernel',
-          enabled: 'Encaminhar log do kernel',
-          enabledDesc: 'Captura as mensagens do kernel no log do sistema',
+          enabled: 'Captura do log do kernel',
+          enabledDesc: 'Grava as mensagens do kernel no log do sistema',
           consoleLevel: 'Nível do console',
           consoleLevelDesc: 'Urgência mínima para uma mensagem do kernel ser impressa no console'
         },
@@ -938,7 +938,7 @@ const pt_br = {
         description: 'Acesse este KVM por um túnel WireGuard',
         unavailable: 'O WireGuard não está instalado neste dispositivo',
         blocked: 'O modo Paranoico do firewall bloqueia o WireGuard',
-        needsKey: 'Defina ou gere uma chave privada antes de ativar o WireGuard',
+        needsKey: 'O WireGuard precisa de uma chave privada. Defina ou gere uma primeiro.',
         saved: 'Configurações do WireGuard salvas',
         save: 'Salvar alterações',
         unsaved: 'Alterações não salvas',
@@ -982,7 +982,7 @@ const pt_br = {
         peer: {
           title: 'Peer',
           publicKey: 'Chave pública',
-          publicKeyDescription: 'Chave pública do peer ao qual você se conecta',
+          publicKeyDescription: 'Chave pública do peer remoto',
           server: 'Servidor',
           serverDescription: 'Nome de host ou endereço IP do peer',
           port: 'Porta',
@@ -1008,17 +1008,17 @@ const pt_br = {
           sizeTip:
             'Isso define o tamanho do arquivo como 128MB; ajuste-o em Configurações > Sistema > Desempenho'
         },
-        restartTitle: 'Reinício de manutenção',
+        restartTitle: 'Reinício do serviço',
         restartDesc: 'Aplica as configurações alteradas ou reconecta se o Tailscale travar',
         restartBtn: 'Reiniciar',
         restart: 'Reiniciar Tailscale?',
-        bootTitle: 'Iniciar automaticamente',
+        bootTitle: 'Início automático do serviço',
         stop: 'Parar Tailscale?',
         bootDesc: 'Inicia o Tailscale agora e a cada inicialização do dispositivo, desativar o interrompe',
         stopConfirm: 'O serviço será interrompido e não iniciará automaticamente. Este KVM deixará de ser acessível pela sua rede Tailscale.',
         startTimeout: 'O Tailscale está demorando para iniciar, verifique novamente em instantes',
         loading: 'Carregando...',
-        notInstall: 'Tailscale não encontrado, por favor, instale',
+        notInstall: 'O Tailscale não está instalado',
         install: 'Instalar',
         installing: 'Instalando',
         failed: 'Falha na instalação',
@@ -1029,9 +1029,9 @@ const pt_br = {
         upTailscale: 'Fazer upload do tailscale para o diretório /usr/bin/ do dispositivo',
         upTailscaled: 'Fazer upload do tailscaled para o diretório /usr/sbin/ do dispositivo',
         refresh: 'Atualizar página atual',
-        notRunning: 'O Tailscale não está em execução. Ative "Iniciar automaticamente" para iniciá-lo.',
+        notRunning: 'O Tailscale não está em execução. Ative "Início automático do serviço" para iniciá-lo.',
         notLogin:
-          'O dispositivo ainda não foi vinculado. Por favor, faça login e vincule este dispositivo à sua conta.',
+          'O dispositivo ainda não foi vinculado. Faça login para vinculá-lo à sua conta.',
         urlPeriod: 'Esta URL é válida por 10 minutos',
         loginAt: 'Faça login em',
         login: 'Login',
@@ -1163,7 +1163,7 @@ const pt_br = {
           title: 'Sessão'
         },
         logoutOnClose: {
-          title: 'Sair ao fechar o navegador',
+          title: 'Saída ao fechar o navegador',
           description: 'Encerra a sessão quando o navegador é fechado em vez de mantê-la aberta'
         },
         totp: {
@@ -1206,7 +1206,7 @@ const pt_br = {
           regenerateFailed: 'Não foi possível gerar novos códigos de backup',
           download: 'Baixar',
           copyFailed: 'Não foi possível copiar. Selecione os códigos e copie-os manualmente.',
-          requireTitle: 'Exigir autenticação em duas etapas',
+          requireTitle: 'Exigência de autenticação em duas etapas',
           requireDescription:
             'Uma conta sem autenticação em duas etapas precisa configurá-la antes de usar o dispositivo',
           requireFailed: 'Não foi possível alterar a exigência',
