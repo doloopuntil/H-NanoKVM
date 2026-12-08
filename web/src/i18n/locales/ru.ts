@@ -1058,7 +1058,13 @@ const ru = {
         paranoidBlockedDesc:
           'Проверки GitHub и скачивание требуют исходящий доступ. Offline upload и установка уже подготовленных обновлений остаются доступны.',
         available: 'Доступно обновление, нажмите «Обновить», чтобы применить его сейчас',
-        updating: 'Начато обновление',
+        applicationUpdateTitle: 'Обновление приложения',
+        systemUpdateTitle: 'Системное обновление',
+        applicationWaitTitle: 'Установка обновления приложения',
+        applicationWaitInstalling: 'Установка версии {{version}}',
+        applicationWaitRestarting:
+          'Приложение перезапускается. Эта страница обновится, когда оно снова будет доступно.',
+        applicationWaitDesc: 'Не закрывайте эту страницу.',
         confirm: 'Обновить',
         badge: {
           checking: 'Проверка',

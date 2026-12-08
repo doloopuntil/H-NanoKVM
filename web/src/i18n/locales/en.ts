@@ -1044,7 +1044,12 @@ const en = {
         paranoidBlockedDesc:
           'GitHub checks and downloads require outbound network access. Offline upload and already staged installs remain available.',
         available: 'An update is available, click Update to apply it now',
-        updating: 'Update started',
+        applicationUpdateTitle: 'Application update',
+        systemUpdateTitle: 'System update',
+        applicationWaitTitle: 'Installing application update',
+        applicationWaitInstalling: 'Installing version {{version}}',
+        applicationWaitRestarting: 'Restarting the application. This page reloads when it is back.',
+        applicationWaitDesc: 'Do not close this page.',
         confirm: 'Update',
         badge: {
           checking: 'Checking',

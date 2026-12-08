@@ -1,7 +1,7 @@
 ---
 status: current
 applies-to: system 1.0.0 / app 1.0.0
-last-checked: 2026-12-04
+last-checked: 2026-12-08
 ---
 
 # Updates
@@ -44,9 +44,10 @@ In **Settings > System > Updates**:
   the online channel again. Build one with
   `scripts/create-application-update-bundle.sh`.
 
-The server restarts after an application update; sign in again afterwards. The
-previous application stays in `/root/old`. After the restart the device waits up to
-about two and a half minutes for the new server to answer its health check. If it
+Installing an application update closes the Settings window and shows a waiting
+screen with an elapsed timer; the page reloads when the server is back, and sign in
+again afterwards if asked. The previous application stays in `/root/old`. After the
+restart the device waits up to about two and a half minutes for the new server to answer its health check. If it
 does not, the previous application is put back, the failed one is kept in
 `/root/failed-app`, and the server restarts again. This happens once per update;
 it is logged in the system log as `nanokvm-runtime`. A new version that answers the
@@ -69,10 +70,10 @@ the Buildroot userspace or the init scripts installed in the root filesystem.
 - **Swap** is turned off for the write and made again afterwards: the chosen size is kept in
   `/boot/swap.size`, and the swap file is recreated at the first boot of the new system.
 - **Install** re-checks the staged bundle, backs up the configuration it needs,
-  streams the compressed images onto the partitions and reboots. The web UI
-  shows a waiting screen with an elapsed timer and reloads itself when the device
-  is back. Writing takes about three minutes and the restart about 20 seconds more;
-  wait at least ten minutes before cutting power, because the web UI and SSH are
+  streams the compressed images onto the partitions and reboots. The Settings
+  window closes and the web UI shows a waiting screen with an elapsed timer; the page
+  reloads itself when the device is back. Writing takes about three minutes and the
+  restart about 20 seconds more; wait at least ten minutes before cutting power, because the web UI and SSH are
   unavailable while the partitions are written.
 - A system update returns the device to the standard clocks. Turn on **Overdrive after
   updates** in Settings > System to carry the overdrive choice over.

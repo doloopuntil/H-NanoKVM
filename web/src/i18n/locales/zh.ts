@@ -1010,7 +1010,12 @@ const zh = {
         paranoidBlocked: '在线更新被偏执防火墙模式阻止',
         paranoidBlockedDesc: 'GitHub 检查和下载需要出站网络访问。离线上传和已暂存的安装仍可使用。',
         available: '有新的可用版本，点击“更新”立即应用',
-        updating: '更新中',
+        applicationUpdateTitle: '应用更新',
+        systemUpdateTitle: '系统更新',
+        applicationWaitTitle: '正在安装应用更新',
+        applicationWaitInstalling: '正在安装版本 {{version}}',
+        applicationWaitRestarting: '应用正在重启。应用恢复后，此页面将自动重新加载。',
+        applicationWaitDesc: '请不要关闭此页面。',
         confirm: '更新',
         badge: {
           checking: '检查中',

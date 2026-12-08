@@ -1066,7 +1066,13 @@ const fr = {
           "Les vérifications et téléchargements GitHub nécessitent un accès réseau sortant. L'envoi offline et les installations déjà préparées restent disponibles.",
         available:
           "Une mise à jour est disponible, cliquez sur Mettre à jour pour l'appliquer maintenant",
-        updating: 'Mise à jour en cours',
+        applicationUpdateTitle: "Mise à jour de l'application",
+        systemUpdateTitle: 'Mise à jour système',
+        applicationWaitTitle: "Installation de la mise à jour de l'application",
+        applicationWaitInstalling: 'Installation de la version {{version}}',
+        applicationWaitRestarting:
+          "L'application redémarre. Cette page se recharge dès qu'elle est de retour.",
+        applicationWaitDesc: 'Ne fermez pas cette page.',
         confirm: 'Mettre à jour',
         badge: {
           checking: 'Vérification',

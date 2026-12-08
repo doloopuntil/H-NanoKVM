@@ -1044,7 +1044,13 @@ const et = {
         paranoidBlockedDesc:
           'GitHubi kontrollid ja allalaadimised vajavad väljaminevat võrguühendust. Offline-üleslaadimine ja juba ettevalmistatud paigaldused jäävad kättesaadavaks.',
         available: 'Uuendus on saadaval, vajuta Uuenda, et see kohe rakendada',
-        updating: 'Uuendamine algas',
+        applicationUpdateTitle: 'Rakenduse värskendus',
+        systemUpdateTitle: 'Süsteemiuuendus',
+        applicationWaitTitle: 'Rakenduse värskenduse paigaldamine',
+        applicationWaitInstalling: 'Versiooni {{version}} paigaldamine',
+        applicationWaitRestarting:
+          'Rakendus taaskäivitub. See leht laaditakse uuesti, kui rakendus on tagasi.',
+        applicationWaitDesc: 'Ära sulge seda lehte.',
         confirm: 'Uuenda',
         badge: {
           checking: 'Kontrollimine',

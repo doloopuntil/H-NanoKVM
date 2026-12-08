@@ -1057,7 +1057,13 @@ const pt_br = {
         paranoidBlockedDesc:
           'Verificações e downloads do GitHub exigem acesso de rede de saída. Upload offline e instalações já preparadas continuam disponíveis.',
         available: 'Uma atualização está disponível, clique em Atualizar para aplicá-la agora',
-        updating: 'Atualização iniciada',
+        applicationUpdateTitle: 'Atualização do aplicativo',
+        systemUpdateTitle: 'Atualização do sistema',
+        applicationWaitTitle: 'Instalando a atualização do aplicativo',
+        applicationWaitInstalling: 'Instalando a versão {{version}}',
+        applicationWaitRestarting:
+          'O aplicativo está reiniciando. Esta página recarrega quando ele voltar.',
+        applicationWaitDesc: 'Não feche esta página.',
         confirm: 'Atualizar',
         badge: {
           checking: 'Verificando',

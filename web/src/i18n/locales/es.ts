@@ -1063,7 +1063,13 @@ const es = {
         paranoidBlockedDesc:
           'Las comprobaciones y descargas de GitHub requieren acceso de red saliente. La carga offline y las instalaciones ya preparadas siguen disponibles.',
         available: 'Hay una actualización disponible, haz clic en Actualizar para aplicarla ahora',
-        updating: 'Actualización iniciada',
+        applicationUpdateTitle: 'Actualización de la aplicación',
+        systemUpdateTitle: 'Actualización del sistema',
+        applicationWaitTitle: 'Instalando la actualización de la aplicación',
+        applicationWaitInstalling: 'Instalando la versión {{version}}',
+        applicationWaitRestarting:
+          'La aplicación se está reiniciando. Esta página se recarga cuando vuelva a estar disponible.',
+        applicationWaitDesc: 'No cierres esta página.',
         confirm: 'Actualizar',
         badge: {
           checking: 'Comprobando',

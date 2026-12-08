@@ -1048,7 +1048,13 @@ const vi = {
         paranoidBlockedDesc:
           'Kiểm tra và tải xuống từ GitHub cần truy cập mạng đi ra. Tải lên offline và các bản cài đã chuẩn bị vẫn khả dụng.',
         available: 'Có bản cập nhật mới, nhấp vào Cập nhật để áp dụng ngay',
-        updating: 'Bắt đầu cập nhật',
+        applicationUpdateTitle: 'Bản cập nhật ứng dụng',
+        systemUpdateTitle: 'Cập nhật hệ thống',
+        applicationWaitTitle: 'Đang cài đặt bản cập nhật ứng dụng',
+        applicationWaitInstalling: 'Đang cài đặt phiên bản {{version}}',
+        applicationWaitRestarting:
+          'Ứng dụng đang khởi động lại. Trang này sẽ tải lại khi ứng dụng hoạt động trở lại.',
+        applicationWaitDesc: 'Không đóng trang này.',
         confirm: 'Cập nhật',
         badge: {
           checking: 'Đang kiểm tra',

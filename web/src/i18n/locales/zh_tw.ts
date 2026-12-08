@@ -1012,7 +1012,12 @@ const zh_tw = {
         paranoidBlocked: '線上更新被偏執防火牆模式阻擋',
         paranoidBlockedDesc: 'GitHub 檢查與下載需要輸出網路存取。離線上傳和已暫存的安裝仍可使用。',
         available: '發現有可用更新，按一下「更新」即可立即套用',
-        updating: '更新中',
+        applicationUpdateTitle: '應用程式更新',
+        systemUpdateTitle: '系統更新',
+        applicationWaitTitle: '正在安裝應用程式更新',
+        applicationWaitInstalling: '正在安裝版本 {{version}}',
+        applicationWaitRestarting: '應用程式正在重新啟動。應用程式恢復後，此頁面將自動重新載入。',
+        applicationWaitDesc: '請不要關閉此頁面。',
         confirm: '更新',
         badge: {
           checking: '檢查中',

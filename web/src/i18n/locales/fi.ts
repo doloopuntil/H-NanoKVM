@@ -1058,7 +1058,13 @@ const fi = {
         paranoidBlockedDesc:
           'GitHub-tarkistukset ja lataukset tarvitsevat ulospäin suuntautuvan verkkoyhteyden. Offline-lataus ja jo valmistellut asennukset ovat edelleen käytettävissä.',
         available: 'Päivitys on saatavilla, ota se käyttöön heti napsauttamalla Päivitä',
-        updating: 'Päivitys käynnistyi',
+        applicationUpdateTitle: 'Sovelluspäivitys',
+        systemUpdateTitle: 'Järjestelmäpäivitys',
+        applicationWaitTitle: 'Asennetaan sovelluspäivitystä',
+        applicationWaitInstalling: 'Asennetaan versiota {{version}}',
+        applicationWaitRestarting:
+          'Sovellus käynnistyy uudelleen. Tämä sivu latautuu uudelleen, kun sovellus on takaisin.',
+        applicationWaitDesc: 'Älä sulje tätä sivua.',
         confirm: 'Päivitä',
         badge: {
           checking: 'Tarkistetaan',

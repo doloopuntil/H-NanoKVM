@@ -1057,7 +1057,13 @@ const ja = {
         paranoidBlockedDesc:
           'GitHub の確認とダウンロードには外向きネットワークアクセスが必要です。オフラインアップロードと準備済みインストールは引き続き利用できます。',
         available: '新しいバージョンが利用可能です、「アップデート」をクリックして今すぐ適用してください',
-        updating: 'アップデート中',
+        applicationUpdateTitle: 'アプリケーションの更新',
+        systemUpdateTitle: 'システム更新',
+        applicationWaitTitle: 'アプリケーションの更新をインストール中',
+        applicationWaitInstalling: 'バージョン {{version}} をインストールしています',
+        applicationWaitRestarting:
+          'アプリケーションを再起動しています。アプリケーションが戻ると、このページは自動的に再読み込みされます。',
+        applicationWaitDesc: 'このページを閉じないでください。',
         confirm: 'アップデート',
         badge: {
           checking: '確認中',

@@ -1065,7 +1065,13 @@ const it = {
         paranoidBlockedDesc:
           'Controlli e download da GitHub richiedono accesso di rete in uscita. Upload offline e installazioni già preparate restano disponibili.',
         available: 'Un aggiornamento è disponibile, fai clic su Aggiorna per applicarlo ora',
-        updating: 'Aggiornamento avviato',
+        applicationUpdateTitle: "Aggiornamento dell'applicazione",
+        systemUpdateTitle: 'Aggiornamento di sistema',
+        applicationWaitTitle: "Installazione dell'aggiornamento dell'applicazione",
+        applicationWaitInstalling: 'Installazione della versione {{version}}',
+        applicationWaitRestarting:
+          "L'applicazione si sta riavviando. Questa pagina si ricarica quando torna online.",
+        applicationWaitDesc: 'Non chiudere questa pagina.',
         confirm: 'Aggiorna',
         badge: {
           checking: 'Controllo',

@@ -1057,7 +1057,13 @@ const pl = {
         paranoidBlockedDesc:
           'Sprawdzanie GitHub i pobieranie wymagają dostępu wychodzącego do sieci. Przesyłanie offline i już przygotowane instalacje pozostają dostępne.',
         available: 'Aktualizacja jest dostępna, kliknij Aktualizuj, aby zastosować ją teraz',
-        updating: 'Aktualizacja rozpoczęta',
+        applicationUpdateTitle: 'Aktualizacja aplikacji',
+        systemUpdateTitle: 'Aktualizacja systemu',
+        applicationWaitTitle: 'Instalowanie aktualizacji aplikacji',
+        applicationWaitInstalling: 'Instalowanie wersji {{version}}',
+        applicationWaitRestarting:
+          'Aplikacja uruchamia się ponownie. Ta strona załaduje się ponownie, gdy aplikacja wróci.',
+        applicationWaitDesc: 'Nie zamykaj tej strony.',
         confirm: 'Aktualizuj',
         badge: {
           checking: 'Sprawdzanie',

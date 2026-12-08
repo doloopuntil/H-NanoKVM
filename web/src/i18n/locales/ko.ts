@@ -1039,7 +1039,13 @@ const ko = {
         paranoidBlockedDesc:
           'GitHub 확인과 다운로드에는 송신 네트워크 접근이 필요합니다. 오프라인 업로드와 이미 준비된 설치는 계속 사용할 수 있습니다.',
         available: '업데이트가 가능합니다, 업데이트를 클릭하면 지금 적용됩니다',
-        updating: '업데이트 시작',
+        applicationUpdateTitle: '애플리케이션 업데이트',
+        systemUpdateTitle: '시스템 업데이트',
+        applicationWaitTitle: '애플리케이션 업데이트 설치 중',
+        applicationWaitInstalling: '버전 {{version}} 설치 중',
+        applicationWaitRestarting:
+          '애플리케이션을 다시 시작하는 중입니다. 애플리케이션이 돌아오면 이 페이지가 다시 로드됩니다.',
+        applicationWaitDesc: '이 페이지를 닫지 마세요.',
         confirm: '업데이트',
         badge: {
           checking: '확인 중',

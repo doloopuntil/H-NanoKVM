@@ -1050,7 +1050,13 @@ const cz = {
         paranoidBlockedDesc:
           'Kontroly a stahování z GitHubu vyžadují odchozí síťový přístup. Offline nahrání a již připravené instalace zůstávají dostupné.',
         available: 'Je dostupná aktualizace, kliknutím na Aktualizovat ji použijete hned',
-        updating: 'Aktualizace zahájena',
+        applicationUpdateTitle: 'Aktualizace aplikace',
+        systemUpdateTitle: 'Aktualizace systému',
+        applicationWaitTitle: 'Instalace aktualizace aplikace',
+        applicationWaitInstalling: 'Instalace verze {{version}}',
+        applicationWaitRestarting:
+          'Aplikace se restartuje. Tato stránka se znovu načte, až bude aplikace zpět.',
+        applicationWaitDesc: 'Tuto stránku nezavírejte.',
         confirm: 'Aktualizovat',
         badge: {
           checking: 'Kontrola',

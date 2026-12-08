@@ -1058,7 +1058,13 @@ const nb = {
         paranoidBlockedDesc:
           'GitHub-kontroller og nedlastinger krever utgående nettverkstilgang. Offline-opplasting og allerede klargjorte installasjoner er fortsatt tilgjengelige.',
         available: 'En oppdatering er tilgjengelig, klikk Oppdater for å bruke den nå',
-        updating: 'Oppdatering har startet',
+        applicationUpdateTitle: 'Applikasjonsoppdatering',
+        systemUpdateTitle: 'Systemoppdatering',
+        applicationWaitTitle: 'Installerer applikasjonsoppdatering',
+        applicationWaitInstalling: 'Installerer versjon {{version}}',
+        applicationWaitRestarting:
+          'Applikasjonen starter på nytt. Denne siden lastes inn på nytt når den er tilbake.',
+        applicationWaitDesc: 'Ikke lukk denne siden.',
         confirm: 'Oppdater',
         badge: {
           checking: 'Sjekker',

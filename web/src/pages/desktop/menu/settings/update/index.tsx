@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Alert, Button, Spin, Tag } from 'antd';
+import { useSetAtom } from 'jotai';
 import { LoaderCircleIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import semver from 'semver';
@@ -20,11 +21,15 @@ import type { FirewallStatus } from '@/api/system-firewall.ts';
 import * as vmApi from '@/api/vm.ts';
 import { attempt, confirm, toastFailure } from '@/lib/feedback.ts';
 import { waitForRestart } from '@/lib/restart.ts';
+import {
+  closeSettingsRequestAtom,
+  updateDialogAtom,
+  type UpdateDialogState
+} from '@/jotai/settings.ts';
 import { PageHeader } from '@/components/page-header.tsx';
 import { RebootTag } from '@/components/reboot-tag.tsx';
 import { InfoRow, SectionDivider, SettingSection } from '@/components/setting-rows.tsx';
 
-import { InstallWait } from './install-wait.tsx';
 import { ApplicationUpload, LocalKeyRow, SystemUpload, type LocalKey } from './local.tsx';
 
 type UpdateProps = {
@@ -49,10 +54,17 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
   const [systemProgress, setSystemProgress] = useState<SystemUpdateProgress | null>(null);
   const [systemErrMsg, setSystemErrMsg] = useState('');
   const [systemAppUpdateRequired, setSystemAppUpdateRequired] = useState(false);
-  const [rawInstallWaiting, setRawInstallWaiting] = useState(false);
   const [firewallStatus, setFirewallStatus] = useState<FirewallStatus | null>(null);
   const [appStaged, setAppStaged] = useState<ApplicationStagedUpdate | null>(null);
   const [localKey, setLocalKey] = useState<LocalKey | null>(null);
+  const setUpdateDialog = useSetAtom(updateDialogAtom);
+  const requestCloseSettings = useSetAtom(closeSettingsRequestAtom);
+
+  // an update covers the page with its dialog; the settings window closes behind it
+  function showUpdateDialog(dialog: UpdateDialogState) {
+    setUpdateDialog(dialog);
+    requestCloseSettings((count) => count + 1);
+  }
 
   useEffect(() => {
     refreshFirewallStatus();
@@ -231,7 +243,6 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
         setSystemProgress(progress);
 
         if (progress?.phase === 'failed') {
-          setRawInstallWaiting(false);
           setSystemStatus('failed');
           setSystemErrMsg(progress.message || t('settings.update.system.queryFailed'));
           return;
@@ -239,7 +250,7 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
 
         if (progress?.operation && progress.phase !== 'done') {
           if (progress.operation === 'install' && pending?.backupId?.startsWith('raw-')) {
-            setRawInstallWaiting(true);
+            showUpdateDialog({ kind: 'system', phase: 'installing' });
           }
           if (progress.operation === 'download') setSystemStatus('downloading');
           else if (progress.operation === 'install') setSystemStatus('installing');
@@ -317,37 +328,32 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
       ),
       okText: t('settings.update.system.install'),
       cancelText: t('common.cancel'),
-      onOk: installSystemUpdate
+      onOk: () => {
+        installSystemUpdate();
+      }
     });
   }
 
   function installSystemUpdate() {
-    setIsLocked(true);
-    setSystemStatus('installing');
-    setSystemErrMsg('');
+    showUpdateDialog({ kind: 'system', phase: 'installing' });
 
-    return api
+    const failed = () =>
+      setUpdateDialog({
+        kind: 'system',
+        phase: 'failed',
+        message: t('settings.update.system.installFailed')
+      });
+
+    api
       .installSystemUpdate()
       .then((rsp: any) => {
-        if (rsp.code !== 0 || !rsp.data) {
-          setSystemStatus('failed');
-          setSystemErrMsg(t('settings.update.system.installFailed'));
-          return;
+        if (rsp.code !== 0 || !rsp.data) return failed();
+        // a raw install keeps the dialog up: it watches the writer and the restart
+        if (!rsp.data.installed?.backupId?.startsWith('raw-')) {
+          setUpdateDialog({ kind: 'system', phase: 'done' });
         }
-
-        setSystemPending(rsp.data.installed);
-        setSystemStatus('installed');
-        if (rsp.data.installed?.backupId?.startsWith('raw-')) setRawInstallWaiting(true);
-        refreshSystemUpdateStatus();
       })
-      .catch(() => {
-        setSystemStatus('failed');
-        setSystemErrMsg(t('settings.update.system.installFailed'));
-      })
-      .finally(() => {
-        refreshSystemUpdateStatus();
-        setIsLocked(false);
-      });
+      .catch(failed);
   }
 
   function confirmRollbackSystemUpdate() {
@@ -399,14 +405,11 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
     }
     if (status !== 'outdated') return;
 
-    setIsLocked(true);
-    setStatus('updating');
+    showUpdateDialog({ kind: 'application', phase: 'installing', version: latestVersion });
 
     // the server's own refusal, such as a read-only /data, is shown as the other updates show it
     const failed = (rsp?: { code: number; msg?: string }) => {
-      setStatus('failed');
-      setErrMsg(t('settings.update.updateFailed'));
-      setIsLocked(false);
+      applicationFailed();
       toastFailure(rsp);
     };
 
@@ -420,10 +423,18 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
       });
   }
 
+  function applicationFailed() {
+    setUpdateDialog({
+      kind: 'application',
+      phase: 'failed',
+      message: t('settings.update.updateFailed')
+    });
+  }
+
   // the server restarts after an application update; reload once it answers again
   async function reloadWhenRestarted() {
+    setUpdateDialog((dialog) => dialog && { ...dialog, phase: 'restarting' });
     await waitForRestart(currentVersion);
-    setIsLocked(false);
     window.location.reload();
   }
 
@@ -435,24 +446,18 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
       content: t('settings.update.offline.installDesc'),
       okText: t('settings.update.system.install'),
       cancelText: t('common.cancel'),
-      onOk: installStagedApplication
+      onOk: () => {
+        installStagedApplication();
+      }
     });
   }
 
   async function installStagedApplication() {
-    setIsLocked(true);
-    setStatus('updating');
-    setErrMsg('');
+    showUpdateDialog({ kind: 'application', phase: 'installing', version: appStaged?.version });
 
     const rsp = await attempt(() => api.installApplicationUpdate());
-    if (!rsp) {
-      setStatus('failed');
-      setErrMsg(t('settings.update.updateFailed'));
-      setIsLocked(false);
-      return;
-    }
+    if (!rsp) return applicationFailed();
 
-    setAppStaged(null);
     await reloadWhenRestarted();
   }
 
@@ -571,8 +576,6 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
 
   // what the Application section says about its state, as the caption of the version
   const applicationLoading = status === 'loading';
-  const applicationBusy = status === 'updating';
-  const applicationText = status === 'updating' ? t('settings.update.updating') : '';
   // what the check found, and what it says under the latest version
   const applicationCheck: CheckState = appStaged
     ? 'local'
@@ -580,7 +583,7 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
       ? 'checking'
       : status === 'latest'
         ? 'latest'
-        : status === 'outdated' || status === 'updating' || (status === 'failed' && latestVersion)
+        : status === 'outdated' || (status === 'failed' && latestVersion)
           ? 'available'
           : status === 'failed'
             ? 'failed'
@@ -713,23 +716,7 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
 
         <SettingSection title={t('settings.update.application.title')}>
           <div className="flex flex-col gap-3">
-            <InfoRow
-              label={t('settings.update.currentVersion')}
-              description={
-                applicationBusy || applicationText ? (
-                  <span className="inline-flex items-center gap-2">
-                    {applicationBusy && (
-                      <Spin
-                        size="small"
-                        indicator={<LoaderCircleIcon className="animate-spin" size={16} />}
-                      />
-                    )}
-                    {applicationText}
-                  </span>
-                ) : undefined
-              }
-              value={currentVersion}
-            />
+            <InfoRow label={t('settings.update.currentVersion')} value={currentVersion} />
             <InfoRow
               label={<LatestLabel check={applicationCheck} />}
               description={
@@ -746,37 +733,35 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
 
           <StatusRow
             buttons={
-              applicationBusy
-                ? []
-                : applicationLoading
-                  ? [appRefresh]
-                  : appStaged
-                    ? [
-                        appRefresh,
-                        <Button key="discard" onClick={discardStagedApplication}>
-                          {t('common.discard')}
-                        </Button>,
+              applicationLoading
+                ? [appRefresh]
+                : appStaged
+                  ? [
+                      appRefresh,
+                      <Button key="discard" onClick={discardStagedApplication}>
+                        {t('common.discard')}
+                      </Button>,
+                      <Button
+                        key="install"
+                        type="primary"
+                        onClick={confirmInstallStagedApplication}
+                      >
+                        {t('settings.update.system.install')}
+                      </Button>
+                    ]
+                  : [
+                      appRefresh,
+                      status === 'outdated' ? (
                         <Button
-                          key="install"
+                          key="confirm"
                           type="primary"
-                          onClick={confirmInstallStagedApplication}
+                          disabled={onlineUpdatesBlocked}
+                          onClick={update}
                         >
-                          {t('settings.update.system.install')}
+                          {t('settings.update.confirm')}
                         </Button>
-                      ]
-                    : [
-                        appRefresh,
-                        status === 'outdated' ? (
-                          <Button
-                            key="confirm"
-                            type="primary"
-                            disabled={onlineUpdatesBlocked}
-                            onClick={update}
-                          >
-                            {t('settings.update.confirm')}
-                          </Button>
-                        ) : null
-                      ]
+                      ) : null
+                    ]
             }
           />
         </SettingSection>
@@ -868,7 +853,7 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
         <SettingSection title={t('settings.update.local.section')}>
           <LocalKeyRow localKey={localKey} onChange={setLocalKey} />
           <ApplicationUpload
-            disabled={applicationLoading || applicationBusy}
+            disabled={applicationLoading}
             localKey={localKey}
             onStaged={setAppStaged}
             setBusy={setIsLocked}
@@ -881,15 +866,6 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
           />
         </SettingSection>
       </div>
-
-      <InstallWait
-        open={rawInstallWaiting}
-        onFailed={(message) => {
-          setRawInstallWaiting(false);
-          setSystemStatus('failed');
-          setSystemErrMsg(message);
-        }}
-      />
     </>
   );
 };

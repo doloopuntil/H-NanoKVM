@@ -1056,7 +1056,13 @@ const tr = {
         paranoidBlockedDesc:
           'GitHub kontrolleri ve indirmeler giden ağ erişimi gerektirir. Offline yükleme ve zaten hazırlanmış kurulumlar kullanılabilir kalır.',
         available: 'Bir güncelleme mevcut, şimdi uygulamak için Güncelle düğmesine tıklayın',
-        updating: 'Güncelleme başlatıldı',
+        applicationUpdateTitle: 'Uygulama güncellemesi',
+        systemUpdateTitle: 'Sistem güncellemesi',
+        applicationWaitTitle: 'Uygulama güncellemesi yükleniyor',
+        applicationWaitInstalling: '{{version}} sürümü yükleniyor',
+        applicationWaitRestarting:
+          'Uygulama yeniden başlatılıyor. Uygulama geri geldiğinde bu sayfa yeniden yüklenir.',
+        applicationWaitDesc: 'Bu sayfayı kapatmayın.',
         confirm: 'Güncelle',
         badge: {
           checking: 'Denetleniyor',

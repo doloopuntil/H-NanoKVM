@@ -46,6 +46,7 @@ import { Appearance } from './appearance';
 import { Device } from './device';
 import { System, type SystemSection } from './system';
 import { Tailscale } from './tailscale';
+import { UpdateDialog } from './update/update-dialog.tsx';
 import { Users } from './users';
 import { Wireguard } from './wireguard';
 
@@ -441,6 +442,8 @@ export const Settings = () => {
           </PageHeaderSlotContext.Provider>
         </div>
       </Modal>
+
+      <UpdateDialog />
     </>
   );
 };

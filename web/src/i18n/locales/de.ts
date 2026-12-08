@@ -1070,7 +1070,13 @@ const de = {
           'GitHub-Prüfungen und Downloads benötigen ausgehenden Netzwerkzugriff. Offline-Upload und bereits vorbereitete Installationen bleiben verfügbar.',
         available:
           'Eine Aktualisierung ist verfügbar, klicken Sie auf Aktualisieren, um sie jetzt anzuwenden',
-        updating: 'Aktualisierung gestartet',
+        applicationUpdateTitle: 'Anwendungsupdate',
+        systemUpdateTitle: 'Systemupdate',
+        applicationWaitTitle: 'Anwendungsupdate wird installiert',
+        applicationWaitInstalling: 'Version {{version}} wird installiert',
+        applicationWaitRestarting:
+          'Die Anwendung startet neu. Diese Seite lädt sich neu, sobald sie wieder erreichbar ist.',
+        applicationWaitDesc: 'Schließen Sie diese Seite nicht.',
         confirm: 'Aktualisieren',
         badge: {
           checking: 'Wird geprüft',

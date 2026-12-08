@@ -1061,7 +1061,13 @@ const ca = {
         paranoidBlockedDesc:
           'Les comprovacions i descàrregues de GitHub requereixen accés de sortida. La pujada offline i les instal·lacions ja preparades continuen disponibles.',
         available: 'Hi ha una actualització disponible, fes clic a Actualitza per aplicar-la ara',
-        updating: 'Actualització iniciada',
+        applicationUpdateTitle: "Actualització de l'aplicació",
+        systemUpdateTitle: 'Actualització del sistema',
+        applicationWaitTitle: "Instal·lant l'actualització de l'aplicació",
+        applicationWaitInstalling: 'Instal·lant la versió {{version}}',
+        applicationWaitRestarting:
+          "L'aplicació es reinicia. Aquesta pàgina es recarrega quan torni.",
+        applicationWaitDesc: 'No tanqueu aquesta pàgina.',
         confirm: 'Actualitza',
         badge: {
           checking: 'Comprovant',

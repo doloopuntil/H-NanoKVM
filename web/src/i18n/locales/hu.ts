@@ -1064,7 +1064,13 @@ const hu = {
         paranoidBlockedDesc:
           'A GitHub-ellenőrzésekhez és letöltésekhez kimenő hálózati hozzáférés szükséges. Az offline feltöltés és a már előkészített telepítések továbbra is elérhetők.',
         available: 'Frissítés érhető el, kattintson a Frissítés gombra az azonnali alkalmazáshoz',
-        updating: 'Frissítés elkezdődött',
+        applicationUpdateTitle: 'Alkalmazásfrissítés',
+        systemUpdateTitle: 'Rendszerfrissítés',
+        applicationWaitTitle: 'Alkalmazásfrissítés telepítése',
+        applicationWaitInstalling: 'Verzió telepítése: {{version}}',
+        applicationWaitRestarting:
+          'Az alkalmazás újraindul. Ez az oldal újratöltődik, amint az alkalmazás újra elérhető.',
+        applicationWaitDesc: 'Ne zárja be ezt az oldalt.',
         confirm: 'Frissítés',
         badge: {
           checking: 'Ellenőrzés',

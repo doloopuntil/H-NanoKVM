@@ -1056,7 +1056,13 @@ const da = {
         paranoidBlockedDesc:
           'GitHub-kontroller og downloads kræver udgående netværksadgang. Offline upload og allerede klargjorte installationer er stadig tilgængelige.',
         available: 'En opdatering er tilgængelig, klik på Opdater for at anvende den nu',
-        updating: 'Opdatering i gang',
+        applicationUpdateTitle: 'Applikationsopdatering',
+        systemUpdateTitle: 'Systemopdatering',
+        applicationWaitTitle: 'Installerer applikationsopdatering',
+        applicationWaitInstalling: 'Installerer version {{version}}',
+        applicationWaitRestarting:
+          'Applikationen genstarter. Denne side genindlæses, når den er tilbage.',
+        applicationWaitDesc: 'Luk ikke denne side.',
         confirm: 'Opdater',
         badge: {
           checking: 'Kontrollerer',

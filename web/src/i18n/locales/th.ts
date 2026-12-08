@@ -1039,7 +1039,13 @@ const th = {
         paranoidBlockedDesc:
           'การตรวจสอบและดาวน์โหลดจาก GitHub ต้องใช้เครือข่ายขาออก การอัปโหลด offline และการติดตั้งที่เตรียมไว้แล้วยังใช้งานได้',
         available: 'มีการอัปเดตใหม่ คลิกอัปเดตเพื่อใช้งานทันที',
-        updating: 'กำลังเริ่มอัปเดต',
+        applicationUpdateTitle: 'อัปเดตแอปพลิเคชัน',
+        systemUpdateTitle: 'อัปเดตระบบ',
+        applicationWaitTitle: 'กำลังติดตั้งอัปเดตแอปพลิเคชัน',
+        applicationWaitInstalling: 'กำลังติดตั้งเวอร์ชัน {{version}}',
+        applicationWaitRestarting:
+          'กำลังรีสตาร์ทแอปพลิเคชัน หน้านี้จะโหลดใหม่เมื่อแอปพลิเคชันกลับมา',
+        applicationWaitDesc: 'อย่าปิดหน้านี้',
         confirm: 'อัปเดต',
         badge: {
           checking: 'กำลังตรวจสอบ',

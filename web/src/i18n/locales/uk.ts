@@ -1060,7 +1060,13 @@ const uk = {
         paranoidBlockedDesc:
           'Перевірки й завантаження з GitHub потребують вихідного доступу до мережі. Offline upload і вже підготовлені встановлення залишаються доступними.',
         available: 'Доступне оновлення, натисніть «Оновити», щоб застосувати його зараз',
-        updating: 'Оновлення розпочато',
+        applicationUpdateTitle: 'Оновлення застосунку',
+        systemUpdateTitle: 'Оновлення системи',
+        applicationWaitTitle: 'Встановлення оновлення застосунку',
+        applicationWaitInstalling: 'Встановлення версії {{version}}',
+        applicationWaitRestarting:
+          'Застосунок перезапускається. Ця сторінка оновиться, коли він знову буде доступний.',
+        applicationWaitDesc: 'Не закривайте цю сторінку.',
         confirm: 'Оновити',
         badge: {
           checking: 'Перевірка',

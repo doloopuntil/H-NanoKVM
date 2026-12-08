@@ -1057,7 +1057,13 @@ const id = {
         paranoidBlockedDesc:
           'Pemeriksaan dan unduhan GitHub memerlukan akses jaringan keluar. Unggahan offline dan instalasi yang sudah disiapkan tetap tersedia.',
         available: 'Ada pembaruan baru, klik Perbarui untuk menerapkannya sekarang',
-        updating: 'Pembaruan dimulai',
+        applicationUpdateTitle: 'Pembaruan aplikasi',
+        systemUpdateTitle: 'Pembaruan sistem',
+        applicationWaitTitle: 'Menginstal pembaruan aplikasi',
+        applicationWaitInstalling: 'Menginstal versi {{version}}',
+        applicationWaitRestarting:
+          'Aplikasi sedang dimulai ulang. Halaman ini dimuat ulang saat aplikasi kembali.',
+        applicationWaitDesc: 'Jangan tutup halaman ini.',
         confirm: 'Perbarui',
         badge: {
           checking: 'Memeriksa',

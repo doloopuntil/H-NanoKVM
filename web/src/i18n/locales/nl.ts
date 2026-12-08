@@ -1064,7 +1064,13 @@ const nl = {
         paranoidBlockedDesc:
           'GitHub-controles en downloads vereisen uitgaande netwerktoegang. Offline upload en al voorbereide installaties blijven beschikbaar.',
         available: 'Er is een update beschikbaar, klik op Updaten om deze nu toe te passen',
-        updating: 'Update gestart',
+        applicationUpdateTitle: 'Applicatie-update',
+        systemUpdateTitle: 'Systeemupdate',
+        applicationWaitTitle: 'Applicatie-update installeren',
+        applicationWaitInstalling: 'Versie {{version}} wordt geïnstalleerd',
+        applicationWaitRestarting:
+          'De applicatie start opnieuw op. Deze pagina wordt opnieuw geladen zodra de applicatie weer bereikbaar is.',
+        applicationWaitDesc: 'Sluit deze pagina niet.',
         confirm: 'Updaten',
         badge: {
           checking: 'Controleren',
