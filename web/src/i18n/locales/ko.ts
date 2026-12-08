@@ -1037,15 +1037,15 @@ const ko = {
         paranoidBlocked: '온라인 업데이트는 파라노이드 방화벽 모드에서 차단됩니다',
         paranoidBlockedDesc:
           'GitHub 확인과 다운로드에는 송신 네트워크 접근이 필요합니다. 오프라인 업로드와 이미 준비된 설치는 계속 사용할 수 있습니다.',
-        available: '업데이트가 가능합니다. 정말로 업데이트 할까요?',
+        available: '업데이트가 가능합니다, 업데이트를 클릭하면 지금 적용됩니다',
         updating: '업데이트 시작',
-        confirm: '확인',
+        confirm: '업데이트',
         badge: {
           checking: '확인 중',
           latest: '최신',
           available: '업데이트 가능',
           failed: '확인 실패',
-          local: '로컬'
+          local: '로컬 번들'
         },
         application: {
           title: '애플리케이션'
@@ -1057,9 +1057,9 @@ const ko = {
           requiredAppVersion: '필요한 애플리케이션 버전',
           requiresApp: '애플리케이션 버전 {{version}} 이상이 필요합니다',
           downloadFailed: '다운로드 또는 검증 실패',
-          available: '기본 시스템 업데이트가 있습니다.',
+          available: '시스템 업데이트가 있습니다, 다운로드를 클릭하여 준비하세요',
           downloading: '시스템 업데이트 다운로드 및 검증 중...',
-          downloadVerify: '다운로드 및 검증',
+          download: '다운로드',
           installing: '준비된 시스템 업데이트 설치 중...',
           install: '설치',
           installFailed: '설치 실패',
@@ -1121,8 +1121,8 @@ const ko = {
           keyDesc: '직접 빌드한 번들에 서명할 수 있는 PEM 형식의 공개 키',
           keyNone: '설정된 키 없음',
           keySet: '키 설정',
-          keyRemove: '제거',
           signer: '서명자',
+          signerLocal: '로컬 키',
           section: '로컬 업데이트',
           keyRequired: '로컬 키 필요'
         }

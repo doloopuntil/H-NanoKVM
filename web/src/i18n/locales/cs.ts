@@ -1048,15 +1048,15 @@ const cz = {
         paranoidBlocked: 'Online aktualizace jsou blokovány režimem firewallu Paranoidní',
         paranoidBlockedDesc:
           'Kontroly a stahování z GitHubu vyžadují odchozí síťový přístup. Offline nahrání a již připravené instalace zůstávají dostupné.',
-        available: 'Je dostupná aktualizace. Opravdu chcete aktualizovat?',
+        available: 'Je dostupná aktualizace, kliknutím na Aktualizovat ji použijete hned',
         updating: 'Aktualizace zahájena',
-        confirm: 'Potvrdit',
+        confirm: 'Aktualizovat',
         badge: {
           checking: 'Kontrola',
           latest: 'Aktuální',
           available: 'Dostupná aktualizace',
           failed: 'Kontrola selhala',
-          local: 'Místní'
+          local: 'Místní balíček'
         },
         application: {
           title: 'Aplikace'
@@ -1068,9 +1068,9 @@ const cz = {
           requiredAppVersion: 'Požadovaná verze aplikace',
           requiresApp: 'Vyžaduje aplikaci ve verzi {{version}} nebo novější',
           downloadFailed: 'Stažení nebo ověření selhalo',
-          available: 'Je dostupná aktualizace základního systému.',
+          available: 'Je dostupná aktualizace systému, kliknutím na Stáhnout ji připravíte',
           downloading: 'Stahuje a ověřuje se aktualizace systému...',
-          downloadVerify: 'Stáhnout a ověřit',
+          download: 'Stáhnout',
           installing: 'Instaluje se připravená aktualizace systému...',
           install: 'Instalovat',
           installFailed: 'Instalace selhala',
@@ -1137,8 +1137,8 @@ const cz = {
             'Veřejný klíč ve formátu PEM, který smí podepisovat balíčky, které si sami sestavíte',
           keyNone: 'Žádný klíč nenastaven',
           keySet: 'Nastavit klíč',
-          keyRemove: 'Odebrat',
           signer: 'Podepsal',
+          signerLocal: 'Místní klíč',
           section: 'Místní aktualizace',
           keyRequired: 'Vyžaduje místní klíč'
         }

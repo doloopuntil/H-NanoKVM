@@ -1062,15 +1062,15 @@ const nl = {
         paranoidBlocked: 'Online-updates worden geblokkeerd door firewallmodus Paranoïde',
         paranoidBlockedDesc:
           'GitHub-controles en downloads vereisen uitgaande netwerktoegang. Offline upload en al voorbereide installaties blijven beschikbaar.',
-        available: 'Er is een update beschikbaar. Weet u zeker dat u wilt updaten?',
+        available: 'Er is een update beschikbaar, klik op Updaten om deze nu toe te passen',
         updating: 'Update gestart',
-        confirm: 'Bevestigen',
+        confirm: 'Updaten',
         badge: {
           checking: 'Controleren',
           latest: 'Up-to-date',
           available: 'Update beschikbaar',
           failed: 'Controle mislukt',
-          local: 'Lokaal'
+          local: 'Lokaal pakket'
         },
         application: {
           title: 'Applicatie'
@@ -1082,9 +1082,10 @@ const nl = {
           requiredAppVersion: 'Vereiste applicatieversie',
           requiresApp: 'Vereist applicatieversie {{version}} of nieuwer',
           downloadFailed: 'Download of verificatie mislukt',
-          available: 'Er is een update voor het basissysteem beschikbaar.',
+          available:
+            'Er is een systeemupdate beschikbaar, klik op Downloaden om deze klaar te zetten',
           downloading: 'Systeemupdate downloaden en verifiëren...',
-          downloadVerify: 'Downloaden en verifiëren',
+          download: 'Downloaden',
           installing: 'Voorbereide systeemupdate installeren...',
           install: 'Installeren',
           installFailed: 'Installatie mislukt',
@@ -1150,8 +1151,8 @@ const nl = {
           keyDesc: 'Openbare sleutel in PEM-indeling die zelfgebouwde pakketten mag ondertekenen',
           keyNone: 'Geen sleutel ingesteld',
           keySet: 'Sleutel instellen',
-          keyRemove: 'Verwijderen',
           signer: 'Ondertekend door',
+          signerLocal: 'Lokale sleutel',
           section: 'Lokale updates',
           keyRequired: 'Lokale sleutel vereist'
         }

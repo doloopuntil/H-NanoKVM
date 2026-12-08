@@ -1061,15 +1061,15 @@ const es = {
           'Las actualizaciones en línea están bloqueadas por el modo de firewall Paranoico',
         paranoidBlockedDesc:
           'Las comprobaciones y descargas de GitHub requieren acceso de red saliente. La carga offline y las instalaciones ya preparadas siguen disponibles.',
-        available: 'Hay una actualización disponible. ¿Estás seguro de que quieres actualizar?',
+        available: 'Hay una actualización disponible, haz clic en Actualizar para aplicarla ahora',
         updating: 'Actualización iniciada',
-        confirm: 'Confirmar',
+        confirm: 'Actualizar',
         badge: {
           checking: 'Comprobando',
           latest: 'Actualizado',
           available: 'Actualización disponible',
           failed: 'Error de comprobación',
-          local: 'Local'
+          local: 'Paquete local'
         },
         application: {
           title: 'Aplicación'
@@ -1081,9 +1081,10 @@ const es = {
           requiredAppVersion: 'Versión de aplicación requerida',
           requiresApp: 'Requiere la versión {{version}} o posterior de la aplicación',
           downloadFailed: 'Falló la descarga o verificación',
-          available: 'Hay una actualización del sistema base disponible.',
+          available:
+            'Hay una actualización del sistema disponible, haz clic en Descargar para prepararla',
           downloading: 'Descargando y verificando actualización del sistema...',
-          downloadVerify: 'Descargar y verificar',
+          download: 'Descargar',
           installing: 'Instalando actualización del sistema preparada...',
           install: 'Instalar',
           installFailed: 'Instalación fallida',
@@ -1149,8 +1150,8 @@ const es = {
           keyDesc: 'Clave pública en formato PEM que puede firmar los paquetes que usted compile',
           keyNone: 'Sin clave definida',
           keySet: 'Definir clave',
-          keyRemove: 'Quitar',
           signer: 'Firmado por',
+          signerLocal: 'Clave local',
           section: 'Actualizaciones locales',
           keyRequired: 'Se requiere clave local'
         }

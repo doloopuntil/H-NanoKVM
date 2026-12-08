@@ -1008,15 +1008,15 @@ const zh = {
         updateFailed: '更新失败',
         paranoidBlocked: '在线更新被偏执防火墙模式阻止',
         paranoidBlockedDesc: 'GitHub 检查和下载需要出站网络访问。离线上传和已暂存的安装仍可使用。',
-        available: '有新的可用版本，确定要更新吗？',
+        available: '有新的可用版本，点击“更新”立即应用',
         updating: '更新中',
-        confirm: '确定',
+        confirm: '更新',
         badge: {
           checking: '检查中',
           latest: '已是最新',
           available: '有可用更新',
           failed: '检查失败',
-          local: '本地'
+          local: '本地包'
         },
         application: {
           title: '应用'
@@ -1027,9 +1027,9 @@ const zh = {
           requiredAppVersion: '所需应用版本',
           requiresApp: '需要应用版本 {{version}} 或更高',
           downloadFailed: '下载或验证失败',
-          available: '有可用的基础系统更新。',
+          available: '有可用的系统更新，点击“下载”进行准备',
           downloading: '正在下载并验证系统更新...',
-          downloadVerify: '下载并验证',
+          download: '下载',
           installing: '正在安装已暂存的系统更新...',
           install: '安装',
           installFailed: '安装失败',
@@ -1088,8 +1088,8 @@ const zh = {
           keyDesc: '可为您自行构建的包签名的 PEM 格式公钥',
           keyNone: '未设置密钥',
           keySet: '设置密钥',
-          keyRemove: '移除',
           signer: '签名者',
+          signerLocal: '本地密钥',
           section: '本地更新',
           keyRequired: '需要本地密钥'
         }

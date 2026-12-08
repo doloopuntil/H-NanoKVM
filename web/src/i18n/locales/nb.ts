@@ -1056,15 +1056,15 @@ const nb = {
         paranoidBlocked: 'Onlineoppdateringer blokkeres av brannmurmodusen Paranoid',
         paranoidBlockedDesc:
           'GitHub-kontroller og nedlastinger krever utgående nettverkstilgang. Offline-opplasting og allerede klargjorte installasjoner er fortsatt tilgjengelige.',
-        available: 'En oppdatering er tilgjengelig. Er du sikker på at du ønsker å oppdatere?',
+        available: 'En oppdatering er tilgjengelig, klikk Oppdater for å bruke den nå',
         updating: 'Oppdatering har startet',
-        confirm: 'Bekreft',
+        confirm: 'Oppdater',
         badge: {
           checking: 'Sjekker',
           latest: 'Oppdatert',
           available: 'Oppdatering tilgjengelig',
           failed: 'Sjekk mislyktes',
-          local: 'Lokal'
+          local: 'Lokal pakke'
         },
         application: {
           title: 'Applikasjon'
@@ -1076,9 +1076,9 @@ const nb = {
           requiredAppVersion: 'Påkrevd applikasjonsversjon',
           requiresApp: 'Krever applikasjonsversjon {{version}} eller nyere',
           downloadFailed: 'Nedlasting eller verifisering mislyktes',
-          available: 'En oppdatering av basissystemet er tilgjengelig.',
+          available: 'En systemoppdatering er tilgjengelig, klikk Last ned for å klargjøre den',
           downloading: 'Laster ned og verifiserer systemoppdatering...',
-          downloadVerify: 'Last ned og verifiser',
+          download: 'Last ned',
           installing: 'Installerer klargjort systemoppdatering...',
           install: 'Installer',
           installFailed: 'Installasjon mislyktes',
@@ -1143,8 +1143,8 @@ const nb = {
           keyDesc: 'Offentlig nøkkel i PEM-format som kan signere pakker du bygger selv',
           keyNone: 'Ingen nøkkel angitt',
           keySet: 'Angi nøkkel',
-          keyRemove: 'Fjern',
           signer: 'Signert av',
+          signerLocal: 'Lokal nøkkel',
           section: 'Lokale oppdateringer',
           keyRequired: 'Lokal nøkkel kreves'
         }

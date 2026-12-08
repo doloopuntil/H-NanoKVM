@@ -1067,15 +1067,16 @@ const de = {
         paranoidBlocked: 'Online-Updates werden vom Firewall-Modus Paranoid blockiert',
         paranoidBlockedDesc:
           'GitHub-Prüfungen und Downloads benötigen ausgehenden Netzwerkzugriff. Offline-Upload und bereits vorbereitete Installationen bleiben verfügbar.',
-        available: 'Eine Aktualisierung ist verfügbar. Möchten sie diese jetzt durchführen?',
+        available:
+          'Eine Aktualisierung ist verfügbar, klicken Sie auf Aktualisieren, um sie jetzt anzuwenden',
         updating: 'Aktualisierung gestartet',
-        confirm: 'Bestätigen',
+        confirm: 'Aktualisieren',
         badge: {
           checking: 'Wird geprüft',
           latest: 'Aktuell',
           available: 'Update verfügbar',
           failed: 'Prüfung fehlgeschlagen',
-          local: 'Lokal'
+          local: 'Lokales Paket'
         },
         application: {
           title: 'Anwendung'
@@ -1087,9 +1088,10 @@ const de = {
           requiredAppVersion: 'Erforderliche Anwendungsversion',
           requiresApp: 'Erfordert Anwendungsversion {{version}} oder neuer',
           downloadFailed: 'Download oder Verifizierung fehlgeschlagen',
-          available: 'Ein Update für das Basissystem ist verfügbar.',
+          available:
+            'Ein Systemupdate ist verfügbar, klicken Sie auf Herunterladen, um es bereitzustellen',
           downloading: 'Systemupdate wird heruntergeladen und verifiziert...',
-          downloadVerify: 'Herunterladen und verifizieren',
+          download: 'Herunterladen',
           installing: 'Vorbereitetes Systemupdate wird installiert...',
           install: 'Installieren',
           installFailed: 'Installation fehlgeschlagen',
@@ -1157,8 +1159,8 @@ const de = {
             'Öffentlicher Schlüssel im PEM-Format, der selbst erstellte Pakete signieren darf',
           keyNone: 'Kein Schlüssel gesetzt',
           keySet: 'Schlüssel setzen',
-          keyRemove: 'Entfernen',
           signer: 'Signiert von',
+          signerLocal: 'Lokaler Schlüssel',
           section: 'Lokale Updates',
           keyRequired: 'Lokaler Schlüssel erforderlich'
         }

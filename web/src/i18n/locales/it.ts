@@ -1063,15 +1063,15 @@ const it = {
         paranoidBlocked: 'Gli aggiornamenti online sono bloccati dalla modalità firewall Paranoica',
         paranoidBlockedDesc:
           'Controlli e download da GitHub richiedono accesso di rete in uscita. Upload offline e installazioni già preparate restano disponibili.',
-        available: 'Un aggiornamento è disponibile. Sei sicuro di voler aggiornare?',
+        available: 'Un aggiornamento è disponibile, fai clic su Aggiorna per applicarlo ora',
         updating: 'Aggiornamento avviato',
-        confirm: 'Conferma',
+        confirm: 'Aggiorna',
         badge: {
           checking: 'Controllo',
           latest: 'Aggiornato',
           available: 'Aggiornamento disponibile',
           failed: 'Controllo non riuscito',
-          local: 'Locale'
+          local: 'Pacchetto locale'
         },
         application: {
           title: 'Applicazione'
@@ -1083,9 +1083,10 @@ const it = {
           requiredAppVersion: 'Versione applicazione richiesta',
           requiresApp: "Richiede la versione {{version}} o successiva dell'applicazione",
           downloadFailed: 'Download o verifica non riusciti',
-          available: 'È disponibile un aggiornamento del sistema base.',
+          available:
+            'Un aggiornamento del sistema è disponibile, fai clic su Scarica per prepararlo',
           downloading: "Download e verifica dell'aggiornamento di sistema...",
-          downloadVerify: 'Scarica e verifica',
+          download: 'Scarica',
           installing: "Installazione dell'aggiornamento di sistema preparato...",
           install: 'Installa',
           installFailed: 'Installazione non riuscita',
@@ -1152,8 +1153,8 @@ const it = {
           keyDesc: 'Chiave pubblica in formato PEM che può firmare i pacchetti creati da te',
           keyNone: 'Nessuna chiave impostata',
           keySet: 'Imposta chiave',
-          keyRemove: 'Rimuovi',
           signer: 'Firmato da',
+          signerLocal: 'Chiave locale',
           section: 'Aggiornamenti locali',
           keyRequired: 'Chiave locale necessaria'
         }

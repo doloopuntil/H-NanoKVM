@@ -1055,15 +1055,15 @@ const pt_br = {
         paranoidBlocked: 'Atualizações online são bloqueadas pelo modo de firewall Paranoico',
         paranoidBlockedDesc:
           'Verificações e downloads do GitHub exigem acesso de rede de saída. Upload offline e instalações já preparadas continuam disponíveis.',
-        available: 'Uma atualização está disponível. Tem certeza de que deseja atualizar agora?',
+        available: 'Uma atualização está disponível, clique em Atualizar para aplicá-la agora',
         updating: 'Atualização iniciada',
-        confirm: 'Confirmar',
+        confirm: 'Atualizar',
         badge: {
           checking: 'Verificando',
           latest: 'Atualizado',
           available: 'Atualização disponível',
           failed: 'Falha na verificação',
-          local: 'Local'
+          local: 'Pacote local'
         },
         application: {
           title: 'Aplicativo'
@@ -1075,9 +1075,9 @@ const pt_br = {
           requiredAppVersion: 'Versão do aplicativo necessária',
           requiresApp: 'Requer a versão {{version}} ou mais recente do aplicativo',
           downloadFailed: 'Falha no download ou verificação',
-          available: 'Há uma atualização do sistema base disponível.',
+          available: 'Uma atualização do sistema está disponível, clique em Baixar para prepará-la',
           downloading: 'Baixando e verificando atualização do sistema...',
-          downloadVerify: 'Baixar e verificar',
+          download: 'Baixar',
           installing: 'Instalando atualização do sistema preparada...',
           install: 'Instalar',
           installFailed: 'Instalação falhou',
@@ -1143,8 +1143,8 @@ const pt_br = {
           keyDesc: 'Chave pública em formato PEM que pode assinar pacotes compilados por você',
           keyNone: 'Nenhuma chave definida',
           keySet: 'Definir chave',
-          keyRemove: 'Remover',
           signer: 'Assinado por',
+          signerLocal: 'Chave local',
           section: 'Atualizações locais',
           keyRequired: 'Chave local necessária'
         }

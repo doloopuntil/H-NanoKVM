@@ -1056,15 +1056,15 @@ const fi = {
         paranoidBlocked: 'Palomuuritila Paranoidi estää verkkopäivitykset',
         paranoidBlockedDesc:
           'GitHub-tarkistukset ja lataukset tarvitsevat ulospäin suuntautuvan verkkoyhteyden. Offline-lataus ja jo valmistellut asennukset ovat edelleen käytettävissä.',
-        available: 'Päivitys on saatavilla. Haluatko päivittää nyt?',
+        available: 'Päivitys on saatavilla, ota se käyttöön heti napsauttamalla Päivitä',
         updating: 'Päivitys käynnistyi',
-        confirm: 'Vahvista',
+        confirm: 'Päivitä',
         badge: {
           checking: 'Tarkistetaan',
           latest: 'Ajan tasalla',
           available: 'Päivitys saatavilla',
           failed: 'Tarkistus epäonnistui',
-          local: 'Paikallinen'
+          local: 'Paikallinen paketti'
         },
         application: {
           title: 'Sovellus'
@@ -1076,9 +1076,9 @@ const fi = {
           requiredAppVersion: 'Vaadittu sovellusversio',
           requiresApp: 'Vaatii sovellusversion {{version}} tai uudemman',
           downloadFailed: 'Lataus tai varmistus epäonnistui',
-          available: 'Perusjärjestelmän päivitys on saatavilla.',
+          available: 'Järjestelmäpäivitys on saatavilla, valmistele se napsauttamalla Lataa',
           downloading: 'Ladataan ja varmistetaan järjestelmäpäivitystä...',
-          downloadVerify: 'Lataa ja varmista',
+          download: 'Lataa',
           installing: 'Asennetaan valmisteltua järjestelmäpäivitystä...',
           install: 'Asenna',
           installFailed: 'Asennus epäonnistui',
@@ -1144,8 +1144,8 @@ const fi = {
           keyDesc: 'PEM-muotoinen julkinen avain, jolla saa allekirjoittaa itse rakennetut paketit',
           keyNone: 'Avainta ei ole asetettu',
           keySet: 'Aseta avain',
-          keyRemove: 'Poista',
           signer: 'Allekirjoittaja',
+          signerLocal: 'Paikallinen avain',
           section: 'Paikalliset päivitykset',
           keyRequired: 'Paikallinen avain vaaditaan'
         }

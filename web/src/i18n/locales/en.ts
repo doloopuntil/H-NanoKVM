@@ -1042,15 +1042,15 @@ const en = {
         paranoidBlocked: 'Online updates are blocked by Paranoid Firewall mode',
         paranoidBlockedDesc:
           'GitHub checks and downloads require outbound network access. Offline upload and already staged installs remain available.',
-        available: 'An update is available. Are you sure you want to update now?',
+        available: 'An update is available, click Update to apply it now',
         updating: 'Update started',
-        confirm: 'Confirm',
+        confirm: 'Update',
         badge: {
           checking: 'Checking',
           latest: 'Up to date',
           available: 'Update available',
           failed: 'Check failed',
-          local: 'Local'
+          local: 'Local bundle'
         },
         application: {
           title: 'Application'
@@ -1062,9 +1062,9 @@ const en = {
           requiredAppVersion: 'Required application version',
           requiresApp: 'Requires application version {{version}} or newer',
           downloadFailed: 'Download or verification failed',
-          available: 'A base-system update is available.',
+          available: 'A system update is available, click Download to stage it',
           downloading: 'Downloading and verifying system update...',
-          downloadVerify: 'Download and verify',
+          download: 'Download',
           installing: 'Installing staged system update...',
           install: 'Install',
           installFailed: 'Install failed',
@@ -1129,8 +1129,8 @@ const en = {
           keyDesc: 'Public key in PEM format that may sign the bundles you build yourself',
           keyNone: 'No key set',
           keySet: 'Set key',
-          keyRemove: 'Remove',
           signer: 'Signed by',
+          signerLocal: 'Local key',
           section: 'Local updates',
           keyRequired: 'Local key required'
         }

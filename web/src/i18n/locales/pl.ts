@@ -1055,15 +1055,15 @@ const pl = {
         paranoidBlocked: 'Aktualizacje online są blokowane przez tryb zapory Paranoidalny',
         paranoidBlockedDesc:
           'Sprawdzanie GitHub i pobieranie wymagają dostępu wychodzącego do sieci. Przesyłanie offline i już przygotowane instalacje pozostają dostępne.',
-        available: 'Aktualizacja jest dostępna. Czy na pewno chcesz dokonać aktualizacji?',
+        available: 'Aktualizacja jest dostępna, kliknij Aktualizuj, aby zastosować ją teraz',
         updating: 'Aktualizacja rozpoczęta',
-        confirm: 'Potwierdź',
+        confirm: 'Aktualizuj',
         badge: {
           checking: 'Sprawdzanie',
           latest: 'Aktualne',
           available: 'Dostępna aktualizacja',
           failed: 'Sprawdzenie nie powiodło się',
-          local: 'Lokalna'
+          local: 'Pakiet lokalny'
         },
         application: {
           title: 'Aplikacja'
@@ -1075,9 +1075,9 @@ const pl = {
           requiredAppVersion: 'Wymagana wersja aplikacji',
           requiresApp: 'Wymaga aplikacji w wersji {{version}} lub nowszej',
           downloadFailed: 'Pobieranie lub weryfikacja nie powiodły się',
-          available: 'Dostępna jest aktualizacja systemu bazowego.',
+          available: 'Dostępna jest aktualizacja systemu, kliknij Pobierz, aby ją przygotować',
           downloading: 'Pobieranie i weryfikacja aktualizacji systemu...',
-          downloadVerify: 'Pobierz i zweryfikuj',
+          download: 'Pobierz',
           installing: 'Instalowanie przygotowanej aktualizacji systemu...',
           install: 'Zainstaluj',
           installFailed: 'Instalacja nie powiodła się',
@@ -1145,8 +1145,8 @@ const pl = {
             'Klucz publiczny w formacie PEM, który może podpisywać samodzielnie zbudowane pakiety',
           keyNone: 'Nie ustawiono klucza',
           keySet: 'Ustaw klucz',
-          keyRemove: 'Usuń',
           signer: 'Podpisał',
+          signerLocal: 'Klucz lokalny',
           section: 'Aktualizacje lokalne',
           keyRequired: 'Wymagany klucz lokalny'
         }

@@ -1063,15 +1063,16 @@ const fr = {
         paranoidBlocked: 'Les mises à jour en ligne sont bloquées par le mode pare-feu Paranoïaque',
         paranoidBlockedDesc:
           "Les vérifications et téléchargements GitHub nécessitent un accès réseau sortant. L'envoi offline et les installations déjà préparées restent disponibles.",
-        available: 'Une mise à jour est disponible. Voulez-vous vraiment mettre à jour?',
+        available:
+          "Une mise à jour est disponible, cliquez sur Mettre à jour pour l'appliquer maintenant",
         updating: 'Mise à jour en cours',
-        confirm: 'Confirmer',
+        confirm: 'Mettre à jour',
         badge: {
           checking: 'Vérification',
           latest: 'À jour',
           available: 'Mise à jour disponible',
           failed: 'Échec de la vérification',
-          local: 'Local'
+          local: 'Paquet local'
         },
         application: {
           title: 'Application'
@@ -1083,9 +1084,10 @@ const fr = {
           requiredAppVersion: "Version d'application requise",
           requiresApp: "Nécessite la version {{version}} ou plus récente de l'application",
           downloadFailed: 'Échec du téléchargement ou de la vérification',
-          available: 'Une mise à jour du système de base est disponible.',
+          available:
+            'Une mise à jour du système est disponible, cliquez sur Télécharger pour la préparer',
           downloading: 'Téléchargement et vérification de la mise à jour système...',
-          downloadVerify: 'Télécharger et vérifier',
+          download: 'Télécharger',
           installing: 'Installation de la mise à jour système préparée...',
           install: 'Installer',
           installFailed: "Échec de l'installation",
@@ -1153,8 +1155,8 @@ const fr = {
             'Clé publique au format PEM autorisée à signer les paquets que vous créez vous-même',
           keyNone: 'Aucune clé définie',
           keySet: 'Définir la clé',
-          keyRemove: 'Supprimer',
           signer: 'Signé par',
+          signerLocal: 'Clé locale',
           section: 'Mises à jour locales',
           keyRequired: 'Clé locale requise'
         }

@@ -1054,15 +1054,15 @@ const da = {
         paranoidBlocked: 'Onlineopdateringer blokeres af firewalltilstanden Paranoid',
         paranoidBlockedDesc:
           'GitHub-kontroller og downloads kræver udgående netværksadgang. Offline upload og allerede klargjorte installationer er stadig tilgængelige.',
-        available: 'En opdatering er tilgængelig. Vil du installere den?',
+        available: 'En opdatering er tilgængelig, klik på Opdater for at anvende den nu',
         updating: 'Opdatering i gang',
-        confirm: 'Bekræft',
+        confirm: 'Opdater',
         badge: {
           checking: 'Kontrollerer',
           latest: 'Opdateret',
           available: 'Opdatering tilgængelig',
           failed: 'Kontrol mislykkedes',
-          local: 'Lokal'
+          local: 'Lokal pakke'
         },
         application: {
           title: 'Applikation'
@@ -1074,9 +1074,9 @@ const da = {
           requiredAppVersion: 'Påkrævet programversion',
           requiresApp: 'Kræver applikationsversion {{version}} eller nyere',
           downloadFailed: 'Download eller verifikation mislykkedes',
-          available: 'Der er en opdatering til basissystemet.',
+          available: 'Der er en systemopdatering tilgængelig, klik på Download for at klargøre den',
           downloading: 'Downloader og verificerer systemopdatering...',
-          downloadVerify: 'Download og verificer',
+          download: 'Download',
           installing: 'Installerer klargjort systemopdatering...',
           install: 'Installer',
           installFailed: 'Installation mislykkedes',
@@ -1140,8 +1140,8 @@ const da = {
           keyDesc: 'Offentlig nøgle i PEM-format, der må signere pakker, du selv bygger',
           keyNone: 'Ingen nøgle angivet',
           keySet: 'Angiv nøgle',
-          keyRemove: 'Fjern',
           signer: 'Signeret af',
+          signerLocal: 'Lokal nøgle',
           section: 'Lokale opdateringer',
           keyRequired: 'Lokal nøgle påkrævet'
         }

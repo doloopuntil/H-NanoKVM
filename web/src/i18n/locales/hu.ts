@@ -1062,15 +1062,15 @@ const hu = {
         paranoidBlocked: 'Az online frissítéseket a Paranoid tűzfalmód blokkolja',
         paranoidBlockedDesc:
           'A GitHub-ellenőrzésekhez és letöltésekhez kimenő hálózati hozzáférés szükséges. Az offline feltöltés és a már előkészített telepítések továbbra is elérhetők.',
-        available: 'Frissítés elérhető. Biztos, hogy frissít?',
+        available: 'Frissítés érhető el, kattintson a Frissítés gombra az azonnali alkalmazáshoz',
         updating: 'Frissítés elkezdődött',
-        confirm: 'Megerősítés',
+        confirm: 'Frissítés',
         badge: {
           checking: 'Ellenőrzés',
           latest: 'Naprakész',
           available: 'Frissítés érhető el',
           failed: 'Az ellenőrzés sikertelen',
-          local: 'Helyi'
+          local: 'Helyi csomag'
         },
         application: {
           title: 'Alkalmazás'
@@ -1082,9 +1082,9 @@ const hu = {
           requiredAppVersion: 'Szükséges alkalmazásverzió',
           requiresApp: 'Legalább {{version}} alkalmazásverzió szükséges',
           downloadFailed: 'A letöltés vagy ellenőrzés sikertelen',
-          available: 'Elérhető egy alaprendszer-frissítés.',
+          available: 'Rendszerfrissítés érhető el, kattintson a Letöltés gombra az előkészítéshez',
           downloading: 'Rendszerfrissítés letöltése és ellenőrzése...',
-          downloadVerify: 'Letöltés és ellenőrzés',
+          download: 'Letöltés',
           installing: 'Előkészített rendszerfrissítés telepítése...',
           install: 'Telepítés',
           installFailed: 'Telepítés sikertelen',
@@ -1151,8 +1151,8 @@ const hu = {
             'PEM formátumú nyilvános kulcs, amely aláírhatja az Ön által készített csomagokat',
           keyNone: 'Nincs kulcs beállítva',
           keySet: 'Kulcs beállítása',
-          keyRemove: 'Eltávolítás',
           signer: 'Aláíró',
+          signerLocal: 'Helyi kulcs',
           section: 'Helyi frissítések',
           keyRequired: 'Helyi kulcs szükséges'
         }

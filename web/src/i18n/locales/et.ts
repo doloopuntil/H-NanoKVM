@@ -1042,15 +1042,15 @@ const et = {
         paranoidBlocked: 'Tulemüüri režiim Paranoiline blokeerib online-uuendused',
         paranoidBlockedDesc:
           'GitHubi kontrollid ja allalaadimised vajavad väljaminevat võrguühendust. Offline-üleslaadimine ja juba ettevalmistatud paigaldused jäävad kättesaadavaks.',
-        available: 'Uuendus on saadaval. Kas soovid nüüd uuendada?',
+        available: 'Uuendus on saadaval, vajuta Uuenda, et see kohe rakendada',
         updating: 'Uuendamine algas',
-        confirm: 'Kinnita',
+        confirm: 'Uuenda',
         badge: {
           checking: 'Kontrollimine',
           latest: 'Ajakohane',
           available: 'Uuendus saadaval',
           failed: 'Kontroll ebaõnnestus',
-          local: 'Kohalik'
+          local: 'Kohalik pakett'
         },
         application: {
           title: 'Rakendus'
@@ -1062,9 +1062,9 @@ const et = {
           requiredAppVersion: 'Nõutav rakenduse versioon',
           requiresApp: 'Nõuab rakenduse versiooni {{version}} või uuemat',
           downloadFailed: 'Allalaadimine või verifitseerimine nurjus',
-          available: 'Baassüsteemi uuendus on saadaval.',
+          available: 'Süsteemiuuendus on saadaval, vajuta Laadi alla, et see ette valmistada',
           downloading: 'Süsteemiuuenduse allalaadimine ja verifitseerimine...',
-          downloadVerify: 'Laadi alla ja verifitseeri',
+          download: 'Laadi alla',
           installing: 'Ettevalmistatud süsteemiuuenduse paigaldamine...',
           install: 'Paigalda',
           installFailed: 'Paigaldamine nurjus',
@@ -1129,8 +1129,8 @@ const et = {
           keyDesc: 'PEM-vormingus avalik võti, millega tohib allkirjastada ise ehitatud pakette',
           keyNone: 'Võtit pole määratud',
           keySet: 'Määra võti',
-          keyRemove: 'Eemalda',
           signer: 'Allkirjastaja',
+          signerLocal: 'Kohalik võti',
           section: 'Kohalikud uuendused',
           keyRequired: 'Vajalik kohalik võti'
         }

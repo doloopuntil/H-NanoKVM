@@ -1054,15 +1054,15 @@ const tr = {
           'Çevrimiçi güncellemeler Paranoyak güvenlik duvarı modu tarafından engellenir',
         paranoidBlockedDesc:
           'GitHub kontrolleri ve indirmeler giden ağ erişimi gerektirir. Offline yükleme ve zaten hazırlanmış kurulumlar kullanılabilir kalır.',
-        available: 'Bir güncelleme indirilebilir. Şimdi güncellemek istediğinizden emin misiniz?',
+        available: 'Bir güncelleme mevcut, şimdi uygulamak için Güncelle düğmesine tıklayın',
         updating: 'Güncelleme başlatıldı',
-        confirm: 'Onayla',
+        confirm: 'Güncelle',
         badge: {
           checking: 'Denetleniyor',
           latest: 'Güncel',
           available: 'Güncelleme var',
           failed: 'Denetim başarısız',
-          local: 'Yerel'
+          local: 'Yerel paket'
         },
         application: {
           title: 'Uygulama'
@@ -1074,9 +1074,9 @@ const tr = {
           requiredAppVersion: 'Gerekli uygulama sürümü',
           requiresApp: 'Uygulama sürümü {{version}} veya üstü gerekir',
           downloadFailed: 'İndirme veya doğrulama başarısız',
-          available: 'Bir temel sistem güncellemesi mevcut.',
+          available: 'Bir sistem güncellemesi mevcut, hazırlamak için İndir düğmesine tıklayın',
           downloading: 'Sistem güncellemesi indiriliyor ve doğrulanıyor...',
-          downloadVerify: 'İndir ve doğrula',
+          download: 'İndir',
           installing: 'Hazırlanmış sistem güncellemesi yükleniyor...',
           install: 'Yükle',
           installFailed: 'Yükleme başarısız',
@@ -1140,8 +1140,8 @@ const tr = {
           keyDesc: 'Kendi oluşturduğunuz paketlerini imzalayabilen PEM biçiminde genel anahtar',
           keyNone: 'Anahtar ayarlanmadı',
           keySet: 'Anahtarı ayarla',
-          keyRemove: 'Kaldır',
           signer: 'İmzalayan',
+          signerLocal: 'Yerel anahtar',
           section: 'Yerel güncellemeler',
           keyRequired: 'Yerel anahtar gerekli'
         }

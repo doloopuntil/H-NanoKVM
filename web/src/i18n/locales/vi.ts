@@ -1046,15 +1046,15 @@ const vi = {
         paranoidBlocked: 'Cập nhật online bị chặn bởi chế độ tường lửa Hoang tưởng',
         paranoidBlockedDesc:
           'Kiểm tra và tải xuống từ GitHub cần truy cập mạng đi ra. Tải lên offline và các bản cài đã chuẩn bị vẫn khả dụng.',
-        available: 'Có bản cập nhật mới. Bạn có chắc chắn muốn cập nhật không?',
+        available: 'Có bản cập nhật mới, nhấp vào Cập nhật để áp dụng ngay',
         updating: 'Bắt đầu cập nhật',
-        confirm: 'Xác nhận',
+        confirm: 'Cập nhật',
         badge: {
           checking: 'Đang kiểm tra',
           latest: 'Mới nhất',
           available: 'Có bản cập nhật',
           failed: 'Kiểm tra thất bại',
-          local: 'Cục bộ'
+          local: 'Gói cục bộ'
         },
         application: {
           title: 'Ứng dụng'
@@ -1066,9 +1066,9 @@ const vi = {
           requiredAppVersion: 'Phiên bản ứng dụng bắt buộc',
           requiresApp: 'Yêu cầu phiên bản ứng dụng {{version}} trở lên',
           downloadFailed: 'Tải xuống hoặc xác minh thất bại',
-          available: 'Có bản cập nhật hệ thống nền.',
+          available: 'Có bản cập nhật hệ thống, nhấp vào Tải xuống để chuẩn bị',
           downloading: 'Đang tải xuống và xác minh cập nhật hệ thống...',
-          downloadVerify: 'Tải xuống và xác minh',
+          download: 'Tải xuống',
           installing: 'Đang cài đặt cập nhật hệ thống đã chuẩn bị...',
           install: 'Cài đặt',
           installFailed: 'Cài đặt thất bại',
@@ -1133,8 +1133,8 @@ const vi = {
           keyDesc: 'Khóa công khai định dạng PEM được phép ký các gói do bạn tự xây dựng',
           keyNone: 'Chưa đặt khóa',
           keySet: 'Đặt khóa',
-          keyRemove: 'Xóa',
           signer: 'Được ký bởi',
+          signerLocal: 'Khóa cục bộ',
           section: 'Cập nhật cục bộ',
           keyRequired: 'Cần khóa cục bộ'
         }

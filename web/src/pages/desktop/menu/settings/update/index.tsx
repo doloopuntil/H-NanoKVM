@@ -512,6 +512,10 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
   }
 
   const isStagedLatest = stagedMatchesLatest(systemStaged, systemLatest);
+  // the key of a bundle built on this computer is called 'local'
+  const signerName = (signer?: string | null) =>
+    signer === 'local' ? t('settings.update.local.signerLocal') : signer;
+
   // a signer means the bundle was uploaded from this computer
   const uploadedSystem = !!systemStaged?.signer;
   const onlineStaged = uploadedSystem ? null : systemStaged;
@@ -546,7 +550,7 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
       disabled={onlineUpdatesBlocked}
       onClick={downloadSystemUpdate}
     >
-      {t('settings.update.system.downloadVerify')}
+      {t('settings.update.system.download')}
     </Button>
   );
   const rollbackButton = systemRollback ? (
@@ -737,7 +741,7 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
               }
               value={appStaged?.version ?? latestVersion}
             />
-            {info(t('settings.update.local.signer'), appStaged?.signer)}
+            {info(t('settings.update.local.signer'), signerName(appStaged?.signer))}
           </div>
 
           <StatusRow
@@ -811,7 +815,7 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
             {info(t('settings.update.system.archive'), onlineStaged?.archiveName)}
             {info(
               t('settings.update.local.signer'),
-              uploadedSystem ? systemStaged?.signer : onlineStaged?.signer
+              signerName(uploadedSystem ? systemStaged?.signer : onlineStaged?.signer)
             )}
             {info(
               t('settings.update.system.requiredFree'),

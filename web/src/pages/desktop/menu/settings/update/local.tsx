@@ -267,6 +267,7 @@ export const LocalKeyRow = ({
         inline
       >
         <div className="flex gap-2">
+          <Button onClick={() => setOpen(true)}>{t('settings.update.local.keySet')}</Button>
           {key?.configured && (
             <Button
               danger
@@ -275,10 +276,9 @@ export const LocalKeyRow = ({
                 setOpen(true);
               }}
             >
-              {t('settings.update.local.keyRemove')}
+              {t('common.delete')}
             </Button>
           )}
-          <Button onClick={() => setOpen(true)}>{t('settings.update.local.keySet')}</Button>
         </div>
       </SettingRow>
 

@@ -1055,15 +1055,15 @@ const id = {
         paranoidBlocked: 'Pembaruan online diblokir oleh mode firewall Paranoid',
         paranoidBlockedDesc:
           'Pemeriksaan dan unduhan GitHub memerlukan akses jaringan keluar. Unggahan offline dan instalasi yang sudah disiapkan tetap tersedia.',
-        available: 'Ada pembaruan baru. Apakah Anda mau memperbarui?',
+        available: 'Ada pembaruan baru, klik Perbarui untuk menerapkannya sekarang',
         updating: 'Pembaruan dimulai',
-        confirm: 'Konfirmasi',
+        confirm: 'Perbarui',
         badge: {
           checking: 'Memeriksa',
           latest: 'Terbaru',
           available: 'Pembaruan tersedia',
           failed: 'Pemeriksaan gagal',
-          local: 'Lokal'
+          local: 'Paket lokal'
         },
         application: {
           title: 'Aplikasi'
@@ -1075,9 +1075,9 @@ const id = {
           requiredAppVersion: 'Versi aplikasi yang diperlukan',
           requiresApp: 'Memerlukan aplikasi versi {{version}} atau lebih baru',
           downloadFailed: 'Unduhan atau verifikasi gagal',
-          available: 'Pembaruan sistem dasar tersedia.',
+          available: 'Pembaruan sistem tersedia, klik Unduh untuk menyiapkannya',
           downloading: 'Mengunduh dan memverifikasi pembaruan sistem...',
-          downloadVerify: 'Unduh dan verifikasi',
+          download: 'Unduh',
           installing: 'Menginstal pembaruan sistem yang disiapkan...',
           install: 'Instal',
           installFailed: 'Instalasi gagal',
@@ -1144,8 +1144,8 @@ const id = {
             'Kunci publik berformat PEM yang boleh menandatangani paket yang Anda bangun sendiri',
           keyNone: 'Kunci belum diatur',
           keySet: 'Atur kunci',
-          keyRemove: 'Hapus',
           signer: 'Ditandatangani oleh',
+          signerLocal: 'Kunci lokal',
           section: 'Pembaruan lokal',
           keyRequired: 'Perlu kunci lokal'
         }

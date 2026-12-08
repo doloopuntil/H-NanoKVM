@@ -1055,15 +1055,15 @@ const se = {
         paranoidBlocked: 'Onlineuppdateringar blockeras av brandväggsläget Paranoid',
         paranoidBlockedDesc:
           'GitHub-kontroller och nedladdningar kräver utgående nätverksåtkomst. Offlineuppladdning och redan förberedda installationer är fortsatt tillgängliga.',
-        available: 'En uppdatering finns tillgänglig. Vill du uppdatera nu?',
+        available: 'En uppdatering finns tillgänglig, klicka på Uppdatera för att tillämpa den nu',
         updating: 'Uppdatering påbörjad',
-        confirm: 'Bekräfta',
+        confirm: 'Uppdatera',
         badge: {
           checking: 'Kontrollerar',
           latest: 'Uppdaterad',
           available: 'Uppdatering tillgänglig',
           failed: 'Kontrollen misslyckades',
-          local: 'Lokal'
+          local: 'Lokalt paket'
         },
         application: {
           title: 'Program'
@@ -1075,9 +1075,10 @@ const se = {
           requiredAppVersion: 'Programversion som krävs',
           requiresApp: 'Kräver programversion {{version}} eller senare',
           downloadFailed: 'Nedladdning eller verifiering misslyckades',
-          available: 'En uppdatering av bassystemet är tillgänglig.',
+          available:
+            'En systemuppdatering finns tillgänglig, klicka på Ladda ned för att förbereda den',
           downloading: 'Laddar ned och verifierar systemuppdatering...',
-          downloadVerify: 'Ladda ned och verifiera',
+          download: 'Ladda ned',
           installing: 'Installerar förberedd systemuppdatering...',
           install: 'Installera',
           installFailed: 'Installation misslyckades',
@@ -1142,8 +1143,8 @@ const se = {
           keyDesc: 'Publik nyckel i PEM-format som får signera paket du bygger själv',
           keyNone: 'Ingen nyckel angiven',
           keySet: 'Ange nyckel',
-          keyRemove: 'Ta bort',
           signer: 'Signerad av',
+          signerLocal: 'Lokal nyckel',
           section: 'Lokala uppdateringar',
           keyRequired: 'Lokal nyckel krävs'
         }

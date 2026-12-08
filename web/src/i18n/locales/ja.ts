@@ -1055,15 +1055,15 @@ const ja = {
         paranoidBlocked: 'オンライン更新はパラノイドファイアウォールモードでブロックされています',
         paranoidBlockedDesc:
           'GitHub の確認とダウンロードには外向きネットワークアクセスが必要です。オフラインアップロードと準備済みインストールは引き続き利用できます。',
-        available: '新しいバージョンが利用可能です。アップデートしてもよろしいですか？',
+        available: '新しいバージョンが利用可能です、「アップデート」をクリックして今すぐ適用してください',
         updating: 'アップデート中',
-        confirm: 'はい',
+        confirm: 'アップデート',
         badge: {
           checking: '確認中',
           latest: '最新',
           available: 'アップデートあり',
           failed: '確認に失敗',
-          local: 'ローカル'
+          local: 'ローカルバンドル'
         },
         application: {
           title: 'アプリケーション'
@@ -1075,9 +1075,9 @@ const ja = {
           requiredAppVersion: '必要なアプリケーションバージョン',
           requiresApp: 'アプリケーションバージョン {{version}} 以降が必要です',
           downloadFailed: 'ダウンロードまたは検証に失敗しました',
-          available: 'ベースシステム更新があります。',
+          available: 'システム更新があります、「ダウンロード」をクリックして準備してください',
           downloading: 'システム更新をダウンロードして検証しています...',
-          downloadVerify: 'ダウンロードして検証',
+          download: 'ダウンロード',
           installing: '準備済みシステム更新をインストールしています...',
           install: 'インストール',
           installFailed: 'インストールに失敗しました',
@@ -1143,8 +1143,8 @@ const ja = {
           keyDesc: '自作のバンドルへの署名を許可する PEM 形式の公開鍵',
           keyNone: 'キーが未設定です',
           keySet: 'キーを設定',
-          keyRemove: '削除',
           signer: '署名者',
+          signerLocal: 'ローカルキー',
           section: 'ローカル更新',
           keyRequired: 'ローカルキーが必要'
         }

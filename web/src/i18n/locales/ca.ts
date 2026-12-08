@@ -1059,15 +1059,15 @@ const ca = {
           'Les actualitzacions en línia estan bloquejades pel mode de tallafoc Paranoic',
         paranoidBlockedDesc:
           'Les comprovacions i descàrregues de GitHub requereixen accés de sortida. La pujada offline i les instal·lacions ja preparades continuen disponibles.',
-        available: 'Hi ha una actualització disponible. Vols actualitzar ara?',
+        available: 'Hi ha una actualització disponible, fes clic a Actualitza per aplicar-la ara',
         updating: 'Actualització iniciada',
-        confirm: 'Confirma',
+        confirm: 'Actualitza',
         badge: {
           checking: 'Comprovant',
           latest: 'Actualitzat',
           available: 'Actualització disponible',
           failed: 'Comprovació fallida',
-          local: 'Local'
+          local: 'Paquet local'
         },
         application: {
           title: 'Aplicació'
@@ -1079,9 +1079,10 @@ const ca = {
           requiredAppVersion: "Versió d'aplicació necessària",
           requiresApp: "Requereix la versió {{version}} o posterior de l'aplicació",
           downloadFailed: 'La descàrrega o verificació ha fallat',
-          available: 'Hi ha una actualització del sistema base disponible.',
+          available:
+            'Hi ha una actualització del sistema disponible, fes clic a Baixa per preparar-la',
           downloading: "Descarregant i verificant l'actualització del sistema...",
-          downloadVerify: 'Descarrega i verifica',
+          download: 'Baixa',
           installing: "Instal·lant l'actualització del sistema preparada...",
           install: 'Instal·la',
           installFailed: 'La instal·lació ha fallat',
@@ -1147,8 +1148,8 @@ const ca = {
           keyDesc: 'Clau pública en format PEM que pot signar els paquets que compilis tu mateix',
           keyNone: 'Cap clau definida',
           keySet: 'Defineix la clau',
-          keyRemove: 'Elimina',
           signer: 'Signat per',
+          signerLocal: 'Clau local',
           section: 'Actualitzacions locals',
           keyRequired: 'Cal una clau local'
         }

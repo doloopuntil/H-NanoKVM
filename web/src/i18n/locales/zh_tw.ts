@@ -1010,15 +1010,15 @@ const zh_tw = {
         updateFailed: '更新失敗',
         paranoidBlocked: '線上更新被偏執防火牆模式阻擋',
         paranoidBlockedDesc: 'GitHub 檢查與下載需要輸出網路存取。離線上傳和已暫存的安裝仍可使用。',
-        available: '發現有可用更新。您確定要更新嗎？',
+        available: '發現有可用更新，按一下「更新」即可立即套用',
         updating: '更新中',
-        confirm: '確定',
+        confirm: '更新',
         badge: {
           checking: '檢查中',
           latest: '已是最新',
           available: '有可用更新',
           failed: '檢查失敗',
-          local: '本機'
+          local: '本機套件'
         },
         application: {
           title: '應用程式'
@@ -1029,9 +1029,9 @@ const zh_tw = {
           requiredAppVersion: '所需應用程式版本',
           requiresApp: '需要應用程式版本 {{version}} 或更新',
           downloadFailed: '下載或驗證失敗',
-          available: '有可用的基礎系統更新。',
+          available: '有可用的系統更新，按一下「下載」進行準備',
           downloading: '正在下載並驗證系統更新...',
-          downloadVerify: '下載並驗證',
+          download: '下載',
           installing: '正在安裝已暫存的系統更新...',
           install: '安裝',
           installFailed: '安裝失敗',
@@ -1090,8 +1090,8 @@ const zh_tw = {
           keyDesc: '可為您自行建置的套件簽署的 PEM 格式公開金鑰',
           keyNone: '未設定金鑰',
           keySet: '設定金鑰',
-          keyRemove: '移除',
           signer: '簽署者',
+          signerLocal: '本機金鑰',
           section: '本機更新',
           keyRequired: '需要本機金鑰'
         }

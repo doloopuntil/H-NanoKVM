@@ -39,7 +39,7 @@ In **Settings > System > Updates**:
   section (the local update key). The device checks the signature with the same keys as the
   system bundle, including the local update key, then runs the package checks. A bundle signed by a release key must be
   newer than the installed application. Nothing is installed yet: the verified
-  bundle appears as the latest version with an amber **Local** badge, next to
+  bundle appears as the latest version with an amber **Local bundle** badge, next to
   **Discard** and **Install**, and stays staged across restarts. Discarding checks
   the online channel again. Build one with
   `scripts/create-application-update-bundle.sh`.
@@ -63,7 +63,7 @@ the Buildroot userspace or the init scripts installed in the root filesystem.
   partition layout. An image whose boot filesystem is larger than the card's boot partition,
   such as the 32 MiB `/boot` that replaced the old 16 MiB one, is refused with a size error;
   the card has to be flashed once with the new image.
-- **Download and verify** fetches the system bundle into
+- **Download** fetches the system bundle into
   `/data/.hnanokvm-cache`, checks its signed metadata, the archive digest and
   every payload hash, and stages it.
 - **Swap** is turned off for the write and made again afterwards: the chosen size is kept in
@@ -131,7 +131,7 @@ with a key of your own and upload it.
 
 Bundles signed by the local key may repeat or lower the installed version, so a
 development build can be reinstalled. Bundles signed by a release key must still
-be newer. Choose **Remove** to withdraw the key. Registering and removing it
+be newer. Choose **Delete** to withdraw the key. Registering and removing it
 needs your password and is written to the system log.
 
 Keep a recovery card ready and the power connected. A system update does not
