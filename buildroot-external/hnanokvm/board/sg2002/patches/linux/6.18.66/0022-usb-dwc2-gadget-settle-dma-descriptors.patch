@@ -1,0 +1,74 @@
+From: Gleb Pesin <dormancygrace@gmail.com>
+Subject: [PATCH] usb: dwc2: gadget: settle DMA descriptors before the controller fetches them
+
+With descriptor DMA the gadget's descriptor lists are coherent DMA memory.
+The C906 maps that non-cacheable but bufferable: a store can be
+acknowledged before it reaches memory, and the fence of dma_wmb() or of
+the writel() that enables the endpoint does not wait for it. Under memory
+load (video encoding) the controller then fetched a stale descriptor. A
+bulk IN request of the mass storage function went out with the buffer of
+the request before it: a host reading a mounted image got 16 KiB of the
+previous 16 KiB in place of the data, in three of eight full reads of a
+370 MB image while video was streaming; another read ended in a timeout and a
+bus reset.
+
+Read every descriptor back after writing it and before the controller
+may fetch it: a load from the same address returns only once the stores
+to it have landed. This covers the bulk, interrupt and control transfers
+of the endpoints this image uses; the isochronous chain is not changed.
+
+From NanoKVM-OS platform/kernel 0094-usb-dwc2-gadget-settle-dma-descriptors
+(commit 7b8bcb57), cut down to the non-isochronous paths.
+
+---
+--- a/drivers/usb/dwc2/gadget.c
++++ b/drivers/usb/dwc2/gadget.c
+@@ -796,6 +796,32 @@
+ 		}
+ 
+ 	return desc_size;
++}
++
++/*
++ * dwc2_gadget_ddma_settle - let the controller see descriptors just written.
++ * @desc: the first descriptor written
++ * @count: how many were written
++ *
++ * The descriptor lists are coherent DMA memory, which the C906 maps
++ * non-cacheable but bufferable: a store can be acknowledged before it reaches
++ * memory, and neither the fence of dma_wmb() nor the one in the writel()
++ * that enables the endpoint waits for it. Under memory load the controller
++ * then fetched an old descriptor: a bulk IN request went out with the buffer
++ * of the request before it (16 KiB of a mass storage read replaced by the
++ * previous 16 KiB). A load from the same address returns only once the
++ * stores to it have landed.
++ */
++static void dwc2_gadget_ddma_settle(struct dwc2_dma_desc *desc,
++				    unsigned int count)
++{
++	unsigned int i;
++
++	for (i = 0; i < count; i++) {
++		(void)READ_ONCE(desc[i].buf);
++		(void)READ_ONCE(desc[i].status);
++	}
++	mb();
+ }
+ 
+ static void dwc2_gadget_fill_nonisoc_xfer_ddma_one(struct dwc2_hsotg_ep *hs_ep,
+@@ -881,6 +907,7 @@
+ 	if (!ureq || !ureq->num_sgs) {
+ 		dwc2_gadget_fill_nonisoc_xfer_ddma_one(hs_ep, &desc,
+ 			dma_buff, len, true);
++		dwc2_gadget_ddma_settle(hs_ep->desc_list, hs_ep->desc_count);
+ 		return;
+ 	}
+ 
+@@ -893,6 +920,7 @@
+ 	}
+ 
+ 	hs_ep->desc_count = desc_count;
++	dwc2_gadget_ddma_settle(hs_ep->desc_list, desc_count);
+ }
+ 
+ /*
