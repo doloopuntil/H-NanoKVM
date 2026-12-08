@@ -1216,7 +1216,7 @@ const nl = {
           regenerateFailed: 'Nieuwe back-upcodes konden niet worden uitgegeven',
           download: 'Downloaden',
           copyFailed: 'Kopiëren is mislukt. Selecteer de codes en kopieer ze handmatig.',
-          requireTitle: 'Verplichte tweefactorauthenticatie',
+          requireTitle: 'Verplichte tweede factor',
           requireDescription:
             'Een account zonder tweefactorauthenticatie moet die instellen voordat het apparaat wordt gebruikt',
           requireFailed: 'De vereiste kon niet worden gewijzigd',

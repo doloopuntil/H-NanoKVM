@@ -1192,7 +1192,7 @@ const et = {
           regenerateFailed: 'Uusi varukoode ei õnnestunud väljastada',
           download: 'Laadi alla',
           copyFailed: 'Kopeerimine ebaõnnestus. Vali koodid ja kopeeri need käsitsi.',
-          requireTitle: 'Kaheastmelise autentimise nõue',
+          requireTitle: 'Kohustuslik teine faktor',
           requireDescription:
             'Konto, millel pole kaheastmelist autentimist, peab selle enne seadme kasutamist seadistama',
           requireFailed: 'Nõuet ei õnnestunud muuta',

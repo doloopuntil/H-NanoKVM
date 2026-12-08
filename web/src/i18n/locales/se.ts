@@ -1207,7 +1207,7 @@ const se = {
           regenerateFailed: 'Det gick inte att utfärda nya reservkoder',
           download: 'Ladda ned',
           copyFailed: 'Det gick inte att kopiera. Markera koderna och kopiera dem manuellt.',
-          requireTitle: 'Krav på tvåfaktorsautentisering',
+          requireTitle: 'Obligatorisk andra faktor',
           requireDescription:
             'Ett konto utan tvåfaktorsautentisering måste konfigurera den innan enheten kan användas',
           requireFailed: 'Det gick inte att ändra kravet',

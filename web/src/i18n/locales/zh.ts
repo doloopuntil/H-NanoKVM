@@ -1147,7 +1147,7 @@ const zh = {
           regenerateFailed: '无法生成新备份码',
           download: '下载',
           copyFailed: '无法复制。请选中备份码后手动复制。',
-          requireTitle: '两步验证要求',
+          requireTitle: '强制第二因素',
           requireDescription: '未设置两步验证的账号必须先设置才能使用设备',
           requireFailed: '无法更改该要求',
           requiredTitle: '需要两步验证',

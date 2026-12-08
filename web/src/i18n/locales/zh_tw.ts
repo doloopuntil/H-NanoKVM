@@ -1149,7 +1149,7 @@ const zh_tw = {
           regenerateFailed: '無法產生新備用碼',
           download: '下載',
           copyFailed: '無法複製。請選取備用碼後手動複製。',
-          requireTitle: '兩步驟驗證要求',
+          requireTitle: '強制第二因素',
           requireDescription: '尚未設定兩步驟驗證的帳號必須先設定才能使用裝置',
           requireFailed: '無法變更該要求',
           requiredTitle: '需要兩步驟驗證',

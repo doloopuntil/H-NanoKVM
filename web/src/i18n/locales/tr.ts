@@ -1204,7 +1204,7 @@ const tr = {
           regenerateFailed: 'Yeni yedek kodlar oluşturulamadı',
           download: 'İndir',
           copyFailed: 'Kopyalanamadı. Kodları seçip elle kopyalayın.',
-          requireTitle: 'İki adımlı doğrulama zorunluluğu',
+          requireTitle: 'Zorunlu ikinci faktör',
           requireDescription:
             'İki adımlı doğrulaması olmayan bir hesabın cihazı kullanmadan önce kurması gerekir',
           requireFailed: 'Gereksinim değiştirilemedi',

@@ -1207,7 +1207,7 @@ const pt_br = {
           regenerateFailed: 'Não foi possível gerar novos códigos de backup',
           download: 'Baixar',
           copyFailed: 'Não foi possível copiar. Selecione os códigos e copie-os manualmente.',
-          requireTitle: 'Exigência de autenticação em duas etapas',
+          requireTitle: 'Segundo fator obrigatório',
           requireDescription:
             'Uma conta sem autenticação em duas etapas precisa configurá-la antes de usar o dispositivo',
           requireFailed: 'Não foi possível alterar a exigência',

@@ -1215,7 +1215,7 @@ const hu = {
           regenerateFailed: 'Az új tartalék kódokat nem sikerült kiadni',
           download: 'Letöltés',
           copyFailed: 'A másolás nem sikerült. Jelölje ki a kódokat, és másolja ki kézzel.',
-          requireTitle: 'Kétfaktoros hitelesítés kötelezővé tétele',
+          requireTitle: 'Kötelező második faktor',
           requireDescription:
             'Az a fiók, amelynek nincs kétfaktoros hitelesítése, az eszköz használata előtt köteles beállítani',
           requireFailed: 'A követelményt nem sikerült módosítani',

@@ -1207,7 +1207,7 @@ const ja = {
           regenerateFailed: '新しいバックアップコードを発行できませんでした',
           download: 'ダウンロード',
           copyFailed: 'コピーできませんでした。コードを選択して手動でコピーしてください。',
-          requireTitle: '二要素認証の必須化',
+          requireTitle: '必須の第二要素',
           requireDescription:
             '二要素認証を設定していないアカウントは、デバイスを使用する前に設定する必要があります',
           requireFailed: '要件を変更できませんでした',

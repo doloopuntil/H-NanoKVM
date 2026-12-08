@@ -1214,7 +1214,7 @@ const ca = {
           regenerateFailed: "No s'han pogut generar codis de còpia de seguretat nous",
           download: 'Baixa',
           copyFailed: "No s'ha pogut copiar. Selecciona els codis i copia'ls manualment.",
-          requireTitle: 'Requisit de dos factors',
+          requireTitle: 'Segon factor obligatori',
           requireDescription:
             "Un compte sense autenticació de dos factors l'haurà de configurar abans d'utilitzar el dispositiu",
           requireFailed: "No s'ha pogut canviar l'exigència",

@@ -1199,7 +1199,7 @@ const cz = {
           regenerateFailed: 'Nové záložní kódy se nepodařilo vydat',
           download: 'Stáhnout',
           copyFailed: 'Kopírování se nezdařilo. Označte kódy a zkopírujte je ručně.',
-          requireTitle: 'Požadavek dvoufázového ověření',
+          requireTitle: 'Povinný druhý faktor',
           requireDescription:
             'Účet bez dvoufázového ověření si ho musí před použitím zařízení nastavit',
           requireFailed: 'Požadavek se nepodařilo změnit',

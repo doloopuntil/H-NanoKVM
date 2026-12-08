@@ -1196,7 +1196,7 @@ const vi = {
           regenerateFailed: 'Không thể cấp mã dự phòng mới',
           download: 'Tải xuống',
           copyFailed: 'Không thể sao chép. Hãy chọn các mã và sao chép thủ công.',
-          requireTitle: 'Yêu cầu xác thực hai yếu tố',
+          requireTitle: 'Yếu tố thứ hai bắt buộc',
           requireDescription:
             'Tài khoản chưa có xác thực hai yếu tố phải thiết lập trước khi dùng thiết bị',
           requireFailed: 'Không thể thay đổi yêu cầu',

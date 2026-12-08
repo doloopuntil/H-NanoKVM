@@ -1225,7 +1225,7 @@ const de = {
           regenerateFailed: 'Neue Backup-Codes konnten nicht ausgestellt werden',
           download: 'Herunterladen',
           copyFailed: 'Kopieren nicht möglich. Markiere die Codes und kopiere sie manuell.',
-          requireTitle: 'Zwei-Faktor-Pflicht',
+          requireTitle: 'Verpflichtender zweiter Faktor',
           requireDescription:
             'Ein Konto ohne Zwei-Faktor-Authentifizierung muss sie einrichten, bevor es das Gerät nutzen kann',
           requireFailed: 'Die Anforderung konnte nicht geändert werden',

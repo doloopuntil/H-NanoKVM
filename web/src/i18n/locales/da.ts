@@ -1204,7 +1204,7 @@ const da = {
           regenerateFailed: 'Nye backupkoder kunne ikke udstedes',
           download: 'Download',
           copyFailed: 'Kunne ikke kopiere. Markér koderne og kopiér dem manuelt.',
-          requireTitle: 'Krav om totrinsgodkendelse',
+          requireTitle: 'Obligatorisk anden faktor',
           requireDescription:
             'En konto uden totrinsgodkendelse skal opsætte den, før enheden kan bruges',
           requireFailed: 'Kravet kunne ikke ændres',

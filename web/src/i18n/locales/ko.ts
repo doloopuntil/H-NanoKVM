@@ -1183,7 +1183,7 @@ const ko = {
           regenerateFailed: '새 백업 코드를 발급할 수 없습니다',
           download: '다운로드',
           copyFailed: '복사할 수 없습니다. 코드를 선택하여 직접 복사하세요.',
-          requireTitle: '2단계 인증 필수',
+          requireTitle: '필수 두 번째 인증 요소',
           requireDescription: '2단계 인증이 없는 계정은 장치를 사용하기 전에 설정해야 합니다',
           requireFailed: '요구 사항을 변경할 수 없습니다',
           requiredTitle: '2단계 인증이 필요합니다',

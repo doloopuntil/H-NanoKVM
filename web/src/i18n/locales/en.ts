@@ -1193,7 +1193,7 @@ const en = {
           regenerateFailed: 'Could not issue new backup codes',
           download: 'Download',
           copyFailed: 'Could not copy. Select the codes and copy them manually.',
-          requireTitle: 'Two-factor requirement',
+          requireTitle: 'Mandatory second factor',
           requireDescription:
             'An account without two-factor authentication must set it up before using the device',
           requireFailed: 'Could not change the requirement',

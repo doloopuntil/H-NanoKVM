@@ -1207,7 +1207,7 @@ const nb = {
           regenerateFailed: 'Kunne ikke utstede nye reservekoder',
           download: 'Last ned',
           copyFailed: 'Kunne ikke kopiere. Marker kodene og kopier dem manuelt.',
-          requireTitle: 'Krav om tofaktorautentisering',
+          requireTitle: 'Obligatorisk andre faktor',
           requireDescription:
             'En konto uten tofaktorautentisering må sette den opp før enheten kan brukes',
           requireFailed: 'Kunne ikke endre kravet',

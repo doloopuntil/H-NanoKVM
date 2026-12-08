@@ -1207,7 +1207,7 @@ const id = {
           regenerateFailed: 'Tidak dapat membuat kode cadangan baru',
           download: 'Unduh',
           copyFailed: 'Tidak dapat menyalin. Pilih kode lalu salin secara manual.',
-          requireTitle: 'Persyaratan autentikasi dua faktor',
+          requireTitle: 'Faktor kedua wajib',
           requireDescription:
             'Akun tanpa autentikasi dua faktor harus menyiapkannya sebelum menggunakan perangkat',
           requireFailed: 'Tidak dapat mengubah persyaratan',

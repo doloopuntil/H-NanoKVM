@@ -49,7 +49,7 @@ for the code; instead, while two-factor sign-in is on, SSH accepts keys only
 Turning the second factor off and issuing new backup codes also ask for your
 password.
 
-**Two-factor requirement** makes the second factor mandatory. It can only be
+**Mandatory second factor** requires it of every account. It can only be
 turned on once the account has a confirmed authenticator.
 
 ### The device clock

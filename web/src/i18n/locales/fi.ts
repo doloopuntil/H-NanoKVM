@@ -1207,7 +1207,7 @@ const fi = {
           regenerateFailed: 'Uusien varakoodien luominen epäonnistui',
           download: 'Lataa',
           copyFailed: 'Kopiointi epäonnistui. Valitse koodit ja kopioi ne käsin.',
-          requireTitle: 'Kaksivaiheisen tunnistautumisen vaatimus',
+          requireTitle: 'Pakollinen toinen tekijä',
           requireDescription:
             'Tilin, jolla ei ole kaksivaiheista tunnistautumista, on otettava se käyttöön ennen laitteen käyttöä',
           requireFailed: 'Vaatimuksen muuttaminen epäonnistui',

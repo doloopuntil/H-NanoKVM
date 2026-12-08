@@ -1216,7 +1216,7 @@ const es = {
           regenerateFailed: 'No se pudieron generar nuevos códigos de respaldo',
           download: 'Descargar',
           copyFailed: 'No se pudo copiar. Selecciona los códigos y cópialos manualmente.',
-          requireTitle: 'Requisito de autenticación en dos pasos',
+          requireTitle: 'Segundo factor obligatorio',
           requireDescription:
             'Una cuenta sin autenticación en dos pasos deberá configurarla antes de usar el dispositivo',
           requireFailed: 'No se pudo cambiar el requisito',

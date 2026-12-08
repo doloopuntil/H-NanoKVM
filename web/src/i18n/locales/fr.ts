@@ -1221,7 +1221,7 @@ const fr = {
           regenerateFailed: "Impossible d'émettre de nouveaux codes de secours",
           download: 'Télécharger',
           copyFailed: 'Copie impossible. Sélectionnez les codes et copiez-les manuellement.',
-          requireTitle: "Obligation d'authentification à deux facteurs",
+          requireTitle: 'Second facteur obligatoire',
           requireDescription:
             "Un compte sans authentification à deux facteurs doit la configurer avant d'utiliser l'appareil",
           requireFailed: "Impossible de modifier l'exigence",

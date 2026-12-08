@@ -1219,7 +1219,7 @@ const it = {
           regenerateFailed: 'Impossibile generare nuovi codici di backup',
           download: 'Scarica',
           copyFailed: 'Impossibile copiare. Seleziona i codici e copiali manualmente.',
-          requireTitle: 'Obbligo di autenticazione a due fattori',
+          requireTitle: 'Secondo fattore obbligatorio',
           requireDescription:
             'Un account senza autenticazione a due fattori deve configurarla prima di usare il dispositivo',
           requireFailed: 'Impossibile modificare il requisito',

@@ -1209,7 +1209,7 @@ const pl = {
           regenerateFailed: 'Nie udało się wygenerować nowych kodów zapasowych',
           download: 'Pobierz',
           copyFailed: 'Nie udało się skopiować. Zaznacz kody i skopiuj je ręcznie.',
-          requireTitle: 'Wymóg uwierzytelniania dwuskładnikowego',
+          requireTitle: 'Obowiązkowy drugi składnik',
           requireDescription:
             'Konto bez uwierzytelniania dwuskładnikowego musi je skonfigurować przed użyciem urządzenia',
           requireFailed: 'Nie udało się zmienić wymagania',
