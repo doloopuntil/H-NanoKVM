@@ -8,6 +8,7 @@ const hu = {
       save: 'Mentés',
       discard: 'Elvetés',
       delete: 'Törlés',
+      remove: 'Eltávolítás',
       actionFailed: 'A művelet sikertelen',
       loading: 'Beállítások betöltése az eszközről...',
       loadFailed: 'A beállításokat nem sikerült betölteni az eszközről',
@@ -159,7 +160,7 @@ const hu = {
         captureTips:
           'A rendszerszintű billentyűk, például a Windows billentyű rögzítéséhez teljes képernyős engedély szükséges',
         enterFullScreen: 'Teljes képernyős mód váltása',
-        deleteConfirm: 'Biztosan törli ezt a gyorsbillentyűt?'
+        removeConfirm: 'Biztosan eltávolítja ezt a gyorsbillentyűt?'
       },
       leaderKey: {
         title: 'Leader billentyű',
@@ -334,7 +335,7 @@ const hu = {
       showAddress: 'Cím megjelenítése',
       showName: 'Név megjelenítése',
       rename: 'Átnevezés',
-      deleteConfirm: 'Biztosan törli ezt a címet?'
+      removeConfirm: 'Biztosan eltávolítja ezt a címet?'
     },
     download: {
       input: 'Távoli képfájl URL-je',
@@ -478,7 +479,7 @@ const hu = {
             'Ki, amíg van regisztrált SSH-kulcs, vagy be van kapcsolva a kétfaktoros hitelesítés, így az SSH csak kulcsot fogad el',
           unnamed: 'Névtelen kulcs',
           options: 'Beállítások',
-          removeConfirm: 'Törli ezt a kulcsot?',
+          removeConfirm: 'Eltávolítja ezt a kulcsot?',
           add: 'Nyilvános kulcs',
           addDesc:
             'A megfelelő privát kulccsal rendelkező számítógép root felhasználóként jelentkezhet be',
@@ -973,7 +974,7 @@ const hu = {
           generateConfirmTitle: 'Új privát kulcs generálása?',
           generateConfirmDesc:
             'A jelenlegi kulcs nem fog működni. Utána adja hozzá az új nyilvános kulcsot a partnerhez.',
-          removeConfirmTitle: 'Törli a privát kulcsot?',
+          removeConfirmTitle: 'Eltávolítja a privát kulcsot?',
           removeConfirmDesc:
             'A WireGuard kikapcsol, és kikapcsolva marad, amíg új kulcsot nem állít be.'
         },

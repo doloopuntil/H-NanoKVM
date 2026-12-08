@@ -8,6 +8,7 @@ const tr = {
       save: 'Kaydet',
       discard: 'Vazgeç',
       delete: 'Sil',
+      remove: 'Kaldır',
       actionFailed: 'İşlem başarısız oldu',
       loading: 'Ayarlar cihazdan yükleniyor...',
       loadFailed: 'Ayarlar cihazdan yüklenemedi',
@@ -158,7 +159,7 @@ const tr = {
         captureTips:
           'Windows tuşu gibi sistem düzeyi tuşları yakalamak için tam ekran izni gerekir',
         enterFullScreen: 'Tam ekran moduna geçiş yapın',
-        deleteConfirm: 'Bu kısayolu silmek istediğinizden emin misiniz?'
+        removeConfirm: 'Bu kısayolu kaldırmak istediğinizden emin misiniz?'
       },
       leaderKey: {
         title: 'Leader tuşu',
@@ -331,7 +332,7 @@ const tr = {
       showAddress: 'Adresi göster',
       showName: 'Adı göster',
       rename: 'Yeniden adlandır',
-      deleteConfirm: 'Bu adresi silmek istediğinizden emin misiniz?'
+      removeConfirm: 'Bu adresi kaldırmak istediğinizden emin misiniz?'
     },
     download: {
       input: "Uzak imaj URL'si",
@@ -473,7 +474,7 @@ const tr = {
             'Bir SSH anahtarı kayıtlıyken veya iki adımlı doğrulama açıkken kapalıdır, bu yüzden SSH yalnızca anahtar kabul eder',
           unnamed: 'Adsız anahtar',
           options: 'Seçenekler',
-          removeConfirm: 'Bu anahtar silinsin mi?',
+          removeConfirm: 'Bu anahtar kaldırılsın mı?',
           add: 'Genel anahtar',
           addDesc: 'Eşleşen özel anahtara sahip bir bilgisayar root olarak giriş yapabilir',
           addButton: 'Ekle',
@@ -965,7 +966,7 @@ const tr = {
           generateConfirmTitle: 'Yeni bir özel anahtar oluşturulsun mu?',
           generateConfirmDesc:
             'Mevcut anahtar çalışmayı durdurur. Ardından yeni genel anahtarı eşe ekleyin.',
-          removeConfirmTitle: 'Özel anahtar silinsin mi?',
+          removeConfirmTitle: 'Özel anahtar kaldırılsın mı?',
           removeConfirmDesc:
             'WireGuard kapatılır ve yeni bir anahtar ayarlanana kadar kapalı kalır.'
         },

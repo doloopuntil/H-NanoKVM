@@ -276,7 +276,7 @@ export const LocalKeyRow = ({
                 setOpen(true);
               }}
             >
-              {t('common.delete')}
+              {t('common.remove')}
             </Button>
           )}
         </div>

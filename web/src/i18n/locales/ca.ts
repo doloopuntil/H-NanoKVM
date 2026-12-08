@@ -8,6 +8,7 @@ const ca = {
       save: 'Desa',
       discard: 'Descarta',
       delete: 'Esborra',
+      remove: 'Treu',
       actionFailed: "L'operació ha fallat",
       loading: 'Carregant la configuració del dispositiu...',
       loadFailed: "No s'ha pogut carregar la configuració del dispositiu",
@@ -159,7 +160,7 @@ const ca = {
         captureTips:
           'Capturar tecles del sistema, com la tecla Windows, requereix permís de pantalla completa',
         enterFullScreen: 'Canvia el mode de pantalla completa',
-        deleteConfirm: 'Estàs segur que vols eliminar aquesta drecera?'
+        removeConfirm: 'Estàs segur que vols treure aquesta drecera?'
       },
       leaderKey: {
         title: 'Tecla líder',
@@ -332,7 +333,7 @@ const ca = {
       showAddress: "Mostra l'adreça",
       showName: 'Mostra el nom',
       rename: 'Canvia el nom',
-      deleteConfirm: 'Estàs segur que vols eliminar aquesta adreça?'
+      removeConfirm: 'Estàs segur que vols treure aquesta adreça?'
     },
     download: {
       input: 'URL de la imatge remota',
@@ -475,7 +476,7 @@ const ca = {
             "Desactivat mentre hi hagi una clau SSH registrada o l'autenticació de dos factors estigui activa, de manera que SSH només accepta claus",
           unnamed: 'Clau sense nom',
           options: 'Opcions',
-          removeConfirm: 'Voleu esborrar aquesta clau?',
+          removeConfirm: 'Voleu treure aquesta clau?',
           add: 'Clau pública',
           addDesc: 'Un ordinador amb la clau privada corresponent pot iniciar sessió com a root',
           addButton: 'Afegeix',
@@ -971,7 +972,7 @@ const ca = {
           generateConfirmTitle: 'Generar una clau privada nova?',
           generateConfirmDesc:
             'La clau actual deixa de funcionar. Afegeix després la nova clau pública al peer.',
-          removeConfirmTitle: 'Voleu esborrar la clau privada?',
+          removeConfirmTitle: 'Voleu treure la clau privada?',
           removeConfirmDesc:
             "WireGuard s'apaga i continua apagat fins que es defineixi una clau nova."
         },

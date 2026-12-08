@@ -8,6 +8,7 @@ const it = {
       save: 'Salva',
       discard: 'Scarta',
       delete: 'Elimina',
+      remove: 'Rimuovi',
       actionFailed: 'Operazione non riuscita',
       loading: 'Caricamento delle impostazioni dal dispositivo...',
       loadFailed: 'Impossibile caricare le impostazioni dal dispositivo',
@@ -161,7 +162,7 @@ const it = {
         captureTips:
           "La cattura dei tasti di sistema, come il tasto Windows, richiede l'autorizzazione a schermo intero",
         enterFullScreen: 'Attiva/disattiva la modalità a schermo intero',
-        deleteConfirm: 'Sei sicuro di voler eliminare questa scorciatoia?'
+        removeConfirm: 'Sei sicuro di voler rimuovere questa scorciatoia?'
       },
       leaderKey: {
         title: 'Tasto Leader',
@@ -336,7 +337,7 @@ const it = {
       showAddress: 'Mostra indirizzo',
       showName: 'Mostra nome',
       rename: 'Rinomina',
-      deleteConfirm: 'Sei sicuro di voler eliminare questo indirizzo?'
+      removeConfirm: 'Sei sicuro di voler rimuovere questo indirizzo?'
     },
     download: {
       input: "URL dell'immagine remota",
@@ -479,7 +480,7 @@ const it = {
             "Disattivo finché è registrata una chiave SSH o l'autenticazione a due fattori è attiva, quindi SSH accetta solo chiavi",
           unnamed: 'Chiave senza nome',
           options: 'Opzioni',
-          removeConfirm: 'Eliminare questa chiave?',
+          removeConfirm: 'Rimuovere questa chiave?',
           add: 'Chiave pubblica',
           addDesc: 'Un computer con la chiave privata corrispondente può accedere come root',
           addButton: 'Aggiungi',
@@ -975,7 +976,7 @@ const it = {
           generateConfirmTitle: 'Generare una nuova chiave privata?',
           generateConfirmDesc:
             'La chiave attuale smette di funzionare. Poi aggiungi la nuova chiave pubblica al peer.',
-          removeConfirmTitle: 'Eliminare la chiave privata?',
+          removeConfirmTitle: 'Rimuovere la chiave privata?',
           removeConfirmDesc:
             'WireGuard viene disattivato e resta disattivato finché non viene impostata una nuova chiave.'
         },

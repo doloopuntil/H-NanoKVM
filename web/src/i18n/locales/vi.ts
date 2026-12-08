@@ -8,6 +8,7 @@ const vi = {
       save: 'Lưu',
       discard: 'Hủy bỏ',
       delete: 'Xóa',
+      remove: 'Gỡ bỏ',
       actionFailed: 'Thao tác thất bại',
       loading: 'Đang tải cài đặt từ thiết bị...',
       loadFailed: 'Không thể tải cài đặt từ thiết bị',
@@ -158,7 +159,7 @@ const vi = {
         captureTips:
           'Việc ghi nhận các phím cấp hệ thống, như phím Windows, yêu cầu quyền toàn màn hình',
         enterFullScreen: 'Chuyển sang chế độ toàn màn hình',
-        deleteConfirm: 'Bạn có chắc chắn muốn xóa phím tắt này không?'
+        removeConfirm: 'Bạn có chắc chắn muốn gỡ bỏ phím tắt này không?'
       },
       leaderKey: {
         title: 'Phím Leader',
@@ -329,7 +330,7 @@ const vi = {
       showAddress: 'Hiện địa chỉ',
       showName: 'Hiện tên',
       rename: 'Đổi tên',
-      deleteConfirm: 'Bạn có chắc chắn muốn xóa địa chỉ này không?'
+      removeConfirm: 'Bạn có chắc chắn muốn gỡ bỏ địa chỉ này không?'
     },
     download: {
       input: 'URL của image từ xa',
@@ -469,7 +470,7 @@ const vi = {
             'Tắt khi đã đăng ký khóa SSH hoặc xác thực hai yếu tố được bật, nên SSH chỉ nhận khóa',
           unnamed: 'Khóa chưa đặt tên',
           options: 'Tùy chọn',
-          removeConfirm: 'Xóa khóa này?',
+          removeConfirm: 'Gỡ bỏ khóa này?',
           add: 'Khóa công khai',
           addDesc: 'Máy tính có khóa riêng tương ứng có thể đăng nhập với quyền root',
           addButton: 'Thêm',
@@ -958,7 +959,7 @@ const vi = {
           generateConfirmTitle: 'Tạo khóa riêng mới?',
           generateConfirmDesc:
             'Khóa hiện tại sẽ ngừng hoạt động. Sau đó hãy thêm khóa công khai mới vào peer.',
-          removeConfirmTitle: 'Xóa khóa riêng?',
+          removeConfirmTitle: 'Gỡ bỏ khóa riêng?',
           removeConfirmDesc:
             'WireGuard sẽ bị tắt và giữ nguyên trạng thái tắt cho đến khi đặt khóa mới.'
         },

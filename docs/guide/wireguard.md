@@ -77,8 +77,8 @@ See [Firewall modes](firewall.md).
 - Whenever the peer has been silent for three minutes, the KVM sets the endpoint
   again from **Server**, resolving a host name afresh, so a peer behind dynamic
   DNS keeps working.
-- **Generate** replaces the key: add the new public key to the peer. **Delete**
-  deletes the key and turns WireGuard off.
+- **Generate** replaces the key: add the new public key to the peer. **Remove**
+  discards the key and turns WireGuard off.
 - Changes to the settings and the key are written to the system log.
 - To publish the KVM under your own domain through the peer, see
   [Reverse proxy with Caddy and WireGuard](reverse-proxy.md).

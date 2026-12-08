@@ -184,7 +184,7 @@ export const Wireguard = () => {
     confirm({
       title: t('settings.wireguard.privateKey.removeConfirmTitle'),
       content: t('settings.wireguard.privateKey.removeConfirmDesc'),
-      okText: t('common.delete'),
+      okText: t('common.remove'),
       danger: true,
       onOk: () => void runKeyAction(() => api.removePrivateKey())
     });
@@ -276,7 +276,7 @@ export const Wireguard = () => {
                   disabled={isKeyBusy || !status?.privateKeySet}
                   onClick={removeKey}
                 >
-                  {t('common.delete')}
+                  {t('common.remove')}
                 </Button>
               </div>
             </SettingRow>

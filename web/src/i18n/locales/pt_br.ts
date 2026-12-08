@@ -8,6 +8,7 @@ const pt_br = {
       save: 'Salvar',
       discard: 'Descartar',
       delete: 'Excluir',
+      remove: 'Remover',
       actionFailed: 'Falha na operação',
       loading: 'Carregando configurações do dispositivo...',
       loadFailed: 'Não foi possível carregar as configurações do dispositivo',
@@ -158,7 +159,7 @@ const pt_br = {
         captureTips:
           'Capturar teclas do sistema, como a tecla Windows, requer permissão de tela cheia',
         enterFullScreen: 'Alternar modo de tela cheia',
-        deleteConfirm: 'Tem certeza de que deseja excluir este atalho?'
+        removeConfirm: 'Tem certeza de que deseja remover este atalho?'
       },
       leaderKey: {
         title: 'Tecla Leader',
@@ -333,7 +334,7 @@ const pt_br = {
       showAddress: 'Mostrar endereço',
       showName: 'Mostrar nome',
       rename: 'Renomear',
-      deleteConfirm: 'Tem certeza de que deseja excluir este endereço?'
+      removeConfirm: 'Tem certeza de que deseja remover este endereço?'
     },
     download: {
       input: 'URL da imagem remota',
@@ -476,7 +477,7 @@ const pt_br = {
             'Desligado enquanto houver uma chave SSH cadastrada ou a autenticação em duas etapas estiver ativa, então o SSH aceita só chaves',
           unnamed: 'Chave sem nome',
           options: 'Opções',
-          removeConfirm: 'Excluir esta chave?',
+          removeConfirm: 'Remover esta chave?',
           add: 'Chave pública',
           addDesc: 'Um computador com a chave privada correspondente pode entrar como root',
           addButton: 'Adicionar',
@@ -967,7 +968,7 @@ const pt_br = {
           generateConfirmTitle: 'Gerar uma nova chave privada?',
           generateConfirmDesc:
             'A chave atual deixa de funcionar. Depois, adicione a nova chave pública ao peer.',
-          removeConfirmTitle: 'Excluir a chave privada?',
+          removeConfirmTitle: 'Remover a chave privada?',
           removeConfirmDesc:
             'O WireGuard é desligado e permanece desligado até que uma nova chave seja definida.'
         },

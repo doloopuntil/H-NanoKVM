@@ -8,6 +8,7 @@ const de = {
       save: 'Speichern',
       discard: 'Verwerfen',
       delete: 'Löschen',
+      remove: 'Entfernen',
       actionFailed: 'Vorgang fehlgeschlagen',
       loading: 'Einstellungen werden vom Gerät geladen...',
       loadFailed: 'Einstellungen konnten nicht vom Gerät geladen werden',
@@ -161,7 +162,7 @@ const de = {
         captureTips:
           'Das Erfassen systemweiter Tasten, z. B. der Windows-Taste, erfordert die Vollbildberechtigung',
         enterFullScreen: 'Vollbildmodus umschalten',
-        deleteConfirm: 'Möchten Sie diese Tastenkombination wirklich löschen?'
+        removeConfirm: 'Möchten Sie diese Tastenkombination wirklich entfernen?'
       },
       leaderKey: {
         title: 'Leader-Taste',
@@ -337,7 +338,7 @@ const de = {
       showAddress: 'Adresse anzeigen',
       showName: 'Namen anzeigen',
       rename: 'Umbenennen',
-      deleteConfirm: 'Möchten Sie diese Adresse wirklich löschen?'
+      removeConfirm: 'Möchten Sie diese Adresse wirklich entfernen?'
     },
     download: {
       input: 'URL des Remote-Images',
@@ -480,7 +481,7 @@ const de = {
             'Aus, solange ein SSH-Schlüssel hinterlegt oder die Zwei-Faktor-Authentifizierung aktiv ist, SSH nimmt dann nur Schlüssel an',
           unnamed: 'Unbenannter Schlüssel',
           options: 'Optionen',
-          removeConfirm: 'Diesen Schlüssel löschen?',
+          removeConfirm: 'Diesen Schlüssel entfernen?',
           add: 'Öffentlicher Schlüssel',
           addDesc: 'Ein Computer mit dem passenden privaten Schlüssel kann sich als root anmelden',
           addButton: 'Hinzufügen',
@@ -978,7 +979,7 @@ const de = {
           generateConfirmTitle: 'Neuen privaten Schlüssel erzeugen?',
           generateConfirmDesc:
             'Der aktuelle Schlüssel funktioniert dann nicht mehr. Tragen Sie anschließend den neuen öffentlichen Schlüssel beim Peer ein.',
-          removeConfirmTitle: 'Privaten Schlüssel löschen?',
+          removeConfirmTitle: 'Privaten Schlüssel entfernen?',
           removeConfirmDesc:
             'WireGuard wird ausgeschaltet und bleibt aus, bis ein neuer Schlüssel festgelegt wird.'
         },

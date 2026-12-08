@@ -8,6 +8,7 @@ const fi = {
       save: 'Tallenna',
       discard: 'Hylkää',
       delete: 'Poista',
+      remove: 'Poista',
       actionFailed: 'Toiminto epäonnistui',
       loading: 'Ladataan asetuksia laitteelta...',
       loadFailed: 'Asetuksia ei voitu ladata laitteelta',
@@ -159,7 +160,7 @@ const fi = {
         captureTips:
           'Järjestelmätason näppäinten, kuten Windows-näppäimen, tallennus vaatii koko näytön luvan',
         enterFullScreen: 'Vaihda koko näytön tilaa',
-        deleteConfirm: 'Haluatko varmasti poistaa tämän pikanäppäimen?'
+        removeConfirm: 'Haluatko varmasti poistaa tämän pikanäppäimen?'
       },
       leaderKey: {
         title: 'Leader-näppäin',
@@ -335,7 +336,7 @@ const fi = {
       showAddress: 'Näytä osoite',
       showName: 'Näytä nimi',
       rename: 'Nimeä uudelleen',
-      deleteConfirm: 'Haluatko varmasti poistaa tämän osoitteen?'
+      removeConfirm: 'Haluatko varmasti poistaa tämän osoitteen?'
     },
     download: {
       input: 'Etälevykuvan URL',

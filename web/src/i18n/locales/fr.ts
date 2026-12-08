@@ -8,6 +8,7 @@ const fr = {
       save: 'Enregistrer',
       discard: 'Ignorer',
       delete: 'Supprimer',
+      remove: 'Retirer',
       actionFailed: "L'opération a échoué",
       loading: "Chargement des paramètres de l'appareil...",
       loadFailed: "Impossible de charger les paramètres de l'appareil",
@@ -162,7 +163,7 @@ const fr = {
         captureTips:
           "La capture de touches système, comme la touche Windows, nécessite l'autorisation du plein écran",
         enterFullScreen: 'Basculer en mode plein écran',
-        deleteConfirm: 'Êtes-vous sûr de vouloir supprimer ce raccourci?'
+        removeConfirm: 'Êtes-vous sûr de vouloir retirer ce raccourci?'
       },
       leaderKey: {
         title: 'Touche Leader',
@@ -337,7 +338,7 @@ const fr = {
       showAddress: "Afficher l'adresse",
       showName: 'Afficher le nom',
       rename: 'Renommer',
-      deleteConfirm: 'Êtes-vous sûr de vouloir supprimer cette adresse?'
+      removeConfirm: 'Êtes-vous sûr de vouloir retirer cette adresse?'
     },
     download: {
       input: "URL de l'image distante",
@@ -479,7 +480,7 @@ const fr = {
             "Désactivée tant qu'une clé SSH est enregistrée ou que l'authentification à deux facteurs est activée, SSH n'accepte alors que des clés",
           unnamed: 'Clé sans nom',
           options: 'Options',
-          removeConfirm: 'Supprimer cette clé?',
+          removeConfirm: 'Retirer cette clé?',
           add: 'Clé publique',
           addDesc:
             'Un ordinateur qui possède la clé privée correspondante peut se connecter en root',
@@ -975,7 +976,7 @@ const fr = {
           generateConfirmTitle: 'Générer une nouvelle clé privée?',
           generateConfirmDesc:
             'La clé actuelle cesse de fonctionner. Ajoutez ensuite la nouvelle clé publique au pair.',
-          removeConfirmTitle: 'Supprimer la clé privée?',
+          removeConfirmTitle: 'Retirer la clé privée?',
           removeConfirmDesc:
             "WireGuard est désactivé et le reste jusqu'à la définition d'une nouvelle clé."
         },

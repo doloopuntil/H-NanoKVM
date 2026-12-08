@@ -8,6 +8,7 @@ const et = {
       save: 'Salvesta',
       discard: 'Loobu',
       delete: 'Kustuta',
+      remove: 'Eemalda',
       actionFailed: 'Toiming ebaõnnestus',
       loading: 'Seadete laadimine seadmest...',
       loadFailed: 'Seadmest ei õnnestunud seadeid laadida',
@@ -156,7 +157,7 @@ const et = {
         captureTips:
           'Süsteemitaseme klahvide, näiteks Windowsi klahvi, salvestamiseks on vaja täisekraani luba',
         enterFullScreen: 'Lülita täisekraanirežiim',
-        deleteConfirm: 'Kas oled kindel, et soovid selle kiirklahvi kustutada?'
+        removeConfirm: 'Kas oled kindel, et soovid selle kiirklahvi eemaldada?'
       },
       leaderKey: {
         title: 'Juhtklahv',
@@ -328,7 +329,7 @@ const et = {
       showAddress: 'Näita aadressi',
       showName: 'Näita nime',
       rename: 'Nimeta ümber',
-      deleteConfirm: 'Kas oled kindel, et soovid selle aadressi kustutada?'
+      removeConfirm: 'Kas oled kindel, et soovid selle aadressi eemaldada?'
     },
     download: {
       input: 'Kaug-image URL',
@@ -468,7 +469,7 @@ const et = {
             'Väljas, kuni mõni SSH-võti on lisatud või kaheastmeline autentimine on sees, nii et SSH võtab vastu ainult võtmeid',
           unnamed: 'Nimeta võti',
           options: 'Valikud',
-          removeConfirm: 'Kas kustutada see võti?',
+          removeConfirm: 'Kas eemaldada see võti?',
           add: 'Avalik võti',
           addDesc: 'Arvuti, millel on vastav privaatvõti, saab sisse logida kasutajana root',
           addButton: 'Lisa',
@@ -956,7 +957,7 @@ const et = {
           generateConfirmTitle: 'Kas luua uus privaatvõti?',
           generateConfirmDesc:
             'Praegune võti lakkab töötamast. Lisa pärast uus avalik võti peerile.',
-          removeConfirmTitle: 'Kas kustutada privaatvõti?',
+          removeConfirmTitle: 'Kas eemaldada privaatvõti?',
           removeConfirmDesc: 'WireGuard lülitatakse välja ja jääb välja, kuni määratakse uus võti.'
         },
         publicKey: {

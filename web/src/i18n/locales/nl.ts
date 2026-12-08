@@ -8,6 +8,7 @@ const nl = {
       save: 'Opslaan',
       discard: 'Negeren',
       delete: 'Verwijderen',
+      remove: 'Verwijderen',
       actionFailed: 'Bewerking mislukt',
       loading: 'Instellingen van het apparaat laden...',
       loadFailed: 'Kan de instellingen niet van het apparaat laden',
@@ -161,7 +162,7 @@ const nl = {
         captureTips:
           'Voor het vastleggen van systeemtoetsen, zoals de Windows-toets, is toestemming voor volledig scherm vereist',
         enterFullScreen: 'Schakelen naar volledig scherm',
-        deleteConfirm: 'Weet u zeker dat u deze sneltoets wilt verwijderen?'
+        removeConfirm: 'Weet u zeker dat u deze sneltoets wilt verwijderen?'
       },
       leaderKey: {
         title: 'Leader-toets',
@@ -337,7 +338,7 @@ const nl = {
       showAddress: 'Adres tonen',
       showName: 'Naam tonen',
       rename: 'Hernoemen',
-      deleteConfirm: 'Weet u zeker dat u dit adres wilt verwijderen?'
+      removeConfirm: 'Weet u zeker dat u dit adres wilt verwijderen?'
     },
     download: {
       input: 'URL van externe image',

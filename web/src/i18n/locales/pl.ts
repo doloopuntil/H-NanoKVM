@@ -8,6 +8,7 @@ const pl = {
       save: 'Zapisz',
       discard: 'Odrzuć',
       delete: 'Usuń',
+      remove: 'Usuń',
       actionFailed: 'Operacja nie powiodła się',
       loading: 'Wczytywanie ustawień z urządzenia...',
       loadFailed: 'Nie udało się wczytać ustawień z urządzenia',
@@ -159,7 +160,7 @@ const pl = {
         captureTips:
           'Przechwytywanie klawiszy systemowych, takich jak klawisz Windows, wymaga uprawnienia do pełnego ekranu',
         enterFullScreen: 'Przełącz tryb pełnoekranowy',
-        deleteConfirm: 'Czy na pewno chcesz usunąć ten skrót?'
+        removeConfirm: 'Czy na pewno chcesz usunąć ten skrót?'
       },
       leaderKey: {
         title: 'Klawisz Leader',
@@ -334,7 +335,7 @@ const pl = {
       showAddress: 'Pokaż adres',
       showName: 'Pokaż nazwę',
       rename: 'Zmień nazwę',
-      deleteConfirm: 'Czy na pewno chcesz usunąć ten adres?'
+      removeConfirm: 'Czy na pewno chcesz usunąć ten adres?'
     },
     download: {
       input: 'Adres URL zdalnego obrazu',

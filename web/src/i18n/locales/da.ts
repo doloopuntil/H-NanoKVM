@@ -8,6 +8,7 @@ const da = {
       save: 'Gem',
       discard: 'Kassér',
       delete: 'Slet',
+      remove: 'Fjern',
       actionFailed: 'Handlingen mislykkedes',
       loading: 'Indlæser indstillinger fra enheden...',
       loadFailed: 'Indstillingerne kunne ikke indlæses fra enheden',
@@ -158,7 +159,7 @@ const da = {
         save: 'Gem',
         captureTips: 'Optagelse af systemtaster, såsom Windows-tasten, kræver fuldskærmstilladelse',
         enterFullScreen: 'Skift fuldskærmstilstand',
-        deleteConfirm: 'Er du sikker på at du vil slette denne genvej?'
+        removeConfirm: 'Er du sikker på at du vil fjerne denne genvej?'
       },
       leaderKey: {
         title: 'Leader-tast',
@@ -332,7 +333,7 @@ const da = {
       showAddress: 'Vis adresse',
       showName: 'Vis navn',
       rename: 'Omdøb',
-      deleteConfirm: 'Er du sikker på at du vil slette denne adresse?'
+      removeConfirm: 'Er du sikker på at du vil fjerne denne adresse?'
     },
     download: {
       input: 'URL til fjernbillede',
@@ -474,7 +475,7 @@ const da = {
             'Fra, mens en SSH-nøgle er registreret, eller totrinsgodkendelse er slået til, så SSH kun accepterer nøgler',
           unnamed: 'Unavngiven nøgle',
           options: 'Indstillinger',
-          removeConfirm: 'Slet denne nøgle?',
+          removeConfirm: 'Fjern denne nøgle?',
           add: 'Offentlig nøgle',
           addDesc: 'En computer med den tilhørende private nøgle kan logge ind som root',
           addButton: 'Tilføj',
@@ -966,7 +967,7 @@ const da = {
           generateConfirmTitle: 'Generere en ny privat nøgle?',
           generateConfirmDesc:
             'Den nuværende nøgle holder op med at virke. Tilføj bagefter den nye offentlige nøgle til peeren.',
-          removeConfirmTitle: 'Slette den private nøgle?',
+          removeConfirmTitle: 'Fjerne den private nøgle?',
           removeConfirmDesc:
             'WireGuard slås fra og forbliver slukket, indtil der angives en ny nøgle.'
         },

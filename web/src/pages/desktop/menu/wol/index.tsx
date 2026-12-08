@@ -178,13 +178,13 @@ export const Wol = () => {
             <Popconfirm
               color={popconfirmColor}
               placement="bottomRight"
-              title={t('wol.deleteConfirm')}
-              okText={t('common.delete')}
+              title={t('wol.removeConfirm')}
+              okText={t('common.remove')}
               cancelText={t('common.cancel')}
               okButtonProps={confirmOkProps}
               onConfirm={() => deleteMac(item.mac)}
             >
-              <RowAction label={t('common.delete')} className="text-red-500">
+              <RowAction label={t('common.remove')} className="text-red-500">
                 <Trash2Icon size={16} />
               </RowAction>
             </Popconfirm>

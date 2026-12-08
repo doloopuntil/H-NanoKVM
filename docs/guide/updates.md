@@ -131,7 +131,7 @@ with a key of your own and upload it.
 
 Bundles signed by the local key may repeat or lower the installed version, so a
 development build can be reinstalled. Bundles signed by a release key must still
-be newer. Choose **Delete** to withdraw the key. Registering and removing it
+be newer. Choose **Remove** to withdraw the key. Registering and removing it
 needs your password and is written to the system log.
 
 Keep a recovery card ready and the power connected. A system update does not

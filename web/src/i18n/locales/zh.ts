@@ -8,6 +8,7 @@ const zh = {
       save: '保存',
       discard: '放弃',
       delete: '删除',
+      remove: '移除',
       actionFailed: '操作失败',
       loading: '正在从设备加载设置...',
       loadFailed: '无法从设备加载设置',
@@ -149,7 +150,7 @@ const zh = {
         save: '保存',
         captureTips: '捕获系统级按键，如 Windows 键，需要全屏权限',
         enterFullScreen: '切换全屏模式',
-        deleteConfirm: '确定要删除该快捷键吗？'
+        removeConfirm: '确定要移除该快捷键吗？'
       },
       leaderKey: {
         title: '引导键',
@@ -315,7 +316,7 @@ const zh = {
       showAddress: '显示地址',
       showName: '显示名称',
       rename: '重命名',
-      deleteConfirm: '确定要删除该地址吗？'
+      removeConfirm: '确定要移除该地址吗？'
     },
     download: {
       input: '远程镜像 URL',
@@ -453,7 +454,7 @@ const zh = {
           passwordLoginOffDesc: '已登记 SSH 密钥或两步验证开启期间关闭，SSH 只接受密钥',
           unnamed: '未命名密钥',
           options: '选项',
-          removeConfirm: '删除此密钥？',
+          removeConfirm: '移除此密钥？',
           add: '公钥',
           addDesc: '持有对应私钥的电脑可以以 root 身份登录',
           addButton: '添加',
@@ -924,7 +925,7 @@ const zh = {
           placeholder: '粘贴私钥',
           generateConfirmTitle: '生成新的私钥？',
           generateConfirmDesc: '当前密钥将失效。之后请将新的公钥添加到对端。',
-          removeConfirmTitle: '删除私钥？',
+          removeConfirmTitle: '移除私钥？',
           removeConfirmDesc: 'WireGuard 将被关闭，并保持关闭，直到设置新的密钥。'
         },
         publicKey: {

@@ -247,13 +247,13 @@ export const Recorder = ({
                   <Popconfirm
                     color={popconfirmColor}
                     placement="left"
-                    title={t('keyboard.shortcut.deleteConfirm')}
-                    okText={t('common.delete')}
+                    title={t('keyboard.shortcut.removeConfirm')}
+                    okText={t('common.remove')}
                     cancelText={t('common.cancel')}
                     okButtonProps={confirmOkProps}
                     onConfirm={() => delShortcut(shortcut)}
                   >
-                    <RowAction label={t('common.delete')} className="text-red-500">
+                    <RowAction label={t('common.remove')} className="text-red-500">
                       <Trash2Icon size={16} />
                     </RowAction>
                   </Popconfirm>

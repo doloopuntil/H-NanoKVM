@@ -8,6 +8,7 @@ const nb = {
       save: 'Lagre',
       discard: 'Forkast',
       delete: 'Slett',
+      remove: 'Fjern',
       actionFailed: 'Handlingen mislyktes',
       loading: 'Laster innstillinger fra enheten...',
       loadFailed: 'Kunne ikke laste innstillinger fra enheten',
@@ -161,7 +162,7 @@ const nb = {
         captureTips:
           'Registrering av systemtaster, som Windows-tasten, krever fullskjermtillatelse',
         enterFullScreen: 'Veksle fullskjermmodus',
-        deleteConfirm: 'Er du sikker på at du vil slette denne snarveien?'
+        removeConfirm: 'Er du sikker på at du vil fjerne denne snarveien?'
       },
       leaderKey: {
         title: 'Leader-tast',
@@ -335,7 +336,7 @@ const nb = {
       showAddress: 'Vis adresse',
       showName: 'Vis navn',
       rename: 'Gi nytt navn',
-      deleteConfirm: 'Er du sikker på at du vil slette denne adressen?'
+      removeConfirm: 'Er du sikker på at du vil fjerne denne adressen?'
     },
     download: {
       input: 'URL til eksternt bilde',
@@ -477,7 +478,7 @@ const nb = {
             'Av mens en SSH-nøkkel er registrert eller tofaktorautentisering er på, så SSH godtar bare nøkler',
           unnamed: 'Nøkkel uten navn',
           options: 'Alternativer',
-          removeConfirm: 'Slette denne nøkkelen?',
+          removeConfirm: 'Fjerne denne nøkkelen?',
           add: 'Offentlig nøkkel',
           addDesc: 'En datamaskin med den tilhørende private nøkkelen kan logge på som root',
           addButton: 'Legg til',
@@ -968,7 +969,7 @@ const nb = {
           generateConfirmTitle: 'Generere en ny privat nøkkel?',
           generateConfirmDesc:
             'Den gjeldende nøkkelen slutter å fungere. Legg deretter den nye offentlige nøkkelen til peeren.',
-          removeConfirmTitle: 'Slette den private nøkkelen?',
+          removeConfirmTitle: 'Fjerne den private nøkkelen?',
           removeConfirmDesc: 'WireGuard slås av og forblir av til en ny nøkkel er angitt.'
         },
         publicKey: {

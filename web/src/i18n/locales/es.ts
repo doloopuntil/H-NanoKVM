@@ -8,6 +8,7 @@ const es = {
       save: 'Guardar',
       discard: 'Descartar',
       delete: 'Eliminar',
+      remove: 'Quitar',
       actionFailed: 'La operación ha fallado',
       loading: 'Cargando la configuración del dispositivo...',
       loadFailed: 'No se pudo cargar la configuración del dispositivo',
@@ -160,7 +161,7 @@ const es = {
         captureTips:
           'Capturar teclas del sistema, como la tecla Windows, requiere permiso de pantalla completa',
         enterFullScreen: 'Alternar el modo de pantalla completa',
-        deleteConfirm: '¿Estás seguro de que deseas eliminar este atajo?'
+        removeConfirm: '¿Estás seguro de que deseas quitar este atajo?'
       },
       leaderKey: {
         title: 'Tecla líder',
@@ -335,7 +336,7 @@ const es = {
       showAddress: 'Mostrar dirección',
       showName: 'Mostrar nombre',
       rename: 'Renombrar',
-      deleteConfirm: '¿Estás seguro de que deseas eliminar esta dirección?'
+      removeConfirm: '¿Estás seguro de que deseas quitar esta dirección?'
     },
     download: {
       input: 'URL de la imagen remota',
@@ -478,7 +479,7 @@ const es = {
             'Desactivado mientras haya una clave SSH registrada o la autenticación en dos pasos esté activada, así que SSH solo acepta claves',
           unnamed: 'Clave sin nombre',
           options: 'Opciones',
-          removeConfirm: '¿Eliminar esta clave?',
+          removeConfirm: '¿Quitar esta clave?',
           add: 'Clave pública',
           addDesc:
             'Un ordenador con la clave privada correspondiente puede iniciar sesión como root',
@@ -973,7 +974,7 @@ const es = {
           generateConfirmTitle: '¿Generar una clave privada nueva?',
           generateConfirmDesc:
             'La clave actual deja de funcionar. Después, añade la nueva clave pública al peer.',
-          removeConfirmTitle: '¿Eliminar la clave privada?',
+          removeConfirmTitle: '¿Quitar la clave privada?',
           removeConfirmDesc:
             'WireGuard se apaga y sigue apagado hasta que se defina una clave nueva.'
         },

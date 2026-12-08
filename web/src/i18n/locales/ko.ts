@@ -8,6 +8,7 @@ const ko = {
       save: '저장',
       discard: '변경 취소',
       delete: '삭제',
+      remove: '제거',
       actionFailed: '작업에 실패했습니다',
       loading: '기기에서 설정을 불러오는 중...',
       loadFailed: '기기에서 설정을 불러오지 못했습니다',
@@ -156,7 +157,7 @@ const ko = {
         save: '저장',
         captureTips: 'Windows 키와 같은 시스템 수준 키를 캡처하려면 전체 화면 권한이 필요합니다',
         enterFullScreen: '전체 화면 모드를 전환합니다',
-        deleteConfirm: '이 단축키를 정말로 삭제합니까?'
+        removeConfirm: '이 단축키를 정말로 제거합니까?'
       },
       leaderKey: {
         title: '리더 키',
@@ -328,7 +329,7 @@ const ko = {
       showAddress: '주소 표시',
       showName: '이름 표시',
       rename: '이름 변경',
-      deleteConfirm: '이 주소를 정말로 삭제합니까?'
+      removeConfirm: '이 주소를 정말로 제거합니까?'
     },
     download: {
       input: '원격 이미지 URL',
@@ -468,7 +469,7 @@ const ko = {
             'SSH 키가 등록되어 있거나 2단계 인증이 켜져 있는 동안 꺼져 있어 SSH는 키만 받습니다',
           unnamed: '이름 없는 키',
           options: '옵션',
-          removeConfirm: '이 키를 삭제할까요?',
+          removeConfirm: '이 키를 제거할까요?',
           add: '공개 키',
           addDesc: '일치하는 개인 키가 있는 컴퓨터는 root로 로그인할 수 있습니다',
           addButton: '추가',
@@ -952,7 +953,7 @@ const ko = {
           generateConfirmTitle: '새 개인 키를 생성할까요?',
           generateConfirmDesc:
             '현재 키는 더 이상 작동하지 않습니다. 이후 새 공개 키를 피어에 추가하세요.',
-          removeConfirmTitle: '개인 키를 삭제할까요?',
+          removeConfirmTitle: '개인 키를 제거할까요?',
           removeConfirmDesc: 'WireGuard가 꺼지며, 새 키를 설정할 때까지 꺼진 상태로 유지됩니다.'
         },
         publicKey: {

@@ -8,6 +8,7 @@ const cz = {
       save: 'Uložit',
       discard: 'Zahodit',
       delete: 'Smazat',
+      remove: 'Odebrat',
       actionFailed: 'Operace se nezdařila',
       loading: 'Načítání nastavení ze zařízení...',
       loadFailed: 'Nastavení se ze zařízení nepodařilo načíst',
@@ -158,7 +159,7 @@ const cz = {
         captureTips:
           'Zachycení systémových kláves, například klávesy Windows, vyžaduje oprávnění pro celou obrazovku',
         enterFullScreen: 'Přepnout režim celé obrazovky',
-        deleteConfirm: 'Opravdu chcete tuto zkratku smazat?'
+        removeConfirm: 'Opravdu chcete tuto zkratku odebrat?'
       },
       leaderKey: {
         title: 'Klávesa Leader',
@@ -332,7 +333,7 @@ const cz = {
       showAddress: 'Zobrazit adresu',
       showName: 'Zobrazit název',
       rename: 'Přejmenovat',
-      deleteConfirm: 'Opravdu chcete tuto adresu smazat?'
+      removeConfirm: 'Opravdu chcete tuto adresu odebrat?'
     },
     download: {
       input: 'URL vzdáleného obrazu',
@@ -473,7 +474,7 @@ const cz = {
             'Vypnuto, dokud je zaregistrován klíč SSH nebo je zapnuté dvoufázové ověření, takže SSH přijímá jen klíče',
           unnamed: 'Klíč bez názvu',
           options: 'Volby',
-          removeConfirm: 'Smazat tento klíč?',
+          removeConfirm: 'Odebrat tento klíč?',
           add: 'Veřejný klíč',
           addDesc: 'Počítač s odpovídajícím soukromým klíčem se může přihlásit jako root',
           addButton: 'Přidat',
@@ -961,7 +962,7 @@ const cz = {
           generateConfirmTitle: 'Vygenerovat nový privátní klíč?',
           generateConfirmDesc:
             'Stávající klíč přestane fungovat. Poté přidejte nový veřejný klíč do peeru.',
-          removeConfirmTitle: 'Smazat privátní klíč?',
+          removeConfirmTitle: 'Odebrat privátní klíč?',
           removeConfirmDesc: 'WireGuard se vypne a zůstane vypnutý, dokud nenastavíte nový klíč.'
         },
         publicKey: {

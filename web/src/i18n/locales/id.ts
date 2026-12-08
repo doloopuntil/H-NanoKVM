@@ -8,6 +8,7 @@ const id = {
       save: 'Simpan',
       discard: 'Buang',
       delete: 'Hapus',
+      remove: 'Hapus',
       actionFailed: 'Operasi gagal',
       loading: 'Memuat pengaturan dari perangkat...',
       loadFailed: 'Gagal memuat pengaturan dari perangkat',
@@ -159,7 +160,7 @@ const id = {
         captureTips:
           'Menangkap tombol tingkat sistem, seperti tombol Windows, memerlukan izin layar penuh',
         enterFullScreen: 'Beralih ke mode layar penuh',
-        deleteConfirm: 'Apakah Anda yakin ingin menghapus pintasan ini?'
+        removeConfirm: 'Apakah Anda yakin ingin menghapus pintasan ini?'
       },
       leaderKey: {
         title: 'Tombol Leader',
@@ -333,7 +334,7 @@ const id = {
       showAddress: 'Tampilkan alamat',
       showName: 'Tampilkan nama',
       rename: 'Ganti nama',
-      deleteConfirm: 'Apakah Anda yakin ingin menghapus alamat ini?'
+      removeConfirm: 'Apakah Anda yakin ingin menghapus alamat ini?'
     },
     download: {
       input: 'URL image jarak jauh',

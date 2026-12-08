@@ -8,6 +8,7 @@ const en = {
       save: 'Save',
       discard: 'Discard',
       delete: 'Delete',
+      remove: 'Remove',
       actionFailed: 'Operation failed',
       loading: 'Loading settings from the device...',
       loadFailed: "Couldn't load settings from the device",
@@ -158,7 +159,7 @@ const en = {
         captureTips:
           'Capturing system-level keys, such as the Windows key, requires full-screen permission',
         enterFullScreen: 'Toggle full-screen mode',
-        deleteConfirm: 'Are you sure you want to delete this shortcut?'
+        removeConfirm: 'Are you sure you want to remove this shortcut?'
       },
       leaderKey: {
         title: 'Leader key',
@@ -331,7 +332,7 @@ const en = {
       showAddress: 'Show address',
       showName: 'Show name',
       rename: 'Rename',
-      deleteConfirm: 'Are you sure you want to delete this address?'
+      removeConfirm: 'Are you sure you want to remove this address?'
     },
     download: {
       input: 'Remote image URL',
@@ -470,7 +471,7 @@ const en = {
             'Off while an SSH key is registered or two-factor auth is on, so SSH accepts keys only',
           unnamed: 'Unnamed key',
           options: 'Options',
-          removeConfirm: 'Delete this key?',
+          removeConfirm: 'Remove this key?',
           add: 'Public key',
           addDesc: 'A computer with the matching private key can log in as root',
           addButton: 'Add',
@@ -956,7 +957,7 @@ const en = {
           generateConfirmTitle: 'Generate a new private key?',
           generateConfirmDesc:
             'The current key stops working. Add the new public key to the peer afterwards.',
-          removeConfirmTitle: 'Delete the private key?',
+          removeConfirmTitle: 'Remove the private key?',
           removeConfirmDesc: 'WireGuard is turned off and stays off until a new key is set.'
         },
         publicKey: {

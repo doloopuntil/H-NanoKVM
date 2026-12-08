@@ -8,6 +8,7 @@ const ja = {
       save: '保存',
       discard: '破棄',
       delete: '削除',
+      remove: '削除',
       actionFailed: '操作に失敗しました',
       loading: 'デバイスから設定を読み込んでいます...',
       loadFailed: 'デバイスから設定を読み込めませんでした',
@@ -158,7 +159,7 @@ const ja = {
         captureTips:
           'Windows キーなどのシステムレベルのキーを取得するには、全画面表示の許可が必要です',
         enterFullScreen: '全画面モードに切り替えます',
-        deleteConfirm: 'このショートカットを削除してもよろしいですか？'
+        removeConfirm: 'このショートカットを削除してもよろしいですか？'
       },
       leaderKey: {
         title: 'リーダーキー',
@@ -334,7 +335,7 @@ const ja = {
       showAddress: 'アドレスを表示',
       showName: '名前を表示',
       rename: '名前を変更',
-      deleteConfirm: 'このアドレスを削除してもよろしいですか？'
+      removeConfirm: 'このアドレスを削除してもよろしいですか？'
     },
     download: {
       input: 'リモートイメージの URL',

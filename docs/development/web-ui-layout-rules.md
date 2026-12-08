@@ -1,7 +1,7 @@
 ---
 status: current
 applies-to: app 1.0.0
-last-checked: 2026-12-06
+last-checked: 2026-12-08
 ---
 
 # Web UI layout rules for the Settings pages
@@ -142,7 +142,7 @@ and the dialog and toast helpers in `web/src/lib/feedback.ts`.
     nothing to discard Escape closes the Settings dialog as usual. The System
     pages discard by remounting their content, which loads the settings again.
 20a. Buttons in the Settings pages have a text label and no icon, so there is no icon-only
-    button either (a row's delete action is a `Delete` button). The `loading` spinner of
+    button either (a row's remove action is a `Remove` button). The `loading` spinner of
     a button is not an icon. Icons stay on the tabs of the Settings menu, on status
     marks and tiles, and in the menu bar's popovers and dialogs, which follow their own
     rules below.
@@ -213,6 +213,9 @@ and the dialog and toast helpers in `web/src/lib/feedback.ts`.
     titled after what it turns on or off, a select or field after what it holds, and a button row
     after what the button works on: the row is "Certificate renewal" and the button says
     "Renew". The button is the verb, and it does not repeat the title.
+29b. `Remove` takes an entry out of a list or a configuration (a key, an address, a shortcut);
+    the thing it names can be added again. `Delete` destroys stored content (an account, an image,
+    a script, a chat session). The confirm text and its OK button use the same verb as the button.
 30. Every new or changed English string needs all 25 languages. Every language
     is one file in `web/src/i18n/locales/`, with the keys in the order of
     `en.ts`; there are no overlay layers. Compare the effective strings of

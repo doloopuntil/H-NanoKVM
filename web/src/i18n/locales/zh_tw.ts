@@ -8,6 +8,7 @@ const zh_tw = {
       save: '儲存',
       discard: '捨棄',
       delete: '刪除',
+      remove: '移除',
       actionFailed: '操作失敗',
       loading: '正在從裝置載入設定...',
       loadFailed: '無法從裝置載入設定',
@@ -150,7 +151,7 @@ const zh_tw = {
         save: '儲存',
         captureTips: '擷取系統級按鍵，如 Windows 鍵，需要全螢幕權限',
         enterFullScreen: '切換全螢幕模式',
-        deleteConfirm: '確定要刪除該快捷鍵嗎？'
+        removeConfirm: '確定要移除該快捷鍵嗎？'
       },
       leaderKey: {
         title: '引導鍵',
@@ -316,7 +317,7 @@ const zh_tw = {
       showAddress: '顯示位址',
       showName: '顯示名稱',
       rename: '重新命名',
-      deleteConfirm: '確定要刪除該位址嗎？'
+      removeConfirm: '確定要移除該位址嗎？'
     },
     download: {
       input: '映像檔的下載 URL',
@@ -454,7 +455,7 @@ const zh_tw = {
           passwordLoginOffDesc: '已登記 SSH 金鑰或兩步驟驗證開啟期間關閉，SSH 只接受金鑰',
           unnamed: '未命名金鑰',
           options: '選項',
-          removeConfirm: '刪除此金鑰？',
+          removeConfirm: '移除此金鑰？',
           add: '公開金鑰',
           addDesc: '持有對應私鑰的電腦可以 root 身分登入',
           addButton: '新增',
@@ -926,7 +927,7 @@ const zh_tw = {
           placeholder: '貼上私鑰',
           generateConfirmTitle: '產生新的私鑰？',
           generateConfirmDesc: '目前的金鑰將失效。之後請將新的公開金鑰加入對端。',
-          removeConfirmTitle: '刪除私鑰？',
+          removeConfirmTitle: '移除私鑰？',
           removeConfirmDesc: 'WireGuard 將被關閉，並保持關閉，直到設定新的金鑰。'
         },
         publicKey: {

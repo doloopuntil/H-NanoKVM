@@ -8,6 +8,7 @@ const se = {
       save: 'Spara',
       discard: 'Förkasta',
       delete: 'Ta bort',
+      remove: 'Ta bort',
       actionFailed: 'Åtgärden misslyckades',
       loading: 'Läser in inställningar från enheten...',
       loadFailed: 'Det gick inte att läsa in inställningarna från enheten',
@@ -158,7 +159,7 @@ const se = {
         save: 'Spara',
         captureTips: 'Att fånga systemtangenter, som Windows-tangenten, kräver helskärmsbehörighet',
         enterFullScreen: 'Växla helskärmsläge',
-        deleteConfirm: 'Är du säker på att du vill ta bort denna genväg?'
+        removeConfirm: 'Är du säker på att du vill ta bort denna genväg?'
       },
       leaderKey: {
         title: 'Leader-tangent',
@@ -332,7 +333,7 @@ const se = {
       showAddress: 'Visa adress',
       showName: 'Visa namn',
       rename: 'Byt namn',
-      deleteConfirm: 'Är du säker på att du vill ta bort denna adress?'
+      removeConfirm: 'Är du säker på att du vill ta bort denna adress?'
     },
     download: {
       input: 'URL till fjärravbildning',

@@ -8,6 +8,7 @@ const th = {
       save: 'บันทึก',
       discard: 'ละทิ้ง',
       delete: 'ลบ',
+      remove: 'ลบ',
       actionFailed: 'การดำเนินการล้มเหลว',
       loading: 'กำลังโหลดการตั้งค่าจากอุปกรณ์...',
       loadFailed: 'ไม่สามารถโหลดการตั้งค่าจากอุปกรณ์ได้',
@@ -155,7 +156,7 @@ const th = {
         save: 'บันทึก',
         captureTips: 'การจับปุ่มระดับระบบ เช่น ปุ่ม Windows ต้องได้รับสิทธิ์โหมดเต็มหน้าจอ',
         enterFullScreen: 'สลับโหมดเต็มหน้าจอ',
-        deleteConfirm: 'คุณแน่ใจที่จะลบปุ่มลัดนี้หรือไม่?'
+        removeConfirm: 'คุณแน่ใจที่จะลบปุ่มลัดนี้หรือไม่?'
       },
       leaderKey: {
         title: 'ปุ่ม Leader',
@@ -327,7 +328,7 @@ const th = {
       showAddress: 'แสดงที่อยู่',
       showName: 'แสดงชื่อ',
       rename: 'เปลี่ยนชื่อ',
-      deleteConfirm: 'คุณแน่ใจที่จะลบที่อยู่นี้หรือไม่?'
+      removeConfirm: 'คุณแน่ใจที่จะลบที่อยู่นี้หรือไม่?'
     },
     download: {
       input: 'URL ของอิมเมจระยะไกล',
