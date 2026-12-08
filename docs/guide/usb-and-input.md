@@ -34,8 +34,10 @@ on, images cannot be mounted.
 
 - **Paste** types text from your clipboard on the host, as key presses of the layout chosen in
   the dialog (English, French, German, Spanish, Italian, Russian, Korean or Japanese), which
-  must be the layout the host uses. The Spanish accents and `^` `` ` `` are typed through the
-  layout's dead keys. Korean uses the English key positions, and Japanese the JIS ones. Neither
+  must be the layout the host uses. The Spanish accents are typed through the layout's dead keys,
+  and `^` and `` ` `` (German, Spanish) and `^` (French) with a Space after the dead key. The
+  characters that a Windows and a Linux host would type differently are skipped: `´` and `¨`
+  (German, French, Spanish), French `~` and `` ` ``, and Spanish `~`. Korean uses the English key positions, and Japanese the JIS ones. Neither
   types Hangul, kana or kanji, which need the host's input method.
 - **Shortcuts** sends key combinations the browser would otherwise catch, and
   the **Leader key** lets you type them in sequence or all at once. Choose its key in

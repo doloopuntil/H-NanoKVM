@@ -254,7 +254,12 @@ pub fn type_text_blocking(content: &str, language: &str) -> Result<usize> {
 
 fn type_strokes(strokes: Strokes) -> Result<usize> {
     let mut writes = 0;
-    for key in strokes.dead.into_iter().chain([strokes.key]) {
+    for key in strokes
+        .dead
+        .into_iter()
+        .chain([strokes.key])
+        .chain(strokes.follow)
+    {
         let key_down = [key.modifiers, 0x00, key.code, 0x00, 0x00, 0x00, 0x00, 0x00];
         hid_ws::write_keyboard_report(&key_down)?;
         hid_ws::write_keyboard_report(&[0_u8; 8])?;
@@ -274,23 +279,49 @@ const fn key(modifiers: u8, code: u8) -> PasteKey {
     PasteKey { modifiers, code }
 }
 
-// A key, with the dead key to press first when the layout composes the character.
+// A key, with the dead key to press first when the layout composes the character, and the
+// Space to press after a key that is itself a dead key.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 struct Strokes {
     dead: Option<PasteKey>,
     key: PasteKey,
+    follow: Option<PasteKey>,
+}
+
+// Characters a layout cannot type the same way on Windows and in xkb, refused instead of typed:
+// - the dead keys ´ and ¨: a Space after them types ´ ¨ on Windows but ' " in xkb;
+// - French ~ (AltGr+2) and ` (AltGr+7) and Spanish ~ (AltGr+4): dead keys on Windows, plain
+//   characters in xkb, where the Space a dead key needs would be typed too.
+fn is_refused(ch: char, language: &str) -> bool {
+    matches!(
+        (language, ch),
+        ("de", '\u{00b4}') | ("fr", '~' | '`' | '\u{00a8}') | ("es", '~' | '\u{00b4}' | '\u{00a8}')
+    )
+}
+
+// A Space after a key that is a dead key: it then types the accent itself, as in xkb and Windows.
+fn dead_key_space(ch: char, language: &str) -> Option<PasteKey> {
+    matches!((language, ch), ("de", '^' | '`') | ("fr", '^')).then(|| key(0, 44))
 }
 
 fn paste_strokes(ch: char, language: &str) -> Option<Strokes> {
+    if is_refused(ch, language) {
+        return None;
+    }
     if language == "es"
         && let Some((dead, plain)) = es_dead_key(ch)
     {
         return Some(Strokes {
             dead: Some(dead),
             key: base_paste_key(plain)?,
+            follow: None,
         });
     }
-    paste_key(ch, language).map(|key| Strokes { dead: None, key })
+    paste_key(ch, language).map(|key| Strokes {
+        dead: None,
+        key,
+        follow: dead_key_space(ch, language),
+    })
 }
 
 // Korean hosts use the US key positions; Hangul needs the host's input method.
@@ -427,7 +458,6 @@ fn fr_paste_key(ch: char) -> Option<PasteKey> {
         ')' => Some(key(0, 45)),
         '\u{00b0}' => Some(key(2, 45)),
         '^' => Some(key(0, 47)),
-        '\u{00a8}' => Some(key(2, 47)),
         '$' => Some(key(0, 48)),
         '\u{00a3}' => Some(key(2, 48)),
         '*' => Some(key(0, 49)),
@@ -444,12 +474,10 @@ fn fr_paste_key(ch: char) -> Option<PasteKey> {
         '\u{00a7}' => Some(key(2, 56)),
         '<' => Some(key(0, 100)),
         '>' => Some(key(2, 100)),
-        '~' => Some(key(0x40, 31)),
         '#' => Some(key(0x40, 32)),
         '{' => Some(key(0x40, 33)),
         '[' => Some(key(0x40, 34)),
         '|' => Some(key(0x40, 35)),
-        '`' => Some(key(0x40, 36)),
         '\\' => Some(key(0x40, 37)),
         ']' => Some(key(0x40, 45)),
         '}' => Some(key(0x40, 46)),
@@ -489,7 +517,6 @@ fn es_paste_key(ch: char) -> Option<PasteKey> {
         '|' => Some(key(0x40, 30)),
         '@' => Some(key(0x40, 31)),
         '#' => Some(key(0x40, 32)),
-        '~' => Some(key(0x40, 33)),
         '\u{20ac}' => Some(key(0x40, 34)),
         '\u{00ac}' => Some(key(0x40, 35)),
         '[' => Some(key(0x40, 47)),
@@ -520,8 +547,6 @@ fn es_dead_key(ch: char) -> Option<(PasteKey, char)> {
         '\u{00da}' => Some((ACUTE, 'U')),
         '\u{00fc}' => Some((DIAERESIS, 'u')),
         '\u{00dc}' => Some((DIAERESIS, 'U')),
-        '\u{00b4}' => Some((ACUTE, ' ')),
-        '\u{00a8}' => Some((DIAERESIS, ' ')),
         '`' => Some((GRAVE, ' ')),
         '^' => Some((CIRCUMFLEX, ' ')),
         _ => None,
@@ -976,6 +1001,38 @@ mod tests {
         assert_eq!(plain.dead, None);
         assert_eq!(paste_strokes('\u{00e1}', "it"), None);
         assert_eq!(paste_strokes('^', "it").unwrap().dead, None);
+    }
+
+    #[test]
+    fn dead_keys_typed_for_themselves_get_a_space() {
+        let space = Some(key(0, 44));
+        let de_caret = paste_strokes('^', "de").unwrap();
+        assert_eq!((de_caret.key, de_caret.follow), (key(0, 53), space));
+        let de_grave = paste_strokes('`', "de").unwrap();
+        assert_eq!((de_grave.key, de_grave.follow), (key(2, 46), space));
+        let fr_caret = paste_strokes('^', "fr").unwrap();
+        assert_eq!((fr_caret.key, fr_caret.follow), (key(0, 47), space));
+
+        assert_eq!(paste_strokes('a', "de").unwrap().follow, None);
+        assert_eq!(paste_strokes('^', "").unwrap().follow, None);
+        assert_eq!(paste_strokes('^', "es").unwrap().follow, None);
+    }
+
+    #[test]
+    fn accents_without_one_sequence_for_windows_and_xkb_are_refused() {
+        for (ch, language) in [
+            ('\u{00b4}', "de"),
+            ('\u{00b4}', "es"),
+            ('\u{00a8}', "es"),
+            ('\u{00a8}', "fr"),
+            ('~', "fr"),
+            ('`', "fr"),
+            ('~', "es"),
+        ] {
+            assert_eq!(paste_strokes(ch, language), None, "{ch} in {language}");
+        }
+        assert!(paste_strokes('~', "de").is_some());
+        assert!(paste_strokes('`', "es").is_some());
     }
 
     #[test]
