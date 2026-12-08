@@ -2,10 +2,11 @@ import { useCallback, useEffect, useRef } from 'react';
 import { useAtomValue } from 'jotai';
 
 import { getOperatingSystem } from '@/lib/browser.ts';
+import { capsLockReleaseDelay } from '@/lib/caps-lock.ts';
 import { KeyboardReport } from '@/lib/keyboard.ts';
 import { isModifier } from '@/lib/keymap';
 import { client, MessageEvent } from '@/lib/websocket.ts';
-import { isKeyboardEnableAtom } from '@/jotai/keyboard.ts';
+import { isKeyboardEnableAtom, keyboardSystemAtom } from '@/jotai/keyboard.ts';
 import { picoclawTakeoverStateAtom } from '@/jotai/picoclaw.ts';
 import { useLatest } from '@/hooks/useLatest.ts';
 
@@ -23,11 +24,13 @@ export const Keyboard = () => {
   const os = getOperatingSystem();
 
   const isKeyboardEnabled = useAtomValue(isKeyboardEnableAtom);
+  const keyboardSystemRef = useLatest(useAtomValue(keyboardSystemAtom));
   const picoclawTakeoverState = useAtomValue(picoclawTakeoverStateAtom);
 
   const keyboardRef = useRef(new KeyboardReport());
   const pressedKeys = useRef(new Set<string>());
   const isComposing = useRef(false);
+  const capsLockPressedAt = useRef(0);
 
   // Send key event helper
   const sendKeyEvent = useCallback((type: 'keydown' | 'keyup', code: string) => {
@@ -56,6 +59,8 @@ export const Keyboard = () => {
   }, [picoclawTakeoverState.active, leaderKeyRef, altGrRef]);
 
   useEffect(() => {
+    const capsLockTimers = new Set<ReturnType<typeof setTimeout>>();
+
     document.addEventListener('keydown', handleKeyDown);
     document.addEventListener('keyup', handleKeyUp);
     document.addEventListener('compositionstart', handleCompositionStart);
@@ -81,6 +86,10 @@ export const Keyboard = () => {
 
       // Handle AltGr key
       altGrRef.current.handleKeyDown(code, event.timeStamp);
+
+      if (code === 'CapsLock') {
+        capsLockPressedAt.current = event.timeStamp;
+      }
 
       pressedKeys.current.add(code);
       sendKeyEvent('keydown', code);
@@ -111,6 +120,25 @@ export const Keyboard = () => {
       // Release Meta combinations (macOS compatibility)
       if (code === 'MetaLeft' || code === 'MetaRight') {
         releaseMetaCombinations();
+      }
+
+      // A Mac host ignores a brief Caps Lock press: hold the release until it lasted long enough.
+      const capsLockDelay =
+        code === 'CapsLock'
+          ? capsLockReleaseDelay(
+              keyboardSystemRef.current,
+              capsLockPressedAt.current,
+              event.timeStamp
+            )
+          : 0;
+      if (capsLockDelay > 0) {
+        const timer = setTimeout(() => {
+          capsLockTimers.delete(timer);
+          if (!pressedKeys.current.delete(code)) return;
+          sendKeyEvent('keyup', code);
+        }, capsLockDelay);
+        capsLockTimers.add(timer);
+        return;
       }
 
       pressedKeys.current.delete(code);
@@ -164,9 +192,10 @@ export const Keyboard = () => {
       window.removeEventListener('blur', handleBlur);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
 
+      capsLockTimers.forEach(clearTimeout);
       releaseKeys();
     };
-  }, [isKeyboardEnabled, os, sendKeyEvent, leaderKeyRef, altGrRef]);
+  }, [isKeyboardEnabled, os, sendKeyEvent, leaderKeyRef, altGrRef, keyboardSystemRef]);
 
   return (
     <>

@@ -46,7 +46,8 @@ on, images cannot be mounted.
 - The **On-screen keyboard** opens a keyboard on the page. Its language (English, French, German,
   Spanish, Italian, Russian, Korean or Japanese) and whether it has Windows or Mac modifier keys (Ctrl, Alt and Cmd
   instead of Win, AltGr and Menu) are set in **Settings > User > Preferences > Keyboard**, and follow
-  your account to other browsers.
+  your account to other browsers. With the Mac system chosen, Caps Lock is held for at least
+  145 ms, as a Mac host ignores a shorter press.
 - The menu bar shows the host's **Num, Caps and Scroll Lock** state as the host
   reports it.
 - On phones and tablets, the mobile view has its own keyboard controls, an

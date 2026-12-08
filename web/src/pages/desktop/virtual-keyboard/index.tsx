@@ -10,6 +10,7 @@ import { Drawer } from 'vaul';
 import 'react-simple-keyboard/build/css/index.css';
 import '@/assets/styles/keyboard.css';
 
+import { capsLockReleaseDelay, pressClock } from '@/lib/caps-lock.ts';
 import { getKeycode, getModifierBit } from '@/lib/keymap.ts';
 import { client, MessageEvent } from '@/lib/websocket.ts';
 import { isKeyboardOpenAtom, keyboardLanguageAtom, keyboardSystemAtom } from '@/jotai/keyboard.ts';
@@ -66,8 +67,25 @@ export const VirtualKeyboard = () => {
 
   const keyboardRef = useRef<any>(null);
 
+  // A Mac host ignores a brief Caps Lock press: its release waits until the press lasted long enough.
+  const capsLockPressedAt = useRef(0);
+  const capsLockRelease = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  function flushCapsLockRelease() {
+    if (capsLockRelease.current === undefined) return;
+    clearTimeout(capsLockRelease.current);
+    capsLockRelease.current = undefined;
+    sendKeyup();
+  }
+
   // Press key
   function onKeyPress(key: string) {
+    flushCapsLockRelease();
+
+    if (key === '{capslock}') {
+      capsLockPressedAt.current = pressClock();
+    }
+
     if (modifierKeys.includes(key)) {
       if (activeModifierKeys.includes(key)) {
         sendModifierKeyDown();
@@ -85,6 +103,17 @@ export const VirtualKeyboard = () => {
   function onKeyReleased(key: string) {
     if (modifierKeys.includes(key)) {
       return;
+    }
+
+    if (key === '{capslock}') {
+      const delay = capsLockReleaseDelay(keyboardSystem, capsLockPressedAt.current, pressClock());
+      if (delay > 0) {
+        capsLockRelease.current = setTimeout(() => {
+          capsLockRelease.current = undefined;
+          sendKeyup();
+        }, delay);
+        return;
+      }
     }
 
     sendKeyup();
