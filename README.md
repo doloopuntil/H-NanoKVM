@@ -92,9 +92,9 @@ Four firmwares run on the same SG2002 NanoKVM hardware (Cube Lite, Cube Full and
 - **[NanoKVM-OS](https://github.com/dormancygrace/NanoKVM-OS)**: a general-purpose Linux system that is also a KVM.
 
 **TL;DR** – any of the four works for console, keyboard, mouse and ISO mounting on a NanoKVM;
-choose by how much install effort you accept. If you need 4K streaming, RustDesk, IPMI or Redfish, choose
-NanoKVM-OS. For a minimal, hardened device pick H-NanoKVM, or Hardened_NanoKVM if you prefer to
-stay closer to the original firmware.
+choose by how much install effort you accept. For a minimal, hardened device pick H-NanoKVM, 
+or Hardened_NanoKVM if you prefer to stay closer to the original firmware. If you need 4K 
+streaming, RustDesk, IPMI or Redfish, choose NanoKVM-OS. 
 
 - **H-NanoKVM** is for a device that should do the KVM job and little else, on a current kernel,
   reachable only locally or over a VPN. You get the SD image from a CI run, not from a release.
