@@ -13,7 +13,9 @@ PCIe, all SG2002 based). It keeps the NanoKVM hardware support, the native video
 pipeline and the familiar web UI, and replaces the rest: a Rust web server
 instead of the Go one, a current Buildroot and Linux 6.18 base, signed
 updates, and a locked-down default configuration. It builds on
-[woffko/Hardened_NanoKVM](https://github.com/woffko/Hardened_NanoKVM).
+[woffko/Hardened_NanoKVM](https://github.com/woffko/Hardened_NanoKVM),
+with several performance improvements ported from 
+[dormancygrace/NanoKVM-OS](https://github.com/dormancygrace/NanoKVM-OS) by dormancygrace.
 
 > [!NOTE]
 > This is beta firmware. The current versions are **application 1.0.5 and system 1.0.5**,
