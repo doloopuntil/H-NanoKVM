@@ -849,7 +849,7 @@ const de = {
           publicHttps: {
             title: 'Öffentlicher Webzugriff',
             desc: 'Erlaubt den Zugriff auf dieses Gerät aus dem Internet über HTTPS',
-            tip: 'Öffnet nur den HTTPS-Port für alle Adressen, lassen Sie daher die Zwei-Faktor-Anmeldung eingeschaltet',
+            tip: 'Aktivieren Sie unter Einstellungen > Benutzer > Profil die Zwei-Faktor-Authentifizierung für stärkeren Schutz',
             confirmTitle: 'Weboberfläche zum Internet öffnen?',
             confirmDesc: 'Dann kann jeder im Internet die Anmeldeseite erreichen. Lassen Sie die Zwei-Faktor-Anmeldung eingeschaltet.',
             confirmOk: 'Öffentlichen Zugriff erlauben',

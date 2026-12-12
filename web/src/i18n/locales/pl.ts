@@ -840,7 +840,7 @@ const pl = {
           publicHttps: {
             title: 'Publiczny dostęp do sieci',
             desc: 'Pozwala łączyć się z tym urządzeniem z internetu przez HTTPS',
-            tip: 'Otwiera tylko port HTTPS dla wszystkich adresów, więc pozostaw włączone logowanie dwuskładnikowe',
+            tip: 'Dla silniejszej ochrony włącz uwierzytelnianie dwuskładnikowe w Ustawienia > Użytkownik > Profil',
             confirmTitle: 'Otworzyć interfejs WWW na internet?',
             confirmDesc: 'Każdy w internecie będzie mógł wtedy wejść na stronę logowania. Pozostaw włączone logowanie dwuskładnikowe.',
             confirmOk: 'Zezwól na dostęp publiczny',

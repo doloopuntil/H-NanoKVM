@@ -841,7 +841,7 @@ const id = {
           publicHttps: {
             title: 'Akses web publik',
             desc: 'Mengizinkan perangkat ini dijangkau dari internet lewat HTTPS',
-            tip: 'Hanya membuka port HTTPS untuk semua alamat, jadi biarkan masuk dua langkah tetap aktif',
+            tip: 'Aktifkan autentikasi dua faktor di Pengaturan > Pengguna > Profil untuk perlindungan yang lebih kuat',
             confirmTitle: 'Buka antarmuka web ke internet?',
             confirmDesc: 'Siapa pun di internet kemudian dapat membuka halaman masuk. Biarkan masuk dua langkah tetap aktif.',
             confirmOk: 'Izinkan akses publik',

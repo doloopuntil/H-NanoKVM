@@ -832,7 +832,7 @@ const vi = {
           publicHttps: {
             title: 'Truy cập web công khai',
             desc: 'Cho phép truy cập thiết bị này từ internet qua HTTPS',
-            tip: 'Chỉ mở cổng HTTPS cho mọi địa chỉ, vì vậy hãy giữ bật đăng nhập hai bước',
+            tip: 'Hãy bật xác thực hai yếu tố trong Cài đặt > Người dùng > Hồ sơ để được bảo vệ tốt hơn',
             confirmTitle: 'Mở giao diện web ra internet?',
             confirmDesc: 'Khi đó bất kỳ ai trên internet cũng có thể vào trang đăng nhập. Hãy giữ bật đăng nhập hai bước.',
             confirmOk: 'Cho phép truy cập công khai',

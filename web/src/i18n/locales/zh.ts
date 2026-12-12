@@ -800,7 +800,7 @@ const zh = {
           publicHttps: {
             title: '公共网页访问',
             desc: '允许通过 HTTPS 从互联网访问此设备',
-            tip: '仅向所有地址开放 HTTPS 端口，请保持两步验证开启',
+            tip: '请在“设置 > 用户 > 个人资料”中启用两步验证以获得更强的保护',
             confirmTitle: '向互联网开放网页界面？',
             confirmDesc: '互联网上的任何人都可以访问登录页面。请保持两步验证开启。',
             confirmOk: '允许公共访问',

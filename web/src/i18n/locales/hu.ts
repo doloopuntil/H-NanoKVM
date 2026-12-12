@@ -846,7 +846,7 @@ const hu = {
           publicHttps: {
             title: 'Nyilvános webes hozzáférés',
             desc: 'Lehetővé teszi, hogy az eszköz elérhető legyen az internetről HTTPS-en',
-            tip: 'Csak a HTTPS-portot nyitja meg minden cím előtt, ezért tartsa bekapcsolva a kétlépcsős bejelentkezést',
+            tip: 'Az erősebb védelemért kapcsolja be itt: Beállítások > Felhasználó > Profil, a következőt: kétfaktoros hitelesítés',
             confirmTitle: 'Megnyitja a webes felületet az internet felé?',
             confirmDesc: 'Ekkor bárki elérheti a bejelentkezési oldalt az interneten. Tartsa bekapcsolva a kétlépcsős bejelentkezést.',
             confirmOk: 'Nyilvános hozzáférés engedélyezése',

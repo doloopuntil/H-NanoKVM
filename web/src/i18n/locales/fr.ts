@@ -847,7 +847,7 @@ const fr = {
           publicHttps: {
             title: 'Accès web public',
             desc: "Permet d'accéder à cet appareil depuis Internet en HTTPS",
-            tip: 'Ouvre uniquement le port HTTPS à toutes les adresses, gardez donc la connexion en deux étapes activée',
+            tip: "Activez l'authentification à deux facteurs dans Paramètres > Utilisateur > Profil pour une meilleure protection",
             confirmTitle: "Ouvrir l'interface web à Internet?",
             confirmDesc: "N'importe qui sur Internet pourra alors atteindre la page de connexion. Gardez la connexion en deux étapes activée.",
             confirmOk: "Autoriser l'accès public",

@@ -839,7 +839,7 @@ const da = {
           publicHttps: {
             title: 'Offentlig webadgang',
             desc: 'Tillader, at denne enhed kan nås fra internettet via HTTPS',
-            tip: 'Åbner kun HTTPS-porten for alle adresser, så behold tofaktorlogin slået til',
+            tip: 'Slå totrinsgodkendelse til under Indstillinger > Bruger > Profil for stærkere beskyttelse',
             confirmTitle: 'Åbn webgrænsefladen mod internettet?',
             confirmDesc: 'Alle på internettet kan så nå login-siden. Behold tofaktorlogin slået til.',
             confirmOk: 'Tillad offentlig adgang',
