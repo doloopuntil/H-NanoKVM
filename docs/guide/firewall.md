@@ -1,7 +1,7 @@
 ---
 status: current
 applies-to: system 1.0.0 / app 1.0.0
-last-checked: 2026-11-13
+last-checked: 2026-12-12
 ---
 
 # Firewall modes
@@ -57,4 +57,7 @@ use a tunnel instead of opening the firewall:
 - [WireGuard](wireguard.md): with the tunnel on, its peer counts as local, but
   only on the tunnel interface and only from the peer's allowed ranges. Paranoid
   blocks WireGuard.
-- [Tailscale](tailscale.md).
+- [Tailscale](tailscale.md): with Tailscale running, its peers count as local in Moderate
+  and Restricted, but only on `tailscale0` and from Tailscale's own address ranges
+  (`100.64.0.0/10`, `fd7a:115c:a1e0::/48`). Who may connect is then set by your tailnet's
+  access rules. Paranoid blocks Tailscale.

@@ -6,6 +6,9 @@ SYSLOG_CONFIG=/etc/kvm/syslog.json
 WG_CONFIG=/etc/kvm/wireguard/kvm.conf
 WG_IFACE=wg0
 WG_LISTEN_PORT=51820
+TS_IFACE=tailscale0
+TS_IPV4_CIDR=100.64.0.0/10
+TS_IPV6_CIDR=fd7a:115c:a1e0::/48
 LOCAL_IPV4_CIDRS="10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 169.254.0.0/16"
 LOCAL_IPV4_LOOPBACK_CIDRS="127.0.0.0/8"
 LOCAL_IPV6_CIDRS="fc00::/7 fe80::/10"
@@ -160,6 +163,12 @@ nft_wg() {
     [ -n "$v4" ] && nft_in "iifname \"$WG_IFACE\" ip saddr { $v4 } $1"
 }
 
+# Tailscale peers count as local, but only on its interface and from its own address ranges.
+nft_tailscale() {
+    nft_in "iifname \"$TS_IFACE\" ip saddr $TS_IPV4_CIDR $1"
+    nft_in "iifname \"$TS_IFACE\" ip6 saddr $TS_IPV6_CIDR $1"
+}
+
 # Only from the tunnel's port, and only to the peer when its endpoint is an address.
 nft_wg_endpoint() {
     port="$(wg_get EndpointPort)"
@@ -195,6 +204,7 @@ nft_moderate() {
     nft_common
     nft_local 'ct state new accept'
     wg_enabled && nft_wg 'ct state new accept'
+    nft_tailscale 'ct state new accept'
     nft_dhcp_in
     nft_icmpv6_control
 }
@@ -211,6 +221,7 @@ nft_restricted() {
     nft_out 'ct state established,related accept'
     nft_local "tcp dport { $admin } ct state new accept"
     nft_out 'tcp dport 443 ct state new accept'
+    nft_tailscale "tcp dport { $admin } ct state new accept"
     if wg_enabled; then
         nft_wg "tcp dport { $admin } ct state new accept"
         nft_wg_endpoint
