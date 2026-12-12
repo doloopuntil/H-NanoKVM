@@ -132,7 +132,8 @@ build run (`hnanokvm-system-update` of an image run, or `hnanokvm-application-up
 run or of an application-only run, for *kind* `application`),
 signs the metadata with the `UPDATE_SIGNING_KEY` secret, checks the signature against the public
 key in the repository, and with *publish* creates the version's release; for the system, *promote
-stable* also points `hnanokvm-system-stable` at it. Without *publish* it only signs and verifies,
+stable* also points `hnanokvm-system-stable` at it; for a version that is already released it
+only promotes it, after checking that the release holds the same archive. Without *publish* it only signs and verifies,
 and keeps the files as the `hnanokvm-system-update-signed` or `hnanokvm-application-update-signed`
 artifact. The private key is held by the maintainer; the repository never carries it.
 

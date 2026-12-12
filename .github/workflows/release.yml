@@ -199,6 +199,19 @@ jobs:
           IMAGE_RUN: ${{ inputs.image_run }}
         run: |
           set -eu
+          # A run with promote_stable on a version that is already released only promotes it,
+          # if the archive is the one the release holds.
+          if gh release view "hnanokvm-system-$VERSION" >/dev/null 2>&1; then
+            sha() { sed -n 's/.*"sha256": *"\([0-9a-f]*\)".*/\1/p' | head -n 1; }
+            LIVE=$(gh release download "hnanokvm-system-$VERSION" -p system-latest.json -O - | sha)
+            NEW=$(sha < build/release/system-latest.json)
+            [ -n "$LIVE" ] && [ "$LIVE" = "$NEW" ] || {
+              echo "hnanokvm-system-$VERSION exists with another archive ($LIVE, not $NEW)" >&2
+              exit 1
+            }
+            echo "hnanokvm-system-$VERSION exists with this archive: left as it is"
+            exit 0
+          fi
           gh release create "hnanokvm-system-$VERSION" \
             build/release/hnanokvm-system-"$VERSION".tar.gz \
             build/release/system-latest.json build/release/system-latest.json.sig \
