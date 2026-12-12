@@ -632,8 +632,7 @@ const tr = {
             'Sertifika hazır. Aşağıdaki adresi açın ve korumak için oturum açın. 3 dakika içinde onaylamazsanız önceki sertifika geri gelir.',
           openOk: 'Aç',
           blockedClock: 'Cihazın saati eşitlenene kadar sertifika istenemez',
-          blockedParanoid: 'Güvenlik duvarının Paranoyak modu sertifika isteklerini engeller',
-          blockedParanoidDesc: "Tailscale ve Let's Encrypt sertifikaları istenemez veya yenilenemez. Birini kullanmak için başka bir güvenlik duvarı modu seçin.",
+          blockedParanoid: "Paranoid güvenlik duvarı modu Tailscale ve Let's Encrypt sertifikalarını engeller",
           tailscaleUnavailable:
             'Tailscale çalışmıyor veya tailnet için HTTPS sertifikaları etkin değil'
         },
@@ -836,12 +835,13 @@ const tr = {
               'Güvenlik duvarı hizmeti etkin kalır, ancak yalnızca yerel kaynak aralığı kısıtlaması kaldırılır. Ağ yönlendiriyorsa genel kaynak aralıkları cihazın açıkta kalan hizmetlerine ulaşabilir.'
           },
           publicHttps: {
-            title: 'İnternetten HTTPS',
-            desc: 'Herhangi bir adresin HTTPS bağlantı noktasına ulaşmasına izin verir, diğer tüm bağlantı noktaları yalnızca yerel kalır',
-            confirmTitle: 'HTTPS internete açılsın mı?',
+            title: 'Herkese açık web erişimi',
+            desc: 'İnternetin web arayüzüne HTTPS üzerinden ulaşmasına izin verir',
+            tip: 'Tüm adresler için yalnızca HTTPS bağlantı noktasını açar, bu yüzden iki adımlı oturum açmayı açık tutun',
+            confirmTitle: 'Web arayüzü internete açılsın mı?',
             confirmDesc: 'Bu durumda internetteki herkes oturum açma sayfasına ulaşabilir. İki adımlı oturum açmayı açık tutun.',
-            confirmOk: "HTTPS'i aç",
-            alreadyOpen: 'Baseline modu zaten tüm adreslere izin verir',
+            confirmOk: 'Herkese açık erişime izin ver',
+            alreadyOpen: 'Baseline modunda zaten açık',
             needsHttps: "Önce HTTPS'i açın"
           },
           rules: {

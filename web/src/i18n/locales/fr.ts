@@ -640,8 +640,7 @@ const fr = {
           openOk: 'Ouvrir',
           blockedClock:
             "Les certificats ne peuvent être demandés qu'une fois l'horloge de l'appareil synchronisée",
-          blockedParanoid: 'Le mode Paranoïaque du pare-feu bloque les demandes de certificat',
-          blockedParanoidDesc: "Les certificats Tailscale et Let's Encrypt ne peuvent pas être demandés ni renouvelés. Choisissez un autre mode de pare-feu pour en utiliser un.",
+          blockedParanoid: "Le mode de pare-feu Paranoid bloque les certificats Tailscale et Let's Encrypt",
           tailscaleUnavailable:
             "Tailscale n'est pas en cours d'exécution, ou les certificats HTTPS ne sont pas activés pour le tailnet"
         },
@@ -845,12 +844,13 @@ const fr = {
               "Le service de pare-feu reste actif, mais la restriction aux plages sources locales est supprimée. Des plages sources publiques peuvent atteindre les services exposés de l'appareil si le réseau les route."
           },
           publicHttps: {
-            title: 'HTTPS depuis Internet',
-            desc: "Laisse n'importe quelle adresse atteindre le port HTTPS, tous les autres ports restent locaux",
-            confirmTitle: 'Ouvrir HTTPS à Internet?',
+            title: 'Accès web public',
+            desc: "Laisse Internet atteindre l'interface web en HTTPS",
+            tip: 'Ouvre uniquement le port HTTPS à toutes les adresses, gardez donc la connexion en deux étapes activée',
+            confirmTitle: "Ouvrir l'interface web à Internet?",
             confirmDesc: "N'importe qui sur Internet pourra alors atteindre la page de connexion. Gardez la connexion en deux étapes activée.",
-            confirmOk: 'Ouvrir HTTPS',
-            alreadyOpen: 'Le mode Baseline laisse déjà entrer toutes les adresses',
+            confirmOk: "Autoriser l'accès public",
+            alreadyOpen: 'Déjà activé en mode Baseline',
             needsHttps: "Activez d'abord HTTPS"
           },
           rules: {

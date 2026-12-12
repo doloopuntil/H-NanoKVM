@@ -626,8 +626,7 @@ const et = {
             'Sertifikaat on valmis. Avage allolev aadress ja logige sisse, et see säilitada. Ilma teie kinnituseta 3 minuti jooksul naaseb eelmine sertifikaat.',
           openOk: 'Ava',
           blockedClock: 'Sertifikaate ei saa taotleda enne, kui seadme kell on sünkroonitud',
-          blockedParanoid: 'Tulemüüri režiim Paranoiline blokeerib sertifikaaditaotlused',
-          blockedParanoidDesc: "Tailscale'i ja Let's Encrypti sertifikaate ei saa taotleda ega uuendada. Kasutamiseks valige mõni muu tulemüüri režiim.",
+          blockedParanoid: "Tulemüüri režiim Paranoid blokeerib Tailscale'i ja Let's Encrypti sertifikaadid",
           tailscaleUnavailable:
             'Tailscale ei tööta või HTTPS-sertifikaadid pole tailneti jaoks lubatud'
         },
@@ -828,12 +827,13 @@ const et = {
               'Tulemüüri teenus jääb aktiivseks, kuid kohalike lähtevahemike piirang eemaldatakse. Avalikud lähtevahemikud võivad jõuda seadme avatud teenusteni, kui võrk neid marsruudib.'
           },
           publicHttps: {
-            title: 'HTTPS internetist',
-            desc: 'Lubab igal aadressil jõuda HTTPS-pordini, kõik teised pordid jäävad ainult kohalikuks',
-            confirmTitle: 'Kas avada HTTPS internetti?',
+            title: 'Avalik veebipääs',
+            desc: 'Lubab internetil jõuda veebiliideseni HTTPS kaudu',
+            tip: 'Avab kõigile aadressidele ainult HTTPS-pordi, seega hoidke kaheastmeline sisselogimine sisse lülitatud',
+            confirmTitle: 'Kas avada veebiliides internetti?',
             confirmDesc: 'Siis pääseb igaüks internetis sisselogimislehele. Hoidke kaheastmeline sisselogimine sisse lülitatud.',
-            confirmOk: 'Ava HTTPS',
-            alreadyOpen: 'Režiim Baseline laseb juba kõik aadressid sisse',
+            confirmOk: 'Luba avalik juurdepääs',
+            alreadyOpen: 'Režiimis Baseline juba sees',
             needsHttps: 'Lülitage esmalt HTTPS sisse'
           },
           rules: {

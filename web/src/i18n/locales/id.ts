@@ -636,8 +636,7 @@ const id = {
             'Sertifikat sudah siap. Buka alamat di bawah dan masuk untuk mempertahankannya. Tanpa konfirmasi Anda dalam 3 menit, sertifikat sebelumnya kembali.',
           openOk: 'Buka',
           blockedClock: 'Sertifikat tidak dapat diminta sampai jam perangkat disinkronkan',
-          blockedParanoid: 'Mode Firewall Paranoid memblokir permintaan sertifikat',
-          blockedParanoidDesc: "Sertifikat Tailscale dan Let's Encrypt tidak dapat diminta atau diperpanjang. Pilih mode firewall lain untuk menggunakannya.",
+          blockedParanoid: "Mode firewall Paranoid memblokir sertifikat Tailscale dan Let's Encrypt",
           tailscaleUnavailable:
             'Tailscale tidak berjalan, atau sertifikat HTTPS tidak diaktifkan untuk tailnet'
         },
@@ -839,12 +838,13 @@ const id = {
               'Layanan firewall tetap aktif, tetapi pembatasan rentang sumber khusus lokal dihapus. Rentang sumber publik dapat menjangkau layanan perangkat yang terbuka jika jaringan merutekannya.'
           },
           publicHttps: {
-            title: 'HTTPS dari internet',
-            desc: 'Mengizinkan alamat mana pun mengakses port HTTPS, semua port lain tetap hanya lokal',
-            confirmTitle: 'Buka HTTPS ke internet?',
+            title: 'Akses web publik',
+            desc: 'Memungkinkan internet mengakses antarmuka web lewat HTTPS',
+            tip: 'Hanya membuka port HTTPS untuk semua alamat, jadi biarkan masuk dua langkah tetap aktif',
+            confirmTitle: 'Buka antarmuka web ke internet?',
             confirmDesc: 'Siapa pun di internet kemudian dapat membuka halaman masuk. Biarkan masuk dua langkah tetap aktif.',
-            confirmOk: 'Buka HTTPS',
-            alreadyOpen: 'Mode Baseline sudah mengizinkan semua alamat',
+            confirmOk: 'Izinkan akses publik',
+            alreadyOpen: 'Sudah aktif di mode Baseline',
             needsHttps: 'Aktifkan HTTPS terlebih dahulu'
           },
           rules: {

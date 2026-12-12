@@ -639,8 +639,7 @@ const es = {
           openOk: 'Abrir',
           blockedClock:
             'Los certificados no se pueden solicitar hasta que el reloj del dispositivo esté sincronizado',
-          blockedParanoid: 'El modo Paranoico del firewall bloquea las solicitudes de certificado',
-          blockedParanoidDesc: "Los certificados de Tailscale y Let's Encrypt no se pueden solicitar ni renovar. Elija otro modo de cortafuegos para usar uno.",
+          blockedParanoid: "El modo de cortafuegos Paranoid bloquea los certificados de Tailscale y Let's Encrypt",
           tailscaleUnavailable:
             'Tailscale no se está ejecutando, o los certificados HTTPS no están habilitados para la tailnet'
         },
@@ -843,12 +842,13 @@ const es = {
               'El servicio de firewall sigue activo, pero se elimina la restricción a rangos de origen solo locales. Los rangos de origen públicos pueden llegar a los servicios expuestos del dispositivo si la red los enruta.'
           },
           publicHttps: {
-            title: 'HTTPS desde Internet',
-            desc: 'Permite que cualquier dirección llegue al puerto HTTPS, el resto de puertos siguen siendo solo locales',
-            confirmTitle: '¿Abrir HTTPS a Internet?',
+            title: 'Acceso web público',
+            desc: 'Permite que Internet llegue a la interfaz web por HTTPS',
+            tip: 'Solo abre el puerto HTTPS a todas las direcciones, así que mantenga activada la verificación en dos pasos',
+            confirmTitle: '¿Abrir la interfaz web a Internet?',
             confirmDesc: 'Cualquier persona en Internet podrá llegar a la página de inicio de sesión. Mantenga activada la verificación en dos pasos.',
-            confirmOk: 'Abrir HTTPS',
-            alreadyOpen: 'El modo Baseline ya deja entrar a todas las direcciones',
+            confirmOk: 'Permitir acceso público',
+            alreadyOpen: 'Ya activado en el modo Baseline',
             needsHttps: 'Active primero HTTPS'
           },
           rules: {

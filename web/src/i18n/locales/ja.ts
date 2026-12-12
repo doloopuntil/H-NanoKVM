@@ -635,8 +635,7 @@ const ja = {
             '証明書の準備ができました。下のアドレスを開いてサインインし、保持してください。3分以内に確認しない場合は、前の証明書に戻ります。',
           openOk: '開く',
           blockedClock: 'デバイスの時計が同期されるまで証明書は要求できません',
-          blockedParanoid: 'ファイアウォールのパラノイドモードでは証明書の要求がブロックされます',
-          blockedParanoidDesc: "TailscaleとLet's Encryptの証明書は、要求も更新もできません。使うには別のファイアウォールモードを選んでください。",
+          blockedParanoid: "ParanoidファイアウォールモードではTailscaleとLet's Encryptの証明書がブロックされます",
           tailscaleUnavailable:
             'Tailscale が実行されていないか、tailnet で HTTPS 証明書が有効になっていません'
         },
@@ -838,12 +837,13 @@ const ja = {
               'ファイアウォールサービスは有効のままですが、ローカル専用の送信元範囲の制限が解除されます。ネットワークが経路を提供している場合、公開側の送信元範囲からデバイスの公開サービスに到達できる可能性があります。'
           },
           publicHttps: {
-            title: 'インターネットからのHTTPS',
-            desc: 'どのアドレスからもHTTPSポートに接続できるようにします。他のポートはローカルのみのままです',
-            confirmTitle: 'HTTPSをインターネットに公開しますか?',
+            title: '公開Webアクセス',
+            desc: 'インターネットからHTTPSでWebインターフェースに接続できるようにします',
+            tip: 'すべてのアドレスに対してHTTPSポートだけを開くので、二要素認証はオンのままにしてください',
+            confirmTitle: 'Webインターフェースをインターネットに公開しますか?',
             confirmDesc: 'インターネット上の誰でもサインインページにアクセスできるようになります。二要素認証はオンのままにしてください。',
-            confirmOk: 'HTTPSを公開',
-            alreadyOpen: 'Baselineモードではすでにすべてのアドレスを許可しています',
+            confirmOk: '公開アクセスを許可',
+            alreadyOpen: 'Baselineモードではすでにオンです',
             needsHttps: '先にHTTPSをオンにしてください'
           },
           rules: {

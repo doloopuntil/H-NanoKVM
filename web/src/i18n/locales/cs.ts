@@ -631,8 +631,7 @@ const cz = {
             'Certifikát je připraven. Otevřete níže uvedenou adresu a přihlaste se, abyste ho ponechali. Bez vašeho potvrzení do 3 minut se vrátí předchozí certifikát.',
           openOk: 'Otevřít',
           blockedClock: 'Certifikáty nelze vyžádat, dokud nejsou synchronizovány hodiny zařízení',
-          blockedParanoid: 'Režim firewallu Paranoidní blokuje žádosti o certifikáty',
-          blockedParanoidDesc: "Certifikáty Tailscale a Let's Encrypt nelze vyžádat ani obnovit. Pro jejich použití zvolte jiný režim brány firewall.",
+          blockedParanoid: "Režim brány firewall Paranoid blokuje certifikáty Tailscale a Let's Encrypt",
           tailscaleUnavailable:
             'Tailscale neběží, nebo nejsou pro tailnet povoleny certifikáty HTTPS'
         },
@@ -833,12 +832,13 @@ const cz = {
               'Služba firewallu zůstane aktivní, ale odstraní se omezení pouze na lokální zdrojové rozsahy. Veřejné zdrojové rozsahy se mohou dostat k vystaveným službám zařízení, pokud je síť směruje.'
           },
           publicHttps: {
-            title: 'HTTPS z internetu',
-            desc: 'Povolí přístup k portu HTTPS z jakékoli adresy, ostatní porty zůstanou jen místní',
-            confirmTitle: 'Otevřít HTTPS do internetu?',
+            title: 'Veřejný webový přístup',
+            desc: 'Umožní internetu přístup k webovému rozhraní přes HTTPS',
+            tip: 'Otevře pro všechny adresy jen port HTTPS, proto nechte zapnuté dvoufázové přihlášení',
+            confirmTitle: 'Otevřít webové rozhraní do internetu?',
             confirmDesc: 'Každý na internetu pak uvidí přihlašovací stránku. Ponechte zapnuté dvoufázové přihlášení.',
-            confirmOk: 'Otevřít HTTPS',
-            alreadyOpen: 'Režim Baseline už pouští všechny adresy',
+            confirmOk: 'Povolit veřejný přístup',
+            alreadyOpen: 'V režimu Baseline už zapnuto',
             needsHttps: 'Nejdřív zapněte HTTPS'
           },
           rules: {

@@ -637,8 +637,7 @@ const fi = {
             'Varmenne on valmis. Avaa alla oleva osoite ja kirjaudu sisään säilyttääksesi sen. Ilman vahvistustasi 3 minuutin kuluessa edellinen varmenne palaa.',
           openOk: 'Avaa',
           blockedClock: 'Varmenteita ei voi pyytää ennen kuin laitteen kello on synkronoitu',
-          blockedParanoid: 'Palomuuritila Paranoidi estää varmennepyynnöt',
-          blockedParanoidDesc: "Tailscalen ja Let's Encryptin varmenteita ei voi pyytää eikä uusia. Valitse jokin toinen palomuuritila, jotta voit käyttää niitä.",
+          blockedParanoid: "Paranoid-palomuuritila estää Tailscalen ja Let's Encryptin varmenteet",
           tailscaleUnavailable:
             'Tailscale ei ole käynnissä, tai HTTPS-varmenteet eivät ole käytössä tailnetissä'
         },
@@ -841,12 +840,13 @@ const fi = {
               'Palomuuripalvelu pysyy käytössä, mutta vain paikallisiin lähdealueisiin rajoittava sääntö poistuu. Julkiset lähdealueet voivat tavoittaa laitteen julkaistut palvelut, jos verkko reitittää ne.'
           },
           publicHttps: {
-            title: 'HTTPS internetistä',
-            desc: 'Sallii kaikkien osoitteiden yhteyden HTTPS-porttiin, kaikki muut portit pysyvät vain paikallisina',
-            confirmTitle: 'Avataanko HTTPS internetiin?',
+            title: 'Julkinen verkkokäyttö',
+            desc: 'Sallii verkkokäyttöliittymän avaamisen internetistä HTTPS-yhteydellä',
+            tip: 'Avaa vain HTTPS-portin kaikille osoitteille, joten pidä kaksivaiheinen kirjautuminen päällä',
+            confirmTitle: 'Avataanko verkkokäyttöliittymä internetiin?',
             confirmDesc: 'Kuka tahansa internetissä voi silloin avata kirjautumissivun. Pidä kaksivaiheinen kirjautuminen päällä.',
-            confirmOk: 'Avaa HTTPS',
-            alreadyOpen: 'Baseline-tila päästää jo kaikki osoitteet sisään',
+            confirmOk: 'Salli julkinen käyttö',
+            alreadyOpen: 'Jo päällä Baseline-tilassa',
             needsHttps: 'Ota ensin HTTPS käyttöön'
           },
           rules: {

@@ -36,7 +36,7 @@ Forward external port 443 to the device's HTTPS port, and point the domain's A r
 public address, use Tailscale instead.
 
 The firewall admits the internet to the HTTPS port only while an order runs. To reach the
-name from outside afterwards, turn on **HTTPS from the internet** in
+name from outside afterwards, turn on **Public web access** in
 [Firewall modes](firewall.md).
 
 The firewall modes (Moderate, Restricted, Paranoid) accept connections only from the

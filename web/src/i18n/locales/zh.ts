@@ -602,8 +602,7 @@ const zh = {
             '证书已就绪。请打开下面的地址并登录以保留它。如果 3 分钟内未确认，将恢复为之前的证书。',
           openOk: '打开',
           blockedClock: '设备时钟同步后才能申请证书',
-          blockedParanoid: '防火墙偏执模式会阻止证书申请',
-          blockedParanoidDesc: "无法申请或续期 Tailscale 和 Let's Encrypt 证书。请选择其他防火墙模式以使用它们。",
+          blockedParanoid: "Paranoid 防火墙模式会阻止 Tailscale 和 Let's Encrypt 证书",
           tailscaleUnavailable: 'Tailscale 未运行，或 tailnet 未启用 HTTPS 证书'
         },
         dns: {
@@ -798,12 +797,13 @@ const zh = {
               '防火墙服务保持启用，但会取消仅限本地来源范围的限制。如果网络会路由，公共来源范围可能访问暴露的设备服务。'
           },
           publicHttps: {
-            title: '来自互联网的 HTTPS',
-            desc: '允许任何地址访问 HTTPS 端口，其他端口仍仅限本地',
-            confirmTitle: '向互联网开放 HTTPS？',
+            title: '公共网页访问',
+            desc: '允许互联网通过 HTTPS 访问网页界面',
+            tip: '仅向所有地址开放 HTTPS 端口，请保持两步验证开启',
+            confirmTitle: '向互联网开放网页界面？',
             confirmDesc: '互联网上的任何人都可以访问登录页面。请保持两步验证开启。',
-            confirmOk: '开放 HTTPS',
-            alreadyOpen: 'Baseline 模式已允许所有地址',
+            confirmOk: '允许公共访问',
+            alreadyOpen: 'Baseline 模式下已开启',
             needsHttps: '请先开启 HTTPS'
           },
           rules: {

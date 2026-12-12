@@ -641,8 +641,7 @@ const hu = {
             'A tanúsítvány kész. Nyissa meg az alábbi címet, és jelentkezzen be a megtartásához. Megerősítése nélkül 3 percen belül visszatér az előző tanúsítvány.',
           openOk: 'Megnyitás',
           blockedClock: 'Tanúsítvány csak az eszköz órájának szinkronizálása után igényelhető',
-          blockedParanoid: 'A Paranoid tűzfal mód blokkolja a tanúsítványkéréseket',
-          blockedParanoidDesc: "A Tailscale és a Let's Encrypt tanúsítványai nem kérhetők és nem újíthatók meg. Használatukhoz válasszon másik tűzfalmódot.",
+          blockedParanoid: "A Paranoid tűzfalmód blokkolja a Tailscale és a Let's Encrypt tanúsítványait",
           tailscaleUnavailable:
             'A Tailscale nem fut, vagy a HTTPS-tanúsítványok nincsenek engedélyezve a tailnethez'
         },
@@ -844,12 +843,13 @@ const hu = {
               'A tűzfalszolgáltatás aktív marad, de megszűnik a csak helyi forrástartományokra vonatkozó korlátozás. A nyilvános forrástartományok elérhetik az eszköz nyilvános szolgáltatásait, ha a hálózat továbbítja őket.'
           },
           publicHttps: {
-            title: 'HTTPS az internetről',
-            desc: 'Bármely cím elérheti a HTTPS-portot, az összes többi port csak helyi marad',
-            confirmTitle: 'Megnyitja a HTTPS-t az internet felé?',
+            title: 'Nyilvános webes hozzáférés',
+            desc: 'Az internetről is elérhetővé teszi a webes felületet HTTPS-en',
+            tip: 'Csak a HTTPS-portot nyitja meg minden cím előtt, ezért tartsa bekapcsolva a kétlépcsős bejelentkezést',
+            confirmTitle: 'Megnyitja a webes felületet az internet felé?',
             confirmDesc: 'Ekkor bárki elérheti a bejelentkezési oldalt az interneten. Tartsa bekapcsolva a kétlépcsős bejelentkezést.',
-            confirmOk: 'HTTPS megnyitása',
-            alreadyOpen: 'A Baseline mód már minden címet beenged',
+            confirmOk: 'Nyilvános hozzáférés engedélyezése',
+            alreadyOpen: 'Baseline módban már be van kapcsolva',
             needsHttps: 'Előbb kapcsolja be a HTTPS-t'
           },
           rules: {

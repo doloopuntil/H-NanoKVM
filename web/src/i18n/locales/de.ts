@@ -643,8 +643,7 @@ const de = {
           openOk: 'Öffnen',
           blockedClock:
             'Zertifikate können erst angefordert werden, wenn die Gerätezeit synchronisiert ist',
-          blockedParanoid: 'Der Firewallmodus Paranoid blockiert Zertifikatsanfragen',
-          blockedParanoidDesc: "Zertifikate von Tailscale und Let's Encrypt können nicht angefordert oder erneuert werden. Wählen Sie einen anderen Firewallmodus, um eines zu verwenden.",
+          blockedParanoid: "Der Firewallmodus Paranoid blockiert Zertifikate von Tailscale und Let's Encrypt",
           tailscaleUnavailable:
             'Tailscale läuft nicht, oder HTTPS-Zertifikate sind für das Tailnet nicht aktiviert'
         },
@@ -847,12 +846,13 @@ const de = {
               'Der Firewall-Dienst bleibt aktiv, aber die Beschränkung auf lokale Quellbereiche entfällt. Öffentliche Quellbereiche können exponierte Dienste des Geräts erreichen, wenn das Netzwerk sie weiterleitet.'
           },
           publicHttps: {
-            title: 'HTTPS aus dem Internet',
-            desc: 'Lässt jede Adresse den HTTPS-Port erreichen, alle anderen Ports bleiben nur lokal erreichbar',
-            confirmTitle: 'HTTPS zum Internet öffnen?',
+            title: 'Öffentlicher Webzugriff',
+            desc: 'Lässt das Internet die Weboberfläche über HTTPS erreichen',
+            tip: 'Öffnet nur den HTTPS-Port für alle Adressen, lassen Sie daher die Zwei-Faktor-Anmeldung eingeschaltet',
+            confirmTitle: 'Weboberfläche zum Internet öffnen?',
             confirmDesc: 'Dann kann jeder im Internet die Anmeldeseite erreichen. Lassen Sie die Zwei-Faktor-Anmeldung eingeschaltet.',
-            confirmOk: 'HTTPS öffnen',
-            alreadyOpen: 'Der Modus Baseline lässt bereits alle Adressen herein',
+            confirmOk: 'Öffentlichen Zugriff erlauben',
+            alreadyOpen: 'Im Modus Baseline bereits aktiv',
             needsHttps: 'Schalten Sie zuerst HTTPS ein'
           },
           rules: {

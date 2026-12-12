@@ -635,8 +635,7 @@ const se = {
             'Certifikatet är klart. Öppna adressen nedan och logga in för att behålla det. Utan din bekräftelse inom 3 minuter kommer det förra certifikatet tillbaka.',
           openOk: 'Öppna',
           blockedClock: 'Certifikat kan inte begäras förrän enhetens klocka är synkroniserad',
-          blockedParanoid: 'Brandväggsläget Paranoid blockerar certifikatbegäranden',
-          blockedParanoidDesc: "Certifikat från Tailscale och Let's Encrypt kan inte begäras eller förnyas. Välj ett annat brandväggsläge för att använda ett.",
+          blockedParanoid: "Brandväggsläget Paranoid blockerar certifikat från Tailscale och Let's Encrypt",
           tailscaleUnavailable:
             'Tailscale körs inte, eller så är HTTPS-certifikat inte aktiverade för tailnet'
         },
@@ -838,12 +837,13 @@ const se = {
               'Brandväggstjänsten förblir aktiv, men begränsningen till lokala källintervall tas bort. Offentliga källintervall kan nå exponerade tjänster på enheten om nätverket routar dem.'
           },
           publicHttps: {
-            title: 'HTTPS från internet',
-            desc: 'Låter vilken adress som helst nå HTTPS-porten, alla andra portar förblir endast lokala',
-            confirmTitle: 'Öppna HTTPS mot internet?',
+            title: 'Offentlig webbåtkomst',
+            desc: 'Låter internet nå webbgränssnittet via HTTPS',
+            tip: 'Öppnar bara HTTPS-porten för alla adresser, så behåll tvåfaktorsinloggning påslagen',
+            confirmTitle: 'Öppna webbgränssnittet mot internet?',
             confirmDesc: 'Vem som helst på internet kan då nå inloggningssidan. Behåll tvåfaktorsinloggning påslagen.',
-            confirmOk: 'Öppna HTTPS',
-            alreadyOpen: 'Baseline-läget släpper redan in alla adresser',
+            confirmOk: 'Tillåt offentlig åtkomst',
+            alreadyOpen: 'Redan på i Baseline-läget',
             needsHttps: 'Slå på HTTPS först'
           },
           rules: {

@@ -635,8 +635,7 @@ const nb = {
             'Sertifikatet er klart. Åpne adressen nedenfor og logg inn for å beholde det. Uten bekreftelse fra deg innen 3 minutter kommer det forrige sertifikatet tilbake.',
           openOk: 'Åpne',
           blockedClock: 'Sertifikater kan ikke ber om før enhetens klokke er synkronisert',
-          blockedParanoid: 'Brannmurmodusen Paranoid blokkerer sertifikatforespørsler',
-          blockedParanoidDesc: "Sertifikater fra Tailscale og Let's Encrypt kan ikke bestilles eller fornyes. Velg en annen brannmurmodus for å bruke et.",
+          blockedParanoid: "Brannmurmodusen Paranoid blokkerer sertifikater fra Tailscale og Let's Encrypt",
           tailscaleUnavailable:
             'Tailscale kjører ikke, eller HTTPS-sertifikater er ikke aktivert for tailnettet'
         },
@@ -839,12 +838,13 @@ const nb = {
               'Brannmurtjenesten forblir aktiv, men begrensningen til lokale kildeområder fjernes. Offentlige kildeområder kan nå eksponerte tjenester på enheten hvis nettverket ruter dem.'
           },
           publicHttps: {
-            title: 'HTTPS fra internett',
-            desc: 'Lar alle adresser nå HTTPS-porten, alle andre porter forblir bare lokale',
-            confirmTitle: 'Åpne HTTPS mot internett?',
+            title: 'Offentlig nettilgang',
+            desc: 'Lar internett nå nettgrensesnittet over HTTPS',
+            tip: 'Åpner bare HTTPS-porten for alle adresser, så la tofaktorpålogging stå på',
+            confirmTitle: 'Åpne nettgrensesnittet mot internett?',
             confirmDesc: 'Hvem som helst på internett kan da nå innloggingssiden. La tofaktorpålogging stå på.',
-            confirmOk: 'Åpne HTTPS',
-            alreadyOpen: 'Baseline-modus slipper allerede inn alle adresser',
+            confirmOk: 'Tillat offentlig tilgang',
+            alreadyOpen: 'Allerede på i Baseline-modus',
             needsHttps: 'Slå på HTTPS først'
           },
           rules: {

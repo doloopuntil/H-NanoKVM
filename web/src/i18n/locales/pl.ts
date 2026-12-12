@@ -635,8 +635,7 @@ const pl = {
             'Certyfikat jest gotowy. Otwórz poniższy adres i zaloguj się, aby go zachować. Bez Twojego potwierdzenia w ciągu 3 minut wróci poprzedni certyfikat.',
           openOk: 'Otwórz',
           blockedClock: 'Certyfikaty można żądać dopiero po zsynchronizowaniu zegara urządzenia',
-          blockedParanoid: 'Tryb zapory Paranoidalny blokuje żądania certyfikatów',
-          blockedParanoidDesc: "Certyfikatów Tailscale i Let's Encrypt nie można zamówić ani odnowić. Aby z nich korzystać, wybierz inny tryb zapory.",
+          blockedParanoid: "Tryb zapory Paranoid blokuje certyfikaty Tailscale i Let's Encrypt",
           tailscaleUnavailable:
             'Tailscale nie działa albo certyfikaty HTTPS nie są włączone dla tailnetu'
         },
@@ -838,12 +837,13 @@ const pl = {
               'Usługa zapory pozostanie aktywna, ale ograniczenie local-only dla zakresów źródłowych zostanie zdjęte. Publiczne zakresy źródłowe mogą dotrzeć do wystawionych usług urządzenia, jeśli sieć je routuje.'
           },
           publicHttps: {
-            title: 'HTTPS z internetu',
-            desc: 'Pozwala dowolnemu adresowi połączyć się z portem HTTPS, wszystkie pozostałe porty są nadal tylko lokalne',
-            confirmTitle: 'Otworzyć HTTPS na internet?',
+            title: 'Publiczny dostęp do sieci',
+            desc: 'Pozwala internetowi połączyć się z interfejsem WWW przez HTTPS',
+            tip: 'Otwiera tylko port HTTPS dla wszystkich adresów, więc pozostaw włączone logowanie dwuskładnikowe',
+            confirmTitle: 'Otworzyć interfejs WWW na internet?',
             confirmDesc: 'Każdy w internecie będzie mógł wtedy wejść na stronę logowania. Pozostaw włączone logowanie dwuskładnikowe.',
-            confirmOk: 'Otwórz HTTPS',
-            alreadyOpen: 'Tryb Baseline już wpuszcza wszystkie adresy',
+            confirmOk: 'Zezwól na dostęp publiczny',
+            alreadyOpen: 'Już włączone w trybie Baseline',
             needsHttps: 'Najpierw włącz HTTPS'
           },
           rules: {

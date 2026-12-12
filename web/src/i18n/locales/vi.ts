@@ -627,8 +627,7 @@ const vi = {
             'Chứng chỉ đã sẵn sàng. Hãy mở địa chỉ bên dưới và đăng nhập để giữ nó. Nếu bạn không xác nhận trong 3 phút, chứng chỉ trước sẽ quay lại.',
           openOk: 'Mở',
           blockedClock: 'Không thể yêu cầu chứng chỉ cho đến khi đồng hồ thiết bị được đồng bộ',
-          blockedParanoid: 'Chế độ tường lửa Hoang tưởng chặn các yêu cầu chứng chỉ',
-          blockedParanoidDesc: "Không thể yêu cầu hoặc gia hạn chứng chỉ Tailscale và Let's Encrypt. Hãy chọn chế độ tường lửa khác để dùng chúng.",
+          blockedParanoid: "Chế độ tường lửa Paranoid chặn chứng chỉ Tailscale và Let's Encrypt",
           tailscaleUnavailable:
             'Tailscale không chạy, hoặc chứng chỉ HTTPS chưa được bật cho tailnet'
         },
@@ -830,12 +829,13 @@ const vi = {
               'Dịch vụ tường lửa vẫn hoạt động nhưng bỏ hạn chế chỉ cho dải nguồn cục bộ. Các dải nguồn công khai có thể truy cập các dịch vụ của thiết bị đang mở nếu mạng định tuyến cho chúng.'
           },
           publicHttps: {
-            title: 'HTTPS từ internet',
-            desc: 'Cho phép mọi địa chỉ truy cập cổng HTTPS, mọi cổng khác vẫn chỉ dùng trong mạng nội bộ',
-            confirmTitle: 'Mở HTTPS ra internet?',
+            title: 'Truy cập web công khai',
+            desc: 'Cho phép internet truy cập giao diện web qua HTTPS',
+            tip: 'Chỉ mở cổng HTTPS cho mọi địa chỉ, vì vậy hãy giữ bật đăng nhập hai bước',
+            confirmTitle: 'Mở giao diện web ra internet?',
             confirmDesc: 'Khi đó bất kỳ ai trên internet cũng có thể vào trang đăng nhập. Hãy giữ bật đăng nhập hai bước.',
-            confirmOk: 'Mở HTTPS',
-            alreadyOpen: 'Chế độ Baseline đã cho phép mọi địa chỉ',
+            confirmOk: 'Cho phép truy cập công khai',
+            alreadyOpen: 'Đã bật sẵn ở chế độ Baseline',
             needsHttps: 'Hãy bật HTTPS trước'
           },
           rules: {

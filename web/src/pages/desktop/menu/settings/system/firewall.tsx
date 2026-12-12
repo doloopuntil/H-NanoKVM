@@ -247,7 +247,13 @@ export const FirewallSettings = () => {
       </div>
 
       <SettingRow
-        label={t('settings.system.firewall.publicHttps.title')}
+        label={
+          <LabelTip
+            text={t('settings.system.firewall.publicHttps.title')}
+            tip={t('settings.system.firewall.publicHttps.tip')}
+            warning
+          />
+        }
         description={
           effectiveMode === 'baseline'
             ? t('settings.system.firewall.publicHttps.alreadyOpen')

@@ -23,9 +23,9 @@ addresses.
 | **Restricted** | HTTPS and SSH from local addresses | DNS, NTP, remote syslog, HTTPS (online updates), DHCP | Needs HTTPS. H.264 WebRTC is blocked. |
 | **Paranoid** | HTTPS from local addresses | DHCP and essential IPv6 control only | Needs HTTPS. Blocks SSH, HTTP, mDNS, NTP, online updates and WebRTC. Offline updates and already staged installs still work. |
 
-## HTTPS from the internet
+## Public web access
 
-**HTTPS from the internet**, under the modes in **Settings > Network > Firewall**, admits new
+**Public web access**, below the modes in **Settings > Network > Firewall**, admits new
 connections to the HTTPS port from any address, in Moderate, Restricted and Paranoid. Every
 other port keeps the mode's rules. Use it when a Let's Encrypt name has to be reached from
 outside: forward the external port to the device and turn it on. It needs HTTPS on, and the
@@ -71,5 +71,5 @@ use a tunnel instead of opening the firewall:
 - [Tailscale](tailscale.md): with Tailscale running, its peers count as local in Moderate
   and Restricted, but only on `tailscale0` and from Tailscale's own address ranges
   (`100.64.0.0/10`, `fd7a:115c:a1e0::/48`). Who may connect is then set by your tailnet's
-  access rules. Paranoid blocks Tailscale. The Certificate row in **Secure web access** shows a banner while
+  access rules. Paranoid blocks Tailscale. A banner above **Secure web access** says so while
   Paranoid is on, because Tailscale and Let's Encrypt certificates cannot be requested then.

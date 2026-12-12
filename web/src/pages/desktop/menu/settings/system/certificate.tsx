@@ -1,5 +1,5 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react';
-import { Alert, Button, Input, Modal, Select, Spin, Tag } from 'antd';
+import { Button, Input, Modal, Select, Spin, Tag } from 'antd';
 import { LoaderCircleIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -270,15 +270,6 @@ export const Certificate = forwardRef<SystemActionHandle, CertificateProps>(
 
     return (
       <>
-        {info.blocker === 'paranoidFirewall' && (
-          <Alert
-            type="warning"
-            showIcon
-            title={t('settings.network.certificate.blockedParanoid')}
-            description={t('settings.network.certificate.blockedParanoidDesc')}
-          />
-        )}
-
         <SettingRow
           label={
             <span className="flex items-center gap-2">
