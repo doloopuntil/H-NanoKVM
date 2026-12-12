@@ -467,7 +467,7 @@ const fr = {
         },
         ssh: {
           description: 'Autoriser la connexion à distance par SSH',
-          tip: "Définissez un mot de passe fort dans Compte > Mot de passe avant d'activer cette option"
+          tip: "Définissez un mot de passe fort dans Utilisateur > Profil > Mot de passe avant d'activer cette option"
         },
         sshKeys: {
           section: 'Clés SSH',
@@ -511,8 +511,8 @@ const fr = {
           description: 'Redemander la connexion après ce délai'
         },
         mdns: {
-          description: 'Activer le service de découverte mDNS',
-          tip: "Permet d'accéder à cet appareil par son nom .local. Inutile si vous vous connectez par adresse IP ou si votre DNS résout déjà son nom d'hôte."
+          description: "Permet d'accéder à cet appareil par son nom .local",
+          tip: "Inutile si vous vous connectez par adresse IP ou si votre DNS résout déjà son nom d'hôte"
         },
         hdmi: {
           description: 'Activer HDMI/sortie moniteur',
@@ -523,8 +523,7 @@ const fr = {
         hidOnly: 'Mode HID-Only',
         hidOnlyDesc:
           "Améliore la compatibilité avec l'hôte si la souris ou le clavier ne répondent plus",
-        hidOnlyTip:
-          "Le mode HID-Only cesse d'émuler les périphériques virtuels et ne conserve que le contrôle HID de base",
+        hidOnlyTip: "Les périphériques virtuels s'arrêtent, seul le contrôle HID de base reste",
         disk: 'Disque virtuel',
         diskDesc: "Monter la carte SD sur l'hôte distant",
         diskLocked: "Désactivé tant qu'une image est montée, et l'activer annule le montage",
@@ -573,7 +572,7 @@ const fr = {
         },
         tls: {
           description: "Servir l'interface en HTTPS",
-          tip: "Attention : l'utilisation de HTTPS peut augmenter la latence, surtout en mode vidéo MJPEG",
+          tip: 'HTTPS peut augmenter la latence, surtout en mode vidéo MJPEG',
           restartTitle: 'Le serveur va redémarrer',
           restartDesc:
             'Le changement de protocole redémarre le serveur. Le navigateur passera à la nouvelle adresse après {{seconds}} secondes:',
@@ -595,7 +594,7 @@ const fr = {
           title: 'Proxys de confiance',
           description:
             "Proxys inverses auxquels l'appareil fait confiance pour indiquer l'adresse et le protocole du client",
-          tip: "Une adresse de la liste choisit l'adresse du client que la limite de connexion et le journal enregistrent, n'indiquez donc que des proxys que vous contrôlez",
+          tip: 'Un proxy listé décide quelle adresse client la limite de connexion et le journal enregistrent, ne listez donc que des proxys que vous contrôlez',
           none: 'Aucun',
           edit: 'Modifier',
           editRow: 'Liste des proxys',

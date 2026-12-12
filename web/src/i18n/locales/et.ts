@@ -456,7 +456,7 @@ const et = {
         },
         ssh: {
           description: 'Luba kaugsisselogimine SSH kaudu',
-          tip: 'Määra enne selle valiku lubamist kohas Konto > Parool tugev parool'
+          tip: 'Enne selle valiku sisselülitamist määrake tugev parool asukohas Kasutaja > Profiil > Parool'
         },
         sshKeys: {
           section: 'SSH-võtmed',
@@ -499,8 +499,8 @@ const et = {
           description: 'Nõua pärast seda aega uuesti sisselogimist'
         },
         mdns: {
-          description: 'Luba mDNS avastusteenus',
-          tip: 'Võimaldab seadmega ühenduda selle .local-nime kaudu. Pole vaja, kui ühendud IP-aadressi kaudu või su DNS lahendab hostinime juba.'
+          description: 'Võimaldab seadmega ühenduda selle .local-nime kaudu',
+          tip: 'Pole vaja, kui ühendud IP-aadressi kaudu või su DNS lahendab hostinime juba'
         },
         hdmi: {
           description: 'Luba HDMI/monitori väljund',
@@ -509,8 +509,7 @@ const et = {
         },
         hidOnly: 'HID-Only režiim',
         hidOnlyDesc: 'Parandab ühilduvust hostiga, kui hiir või klaviatuur lakkab reageerimast',
-        hidOnlyTip:
-          'HID-Only režiim lõpetab virtuaalseadmete emuleerimise ja säilitab ainult põhilise HID juhtimise',
+        hidOnlyTip: 'Virtuaalseadmed peatuvad ja alles jääb vaid põhiline HID-juhtimine',
         disk: 'Virtuaalne ketas',
         diskDesc: 'Ühenda SD-kaart kaugmasinasse',
         diskLocked: 'Väljas, kui image on ühendatud, ja lubamine tühistab ühenduse',
@@ -559,7 +558,7 @@ const et = {
         },
         tls: {
           description: 'Edasta liides HTTPS-i kaudu',
-          tip: 'Pane tähele: HTTPS kasutamine võib suurendada latentsust, eriti MJPEG videorežiimis',
+          tip: 'HTTPS võib latentsust suurendada, eriti MJPEG-videorežiimis',
           restartTitle: 'Server taaskäivitub',
           restartDesc:
             'Protokolli muutmine taaskäivitab serveri. Brauser liigub uuele aadressile {{seconds}} sekundi pärast:',
@@ -581,7 +580,7 @@ const et = {
           title: 'Usaldusväärsed puhverserverid',
           description:
             'Pöördpuhverserverid, mida seade usaldab kliendi aadressi ja protokolli teatamisel',
-          tip: 'Loendis olev aadress valib kliendi aadressi, mille sisselogimispiirang ja logi salvestavad, seega lisa ainult enda hallatavaid puhverservereid',
+          tip: 'Loendis olev puhverserver määrab, millise kliendiaadressi sisselogimispiirang ja logi registreerivad, seega lisage ainult enda hallatavaid puhverservereid',
           none: 'Puudub',
           edit: 'Muuda',
           editRow: 'Puhverserverite loend',

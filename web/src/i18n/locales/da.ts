@@ -462,7 +462,7 @@ const da = {
         },
         ssh: {
           description: 'Tillad fjernlogin via SSH',
-          tip: 'Indstil en stærk adgangskode under Konto > Adgangskode, før du aktiverer denne indstilling'
+          tip: 'Angiv en stærk adgangskode under Bruger > Profil > Adgangskode, før du slår denne indstilling til'
         },
         sshKeys: {
           section: 'SSH-nøgler',
@@ -505,8 +505,8 @@ const da = {
           description: 'Kræv login igen efter denne tid'
         },
         mdns: {
-          description: 'Aktiver mDNS opdagelsestjeneste',
-          tip: 'Gør det muligt at nå enheden via dens .local-navn. Ikke nødvendigt, hvis du forbinder via IP-adresse, eller din DNS allerede kan slå værtsnavnet op.'
+          description: 'Gør det muligt at nå enheden via dens .local-navn',
+          tip: 'Ikke nødvendigt, hvis du forbinder via IP-adresse, eller din DNS allerede kan slå værtsnavnet op'
         },
         hdmi: {
           description: 'Aktiver HDMI/monitor output',
@@ -516,8 +516,7 @@ const da = {
         hidOnly: 'HID-Only-tilstand',
         hidOnlyDesc:
           'Forbedrer kompatibiliteten med værten, hvis mus eller tastatur holder op med at reagere',
-        hidOnlyTip:
-          'HID-Only-tilstand stopper emuleringen af virtuelle enheder og beholder kun grundlæggende HID-kontrol',
+        hidOnlyTip: 'Virtuelle enheder stopper, og kun grundlæggende HID-styring er tilbage',
         disk: 'Virtuel disk',
         diskDesc: 'Monter SD-kortet på den eksterne vært',
         diskLocked: 'Slukket, mens et billede er monteret, og aktivering annullerer monteringen',
@@ -567,7 +566,7 @@ const da = {
         },
         tls: {
           description: 'Server grænsefladen via HTTPS',
-          tip: 'Bemærk: Brug af HTTPS kan øge forsinkelsen, især med MJPEG-videotilstand',
+          tip: 'HTTPS kan øge latensen, især i MJPEG-videotilstand',
           restartTitle: 'Serveren genstarter',
           restartDesc:
             'Protokolændringen genstarter serveren. Browseren skifter til den nye adresse efter {{seconds}} sekunder:',
@@ -589,7 +588,7 @@ const da = {
           title: 'Betroede proxyer',
           description:
             'Omvendte proxyer, som enheden stoler på til at oplyse klientens adresse og protokol',
-          tip: 'En adresse på listen vælger den klientadresse, som loginbegrænsningen og loggen registrerer, så angiv kun proxyer, du selv styrer',
+          tip: 'En angivet proxy bestemmer, hvilken klientadresse loginbegrænsningen og loggen registrerer, så angiv kun proxyer, du selv styrer',
           none: 'Ingen',
           edit: 'Rediger',
           editRow: 'Proxyliste',

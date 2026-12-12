@@ -461,7 +461,7 @@ const tr = {
         },
         ssh: {
           description: 'SSH ile uzaktan girişe izin ver',
-          tip: 'Bu seçeneği etkinleştirmeden önce Hesap > Şifre bölümünde güçlü bir şifre belirleyin'
+          tip: 'Bu seçeneği açmadan önce Kullanıcı > Profil > Şifre içinde güçlü bir parola belirleyin'
         },
         sshKeys: {
           section: 'SSH anahtarları',
@@ -504,8 +504,8 @@ const tr = {
           description: 'Bu süreden sonra yeniden giriş iste'
         },
         mdns: {
-          description: 'mDNS keşif hizmetini etkinleştir',
-          tip: "Bu cihaza .local adıyla erişmenizi sağlar. IP adresiyle bağlanıyorsanız veya DNS'iniz ana makine adını zaten çözüyorsa gerekmez."
+          description: 'Bu cihaza .local adıyla erişmenizi sağlar',
+          tip: "IP adresiyle bağlanıyorsanız veya DNS'iniz ana makine adını zaten çözüyorsa gerekmez"
         },
         hdmi: {
           description: 'HDMI/Monitör çıktısını aktifleştir',
@@ -515,8 +515,7 @@ const tr = {
         },
         hidOnly: 'HID-Only modu',
         hidOnlyDesc: 'Fare veya klavye yanıt vermeyi bırakırsa ana bilgisayarla uyumluluğu artırır',
-        hidOnlyTip:
-          'HID-Only modu sanal aygıtları taklit etmeyi durdurur ve yalnızca temel HID kontrolünü korur',
+        hidOnlyTip: 'Sanal aygıtlar durur, yalnızca temel HID denetimi kalır',
         disk: 'Sanal disk',
         diskDesc: 'SD kartı uzak ana bilgisayara bağla',
         diskLocked: 'Bir imaj bağlıyken kapalı, açmak ise bağlamayı iptal eder',
@@ -565,7 +564,7 @@ const tr = {
         },
         tls: {
           description: 'Arayüzü HTTPS üzerinden sun',
-          tip: 'HTTPS protokolü bağlantıda gecikmeye sebep olabilir, özellikle MJPEG görüntü modu ile',
+          tip: 'HTTPS gecikmeyi artırabilir, özellikle MJPEG video modunda',
           restartTitle: 'Sunucu yeniden başlatılacak',
           restartDesc:
             'Protokol değişikliği sunucuyu yeniden başlatır. Tarayıcı {{seconds}} saniye sonra yeni adrese geçecek:',
@@ -587,7 +586,7 @@ const tr = {
           title: "Güvenilen proxy'ler",
           description:
             "Cihazın istemci adresini ve protokolünü bildirme konusunda güvendiği ters proxy'ler",
-          tip: "Listedeki bir adres, oturum açma sınırının ve günlüğün kaydettiği istemci adresini belirler, bu yüzden yalnızca kendi yönettiğiniz proxy'leri ekleyin",
+          tip: 'Listelenen bir ara sunucu, oturum açma sınırının ve günlüğün hangi istemci adresini kaydedeceğini belirler, bu yüzden yalnızca kendi denetiminizdeki ara sunucuları listeleyin',
           none: 'Yok',
           edit: 'Düzenle',
           editRow: 'Proxy listesi',

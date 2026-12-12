@@ -464,7 +464,7 @@ const pt_br = {
         },
         ssh: {
           description: 'Permitir login remoto por SSH',
-          tip: 'Defina uma senha forte em Conta > Senha antes de habilitar esta opção'
+          tip: 'Defina uma senha forte em Usuário > Perfil > Senha antes de ativar esta opção'
         },
         sshKeys: {
           section: 'Chaves SSH',
@@ -507,8 +507,8 @@ const pt_br = {
           description: 'Exigir login novamente após este tempo'
         },
         mdns: {
-          description: 'Habilitar serviço de descoberta mDNS',
-          tip: 'Permite acessar este dispositivo pelo nome .local. Desnecessário se você se conecta por endereço IP ou se o seu DNS já resolve o nome do host.'
+          description: 'Permite acessar este dispositivo pelo nome .local',
+          tip: 'Desnecessário se você se conecta por endereço IP ou se o seu DNS já resolve o nome do host'
         },
         hdmi: {
           description: 'Habilitar saída HDMI/monitor',
@@ -518,8 +518,7 @@ const pt_br = {
         hidOnly: 'Modo HID-Only',
         hidOnlyDesc:
           'Melhora a compatibilidade com o host se o mouse ou o teclado pararem de responder',
-        hidOnlyTip:
-          'O modo HID-Only deixa de emular dispositivos virtuais e mantém apenas o controle básico HID',
+        hidOnlyTip: 'Os dispositivos virtuais param e só resta o controle HID básico',
         disk: 'Disco virtual',
         diskDesc: 'Montar o cartão SD no host remoto',
         diskLocked: 'Desligado enquanto uma imagem estiver montada, e ligá-lo cancela a montagem',
@@ -568,7 +567,7 @@ const pt_br = {
         },
         tls: {
           description: 'Servir a interface por HTTPS',
-          tip: 'Atenção: O uso de HTTPS pode aumentar a latência, especialmente com o modo de vídeo MJPEG',
+          tip: 'O HTTPS pode aumentar a latência, principalmente no modo de vídeo MJPEG',
           restartTitle: 'O servidor será reiniciado',
           restartDesc:
             'A alteração do protocolo reinicia o servidor. O navegador mudará para o novo endereço após {{seconds}} segundos:',
@@ -590,7 +589,7 @@ const pt_br = {
           title: 'Proxies confiáveis',
           description:
             'Proxies reversos em que o dispositivo confia para informar o endereço e o protocolo do cliente',
-          tip: 'Um endereço da lista escolhe o endereço do cliente que o limite de login e o registro gravam, então liste apenas proxies que você controla',
+          tip: 'Um proxy listado decide qual endereço de cliente o limite de login e o registro gravam, então liste apenas proxies que você controla',
           none: 'Nenhum',
           edit: 'Editar',
           editRow: 'Lista de proxies',

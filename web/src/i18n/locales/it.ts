@@ -467,7 +467,7 @@ const it = {
         },
         ssh: {
           description: "Consenti l'accesso remoto tramite SSH",
-          tip: 'Imposta una password complessa in Account > Password prima di abilitare questa opzione'
+          tip: 'Impostare una password robusta in Utente > Profilo > Password prima di attivare questa opzione'
         },
         sshKeys: {
           section: 'Chiavi SSH',
@@ -510,8 +510,8 @@ const it = {
           description: 'Richiedi di nuovo il login dopo questo tempo'
         },
         mdns: {
-          description: 'Abilita il servizio di rilevamento mDNS',
-          tip: 'Consente di raggiungere questo dispositivo tramite il nome .local. Non serve se ti connetti tramite indirizzo IP o se il tuo DNS risolve già il nome host.'
+          description: 'Consente di raggiungere questo dispositivo tramite il nome .local',
+          tip: 'Non serve se ti connetti tramite indirizzo IP o se il tuo DNS risolve già il nome host'
         },
         hdmi: {
           description: "Abilita l'uscita HDMI/monitor",
@@ -522,8 +522,7 @@ const it = {
         hidOnly: 'Modalità HID-Only',
         hidOnlyDesc:
           "Migliora la compatibilità con l'host se mouse o tastiera smettono di rispondere",
-        hidOnlyTip:
-          'La modalità HID-Only smette di emulare i dispositivi virtuali, mantenendo solo il controllo di base HID',
+        hidOnlyTip: 'I dispositivi virtuali si fermano e resta solo il controllo HID di base',
         disk: 'Disco virtuale',
         diskDesc: "Monta la scheda SD sull'host remoto",
         diskLocked: "Disattivato mentre un'immagine è montata, e attivarlo annulla il montaggio",
@@ -572,7 +571,7 @@ const it = {
         },
         tls: {
           description: "Servi l'interfaccia tramite HTTPS",
-          tip: "Attenzione: l'uso di HTTPS può aumentare la latenza, soprattutto in modalità video MJPEG",
+          tip: 'HTTPS può aumentare la latenza, soprattutto nella modalità video MJPEG',
           restartTitle: 'Il server verrà riavviato',
           restartDesc:
             'La modifica del protocollo riavvia il server. Il browser passerà al nuovo indirizzo dopo {{seconds}} secondi:',
@@ -594,7 +593,7 @@ const it = {
           title: 'Proxy attendibili',
           description:
             "Proxy inversi di cui il dispositivo si fida per l'indirizzo e il protocollo del client",
-          tip: "Un indirizzo in elenco sceglie l'indirizzo del client registrato dal limite di accesso e dal registro, quindi inserisci solo proxy che controlli",
+          tip: 'Un proxy elencato decide quale indirizzo client registrano il limite di accesso e il log, quindi elencare solo proxy che si controllano',
           none: 'Nessuno',
           edit: 'Modifica',
           editRow: 'Elenco dei proxy',

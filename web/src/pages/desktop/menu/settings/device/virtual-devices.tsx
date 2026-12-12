@@ -164,7 +164,11 @@ export const VirtualDevices = () => {
     <>
       <SettingRow
         label={
-          <LabelTip text={t('settings.device.hidOnly')} tip={t('settings.device.hidOnlyTip')} />
+          <LabelTip
+            text={t('settings.device.hidOnly')}
+            tip={t('settings.device.hidOnlyTip')}
+            warning
+          />
         }
         description={t('settings.device.hidOnlyDesc')}
         isSwitch

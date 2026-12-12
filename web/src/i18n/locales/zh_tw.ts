@@ -444,7 +444,7 @@ const zh_tw = {
         },
         ssh: {
           description: '允許透過 SSH 遠端登入',
-          tip: '啟用此選項前，請在 帳號 > 密碼 中設定強密碼'
+          tip: '啟用此選項前，請先在「使用者 > 個人資料 > 密碼」中設定強密碼'
         },
         sshKeys: {
           section: 'SSH 金鑰',
@@ -484,8 +484,8 @@ const zh_tw = {
           description: '超過此時間後要求重新登入'
         },
         mdns: {
-          description: '啟用 mDNS 發現服務',
-          tip: '允許透過 .local 名稱存取此裝置。如果您透過 IP 位址連線，或 DNS 已能解析其主機名稱，則無需開啟。'
+          description: '允許透過 .local 名稱存取此裝置',
+          tip: '如果您透過 IP 位址連線，或 DNS 已能解析其主機名稱，則無需開啟'
         },
         hdmi: {
           description: '啟用 HDMI/螢幕 輸出',
@@ -494,7 +494,7 @@ const zh_tw = {
         },
         hidOnly: 'HID-Only 模式',
         hidOnlyDesc: '當滑鼠或鍵盤停止回應時，改善與主機的相容性',
-        hidOnlyTip: 'HID-Only 模式會停止模擬虛擬設備，僅保留基礎 HID 控制',
+        hidOnlyTip: '虛擬裝置會停止，僅保留基本的 HID 控制',
         disk: '虛擬磁碟',
         diskDesc: '在遠端主機上掛載 SD 卡',
         diskLocked: '掛載映像檔期間已關閉，開啟會取消映像檔掛載',
@@ -542,7 +542,7 @@ const zh_tw = {
         },
         tls: {
           description: '透過 HTTPS 提供介面',
-          tip: '啟用 HTTPS 可以提高安全性，但可能會增加傳輸延遲，特別是使用 MJPEG 格式傳輸時',
+          tip: 'HTTPS 可能增加延遲，尤其是在 MJPEG 影片模式下',
           restartTitle: '伺服器將重新啟動',
           restartDesc: '通訊協定變更會重新啟動伺服器。瀏覽器將在 {{seconds}} 秒後切換到新位址：',
           restartOk: '套用並重新啟動',
@@ -560,7 +560,7 @@ const zh_tw = {
           section: '反向代理',
           title: '信任的代理',
           description: '裝置信任其回報用戶端位址與通訊協定的反向代理',
-          tip: '清單中的位址會決定登入限制與記錄所記下的用戶端位址，因此只新增由你自己控制的代理',
+          tip: '清單中的代理伺服器決定登入限制與記錄所採用的用戶端位址，因此只列出您自己控制的代理伺服器',
           none: '無',
           edit: '編輯',
           editRow: '代理清單',

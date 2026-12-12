@@ -443,7 +443,7 @@ const zh = {
         },
         ssh: {
           description: '允许通过 SSH 远程登录',
-          tip: '启用此选项前，请在 帐号 > 密码 中设置强密码'
+          tip: '启用此选项前，请先在“用户 > 个人资料 > 密码”中设置强密码'
         },
         sshKeys: {
           section: 'SSH 密钥',
@@ -483,8 +483,8 @@ const zh = {
           description: '超过此时间后要求重新登录'
         },
         mdns: {
-          description: '启用 mDNS 发现服务',
-          tip: '允许通过 .local 名称访问此设备。如果您通过 IP 地址连接，或 DNS 已能解析其主机名，则无需开启。'
+          description: '允许通过 .local 名称访问此设备',
+          tip: '如果您通过 IP 地址连接，或 DNS 已能解析其主机名，则无需开启'
         },
         hdmi: {
           description: '启用 HDMI/显示器 输出功能',
@@ -493,7 +493,7 @@ const zh = {
         },
         hidOnly: 'HID-Only 模式',
         hidOnlyDesc: '当鼠标或键盘停止响应时，改善与主机的兼容性',
-        hidOnlyTip: 'HID-Only 模式会停止模拟虚拟设备，仅保留基础的 HID 控制',
+        hidOnlyTip: '虚拟设备将停止，仅保留基本的 HID 控制',
         disk: '虚拟磁盘',
         diskDesc: '在远程主机上挂载 SD 卡',
         diskLocked: '挂载镜像期间已关闭，开启会取消镜像挂载',
@@ -541,7 +541,7 @@ const zh = {
         },
         tls: {
           description: '通过 HTTPS 提供界面',
-          tip: '注意：使用 HTTPS 可能导致延迟增加，特别是在 MJPEG 视频模式下',
+          tip: 'HTTPS 可能增加延迟，尤其是在 MJPEG 视频模式下',
           restartTitle: '服务器将重启',
           restartDesc: '协议更改会重启服务器。浏览器将在 {{seconds}} 秒后切换到新地址：',
           restartOk: '应用并重启',
@@ -559,7 +559,7 @@ const zh = {
           section: '反向代理',
           title: '受信任的代理',
           description: '设备信任其报告客户端地址和协议的反向代理',
-          tip: '列表中的地址决定登录限制和日志记录的客户端地址，因此只添加由你自己控制的代理',
+          tip: '列表中的代理决定登录限制和日志所记录的客户端地址，因此只列出您自己控制的代理',
           none: '无',
           edit: '编辑',
           editRow: '代理列表',

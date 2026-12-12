@@ -457,7 +457,7 @@ const ko = {
         },
         ssh: {
           description: 'SSH 원격 로그인 허용',
-          tip: '이 옵션을 활성화하기 전에 계정 > 비밀번호에서 강력한 비밀번호를 설정하세요'
+          tip: '이 옵션을 켜기 전에 사용자 > 프로필 > 비밀번호에서 강력한 비밀번호를 설정하세요'
         },
         sshKeys: {
           section: 'SSH 키',
@@ -499,8 +499,8 @@ const ko = {
           description: '이 시간이 지나면 다시 로그인을 요구합니다'
         },
         mdns: {
-          description: 'mDNS 검색 서비스 활성화',
-          tip: '.local 이름으로 이 장치에 접속할 수 있게 합니다. IP 주소로 접속하거나 DNS가 이미 호스트 이름을 확인해 주면 필요하지 않습니다.'
+          description: '.local 이름으로 이 장치에 접속할 수 있게 합니다',
+          tip: 'IP 주소로 접속하거나 DNS가 이미 호스트 이름을 확인해 주면 필요하지 않습니다'
         },
         hdmi: {
           description: 'HDMI/모니터 출력 활성화',
@@ -509,7 +509,7 @@ const ko = {
         },
         hidOnly: 'HID-Only 모드',
         hidOnlyDesc: '마우스나 키보드가 응답하지 않을 때 호스트와의 호환성을 높입니다',
-        hidOnlyTip: 'HID-Only 모드는 가상 장치 에뮬레이션을 중지하고 기본 HID 제어만 유지합니다',
+        hidOnlyTip: '가상 장치가 중지되고 기본 HID 제어만 남습니다',
         disk: '가상 디스크',
         diskDesc: '원격 호스트에 SD 카드를 마운트합니다',
         diskLocked: '이미지가 마운트된 동안 꺼짐이며, 켜면 마운트가 해제됩니다',
@@ -558,7 +558,7 @@ const ko = {
         },
         tls: {
           description: 'HTTPS로 인터페이스 제공',
-          tip: '주의: HTTPS 사용 시 특히 MJPEG 비디오 모드에서 지연 시간이 증가할 수 있습니다',
+          tip: 'HTTPS는 지연 시간을 늘릴 수 있으며, 특히 MJPEG 비디오 모드에서 그렇습니다',
           restartTitle: '서버가 다시 시작됩니다',
           restartDesc:
             '프로토콜을 변경하면 서버가 다시 시작됩니다. 브라우저는 {{seconds}}초 후 새 주소로 전환됩니다:',
@@ -579,7 +579,7 @@ const ko = {
           section: '리버스 프록시',
           title: '신뢰하는 프록시',
           description: '클라이언트 주소와 프로토콜을 알려 주는 것을 장치가 신뢰하는 리버스 프록시',
-          tip: '목록에 있는 주소가 로그인 제한과 로그에 기록되는 클라이언트 주소를 정하므로 직접 관리하는 프록시만 추가하세요',
+          tip: '목록에 있는 프록시가 로그인 제한과 로그에 기록되는 클라이언트 주소를 결정하므로, 직접 관리하는 프록시만 등록하세요',
           none: '없음',
           edit: '편집',
           editRow: '프록시 목록',

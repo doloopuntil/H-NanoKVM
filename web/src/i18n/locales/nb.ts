@@ -465,7 +465,7 @@ const nb = {
         },
         ssh: {
           description: 'Tillat ekstern pålogging via SSH',
-          tip: 'Angi et sterkt passord under Konto > Passord før du aktiverer dette alternativet'
+          tip: 'Angi et sterkt passord under Bruker > Profil > Passord før du slår på dette alternativet'
         },
         sshKeys: {
           section: 'SSH-nøkler',
@@ -508,8 +508,8 @@ const nb = {
           description: 'Krev innlogging igjen etter denne tiden'
         },
         mdns: {
-          description: 'Aktiver mDNS oppdagelsestjeneste',
-          tip: 'Gjør at enheten kan nås med .local-navnet. Ikke nødvendig hvis du kobler til med IP-adresse eller DNS-en din allerede løser vertsnavnet.'
+          description: 'Gjør at enheten kan nås med .local-navnet',
+          tip: 'Ikke nødvendig hvis du kobler til med IP-adresse eller DNS-en din allerede løser vertsnavnet'
         },
         hdmi: {
           description: 'Aktiver HDMI/skjermutgang',
@@ -519,8 +519,7 @@ const nb = {
         hidOnly: 'HID-Only-modus',
         hidOnlyDesc:
           'Forbedrer kompatibiliteten med verten hvis musen eller tastaturet slutter å svare',
-        hidOnlyTip:
-          'HID-Only-modus slutter å emulere virtuelle enheter og beholder bare grunnleggende HID-kontroll',
+        hidOnlyTip: 'Virtuelle enheter stopper, og bare grunnleggende HID-kontroll er igjen',
         disk: 'Virtuell disk',
         diskDesc: 'Monter SD-kortet på den eksterne verten',
         diskLocked: 'Av mens et bilde er montert, og aktivering avbryter monteringen',
@@ -570,7 +569,7 @@ const nb = {
         },
         tls: {
           description: 'Server grensesnittet over HTTPS',
-          tip: 'Merk: Bruk av HTTPS kan øke forsinkelsen, spesielt i MJPEG-videomodus',
+          tip: 'HTTPS kan øke ventetiden, spesielt i MJPEG-videomodus',
           restartTitle: 'Serveren starter på nytt',
           restartDesc:
             'Protokollendringen starter serveren på nytt. Nettleseren bytter til den nye adressen etter {{seconds}} sekunder:',
@@ -591,7 +590,7 @@ const nb = {
           section: 'Omvendt proxy',
           title: 'Klarerte proxyer',
           description: 'Omvendte proxyer som enheten stoler på for klientens adresse og protokoll',
-          tip: 'En adresse i listen velger klientadressen som innloggingsgrensen og loggen registrerer, så ta bare med proxyer du selv styrer',
+          tip: 'En oppført proxy bestemmer hvilken klientadresse innloggingsgrensen og loggen registrerer, så oppfør bare proxyer du selv kontrollerer',
           none: 'Ingen',
           edit: 'Rediger',
           editRow: 'Proxyliste',

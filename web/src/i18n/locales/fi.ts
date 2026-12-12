@@ -466,7 +466,7 @@ const fi = {
         },
         ssh: {
           description: 'Salli etäkirjautuminen SSH:n kautta',
-          tip: 'Aseta vahva salasana kohdassa Tili > Salasana ennen tämän asetuksen käyttöönottoa'
+          tip: 'Aseta vahva salasana kohdassa Käyttäjä > Profiili > Salasana ennen tämän asetuksen käyttöönottoa'
         },
         sshKeys: {
           section: 'SSH-avaimet',
@@ -509,8 +509,8 @@ const fi = {
           description: 'Vaadi kirjautuminen uudelleen tämän ajan jälkeen'
         },
         mdns: {
-          description: 'Ota mDNS-löytöpalvelu käyttöön',
-          tip: 'Mahdollistaa laitteen tavoittamisen sen .local-nimellä. Ei tarvita, jos yhdistät IP-osoitteella tai DNS ratkaisee jo isäntänimen.'
+          description: 'Mahdollistaa laitteen tavoittamisen sen .local-nimellä',
+          tip: 'Ei tarvita, jos yhdistät IP-osoitteella tai DNS ratkaisee jo isäntänimen'
         },
         hdmi: {
           description: 'Ota HDMI-/monitorilähtö käyttöön',
@@ -520,8 +520,7 @@ const fi = {
         hidOnly: 'HID-Only-tila',
         hidOnlyDesc:
           'Parantaa yhteensopivuutta isäntälaitteen kanssa, jos hiiri tai näppäimistö lakkaa reagoimasta',
-        hidOnlyTip:
-          'HID-Only-tila lopettaa virtuaalilaitteiden emuloinnin ja säilyttää vain perus-HID-ohjauksen',
+        hidOnlyTip: 'Virtuaalilaitteet pysähtyvät ja jäljelle jää vain perus-HID-ohjaus',
         disk: 'Virtuaalilevy',
         diskDesc: 'Liitä SD-kortti etäkoneeseen',
         diskLocked: 'Pois päältä, kun levykuva on liitettynä, ja käyttöönotto peruu liitoksen',
@@ -570,7 +569,7 @@ const fi = {
         },
         tls: {
           description: 'Tarjoa käyttöliittymä HTTPS:n kautta',
-          tip: 'Huomaa: HTTPS voi lisätä viivettä, erityisesti MJPEG-videotilassa',
+          tip: 'HTTPS voi lisätä viivettä, erityisesti MJPEG-videotilassa',
           restartTitle: 'Palvelin käynnistyy uudelleen',
           restartDesc:
             'Protokollan muutos käynnistää palvelimen uudelleen. Selain siirtyy uuteen osoitteeseen {{seconds}} sekunnin kuluttua:',
@@ -592,7 +591,7 @@ const fi = {
           title: 'Luotetut välityspalvelimet',
           description:
             'Käänteiset välityspalvelimet, joiden ilmoittamaan asiakkaan osoitteeseen ja protokollaan laite luottaa',
-          tip: 'Luettelossa oleva osoite valitsee asiakkaan osoitteen, jonka kirjautumisraja ja loki tallentavat, joten luettele vain omia välityspalvelimia',
+          tip: 'Luettelossa oleva välityspalvelin päättää, minkä asiakasosoitteen kirjautumisraja ja loki tallentavat, joten lisää vain omia välityspalvelimiasi',
           none: 'Ei mitään',
           edit: 'Muokkaa',
           editRow: 'Välityspalvelinluettelo',

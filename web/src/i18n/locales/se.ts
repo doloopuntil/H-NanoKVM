@@ -463,7 +463,7 @@ const se = {
         },
         ssh: {
           description: 'Tillåt fjärrinloggning via SSH',
-          tip: 'Ställ in ett starkt lösenord under Konto > Lösenord innan du aktiverar det här alternativet'
+          tip: 'Ange ett starkt lösenord under Användare > Profil > Lösenord innan du slår på det här alternativet'
         },
         sshKeys: {
           section: 'SSH-nycklar',
@@ -506,8 +506,8 @@ const se = {
           description: 'Kräv inloggning igen efter denna tid'
         },
         mdns: {
-          description: 'Aktivera mDNS-upptäckningstjänst',
-          tip: 'Gör att enheten kan nås via sitt .local-namn. Behövs inte om du ansluter via IP-adress eller din DNS redan löser värdnamnet.'
+          description: 'Gör att enheten kan nås via sitt .local-namn',
+          tip: 'Behövs inte om du ansluter via IP-adress eller din DNS redan löser värdnamnet'
         },
         hdmi: {
           description: 'Aktivera HDMI/monitorutgång',
@@ -518,8 +518,7 @@ const se = {
         hidOnly: 'HID-Only-läge',
         hidOnlyDesc:
           'Förbättrar kompatibiliteten med värden om musen eller tangentbordet slutar svara',
-        hidOnlyTip:
-          'HID-Only-läge slutar emulera virtuella enheter och behåller bara grundläggande HID-kontroll',
+        hidOnlyTip: 'Virtuella enheter stoppas och bara grundläggande HID-styrning finns kvar',
         disk: 'Virtuell disk',
         diskDesc: 'Montera SD-kortet på fjärrvärden',
         diskLocked: 'Avstängd medan en avbildning är monterad, och aktivering avbryter monteringen',
@@ -569,7 +568,7 @@ const se = {
         },
         tls: {
           description: 'Servera gränssnittet över HTTPS',
-          tip: 'Observera: Användning av HTTPS kan öka fördröjningen, särskilt med MJPEG-läge',
+          tip: 'HTTPS kan öka fördröjningen, särskilt i MJPEG-videoläge',
           restartTitle: 'Servern startar om',
           restartDesc:
             'Protokolländringen startar om servern. Webbläsaren byter till den nya adressen efter {{seconds}} sekunder:',
@@ -591,7 +590,7 @@ const se = {
           title: 'Betrodda proxyservrar',
           description:
             'Omvända proxyservrar som enheten litar på för klientens adress och protokoll',
-          tip: 'En adress i listan väljer den klientadress som inloggningsspärren och loggen registrerar, så ange bara proxyservrar som du själv styr',
+          tip: 'En listad proxy avgör vilken klientadress inloggningsgränsen och loggen registrerar, så lista bara proxyer du själv kontrollerar',
           none: 'Ingen',
           edit: 'Redigera',
           editRow: 'Proxylista',

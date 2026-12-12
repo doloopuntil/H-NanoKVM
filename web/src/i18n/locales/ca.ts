@@ -463,7 +463,7 @@ const ca = {
         },
         ssh: {
           description: "Permet l'inici de sessió remot per SSH",
-          tip: "Configura una contrasenya segura a Compte > Contrasenya abans d'activar aquesta opció"
+          tip: "Definiu una contrasenya segura a Usuari > Perfil > Contrasenya abans d'activar aquesta opció"
         },
         sshKeys: {
           section: 'Claus SSH',
@@ -506,8 +506,8 @@ const ca = {
           description: "Demana iniciar sessió de nou després d'aquest temps"
         },
         mdns: {
-          description: 'Activa descobriment mDNS',
-          tip: "Permet accedir a aquest dispositiu pel seu nom .local. No cal si et connectes per adreça IP o si el teu DNS ja resol el nom d'amfitrió."
+          description: 'Permet accedir a aquest dispositiu pel seu nom .local',
+          tip: "No cal si et connectes per adreça IP o si el teu DNS ja resol el nom d'amfitrió"
         },
         hdmi: {
           description: 'Activa la sortida HDMI',
@@ -518,8 +518,7 @@ const ca = {
         hidOnly: 'Mode HID-Only',
         hidOnlyDesc:
           "Millora la compatibilitat amb l'amfitrió si el ratolí o el teclat deixen de respondre",
-        hidOnlyTip:
-          "El mode HID-Only deixa d'emular dispositius virtuals i només conserva el control bàsic HID",
+        hidOnlyTip: "Els dispositius virtuals s'aturen i només queda el control HID bàsic",
         disk: 'Disc virtual',
         diskDesc: 'Munta la targeta SD al dispositiu remot',
         diskLocked:
@@ -569,7 +568,7 @@ const ca = {
         },
         tls: {
           description: 'Serveix la interfície per HTTPS',
-          tip: 'Atenció: Usar HTTPS pot augmentar la latència, sobretot amb vídeo MJPEG',
+          tip: 'HTTPS pot afegir latència, sobretot en el mode de vídeo MJPEG',
           restartTitle: 'El servidor es reiniciarà',
           restartDesc:
             'El canvi de protocol reinicia el servidor. El navegador canviarà a la nova adreça al cap de {{seconds}} segons:',
@@ -591,7 +590,7 @@ const ca = {
           title: 'Servidors intermediaris de confiança',
           description:
             "Servidors intermediaris inversos en què el dispositiu confia per informar de l'adreça i el protocol del client",
-          tip: "Una adreça de la llista tria l'adreça del client que registren el límit d'inici de sessió i el registre, així que llista només servidors intermediaris que controles",
+          tip: "Un servidor intermediari de la llista decideix quina adreça de client registren el límit d'inici de sessió i el registre, així que només hi poseu servidors intermediaris que controleu",
           none: 'Cap',
           edit: 'Edita',
           editRow: 'Llista de servidors intermediaris',

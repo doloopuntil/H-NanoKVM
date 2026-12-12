@@ -468,7 +468,7 @@ const de = {
         },
         ssh: {
           description: 'Fernanmeldung über SSH erlauben',
-          tip: 'Legen Sie unter Konto > Passwort ein starkes Passwort fest, bevor Sie diese Option aktivieren'
+          tip: 'Legen Sie unter Benutzer > Profil > Passwort ein starkes Passwort fest, bevor Sie diese Option aktivieren'
         },
         sshKeys: {
           section: 'SSH-Schlüssel',
@@ -511,8 +511,8 @@ const de = {
           description: 'Nach dieser Zeit erneut Login verlangen'
         },
         mdns: {
-          description: 'mDNS-Erkennungsdienst aktivieren',
-          tip: 'Ermöglicht den Zugriff auf dieses Gerät über seinen .local-Namen. Nicht nötig, wenn Sie sich per IP-Adresse verbinden oder Ihr DNS den Hostnamen bereits auflöst.'
+          description: 'Ermöglicht den Zugriff auf dieses Gerät über seinen .local-Namen',
+          tip: 'Nicht nötig, wenn Sie sich per IP-Adresse verbinden oder Ihr DNS den Hostnamen bereits auflöst'
         },
         hdmi: {
           description: 'HDMI/Monitor-Ausgabe aktivieren',
@@ -523,8 +523,7 @@ const de = {
         hidOnly: 'HID-Only-Modus',
         hidOnlyDesc:
           'Verbessert die Kompatibilität mit dem Host, wenn Maus oder Tastatur nicht mehr reagieren',
-        hidOnlyTip:
-          'Der HID-Only-Modus beendet die Emulation virtueller Geräte und behält nur die grundlegende HID-Steuerung bei',
+        hidOnlyTip: 'Virtuelle Geräte werden beendet, es bleibt nur die einfache HID-Steuerung',
         disk: 'Virtuelle Festplatte',
         diskDesc: 'SD-Karte am entfernten Host einbinden',
         diskLocked:
@@ -575,7 +574,7 @@ const de = {
         },
         tls: {
           description: 'Oberfläche über HTTPS bereitstellen',
-          tip: 'Hinweis: Die Verwendung von HTTPS kann die Latenz erhöhen, besonders im MJPEG-Videomodus',
+          tip: 'HTTPS kann die Latenz erhöhen, besonders im MJPEG-Videomodus',
           restartTitle: 'Der Server wird neu gestartet',
           restartDesc:
             'Die Protokolländerung startet den Server neu. Der Browser wechselt nach {{seconds}} Sekunden zur neuen Adresse:',
@@ -597,7 +596,7 @@ const de = {
           title: 'Vertrauenswürdige Proxys',
           description:
             'Reverse-Proxys, denen das Gerät bei Adresse und Protokoll des Clients vertraut',
-          tip: 'Eine gelistete Adresse bestimmt die Client-Adresse, die Anmeldesperre und Protokoll erfassen, also nur Proxys eintragen, die Sie selbst betreiben',
+          tip: 'Ein gelisteter Proxy bestimmt, welche Client-Adresse die Anmeldesperre und das Protokoll erfassen, also tragen Sie nur Proxys ein, die Sie selbst betreiben',
           none: 'Keine',
           edit: 'Bearbeiten',
           editRow: 'Proxy-Liste',

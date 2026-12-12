@@ -466,7 +466,7 @@ const hu = {
         },
         ssh: {
           description: 'Távoli bejelentkezés engedélyezése SSH-n',
-          tip: 'Az opció engedélyezése előtt állítson be erős jelszót itt: Fiók > Jelszó'
+          tip: 'Az opció bekapcsolása előtt állítson be erős jelszót itt: Felhasználó > Profil > Jelszó'
         },
         sshKeys: {
           section: 'SSH-kulcsok',
@@ -510,8 +510,8 @@ const hu = {
           description: 'Ennyi idő után új bejelentkezést kér'
         },
         mdns: {
-          description: 'Engedélyezze az mDNS felderítési szolgáltatást',
-          tip: 'Lehetővé teszi az eszköz elérését a .local nevén. Nem szükséges, ha IP-címmel csatlakozik, vagy a DNS már feloldja a gépnevet.'
+          description: 'Lehetővé teszi az eszköz elérését a .local nevén',
+          tip: 'Nem szükséges, ha IP-címmel csatlakozik, vagy a DNS már feloldja a gépnevet'
         },
         hdmi: {
           description: 'HDMI/monitor kimenet engedélyezése',
@@ -521,8 +521,7 @@ const hu = {
         hidOnly: 'HID-Only mód',
         hidOnlyDesc:
           'Javítja a gazdagéppel való kompatibilitást, ha az egér vagy a billentyűzet nem válaszol',
-        hidOnlyTip:
-          'A HID-Only mód leállítja a virtuális eszközök emulálását, és csak az alapvető HID vezérlést tartja meg',
+        hidOnlyTip: 'A virtuális eszközök leállnak, csak az alapvető HID-vezérlés marad',
         disk: 'Virtuális lemez',
         diskDesc: 'SD-kártya csatlakoztatása a távoli gazdagéphez',
         diskLocked:
@@ -574,7 +573,7 @@ const hu = {
         },
         tls: {
           description: 'A felület kiszolgálása HTTPS-en',
-          tip: 'Figyelem: A HTTPS használata növelheti a késleltetést, különösen MJPEG videó módban',
+          tip: 'A HTTPS növelheti a késleltetést, különösen MJPEG videómódban',
           restartTitle: 'A szerver újraindul',
           restartDesc:
             'A protokoll módosítása újraindítja a szervert. A böngésző {{seconds}} másodperc után az új címre vált:',
@@ -596,7 +595,7 @@ const hu = {
           title: 'Megbízható proxyk',
           description:
             'Fordított proxyk, amelyeknek az eszköz hisz az ügyfél címének és protokolljának megadásában',
-          tip: 'A listán szereplő cím választja ki azt az ügyfélcímet, amelyet a bejelentkezési korlát és a napló rögzít, ezért csak saját proxykat adjon meg',
+          tip: 'A felsorolt proxy határozza meg, hogy a kliens melyik címét rögzíti a bejelentkezési korlát és a napló, ezért csak saját proxykat adjon meg',
           none: 'Nincs',
           edit: 'Szerkesztés',
           editRow: 'Proxylista',

@@ -466,7 +466,7 @@ const pl = {
         },
         ssh: {
           description: 'Zezwól na zdalne logowanie przez SSH',
-          tip: 'Ustaw silne hasło w Konto > Hasło przed włączeniem tej opcji'
+          tip: 'Przed włączeniem tej opcji ustaw silne hasło w Użytkownik > Profil > Hasło'
         },
         sshKeys: {
           section: 'Klucze SSH',
@@ -509,8 +509,8 @@ const pl = {
           description: 'Zablokuj aktywną sesję po okresie bezczynności'
         },
         mdns: {
-          description: 'Włącz usługę wykrywania mDNS',
-          tip: 'Umożliwia dostęp do urządzenia przez nazwę .local. Niepotrzebne, jeśli łączysz się przez adres IP lub twój DNS już rozwiązuje nazwę hosta.'
+          description: 'Umożliwia dostęp do urządzenia przez nazwę .local',
+          tip: 'Niepotrzebne, jeśli łączysz się przez adres IP lub twój DNS już rozwiązuje nazwę hosta'
         },
         hdmi: {
           description: 'Włącz HDMI/wyjście monitora',
@@ -519,8 +519,7 @@ const pl = {
         },
         hidOnly: 'Tryb HID-Only',
         hidOnlyDesc: 'Poprawia zgodność z hostem, gdy mysz lub klawiatura przestają reagować',
-        hidOnlyTip:
-          'Tryb HID-Only przestaje emulować urządzenia wirtualne i zachowuje tylko podstawową kontrolę HID',
+        hidOnlyTip: 'Urządzenia wirtualne przestają działać, zostaje tylko podstawowa obsługa HID',
         disk: 'Dysk wirtualny',
         diskDesc: 'Zamontuj kartę SD na zdalnym hoście',
         diskLocked: 'Wyłączony, gdy obraz jest zamontowany, a włączenie anuluje zamontowanie',
@@ -569,7 +568,7 @@ const pl = {
         },
         tls: {
           description: 'Udostępniaj interfejs przez HTTPS',
-          tip: 'Uwaga: użycie HTTPS może zwiększyć opóźnienie, szczególnie w trybie wideo MJPEG',
+          tip: 'HTTPS może zwiększyć opóźnienie, zwłaszcza w trybie wideo MJPEG',
           restartTitle: 'Serwer zostanie uruchomiony ponownie',
           restartDesc:
             'Zmiana protokołu uruchamia serwer ponownie. Przeglądarka przełączy się na nowy adres po {{seconds}} sekundach:',
@@ -591,7 +590,7 @@ const pl = {
           title: 'Zaufane serwery proxy',
           description:
             'Odwrotne serwery proxy, którym urządzenie ufa w podawaniu adresu i protokołu klienta',
-          tip: 'Adres z listy wybiera adres klienta zapisywany przez limit logowania i dziennik, więc podawaj tylko serwery proxy, które kontrolujesz',
+          tip: 'Wymieniony serwer proxy decyduje, jaki adres klienta zapisują limit logowania i dziennik, więc wpisuj tylko serwery proxy, które kontrolujesz',
           none: 'Brak',
           edit: 'Edytuj',
           editRow: 'Lista serwerów proxy',

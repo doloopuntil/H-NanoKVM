@@ -461,7 +461,7 @@ const cz = {
         },
         ssh: {
           description: 'Povolit vzdálené přihlášení přes SSH',
-          tip: 'Před zapnutím této možnosti nastavte silné heslo v Účet > Heslo'
+          tip: 'Před zapnutím této možnosti nastavte silné heslo v Uživatel > Profil > Heslo'
         },
         sshKeys: {
           section: 'Klíče SSH',
@@ -504,8 +504,8 @@ const cz = {
           description: 'Po této době znovu vyžadovat přihlášení'
         },
         mdns: {
-          description: 'Povolit službu zjišťování mDNS',
-          tip: 'Umožňuje připojit se k zařízení přes jeho název .local. Není potřeba, pokud se připojujete přes IP adresu nebo váš DNS už název hostitele překládá.'
+          description: 'Umožňuje připojit se k zařízení přes jeho název .local',
+          tip: 'Není potřeba, pokud se připojujete přes IP adresu nebo váš DNS už název hostitele překládá'
         },
         hdmi: {
           description: 'Povolit výstup HDMI/monitor',
@@ -515,8 +515,7 @@ const cz = {
         hidOnly: 'Režim HID-Only',
         hidOnlyDesc:
           'Zlepšuje kompatibilitu s hostitelem, pokud myš nebo klávesnice přestanou reagovat',
-        hidOnlyTip:
-          'Režim HID-Only přestane emulovat virtuální zařízení a ponechá pouze základní ovládání HID',
+        hidOnlyTip: 'Virtuální zařízení se zastaví a zůstane jen základní ovládání HID',
         disk: 'Virtuální disk',
         diskDesc: 'Připojit SD kartu ke vzdálenému hostiteli',
         diskLocked: 'Vypnuto, dokud je připojen obraz, a zapnutím se připojení zruší',
@@ -565,7 +564,7 @@ const cz = {
         },
         tls: {
           description: 'Poskytovat rozhraní přes HTTPS',
-          tip: 'Upozornění: Použití HTTPS může zvýšit latenci, zejména v režimu videa MJPEG',
+          tip: 'HTTPS může zvýšit latenci, zejména v režimu videa MJPEG',
           restartTitle: 'Server se restartuje',
           restartDesc:
             'Změna protokolu restartuje server. Prohlížeč se po {{seconds}} sekundách přepne na novou adresu:',
@@ -587,7 +586,7 @@ const cz = {
           title: 'Důvěryhodné proxy servery',
           description:
             'Reverzní proxy servery, kterým zařízení věří, že hlásí adresu a protokol klienta',
-          tip: 'Uvedená adresa určuje adresu klienta, kterou zaznamenávají limit přihlášení a protokol, proto uvádějte jen proxy servery, které řídíte',
+          tip: 'Uvedený proxy server určuje, kterou adresu klienta zaznamená omezení přihlášení a protokol, proto uvádějte jen proxy servery, které sami spravujete',
           none: 'Žádné',
           edit: 'Upravit',
           editRow: 'Seznam proxy serverů',

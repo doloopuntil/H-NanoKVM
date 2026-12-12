@@ -459,7 +459,7 @@ const en = {
         },
         ssh: {
           description: 'Allow remote login over SSH',
-          tip: 'Set a strong password in Account > Password before enabling this option'
+          tip: 'Set a strong password in User > Profile > Password before enabling this option'
         },
         sshKeys: {
           section: 'SSH keys',
@@ -501,8 +501,8 @@ const en = {
           description: 'Require login again after this long without activity'
         },
         mdns: {
-          description: 'Enable mDNS discovery service',
-          tip: 'Lets you reach this device by its .local name. Not needed if you connect by IP address or your DNS already resolves its hostname.'
+          description: 'Lets you reach this device by its .local name',
+          tip: 'Not needed if you connect by IP address or your DNS already resolves its hostname'
         },
         hdmi: {
           description: 'Enable HDMI/monitor output',
@@ -511,8 +511,7 @@ const en = {
         },
         hidOnly: 'HID-Only mode',
         hidOnlyDesc: 'Improve compatibility with the host if mouse or keyboard stop responding',
-        hidOnlyTip:
-          'HID-Only mode stops emulating virtual devices, retaining only basic HID control',
+        hidOnlyTip: 'Virtual devices stop, leaving only basic HID control',
         disk: 'Virtual disk',
         diskDesc: 'Mount SD card on the remote host',
         diskLocked: 'Off while an image is mounted, and turning it on cancels the mount',
@@ -561,7 +560,7 @@ const en = {
         },
         tls: {
           description: 'Serve the interface over HTTPS',
-          tip: 'Be aware: Using HTTPS can increase latency, especially with MJPEG video mode',
+          tip: 'HTTPS can add latency, especially in MJPEG video mode',
           restartTitle: 'The server will restart',
           restartDesc:
             'The protocol change restarts the server. The browser will switch to the new address after {{seconds}} seconds:',
@@ -583,7 +582,7 @@ const en = {
           title: 'Trusted proxies',
           description:
             'Reverse proxies that the device trusts to report the client address and protocol',
-          tip: 'A listed address chooses the client address that the login limit and the log record, so list only proxies you control',
+          tip: 'A listed proxy decides which client address the login limit and the log record, so list only proxies you control',
           none: 'None',
           edit: 'Edit',
           editRow: 'Proxy list',

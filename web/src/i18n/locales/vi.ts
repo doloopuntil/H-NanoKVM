@@ -458,7 +458,7 @@ const vi = {
         },
         ssh: {
           description: 'Cho phép đăng nhập từ xa qua SSH',
-          tip: 'Đặt mật khẩu mạnh trong Tài khoản > Mật khẩu trước khi bật tùy chọn này'
+          tip: 'Hãy đặt mật khẩu mạnh trong Người dùng > Hồ sơ > Mật khẩu trước khi bật tùy chọn này'
         },
         sshKeys: {
           section: 'Khóa SSH',
@@ -500,8 +500,8 @@ const vi = {
           description: 'Yêu cầu đăng nhập lại sau thời gian này'
         },
         mdns: {
-          description: 'Kích hoạt dịch vụ khám phá mDNS',
-          tip: 'Cho phép truy cập thiết bị này bằng tên .local. Không cần nếu bạn kết nối bằng địa chỉ IP hoặc DNS của bạn đã phân giải được tên máy.'
+          description: 'Cho phép truy cập thiết bị này bằng tên .local',
+          tip: 'Không cần nếu bạn kết nối bằng địa chỉ IP hoặc DNS của bạn đã phân giải được tên máy'
         },
         hdmi: {
           description: 'Kích hoạt HDMI/đầu ra màn hình',
@@ -512,8 +512,7 @@ const vi = {
         hidOnly: 'Chế độ HID-Only',
         hidOnlyDesc:
           'Cải thiện khả năng tương thích với máy chủ nếu chuột hoặc bàn phím ngừng phản hồi',
-        hidOnlyTip:
-          'Chế độ HID-Only ngừng mô phỏng các thiết bị ảo và chỉ giữ lại điều khiển HID cơ bản',
+        hidOnlyTip: 'Các thiết bị ảo ngừng hoạt động, chỉ còn điều khiển HID cơ bản',
         disk: 'Đĩa ảo',
         diskDesc: 'Gắn thẻ SD vào máy chủ từ xa',
         diskLocked: 'Tắt khi đang gắn image, và bật sẽ hủy việc gắn',
@@ -562,7 +561,7 @@ const vi = {
         },
         tls: {
           description: 'Phục vụ giao diện qua HTTPS',
-          tip: 'Lưu ý: Sử dụng HTTPS có thể tăng độ trễ, đặc biệt trong chế độ video MJPEG',
+          tip: 'HTTPS có thể làm tăng độ trễ, đặc biệt ở chế độ video MJPEG',
           restartTitle: 'Máy chủ sẽ khởi động lại',
           restartDesc:
             'Việc thay đổi giao thức sẽ khởi động lại máy chủ. Trình duyệt sẽ chuyển sang địa chỉ mới sau {{seconds}} giây:',
@@ -583,7 +582,7 @@ const vi = {
           section: 'Proxy ngược',
           title: 'Proxy tin cậy',
           description: 'Proxy ngược mà thiết bị tin cậy để báo địa chỉ và giao thức của máy khách',
-          tip: 'Địa chỉ trong danh sách quyết định địa chỉ máy khách mà giới hạn đăng nhập và nhật ký ghi lại, vì vậy chỉ thêm các proxy do bạn kiểm soát',
+          tip: 'Proxy trong danh sách quyết định địa chỉ máy khách nào được giới hạn đăng nhập và nhật ký ghi lại, vì vậy chỉ liệt kê các proxy do bạn kiểm soát',
           none: 'Không có',
           edit: 'Sửa',
           editRow: 'Danh sách proxy',

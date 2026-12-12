@@ -464,7 +464,7 @@ const id = {
         },
         ssh: {
           description: 'Izinkan login jarak jauh lewat SSH',
-          tip: 'Tetapkan kata sandi yang kuat di Akun > Kata sandi sebelum mengaktifkan opsi ini'
+          tip: 'Setel kata sandi yang kuat di Pengguna > Profil > Kata sandi sebelum mengaktifkan opsi ini'
         },
         sshKeys: {
           section: 'Kunci SSH',
@@ -507,8 +507,8 @@ const id = {
           description: 'Minta login lagi setelah waktu ini'
         },
         mdns: {
-          description: 'Aktifkan layanan penemuan mDNS',
-          tip: 'Memungkinkan perangkat ini dijangkau lewat nama .local. Tidak diperlukan jika Anda terhubung lewat alamat IP atau DNS Anda sudah meresolusi nama host.'
+          description: 'Memungkinkan perangkat ini dijangkau lewat nama .local',
+          tip: 'Tidak diperlukan jika Anda terhubung lewat alamat IP atau DNS Anda sudah meresolusi nama host'
         },
         hdmi: {
           description: 'Aktifkan keluaran HDMI/monitor',
@@ -518,8 +518,7 @@ const id = {
         hidOnly: 'Mode HID-Only',
         hidOnlyDesc:
           'Meningkatkan kompatibilitas dengan host jika mouse atau keyboard berhenti merespons',
-        hidOnlyTip:
-          'Mode HID-Only berhenti meniru perangkat virtual dan hanya mempertahankan kontrol dasar HID',
+        hidOnlyTip: 'Perangkat virtual berhenti, hanya kontrol HID dasar yang tersisa',
         disk: 'Disk virtual',
         diskDesc: 'Pasang kartu SD pada host jarak jauh',
         diskLocked: 'Mati saat image terpasang, dan mengaktifkannya membatalkan pemasangan',
@@ -569,7 +568,7 @@ const id = {
         },
         tls: {
           description: 'Sajikan antarmuka lewat HTTPS',
-          tip: 'Perhatian: Menggunakan HTTPS dapat meningkatkan latensi, terutama pada mode video MJPEG',
+          tip: 'HTTPS dapat menambah latensi, terutama pada mode video MJPEG',
           restartTitle: 'Server akan dimulai ulang',
           restartDesc:
             'Perubahan protokol memulai ulang server. Browser akan beralih ke alamat baru setelah {{seconds}} detik:',
@@ -591,7 +590,7 @@ const id = {
           title: 'Proxy tepercaya',
           description:
             'Proxy terbalik yang dipercaya perangkat untuk melaporkan alamat dan protokol klien',
-          tip: 'Alamat dalam daftar menentukan alamat klien yang dicatat oleh batas login dan log, jadi cantumkan hanya proxy yang Anda kendalikan',
+          tip: 'Proxy yang terdaftar menentukan alamat klien mana yang dicatat oleh batas login dan log, jadi daftarkan hanya proxy yang Anda kelola',
           none: 'Tidak ada',
           edit: 'Ubah',
           editRow: 'Daftar proxy',

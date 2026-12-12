@@ -466,7 +466,7 @@ const es = {
         },
         ssh: {
           description: 'Permitir el inicio de sesión remoto por SSH',
-          tip: 'Establece una contraseña segura en Cuenta > Contraseña antes de activar esta opción'
+          tip: 'Establezca una contraseña segura en Usuario > Perfil > Contraseña antes de activar esta opción'
         },
         sshKeys: {
           section: 'Claves SSH',
@@ -510,8 +510,8 @@ const es = {
           description: 'Pedir iniciar sesión de nuevo después de este tiempo'
         },
         mdns: {
-          description: 'Habilitar servicio de descubrimiento mDNS',
-          tip: 'Permite acceder a este dispositivo por su nombre .local. No es necesario si te conectas por dirección IP o si tu DNS ya resuelve su nombre de host.'
+          description: 'Permite acceder a este dispositivo por su nombre .local',
+          tip: 'No es necesario si te conectas por dirección IP o si tu DNS ya resuelve su nombre de host'
         },
         hdmi: {
           description: 'Habilitar salida HDMI/monitor',
@@ -522,8 +522,7 @@ const es = {
         hidOnly: 'Modo HID-Only',
         hidOnlyDesc:
           'Mejora la compatibilidad con el host si el ratón o el teclado dejan de responder',
-        hidOnlyTip:
-          'El modo HID-Only deja de emular dispositivos virtuales y conserva solo el control básico HID',
+        hidOnlyTip: 'Los dispositivos virtuales se detienen y solo queda el control HID básico',
         disk: 'Disco virtual',
         diskDesc: 'Montar la tarjeta SD en el host remoto',
         diskLocked: 'Desactivado mientras hay una imagen montada, y activarlo cancela el montaje',
@@ -572,7 +571,7 @@ const es = {
         },
         tls: {
           description: 'Servir la interfaz por HTTPS',
-          tip: 'Aviso: Usar HTTPS puede aumentar la latencia, especialmente en modo de vídeo MJPEG',
+          tip: 'HTTPS puede aumentar la latencia, sobre todo en el modo de vídeo MJPEG',
           restartTitle: 'El servidor se reiniciará',
           restartDesc:
             'El cambio de protocolo reinicia el servidor. El navegador cambiará a la nueva dirección después de {{seconds}} segundos:',
@@ -594,7 +593,7 @@ const es = {
           title: 'Proxies de confianza',
           description:
             'Proxies inversos en los que el dispositivo confía para informar de la dirección y el protocolo del cliente',
-          tip: 'Una dirección de la lista elige la dirección del cliente que registran el límite de inicios de sesión y el registro, así que incluye solo proxies que controles',
+          tip: 'Un proxy de la lista decide qué dirección de cliente registran el límite de inicios de sesión y el registro, así que incluya solo proxies que controle',
           none: 'Ninguno',
           edit: 'Editar',
           editRow: 'Lista de proxies',

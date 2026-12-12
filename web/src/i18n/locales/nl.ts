@@ -468,7 +468,7 @@ const nl = {
         },
         ssh: {
           description: 'Inloggen op afstand via SSH toestaan',
-          tip: 'Stel een sterk wachtwoord in via Account > Wachtwoord voordat u deze optie inschakelt'
+          tip: 'Stel een sterk wachtwoord in bij Gebruiker > Profiel > Wachtwoord voordat u deze optie inschakelt'
         },
         sshKeys: {
           section: 'SSH-sleutels',
@@ -511,8 +511,8 @@ const nl = {
           description: 'Na deze tijd opnieuw aanmelden vereisen'
         },
         mdns: {
-          description: 'Schakel de mDNS detectieservice in',
-          tip: 'Maakt het apparaat bereikbaar via zijn .local-naam. Niet nodig als u verbinding maakt via IP-adres of uw DNS de hostnaam al omzet.'
+          description: 'Maakt het apparaat bereikbaar via zijn .local-naam',
+          tip: 'Niet nodig als u verbinding maakt via IP-adres of uw DNS de hostnaam al omzet'
         },
         hdmi: {
           description: 'Schakel HDMI/monitoruitgang in',
@@ -523,8 +523,7 @@ const nl = {
         hidOnly: 'HID-Only-modus',
         hidOnlyDesc:
           'Verbetert de compatibiliteit met de host als muis of toetsenbord niet meer reageren',
-        hidOnlyTip:
-          'De HID-Only-modus stopt met het emuleren van virtuele apparaten en behoudt alleen de basisbesturing van HID',
+        hidOnlyTip: 'Virtuele apparaten stoppen, alleen basale HID-besturing blijft over',
         disk: 'Virtuele schijf',
         diskDesc: 'SD-kaart koppelen aan de externe host',
         diskLocked: 'Uit zolang een image is gekoppeld, en aanzetten breekt het koppelen af',
@@ -574,7 +573,7 @@ const nl = {
         },
         tls: {
           description: 'De interface aanbieden via HTTPS',
-          tip: 'Let op: HTTPS gebruiken kan de latentie verhogen, vooral in MJPEG-videomodus',
+          tip: 'HTTPS kan de latentie verhogen, vooral in de MJPEG-videomodus',
           restartTitle: 'De server wordt opnieuw opgestart',
           restartDesc:
             'De protocolwijziging start de server opnieuw op. De browser schakelt na {{seconds}} seconden over naar het nieuwe adres:',
@@ -596,7 +595,7 @@ const nl = {
           title: "Vertrouwde proxy's",
           description:
             "Reverse proxy's die het apparaat vertrouwt voor het adres en protocol van de client",
-          tip: "Een adres in de lijst bepaalt het clientadres dat de inlogbeperking en het logboek vastleggen, dus neem alleen proxy's op die u zelf beheert",
+          tip: "Een vermelde proxy bepaalt welk clientadres de aanmeldlimiet en het logboek vastleggen, dus vermeld alleen proxy's die u zelf beheert",
           none: 'Geen',
           edit: 'Bewerken',
           editRow: 'Proxylijst',
