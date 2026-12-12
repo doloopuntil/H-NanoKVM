@@ -336,7 +336,7 @@ export const Certificate = forwardRef<SystemActionHandle, CertificateProps>(
                 ? t('settings.network.certificate.domainTailscale')
                 : undefined
             }
-            value={draft.source === 'tailscale' ? info.tailscaleDomain : draft.domain}
+            value={draft.source === 'tailscale' ? info.tailscaleDomain : undefined}
           />
         )}
 
@@ -356,7 +356,7 @@ export const Certificate = forwardRef<SystemActionHandle, CertificateProps>(
             />
           </SettingRow>
         ) : (
-          <InfoRow label={t('settings.network.certificate.email')} value={draft.email} />
+          <InfoRow label={t('settings.network.certificate.email')} />
         )}
 
         {(info.currentNotAfter !== null ||
