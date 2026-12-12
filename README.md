@@ -15,7 +15,7 @@ instead of the Go one, a current Buildroot and Linux 6.18 base, signed
 updates, and a locked-down default configuration. It builds on
 [woffko/Hardened_NanoKVM](https://github.com/woffko/Hardened_NanoKVM),
 with several performance improvements ported from 
-[dormancygrace/NanoKVM-OS](https://github.com/dormancygrace/NanoKVM-OS) by dormancygrace.
+[dormancygrace/NanoKVM-OS](https://github.com/dormancygrace/NanoKVM-OS).
 
 > [!NOTE]
 > This is beta firmware. The current versions are **application 1.0.5 and system 1.0.5**,
