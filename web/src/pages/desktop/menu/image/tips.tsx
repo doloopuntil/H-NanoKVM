@@ -10,6 +10,20 @@ export const Tips = () => {
 
   const items: CollapseProps['items'] = [
     {
+      key: '0',
+      label: t('image.addImage'),
+      children: (
+        <>
+          <p className="my-2 pl-5 text-sm text-neutral-400">{t('image.tips.webNote')}</p>
+          <ul className="my-2 list-decimal pl-10">
+            <li>{t('image.tips.web1')}</li>
+            <li>{t('image.tips.web2')}</li>
+            <li>{t('image.tips.web3')}</li>
+          </ul>
+        </>
+      )
+    },
+    {
       key: '1',
       label: 'USB',
       children: (
@@ -50,12 +64,14 @@ export const Tips = () => {
 
   return (
     <>
-      <div
-        className="flex cursor-pointer items-center gap-1 text-neutral-500 hover:text-blue-500"
+      <button
+        type="button"
+        aria-label={t('common.help')}
+        className="flex cursor-pointer text-neutral-500 hover:text-neutral-300"
         onClick={() => setIsModalOpen(true)}
       >
         <CircleQuestionMarkIcon size={16} />
-      </div>
+      </button>
 
       <Modal
         title={t('image.tips.title')}
@@ -68,7 +84,7 @@ export const Tips = () => {
           accordion
           items={items}
           bordered={false}
-          defaultActiveKey={['1']}
+          defaultActiveKey={['0']}
           style={{ backgroundColor: 'transparent' }}
         />
       </Modal>

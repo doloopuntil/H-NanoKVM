@@ -37,7 +37,6 @@ const ko = {
       differentPassword: '비밀번호가 서로 일치하지 않습니다',
       illegalUsername: '사용자 이름에 사용할 수 없는 문자가 있습니다',
       illegalPassword: '비밀번호는 8자 이상이어야 하며 따옴표나 슬래시를 포함할 수 없습니다',
-      forgetPassword: '비밀번호 분실',
       ok: '확인',
       cancel: '취소',
       loginButtonText: '로그인',
@@ -48,7 +47,7 @@ const ko = {
       setupButtonText: '계정 만들기',
       tips: {
         noPasswordReset:
-          '이 이미지는 BOOT 버튼을 통한 암호 재설정을 지원하지 않습니다. 암호를 잃어버리면 SD 카드를 다시 기록하고 새 계정을 만드세요.',
+          '이 시스템에서는 BOOT 버튼으로도 비밀번호를 초기화할 수 없습니다. 비밀번호를 잃어버리면 SD 카드를 다시 기록하고 새 계정을 만드세요.',
         change: '웹 로그인 비밀번호와 SSH 로그인용 루트 비밀번호가 변경됩니다'
       },
       placeholderCurrentPassword: '현재 비밀번호',
@@ -95,7 +94,7 @@ const ko = {
       videoDirectTips: '이 모드를 사용하려면 "설정 > 네트워크 > 서비스"에서 HTTPS를 활성화하세요',
       videoWebrtcBlockedByFirewall:
         'H.264 WebRTC는 제한 및 파라노이드 방화벽 모드에서 비활성화됩니다',
-      transferRunningTitle: '이미지 전송 중',
+      transferRunningTitle: '비디오 모드를 변경할까요?',
       transferRunningDesc:
         '비디오 모드를 변경하면 페이지가 다시 로드되어 진행 중인 이미지 업로드 또는 다운로드가 취소됩니다.',
       transferRunningOk: '모드 변경',
@@ -157,11 +156,11 @@ const ko = {
         save: '저장',
         captureTips: 'Windows 키와 같은 시스템 수준 키를 캡처하려면 전체 화면 권한이 필요합니다',
         enterFullScreen: '전체 화면 모드를 전환합니다',
-        removeConfirm: '이 단축키를 정말로 제거합니까?'
+        removeConfirm: '이 단축키를 제거할까요?'
       },
       leaderKey: {
         title: '리더 키',
-        desc: '브라우저 제한을 우회하고 시스템 바로가기를 원격 호스트에 직접 보냅니다',
+        desc: '브라우저 제한을 우회하고 시스템 바로가기를 원격 호스트에 직접 보냅니다.',
         simultaneous: {
           title: '동시 모드',
           desc1: '리더 키를 누른 상태에서 단축키를 누르세요.',
@@ -214,12 +213,13 @@ const ko = {
       resetHid: 'HID 초기화',
       hidOnly: {
         title: 'HID-Only 모드',
-        desc: '마우스나 키보드가 응답하지 않고 HID를 재설정해도 해결되지 않으면 기기와 호스트 간의 호환성 문제일 수 있습니다.',
-        tip1: 'HID-Only 모드를 활성화하면 가상 디스크와 가상 네트워크가 마운트 해제됩니다',
-        tip2: 'HID-Only 모드에서는 이미지 마운트가 비활성화됩니다',
-        tip3: '모드 전환 후 기기가 자동으로 재부팅됩니다',
+        enableDesc:
+          '가상 디스크와 가상 네트워크가 꺼지고 이미지 마운트가 비활성화됩니다. 모드를 적용하기 위해 기기가 재부팅됩니다.',
+        disableDesc: '모드를 적용하기 위해 기기가 재부팅됩니다.',
         enable: 'HID-Only 모드 활성화',
-        disable: 'HID-Only 모드 비활성화'
+        enableConfirmTitle: 'HID-Only 모드를 활성화할까요?',
+        disable: 'HID-Only 모드 비활성화',
+        disableConfirmTitle: 'HID-Only 모드를 비활성화할까요?'
       }
     },
     image: {
@@ -236,18 +236,20 @@ const ko = {
       mountDesc:
         '일부 시스템에서는 이미지를 마운트하기 전에 원격 호스트에서 가상 디스크를 제거해야 합니다',
       diskOnWarn:
-        '이미지를 마운트하면 가상 디스크가 꺼지고 컴퓨터에서 /data에 접근할 수 없게 됩니다. 계속하시겠습니까?',
+        '이미지를 마운트하면 가상 디스크가 꺼지고 컴퓨터에서 /data에 접근할 수 없게 됩니다.',
       diskOffWarn:
-        '가상 디스크가 꺼져 있어 이미지를 마운트하려면 먼저 켜야 합니다. 컴퓨터의 USB 장치가 다시 연결됩니다. 계속하시겠습니까?',
+        '가상 디스크가 꺼져 있으므로 이미지를 마운트하면 켜집니다. 컴퓨터가 USB 장치를 다시 인식합니다.',
       unmountFailed: '언마운트 실패',
       unmountDesc:
         '일부 시스템에서는 이미지를 언마운트하기 전에 원격 호스트에서 수동으로 제거하여야 합니다',
       forceEject: '강제 제거',
+      forceEjectConfirmTitle: '이미지를 강제로 제거할까요?',
       forceEjectConfirm:
-        '호스트가 광학 드라이브를 잠갔습니다. 강제로 제거하면 가상 USB 장치가 잠시 연결 해제되므로 키보드와 마우스도 잠시 연결이 끊길 수 있습니다. 계속하시겠습니까?',
+        '호스트가 광학 드라이브를 잠갔습니다. 강제로 제거하면 가상 USB 장치가 잠시 연결 해제되므로 키보드와 마우스도 잠시 연결이 끊길 수 있습니다.',
       usbReconnect: 'USB 다시 연결',
+      usbReconnectConfirmTitle: 'USB를 다시 연결할까요?',
       usbReconnectConfirm:
-        '원격 호스트가 미디어 변경을 인식하지 못했을 때만 USB gadget을 다시 연결하세요. 키보드와 마우스가 잠시 끊길 수 있습니다.',
+        '호스트가 미디어 변경을 인식하지 못한 경우에만 사용하세요. 키보드와 마우스가 잠시 연결이 끊길 수 있습니다.',
       usbReconnectSuccess: 'USB가 다시 연결됨',
       usbReconnectFailed: 'USB 다시 연결 실패',
       addImage: '이미지 추가',
@@ -259,10 +261,16 @@ const ko = {
       download: '다운로드',
       upload: '업로드',
       mountTitle: '이미지 마운트',
+      mountConfirmTitle: '이미지를 마운트할까요?',
       deleteTitle: '이미지 삭제',
-      deleteConfirm: '이 이미지를 제거하시겠습니까?',
+      deleteConfirm: '이 이미지를 삭제할까요?',
       tips: {
         title: '업로드 방법',
+        webNote: '가상 디스크가 꺼져 있어야 합니다. 켜져 있으면 대화상자에서 끌 수 있습니다.',
+        web1: '이미지 추가를 선택한 다음, 상자에 파일을 놓거나 상자를 클릭하여 파일을 선택하세요.',
+        web2:
+          '또는 이미지를 내려받을 링크를 입력하세요. 원격 ISO 다운로드는 설정 > 사용자 > 환경설정에서 켜져 있어야 합니다. SHA-256 체크섬은 선택 사항이며 다운로드를 검증합니다.',
+        web3: '업로드 또는 다운로드를 선택하세요. 대화상자를 닫아도 전송은 계속됩니다.',
         usb1: 'USB를 통해 기기를 컴퓨터에 연결하세요.',
         usb2: '설정 > 장치 > 가상 디스크에서 가상 디스크가 마운트되었는지 확인하세요.',
         usb3: '컴퓨터에서 가상 디스크를 열고 이미지 파일을 가상 디스크의 루트 디렉토리로 복사하세요.',
@@ -270,7 +278,7 @@ const ko = {
         scp2: '컴퓨터에서 터미널을 열고 SCP 명령을 사용하여 이미지 파일을 기기의 /data 디렉터리에 업로드하세요.',
         scp3: '예시: scp [이미지 파일 경로] root@[기기 IP 주소]:/data',
         tfCard: 'SD 카드',
-        tf1: '이 방법은 Linux 시스템에서 지원됩니다',
+        tf1: '이 방법은 Linux에서만 사용할 수 있습니다.',
         tf2: '기기에서 SD 카드를 꺼냅니다. FULL 버전은 먼저 케이스를 분해하세요.',
         tf3: 'SD 카드를 카드 리더기에 삽입하고 컴퓨터에 연결하세요.',
         tf4: '이미지 파일을 SD 카드의 /data 디렉터리에 복사하세요.',
@@ -283,14 +291,14 @@ const ko = {
       run: '실행',
       runBackground: '백그라운드에서 실행',
       runFailed: '실행 실패',
-      delDesc: '이 파일을 정말로 삭제합니까?',
+      delDesc: '이 파일을 삭제할까요?',
       delete: '삭제',
       close: '닫기',
       unlockDesc:
         '스크립트는 기기에서 root로 실행됩니다. 스크립트를 교체하거나 실행하려면 웹 계정 비밀번호를 입력하세요.',
-      unreviewedTitle: '확인하지 않은 스크립트',
+      unreviewedTitle: '확인하지 않은 스크립트를 실행할까요?',
       unreviewedDesc:
-        '이 스크립트는 새로 추가되었거나 마지막 실행 이후 교체되었습니다. 세션을 가진 누구나 업로드했을 수 있으므로 root로 실행하기 전에 터미널에서 내용을 확인하세요.',
+        '이 스크립트는 새로 추가되었거나 마지막 실행 이후 교체되었습니다. 이 세션을 가진 누구나 업로드했을 수 있으므로 root로 실행하기 전에 터미널에서 내용을 확인하세요.',
       terminalRequired:
         '스크립트에는 웹 터미널 접근이 필요합니다. 먼저 설정에서 터미널을 활성화하세요.'
     },
@@ -329,7 +337,7 @@ const ko = {
       showAddress: '주소 표시',
       showName: '이름 표시',
       rename: '이름 변경',
-      removeConfirm: '이 주소를 정말로 제거합니까?'
+      removeConfirm: '이 주소를 제거할까요?'
     },
     download: {
       input: '원격 이미지 URL',
@@ -339,7 +347,6 @@ const ko = {
       diskShared: '이미지 다운로드를 사용하려면 가상 디스크를 끄세요',
       mountedImage:
         '이 이미지는 마운트되어 있으니 같은 이름의 파일을 업로드하기 전에 마운트를 해제하세요',
-      diskOff: '가상 디스크 끄기',
       uploadbox: '여기에 파일을 놓거나 클릭하여 선택하세요',
       inputfile: '이미지 파일',
       NoISO: '이미지 없음',
@@ -367,8 +374,8 @@ const ko = {
       reset: '리셋',
       powerShort: '전원 버튼: 짧게 누르기',
       powerLong: '전원 버튼: 길게 누르기',
-      resetConfirm: '리셋 작업을 실행하시겠습니까?',
-      powerConfirm: '전원 작업을 실행하시겠습니까?',
+      resetConfirm: '리셋 버튼을 누를까요?',
+      powerConfirm: '전원 버튼을 누를까요?',
       okBtn: '네',
       cancelBtn: '아니오'
     },
@@ -396,7 +403,7 @@ const ko = {
         languageDesc: '인터페이스 언어',
         webTitle: '웹 제목',
         webTitleDesc: '브라우저 탭에 표시되는 제목',
-        deviceWide: '내 계정만이 아니라 장치 전체에 적용됩니다',
+        deviceWide: '이 계정만이 아니라 장치 전체에 적용됩니다',
         layoutMode: '인터페이스 레이아웃',
         layoutModeDesc: '이 브라우저에서 휴대폰/터치 레이아웃 사용',
         layoutAuto: '자동',
@@ -418,12 +425,12 @@ const ko = {
           icons: '하위 메뉴 아이콘',
           terminalWarningTitle: '웹 터미널을 활성화할까요?',
           terminalWarningDesc:
-            '터미널은 브라우저에서 root shell을 엽니다. 신뢰할 수 있는 네트워크에서만 활성화하고 사용 후 끄세요.',
+            '터미널을 사용하면 브라우저에서 기기를 완전히 제어할 수 있습니다. 신뢰할 수 있는 네트워크에서만 켜고, 사용이 끝나면 끄세요.',
           terminalWarningConfirm: '활성화',
           remoteDownload: '원격 ISO 다운로드',
           remoteDownloadWarningTitle: '원격 ISO 다운로드를 활성화할까요?',
           remoteDownloadWarningDesc:
-            '기기는 URL에서 ISO를 가져와 /data에 기록합니다. 신뢰할 수 있는 URL에만 활성화하고 완료 후 끄세요.',
+            '기기가 링크에서 ISO를 내려받아 /data에 저장합니다. 신뢰할 수 있는 링크에만 켜고, 사용이 끝나면 끄세요.',
           remoteDownloadWarningConfirm: '활성화'
         }
       },
@@ -509,15 +516,17 @@ const ko = {
         },
         hidOnly: 'HID-Only 모드',
         hidOnlyDesc: '마우스나 키보드가 응답하지 않을 때 호스트와의 호환성을 높입니다',
-        hidOnlyTip: '가상 장치가 중지되고 기본 HID 제어만 남습니다',
+        hidOnlyTip: '가상 장치가 중지되고 키보드와 마우스만 남습니다',
         disk: '가상 디스크',
         diskDesc: '원격 호스트에 SD 카드를 마운트합니다',
         diskLocked: '이미지가 마운트된 동안 꺼짐이며, 켜면 마운트가 해제됩니다',
         diskEnable: '가상 디스크 활성화',
+        diskEnableConfirmTitle: '가상 디스크를 활성화할까요?',
         networkChange: '가상 네트워크 변경',
-        diskCancelMount: '가상 디스크를 활성화하면 마운트된 이미지가 해제됩니다. 계속하시겠습니까?',
+        networkChangeConfirmTitle: '가상 네트워크를 변경할까요?',
+        diskCancelMount: '가상 디스크를 활성화하면 마운트된 이미지가 해제됩니다.',
         networkCancelMount:
-          '가상 네트워크를 변경하면 USB 연결이 다시 시작됩니다. 마운트된 이미지가 해제되고 가상 디스크가 활성화됩니다. 계속하시겠습니까?',
+          '가상 네트워크를 변경하면 USB 연결이 다시 시작됩니다. 마운트된 이미지가 해제되고 가상 디스크가 활성화됩니다.',
         diskTransferRunning:
           '이미지 전송이 진행 중입니다. 완료될 때까지 기다린 후 가상 디스크를 활성화하세요.',
         network: '가상 네트워크',
@@ -535,9 +544,9 @@ const ko = {
           systemUpdate: '시스템 업데이트'
         },
         reboot: '재부팅',
-        rebootDesc: '기기를 재부팅하시겠습니까?',
+        rebootDesc: '기기를 재부팅할까요?',
         poweroff: '전원 끄기',
-        poweroffDesc: '기기의 전원을 끄시겠습니까?'
+        poweroffDesc: '기기 전원을 끌까요?'
       },
       network: {
         title: 'IP & DNS',
@@ -548,18 +557,18 @@ const ko = {
           description: 'Wi-Fi 설정',
           apMode: 'AP 모드가 활성화되었습니다. QR 코드를 스캔하여 Wi-Fi에 연결하세요',
           connect: 'Wi-Fi 연결',
-          connectDesc1: '네트워크 SSID와 비밀번호를 입력하세요',
-          disconnect: '네트워크 연결을 끊으시겠습니까?',
+          connectDesc1: '네트워크 이름과 비밀번호를 입력하세요.',
+          disconnect: '이 네트워크 연결을 끊을까요?',
           disconnectBtn: '연결 해제',
           connected: '연결됨',
-          ssid: '이름',
+          ssid: '네트워크 이름',
           password: '비밀번호',
           joinBtn: '연결'
         },
         tls: {
           description: 'HTTPS로 인터페이스 제공',
           tip: 'HTTPS는 지연 시간을 늘릴 수 있으며, 특히 MJPEG 비디오 모드에서 그렇습니다',
-          restartTitle: '서버가 다시 시작됩니다',
+          restartTitle: '서버를 다시 시작할까요?',
           restartDesc:
             '프로토콜을 변경하면 서버가 다시 시작됩니다. 브라우저는 {{seconds}}초 후 새 주소로 전환됩니다:',
           restartOk: '적용 후 다시 시작',
@@ -586,7 +595,7 @@ const ko = {
           editTitle: '신뢰하는 프록시 편집',
           editDescription: '목록에 프록시를 추가하거나 제거합니다',
           dialogDescription:
-            '각 리버스 프록시의 주소를 이 장치에서 보이는 대로 입력하거나 10.0.0.0/24 같은 범위를 입력하세요. 목록에 있는 프록시는 사용할 클라이언트 주소와 프로토콜을 장치에 알려 줍니다. 프록시가 전달하는 내용은 그대로 믿으므로 직접 관리하는 프록시만 추가하세요.'
+            '각 리버스 프록시를 이 기기에서 보이는 대로 주소 또는 10.0.0.0/24 같은 범위로 입력하세요. 기기는 목록에 있는 프록시가 클라이언트에 대해 알려 주는 내용을 신뢰하므로, 직접 관리하는 프록시만 등록하세요.'
         },
         certificate: {
           title: '인증서',
@@ -618,7 +627,7 @@ const ko = {
           applyTailscale:
             '장치가 Tailscale에서 인증서를 받아 옵니다. 최대 1분이 걸릴 수 있습니다. 요청이 실패하면 현재 인증서를 계속 사용합니다.',
           applySelfSigned: '장치가 자체 서명 인증서로 돌아갑니다. 브라우저에 경고가 표시됩니다.',
-          openTitle: '새 주소 열기',
+          openTitle: '새 주소를 열까요?',
           openDesc:
             '인증서가 준비되었습니다. 아래 주소를 열고 로그인하여 유지하세요. 3분 안에 확인하지 않으면 이전 인증서로 돌아갑니다.',
           openOk: '열기',
@@ -803,25 +812,28 @@ const ko = {
             httpsOnly: 'HTTPS만'
           },
           moderate: {
-            apply: '보통으로 전환'
+            apply: '보통으로 전환',
+            confirmTitle: '보통 모드로 전환할까요?',
+            confirmDesc:
+              '로컬 네트워크의 기기만 이 기기에 새 연결을 열 수 있습니다. 나가는 트래픽은 계속 열려 있습니다.'
           },
           restricted: {
-            enable: '제한 활성화',
-            confirmTitle: '제한 모드를 활성화할까요?',
+            enable: '제한으로 전환',
+            confirmTitle: '제한 모드로 전환할까요?',
             confirmDesc:
-              'HTTPS와 SSH의 수신 관리자 접근은 private IPv4, IPv4 link-local/loopback, IPv6 link-local 또는 IPv6 loopback 원본 범위로 제한됩니다. 공용 원본 범위는 허용되지 않습니다. 송신 DNS, NTP, 원격 syslog, 온라인 업데이트, DHCP, 기존 연결, 필수 IPv6 제어 트래픽은 계속 사용할 수 있습니다. WebRTC/ICE UDP 및 기타 수신/송신 트래픽은 차단됩니다.'
+              'HTTPS와 SSH는 로컬 네트워크의 기기만 접속할 수 있습니다. 나가는 DNS, 시간 동기화, 로그, 업데이트는 계속 사용할 수 있습니다. WebRTC와 그 밖의 모든 트래픽은 차단됩니다.'
           },
           paranoid: {
-            enable: '파라노이드 활성화',
-            confirmTitle: '파라노이드 모드를 활성화할까요?',
+            enable: '파라노이드로 전환',
+            confirmTitle: '파라노이드 모드로 전환할까요?',
             confirmDesc:
-              'Private IPv4, IPv4 link-local/loopback, IPv6 link-local 또는 IPv6 loopback 원본 범위의 HTTPS 접근만 남습니다. SSH, HTTP, mDNS, NTP, GitHub 다운로드 및 기타 트래픽은 최소 DHCP/IPv6 제어 트래픽을 제외하고 차단됩니다.'
+              '로컬 네트워크의 HTTPS만 열려 있습니다. SSH, 온라인 업데이트, 그 밖의 모든 트래픽은 차단됩니다.'
           },
           baseline: {
             apply: '베이스라인으로 전환',
-            confirmTitle: '개방형 베이스라인 모드로 전환할까요?',
+            confirmTitle: '베이스라인 모드로 전환할까요?',
             confirmDesc:
-              '방화벽 서비스는 계속 활성화되지만 로컬 전용 소스 범위 제한이 해제됩니다. 네트워크가 라우팅하는 경우 공용 소스 범위에서 노출된 기기 서비스에 접근할 수 있습니다.'
+              '방화벽은 켜져 있지만, 네트워크를 통해 기기에 접근할 수 있는 사람은 누구나 기기의 서비스에 연결할 수 있습니다.'
           },
           publicHttps: {
             title: '공개 웹 접속',
@@ -1012,7 +1024,6 @@ const ko = {
         bootDesc: '지금 그리고 기기가 부팅될 때마다 Tailscale을 시작하며, 끄면 중지됩니다',
         stopConfirm: '서비스가 중지되고 자동으로 시작되지 않습니다. 이 KVM은 더 이상 Tailscale 네트워크로 접속할 수 없습니다.',
         startTimeout: 'Tailscale 시작이 오래 걸리고 있습니다. 잠시 후 다시 확인하세요',
-        loading: '불러오는 중...',
         notInstall: 'Tailscale이 설치되어 있지 않습니다',
         install: '설치',
         installing: '설치중',
@@ -1025,7 +1036,7 @@ const ko = {
         upTailscaled: 'tailscaled를 기기의 /usr/sbin/ 경로에 업로드하세요',
         refresh: '현재 페이지 새로고침',
         notRunning: 'Tailscale이 실행 중이 아닙니다. 시작하려면 "서비스 자동 시작" 옵션을 켜세요.',
-        notLogin: '이 기기는 아직 연동되지 않았습니다. 로그인하여 계정에 연동하세요.',
+        notLogin: '이 기기는 아직 연동되지 않았습니다. 로그인하여 Tailscale 계정에 연동하세요.',
         urlPeriod: '이 주소는 10분간 유효합니다',
         loginAt: '다음 주소에서 로그인하세요',
         login: '로그인',
@@ -1034,9 +1045,9 @@ const ko = {
         deviceIP: '장치 IP',
         account: '계정',
         logout: '로그아웃',
-        logoutDesc: '정말로 로그아웃 하시겠습니까?',
+        logoutDesc: 'Tailscale에서 로그아웃할까요?',
         uninstall: '제거',
-        uninstallDesc: '정말로 Tailscale을 제거할까요?',
+        uninstallDesc: 'Tailscale을 제거할까요?',
         okBtn: '네',
         cancelBtn: '아니오'
       },
@@ -1082,11 +1093,10 @@ const ko = {
           install: '설치',
           installFailed: '설치 실패',
           installConfirmTitle: '시스템 업데이트를 설치할까요?',
-          installConfirmDesc: '검증된 번들의 기본 시스템 파일로 교체합니다. 재부팅이 필요합니다.',
+          installConfirmDesc: '시스템 파일이 검증된 번들로 교체됩니다. 재부팅이 필요합니다.',
           rawInstallConfirmDesc:
-            '이 검증된 번들은 raw boot/rootfs 이미지를 SD 카드 파티션에 쓰고 자동으로 재부팅합니다. 쓰기에는 몇 분이 걸릴 수 있으니 전원을 유지하세요.',
-          rawInstallWarning:
-            'Raw 파티션 업데이트에는 자동 rollback이 없습니다. 부팅이 실패하면 SD 카드를 수동으로 복구하세요.',
+            '시스템을 SD 카드에 기록한 뒤 재부팅합니다. 몇 분 걸리므로 전원을 연결한 상태로 두세요.',
+          rawInstallWarning: '자동 롤백이 없습니다. 부팅에 실패하면 SD 카드를 다시 기록하세요.',
           rawWaitTitle: '시스템 업데이트 설치 중',
           rawWaitWriting: '새 시스템을 SD 카드에 쓰는 중',
           rawWaitRestarting:
@@ -1099,8 +1109,7 @@ const ko = {
           rollbackDone: 'Rollback 준비됨',
           rollbackFailed: 'Rollback 실패',
           rollbackConfirmTitle: '시스템 업데이트를 rollback할까요?',
-          rollbackConfirmDesc:
-            '최신 시스템 업데이트 백업에서 파일을 복원합니다. 재부팅이 필요합니다.',
+          rollbackConfirmDesc: '시스템 파일이 최신 백업에서 복원됩니다. 재부팅이 필요합니다.',
           stagedDesc: '시스템 업데이트를 다운로드하고 검증했습니다, 지금 설치할 수 있습니다',
           refresh: '새로 고침',
           releaseNotes: '릴리스 노트',
@@ -1132,7 +1141,7 @@ const ko = {
           invalidFile: '.tar 또는 .tar.gz로 끝나는 번들을 선택하세요.',
           diskTitle: '가상 디스크를 끄시겠습니까?',
           diskWarn:
-            '번들은 /data에 저장되며, 가상 디스크가 켜져 있는 동안에는 읽기 전용입니다. 가상 디스크를 끄면 컴퓨터에서 /data에 접근할 수 없게 됩니다. 계속하시겠습니까?',
+            '번들은 /data에 저장되며, 가상 디스크가 켜져 있는 동안에는 읽기 전용입니다. 가상 디스크를 끄면 컴퓨터에서 /data에 접근할 수 없게 됩니다.',
           uploading: '업로드 중',
           verifying: '번들을 확인하고 준비하는 중',
           keyTitle: '공개 키',
@@ -1152,7 +1161,7 @@ const ko = {
         passwordDesc: '웹 인터페이스에 로그인할 때 사용하는 비밀번호를 변경합니다',
         updateBtn: '변경',
         logoutBtn: '로그아웃',
-        logoutDesc: '정말로 로그아웃 하시겠습니까?',
+        logoutDesc: '로그아웃할까요?',
         okBtn: '네',
         cancelBtn: '아니오',
         session: {
@@ -1173,7 +1182,8 @@ const ko = {
             '계속하려면 비밀번호를 확인하세요. 두 번째 인증 요소를 변경할 때마다 필요합니다.',
           continue: '계속',
           disableTitle: '2단계 인증을 끌까요?',
-          disableDescription: '계정이 비밀번호만으로 보호됩니다. 계속하려면 비밀번호로 확인하세요.',
+          disableDescription:
+            '이 계정이 비밀번호만으로 보호됩니다. 계속하려면 비밀번호로 확인하세요.',
           disableFailed: '2단계 인증을 끌 수 없습니다',
           passwordPlaceholder: '현재 비밀번호',
           enrollFailed: '설정을 시작할 수 없습니다',
@@ -1207,7 +1217,7 @@ const ko = {
           requireOff: '먼저 인증 앱을 켜세요',
           requiredTitle: '2단계 인증이 필요합니다',
           requiredDescription:
-            '이 장치는 두 번째 인증 요소를 요구하도록 설정되어 있지만, 계정에 아직 설정되어 있지 않습니다. 계속하려면 지금 설정하세요.'
+            '이 장치는 두 번째 인증 요소를 요구하도록 설정되어 있지만, 이 계정에 아직 설정되어 있지 않습니다. 계속하려면 지금 설정하세요.'
         }
       }
     },
@@ -1324,7 +1334,8 @@ const ko = {
       },
       uninstall: {
         confirmTitle: 'PicoClaw 제거',
-        confirmContent: 'PicoClaw를 정말로 제거할까요? 실행 파일과 모든 구성 파일이 삭제됩니다.',
+        confirmQuestion: 'PicoClaw를 제거할까요?',
+        confirmContent: '프로그램과 모든 설정이 삭제됩니다.',
         confirmOk: '제거'
       },
       history: {
@@ -1334,8 +1345,8 @@ const ko = {
         emptyDescription: '이전 PicoClaw 세션은 여기에 표시됩니다.',
         loadFailed: '세션 기록을 불러오지 못했습니다',
         deleteFailed: '세션 삭제에 실패했습니다',
-        deleteConfirmTitle: '세션 삭제',
-        deleteConfirmContent: '정말로 "{{title}}"를 삭제할까요?',
+        deleteConfirmTitle: '세션을 삭제할까요?',
+        deleteConfirmContent: '"{{title}}"를 삭제할까요?',
         deleteConfirmOk: '삭제',
         messageCount_other: '{{count}}개의 메시지'
       },

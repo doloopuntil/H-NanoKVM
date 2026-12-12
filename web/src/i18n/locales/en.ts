@@ -25,7 +25,7 @@ const en = {
       login: 'Login',
       placeholderUsername: 'Username',
       placeholderPassword: 'Password',
-      placeholderPassword2: 'Please enter password again',
+      placeholderPassword2: 'Repeat the password',
       noEmptyUsername: 'Username required',
       noEmptyPassword: 'Password required',
       invalidUser: 'Invalid username or password',
@@ -33,12 +33,11 @@ const en = {
       globalLocked: 'System under protection, please try again later',
       error: 'Unexpected error',
       changePassword: 'Change password',
-      changePasswordDesc: 'For the security of your device, please change the password',
+      changePasswordDesc: 'For the security of this device, please change the password',
       differentPassword: 'Passwords do not match',
       illegalUsername: 'Username contains illegal characters',
       illegalPassword:
         'Password must be at least 8 characters and cannot contain quotes or slashes',
-      forgetPassword: 'Forgot password',
       ok: 'Ok',
       cancel: 'Cancel',
       loginButtonText: 'Login',
@@ -49,7 +48,7 @@ const en = {
       setupButtonText: 'Create account',
       tips: {
         noPasswordReset:
-          'This image does not support password reset from the BOOT button. If the password is lost, reflash the SD card and create a new account.',
+          'Passwords cannot be reset on this system, not even with the BOOT button. If you lose yours, reflash the SD card and create a new account.',
         change: 'This will change the web login password and the root password for SSH login'
       },
       placeholderCurrentPassword: 'Current password',
@@ -75,7 +74,7 @@ const en = {
       success: 'Please go to the device to check its network status',
       failed: 'Operation failed, please try again',
       invalidMode:
-        'The current mode does not support network setup. Please go to your device and enable Wi-Fi configuration mode.',
+        'The current mode does not support network setup. Please go to the device and enable Wi-Fi configuration mode.',
       confirmBtn: 'Ok',
       finishBtn: 'Finished',
       ap: {
@@ -96,7 +95,7 @@ const en = {
       videoDirectTips: 'Enable HTTPS in "Settings > Network > Services" to use this mode',
       videoWebrtcBlockedByFirewall:
         'H.264 WebRTC is disabled in the Restricted and Paranoid firewall modes',
-      transferRunningTitle: 'Image transfer in progress',
+      transferRunningTitle: 'Change video mode?',
       transferRunningDesc:
         'Changing the video mode reloads the page, which cancels the running image upload or download.',
       transferRunningOk: 'Change mode',
@@ -139,7 +138,7 @@ const en = {
       virtual: 'On-screen keyboard',
       readClipboard: 'Read from clipboard',
       clipboardPermissionDenied:
-        'Clipboard permission denied, allow clipboard access in your browser',
+        'Clipboard permission denied, allow clipboard access in the browser',
       clipboardReadError: 'Failed to read clipboard',
       dropdownEnglish: 'English',
       dropdownGerman: 'German',
@@ -159,11 +158,11 @@ const en = {
         captureTips:
           'Capturing system-level keys, such as the Windows key, requires full-screen permission',
         enterFullScreen: 'Toggle full-screen mode',
-        removeConfirm: 'Are you sure you want to remove this shortcut?'
+        removeConfirm: 'Remove this shortcut?'
       },
       leaderKey: {
         title: 'Leader key',
-        desc: 'Bypass browser restrictions and send system shortcuts directly to the remote host',
+        desc: 'Bypass browser restrictions and send system shortcuts directly to the remote host.',
         simultaneous: {
           title: 'Simultaneous mode',
           desc1: 'Press and hold the leader key, then press the shortcut.',
@@ -217,12 +216,13 @@ const en = {
       resetHid: 'Reset HID',
       hidOnly: {
         title: 'HID-Only mode',
-        desc: "If your mouse or keyboard stop responding and resetting HID doesn't help, it could be a compatibility issue between the device and the host.",
-        tip1: 'Enabling HID-Only mode will unmount the virtual disk and virtual network',
-        tip2: 'In HID-Only mode, image mounting is disabled',
-        tip3: 'The device will automatically reboot after switching modes',
+        enableDesc:
+          'The virtual disk and virtual network are turned off and image mounting is disabled. The device reboots to apply the mode.',
+        disableDesc: 'The device reboots to apply the mode.',
         enable: 'Enable HID-Only mode',
-        disable: 'Disable HID-Only mode'
+        enableConfirmTitle: 'Enable HID-Only mode?',
+        disable: 'Disable HID-Only mode',
+        disableConfirmTitle: 'Disable HID-Only mode?'
       }
     },
     image: {
@@ -240,18 +240,20 @@ const en = {
       mountDesc:
         'On some systems, you need to eject the virtual disk from the remote host before mounting the image',
       diskOnWarn:
-        'Mounting the image turns the virtual disk off, so the computer can no longer access /data. Continue?',
+        'Mounting the image turns the virtual disk off, so the computer can no longer access /data.',
       diskOffWarn:
-        'The virtual disk is off and has to be enabled to mount the image. The USB devices on the computer are enumerated again. Continue?',
+        'The virtual disk is off, so mounting the image turns it on. The computer detects its USB devices again.',
       unmountFailed: 'Unmount failed',
       unmountDesc:
         'On some systems, you need to manually eject from the remote host before unmounting the image',
       forceEject: 'Force eject',
+      forceEjectConfirmTitle: 'Force eject image?',
       forceEjectConfirm:
-        'The host has locked the optical drive. Forcing an eject disconnects the virtual USB device for a moment, so the keyboard and mouse may briefly disconnect. Continue?',
+        'The host has locked the optical drive. Forcing an eject disconnects the virtual USB device for a moment, so the keyboard and mouse may briefly disconnect.',
       usbReconnect: 'USB reconnect',
+      usbReconnectConfirmTitle: 'Reconnect USB?',
       usbReconnectConfirm:
-        'Reconnect the USB gadget only if the remote host did not notice the media change. Keyboard and mouse may briefly disconnect.',
+        'Use this only if the host did not notice the media change. The keyboard and mouse may briefly disconnect.',
       usbReconnectSuccess: 'USB reconnected',
       usbReconnectFailed: 'USB reconnect failed',
       addImage: 'Add image',
@@ -263,10 +265,16 @@ const en = {
       download: 'Download',
       upload: 'Upload',
       mountTitle: 'Mount image',
+      mountConfirmTitle: 'Mount image?',
       deleteTitle: 'Delete image',
-      deleteConfirm: 'Are you sure you want to delete this image?',
+      deleteConfirm: 'Delete this image?',
       tips: {
         title: 'How to upload',
+        webNote: 'The virtual disk must be off. The dialog offers to turn it off if it is on.',
+        web1: 'Select Add image, then drop a file in the box or click the box to choose one.',
+        web2:
+          'Or enter a link to download the image. Remote ISO download must be on in Settings > User > Preferences. A SHA-256 checksum is optional and verifies the download.',
+        web3: 'Select Upload or Download. The transfer keeps running if you close the dialog.',
         usb1: 'Connect the device to your computer via USB.',
         usb2: 'Ensure that the virtual disk is mounted in Settings > Device > Virtual disk.',
         usb3: 'Open the virtual disk on your computer and copy the image file to the root directory of the virtual disk.',
@@ -274,7 +282,7 @@ const en = {
         scp2: 'Open a terminal on your computer and use the SCP command to upload the image file to the /data directory on the device.',
         scp3: 'Example: scp your-image-path root@your-device-ip:/data',
         tfCard: 'SD card',
-        tf1: 'This method is supported on Linux system',
+        tf1: 'This method works on Linux only.',
         tf2: 'Get the SD card from the device. On the FULL version, disassemble the case first.',
         tf3: 'Insert the SD card into a card reader and connect it to your computer.',
         tf4: 'Copy the image file to the /data directory on the SD card.',
@@ -287,14 +295,14 @@ const en = {
       run: 'Run',
       runBackground: 'Run in background',
       runFailed: 'Run failed',
-      delDesc: 'Are you sure you want to delete this file?',
+      delDesc: 'Delete this file?',
       delete: 'Delete',
       close: 'Close',
       unlockDesc:
         'Scripts run as root on the device. Enter your web account password to replace or run one.',
-      unreviewedTitle: 'Unreviewed script',
+      unreviewedTitle: 'Run unreviewed script?',
       unreviewedDesc:
-        'This script is new or was replaced since you last ran it. Anyone with your session could have uploaded it, so look at it in the terminal before you run it as root.',
+        'This script is new or was replaced since you last ran it. Anyone with this session could have uploaded it, so look at it in the terminal before you run it as root.',
       terminalRequired: 'Scripts need web terminal access. Enable the terminal in settings first.'
     },
     terminal: {
@@ -332,7 +340,7 @@ const en = {
       showAddress: 'Show address',
       showName: 'Show name',
       rename: 'Rename',
-      removeConfirm: 'Are you sure you want to remove this address?'
+      removeConfirm: 'Remove this address?'
     },
     download: {
       input: 'Remote image URL',
@@ -341,7 +349,6 @@ const en = {
         "Images can't be downloaded or uploaded right now because the storage isn't writable. If an image is mounted, unmount it, then turn off the virtual disk to make the storage writable again.",
       diskShared: 'Turn off the virtual disk to use the image downloader',
       mountedImage: 'This image is mounted, unmount it before uploading a file with the same name',
-      diskOff: 'Turn off the virtual disk',
       uploadbox: 'Drop file here or click to select',
       inputfile: 'Image file',
       NoISO: 'No image',
@@ -369,8 +376,8 @@ const en = {
       reset: 'Reset',
       powerShort: 'Power button: short click',
       powerLong: 'Power button: long click',
-      resetConfirm: 'Execute reset operation?',
-      powerConfirm: 'Execute power operation?',
+      resetConfirm: 'Press the reset button?',
+      powerConfirm: 'Press the power button?',
       okBtn: 'Yes',
       cancelBtn: 'No'
     },
@@ -398,7 +405,7 @@ const en = {
         languageDesc: 'Language of the interface',
         webTitle: 'Web title',
         webTitleDesc: 'Title shown in the browser tab',
-        deviceWide: 'Applies to the whole device, not only your account',
+        deviceWide: 'Applies to the whole device, not only this account',
         layoutMode: 'Interface layout',
         layoutModeDesc: 'Use the phone/touch layout in this browser',
         layoutAuto: 'Auto',
@@ -420,12 +427,12 @@ const en = {
           icons: 'Submenu icons',
           terminalWarningTitle: 'Enable web terminal?',
           terminalWarningDesc:
-            'The terminal opens a root shell through the browser. Enable it only on a trusted network and turn it off when you are done.',
+            'The terminal gives full control of the device from the browser. Enable it only on a trusted network and turn it off when you are done.',
           terminalWarningConfirm: 'Enable',
           remoteDownload: 'Remote ISO download',
           remoteDownloadWarningTitle: 'Enable remote ISO download?',
           remoteDownloadWarningDesc:
-            'The device will fetch an ISO from a URL and write it to /data. Enable it only for trusted URLs and turn it off when you are done.',
+            'The device will download an ISO from a link and save it to /data. Enable it only for links you trust and turn it off when you are done.',
           remoteDownloadWarningConfirm: 'Enable'
         }
       },
@@ -487,7 +494,7 @@ const en = {
           description: 'Use a swap file when memory runs low',
           size: 'Swap size',
           sizeDescription: 'Size of the swap file',
-          tip: 'Enabling this feature could shorten the usable life of your SD card'
+          tip: 'Enabling this feature could shorten the usable life of the SD card'
         },
         mouseJiggler: {
           title: 'Mouse jiggler',
@@ -502,7 +509,8 @@ const en = {
         },
         mdns: {
           description: 'Lets you reach this device by its .local name',
-          tip: 'Not needed if you connect by IP address or your DNS already resolves its hostname'
+          tip:
+            "Not needed if you connect by IP address or the network's DNS already resolves its hostname"
         },
         hdmi: {
           description: 'Enable HDMI/monitor output',
@@ -511,15 +519,17 @@ const en = {
         },
         hidOnly: 'HID-Only mode',
         hidOnlyDesc: 'Improve compatibility with the host if mouse or keyboard stop responding',
-        hidOnlyTip: 'Virtual devices stop, leaving only basic HID control',
+        hidOnlyTip: 'Virtual devices stop, leaving only the keyboard and mouse',
         disk: 'Virtual disk',
         diskDesc: 'Mount SD card on the remote host',
         diskLocked: 'Off while an image is mounted, and turning it on cancels the mount',
         diskEnable: 'Enable virtual disk',
+        diskEnableConfirmTitle: 'Enable virtual disk?',
         networkChange: 'Change virtual network',
-        diskCancelMount: 'Enabling the virtual disk cancels the mounted image. Continue?',
+        networkChangeConfirmTitle: 'Change virtual network?',
+        diskCancelMount: 'Enabling the virtual disk cancels the mounted image.',
         networkCancelMount:
-          'Changing the virtual network restarts the USB connection. This cancels the mounted image and turns the virtual disk on. Continue?',
+          'Changing the virtual network restarts the USB connection. This cancels the mounted image and turns the virtual disk on.',
         diskTransferRunning:
           'An image transfer is running. Wait for it to finish before enabling the virtual disk.',
         network: 'Virtual network',
@@ -537,9 +547,9 @@ const en = {
           systemUpdate: 'System update'
         },
         reboot: 'Reboot',
-        rebootDesc: 'Are you sure you want to reboot the device?',
+        rebootDesc: 'Reboot the device?',
         poweroff: 'Power off',
-        poweroffDesc: 'Are you sure you want to power off the device?'
+        poweroffDesc: 'Power off the device?'
       },
       network: {
         title: 'IP & DNS',
@@ -550,18 +560,18 @@ const en = {
           description: 'Configure Wi-Fi',
           apMode: 'AP mode is enabled, connect to Wi-Fi by scanning QR code',
           connect: 'Join Wi-Fi',
-          connectDesc1: 'Please enter the network ssid and password',
-          disconnect: 'Are you sure to disconnect the network?',
+          connectDesc1: 'Enter the network name and password.',
+          disconnect: 'Disconnect from this network?',
           disconnectBtn: 'Disconnect',
           connected: 'Connected',
-          ssid: 'Name',
+          ssid: 'Network name',
           password: 'Password',
           joinBtn: 'Join'
         },
         tls: {
           description: 'Serve the interface over HTTPS',
           tip: 'HTTPS can add latency, especially in MJPEG video mode',
-          restartTitle: 'The server will restart',
+          restartTitle: 'Restart the server?',
           restartDesc:
             'The protocol change restarts the server. The browser will switch to the new address after {{seconds}} seconds:',
           restartOk: 'Apply and restart',
@@ -589,7 +599,7 @@ const en = {
           editTitle: 'Edit trusted proxies',
           editDescription: 'Add or remove proxies from the list',
           dialogDescription:
-            'Enter the address of each reverse proxy as this device sees it, or a range such as 10.0.0.0/24. A listed proxy tells the device which client address and protocol to use. Everything it forwards is believed, so list only proxies you control.'
+            'Enter each reverse proxy as this device sees it, by address or by range such as 10.0.0.0/24. The device trusts what a listed proxy reports about the client, so list only proxies you control.'
         },
         certificate: {
           title: 'Certificate',
@@ -622,9 +632,9 @@ const en = {
             'The device gets a certificate from Tailscale, which can take up to a minute. If the request fails, the current certificate stays in use.',
           applySelfSigned:
             'The device goes back to its own self-signed certificate. Browsers warn about it.',
-          openTitle: 'Open the new address',
+          openTitle: 'Open the new address?',
           openDesc:
-            'The certificate is ready. Open the address below and sign in to keep it. Without your confirmation within 3 minutes, the previous certificate comes back.',
+            'The certificate is ready. Open the address below and sign in to keep it. Without confirmation within 3 minutes, the previous certificate comes back.',
           openOk: 'Open',
           blockedClock: 'Certificates cannot be requested until the device clock is synchronized',
           blockedParanoid: "Paranoid firewall mode blocks Tailscale and Let's Encrypt certificates",
@@ -770,7 +780,7 @@ const en = {
           },
           servers: {
             title: 'NTP servers',
-            description: 'Use default public servers, your local router, or custom NTP servers',
+            description: 'Use default public servers, a local router, or custom NTP servers',
             useRouter: 'Use router',
             useDefaults: 'Use defaults',
             presets: 'Server presets',
@@ -807,25 +817,28 @@ const en = {
             httpsOnly: 'HTTPS only'
           },
           moderate: {
-            apply: 'Switch to Moderate'
+            apply: 'Switch to Moderate',
+            confirmTitle: 'Switch to Moderate mode?',
+            confirmDesc:
+              'Only devices on the local network can open new connections to the device. Outbound traffic stays open.'
           },
           restricted: {
-            enable: 'Enable Restricted',
-            confirmTitle: 'Enable Restricted Firewall mode?',
+            enable: 'Switch to Restricted',
+            confirmTitle: 'Switch to Restricted mode?',
             confirmDesc:
-              'Inbound admin access will be limited to private IPv4, IPv4 link-local/loopback, IPv6 link-local, or IPv6 loopback source ranges for HTTPS and SSH. Public source ranges are not allowed. Outbound DNS, NTP, remote syslog, online updates, DHCP, established connections, and essential IPv6 control traffic remain available. WebRTC/ICE UDP and other inbound/outbound traffic will be blocked.'
+              'Only devices on the local network can reach HTTPS and SSH. Outbound DNS, time sync, logs and updates still work. WebRTC and all other traffic are blocked.'
           },
           paranoid: {
-            enable: 'Enable Paranoid',
-            confirmTitle: 'Enable Paranoid Firewall mode?',
+            enable: 'Switch to Paranoid',
+            confirmTitle: 'Switch to Paranoid mode?',
             confirmDesc:
-              'Only HTTPS access from private IPv4, IPv4 link-local/loopback, IPv6 link-local, or IPv6 loopback source ranges will remain available. SSH, HTTP, mDNS, NTP, GitHub downloads, and other inbound/outbound traffic will be blocked except for minimal DHCP/IPv6 control traffic.'
+              'Only HTTPS from the local network stays open. SSH, online updates and all other traffic are blocked.'
           },
           baseline: {
             apply: 'Switch to Baseline',
-            confirmTitle: 'Switch to open Baseline mode?',
+            confirmTitle: 'Switch to Baseline mode?',
             confirmDesc:
-              'This keeps the firewall service active but removes the local-only source-range restriction. Public source ranges may reach exposed services on the device if the network routes them.'
+              'The firewall stays on, but anyone who can reach the device over the network can connect to its services.'
           },
           publicHttps: {
             title: 'Public web access',
@@ -994,7 +1007,7 @@ const en = {
       },
       tailscale: {
         title: 'Tailscale',
-        enableDesc: 'Reach this KVM through your Tailscale network',
+        enableDesc: 'Reach this KVM through the Tailscale network',
         service: 'Service',
         performance: 'Performance',
         memory: {
@@ -1013,9 +1026,9 @@ const en = {
         bootTitle: 'Automatic service start',
         stop: 'Stop Tailscale?',
         bootDesc: 'Starts Tailscale now and each time the device boots, turning this off stops it',
-        stopConfirm: 'The service will be stopped and will not start automatically. This KVM will no longer be reachable through your Tailscale network.',
+        stopConfirm:
+          'The service will be stopped and will not start automatically. This KVM will no longer be reachable through the Tailscale network.',
         startTimeout: 'Tailscale is taking too long to start, check again in a moment',
-        loading: 'Loading...',
         notInstall: 'Tailscale is not installed',
         install: 'Install',
         installing: 'Installing',
@@ -1028,8 +1041,7 @@ const en = {
         upTailscaled: 'Upload tailscaled to the device directory /usr/sbin/',
         refresh: 'Refresh current page',
         notRunning: 'Tailscale is not running. Turn on "Automatic service start" to start it.',
-        notLogin:
-          'The device has not been bound yet. Log in to bind it to your account.',
+        notLogin: 'The device has not been bound yet. Log in to bind it to your Tailscale account.',
         urlPeriod: 'This url is valid for 10 minutes',
         loginAt: 'Log in at',
         login: 'Login',
@@ -1038,9 +1050,9 @@ const en = {
         deviceIP: 'Device IP',
         account: 'Account',
         logout: 'Logout',
-        logoutDesc: 'Are you sure you want to logout?',
+        logoutDesc: 'Log out of Tailscale?',
         uninstall: 'Uninstall',
-        uninstallDesc: 'Are you sure you want to uninstall Tailscale?',
+        uninstallDesc: 'Uninstall Tailscale?',
         okBtn: 'Yes',
         cancelBtn: 'No'
       },
@@ -1086,11 +1098,10 @@ const en = {
           installFailed: 'Install failed',
           installConfirmTitle: 'Install system update?',
           installConfirmDesc:
-            'This will replace base-system files from the verified bundle. Reboot will be required.',
+            'This replaces the system files with the verified bundle. A reboot is required.',
           rawInstallConfirmDesc:
-            'This verified bundle will write raw boot/rootfs images to the SD-card partitions and reboot automatically. Writing can take several minutes; keep power connected.',
-          rawInstallWarning:
-            'There is no automatic rollback for raw partition updates. If boot fails, recover the SD card manually.',
+            'This writes the system to the SD card and reboots. It takes several minutes, so keep power connected.',
+          rawInstallWarning: 'There is no automatic rollback. If boot fails, reflash the SD card.',
           rawWaitTitle: 'Installing system update',
           rawWaitWriting: 'Writing the new system to the SD card',
           rawWaitRestarting: 'Restarting the device. This page reloads when it is back.',
@@ -1100,12 +1111,12 @@ const en = {
             'This is taking longer than expected. Wait a few more minutes before cutting power.',
           rebootRequired: 'Reboot is required to activate this system state.',
           rollingBack: 'Rolling back system update...',
-          rollback: 'Rollback',
+          rollback: 'Roll back',
           rollbackDone: 'Rollback prepared',
           rollbackFailed: 'Rollback failed',
-          rollbackConfirmTitle: 'Rollback system update?',
+          rollbackConfirmTitle: 'Roll back system update?',
           rollbackConfirmDesc:
-            'This will restore files from the latest system-update backup. Reboot will be required.',
+            'This restores the system files from the latest backup. A reboot is required.',
           stagedDesc: 'The system update was downloaded and verified, you can install it now',
           refresh: 'Refresh',
           releaseNotes: 'Release notes',
@@ -1138,7 +1149,7 @@ const en = {
           invalidFile: 'Select a bundle ending in .tar or .tar.gz.',
           diskTitle: 'Turn off the virtual disk?',
           diskWarn:
-            'The bundle is stored on /data, which is read-only while the virtual disk is on. Turning the virtual disk off means the computer can no longer access /data. Continue?',
+            'The bundle is stored on /data, which is read-only while the virtual disk is on. Turning the virtual disk off means the computer can no longer access /data.',
           uploading: 'Uploading',
           verifying: 'Verifying and staging the bundle',
           keyTitle: 'Public key',
@@ -1158,7 +1169,7 @@ const en = {
         passwordDesc: 'Change the password used to log in to the web interface',
         updateBtn: 'Change',
         logoutBtn: 'Logout',
-        logoutDesc: 'Are you sure you want to logout?',
+        logoutDesc: 'Log out?',
         okBtn: 'Yes',
         cancelBtn: 'No',
         session: {
@@ -1181,7 +1192,7 @@ const en = {
           continue: 'Continue',
           disableTitle: 'Disable two-factor authentication?',
           disableDescription:
-            'Your account will be protected by its password alone. Confirm with your password to continue.',
+            'This account will be protected by its password alone. Confirm with your password to continue.',
           disableFailed: 'Could not disable two-factor authentication',
           passwordPlaceholder: 'Current password',
           enrollFailed: 'Could not start enrolment',
@@ -1216,7 +1227,7 @@ const en = {
           requireOff: 'Turn on the authenticator app first',
           requiredTitle: 'Two-factor authentication is required',
           requiredDescription:
-            'This device is configured to require a second factor, but your account has not enrolled one yet. Set it up now to continue.'
+            'This device is configured to require a second factor, but this account has not enrolled one yet. Set it up now to continue.'
         }
       }
     },
@@ -1333,8 +1344,8 @@ const en = {
       },
       uninstall: {
         confirmTitle: 'Uninstall PicoClaw',
-        confirmContent:
-          'Are you sure you want to uninstall PicoClaw? This will delete the executable and all configuration files.',
+        confirmQuestion: 'Uninstall PicoClaw?',
+        confirmContent: 'This deletes the program and all its settings.',
         confirmOk: 'Uninstall'
       },
       history: {
@@ -1344,8 +1355,8 @@ const en = {
         emptyDescription: 'Previous PicoClaw sessions will appear here.',
         loadFailed: 'Failed to load session history',
         deleteFailed: 'Failed to delete session',
-        deleteConfirmTitle: 'Delete session',
-        deleteConfirmContent: 'Are you sure you want to delete "{{title}}"?',
+        deleteConfirmTitle: 'Delete session?',
+        deleteConfirmContent: 'Delete "{{title}}"?',
         deleteConfirmOk: 'Delete',
         messageCount_one: '{{count}} message',
         messageCount_other: '{{count}} messages'

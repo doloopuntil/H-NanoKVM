@@ -25,7 +25,7 @@ const de = {
       login: 'Anmelden',
       placeholderUsername: 'Benutzername',
       placeholderPassword: 'Passwort',
-      placeholderPassword2: 'Bitte Passwort erneut eingeben',
+      placeholderPassword2: 'Passwort wiederholen',
       noEmptyUsername: 'Benutzername benötigt',
       noEmptyPassword: 'Passwort benötigt',
       invalidUser: 'Falscher Benutzername oder falsches Passwort',
@@ -33,12 +33,11 @@ const de = {
       globalLocked: 'System wird geschützt, bitte versuchen Sie es später erneut',
       error: 'Unerwarteter Fehler',
       changePassword: 'Passwort ändern',
-      changePasswordDesc: 'Für die Sicherheit Ihres Geräts ändern Sie bitte das Passwort',
+      changePasswordDesc: 'Für die Sicherheit dieses Geräts ändern Sie bitte das Passwort',
       differentPassword: 'Passwörter stimmen nicht überein',
       illegalUsername: 'Benutzername enthält ungültige Zeichen',
       illegalPassword:
         'Das Passwort muss mindestens 8 Zeichen lang sein und darf keine Anführungszeichen oder Schrägstriche enthalten',
-      forgetPassword: 'Passwort vergessen',
       ok: 'Ok',
       cancel: 'Abbrechen',
       loginButtonText: 'Anmelden',
@@ -50,7 +49,7 @@ const de = {
       setupButtonText: 'Konto erstellen',
       tips: {
         noPasswordReset:
-          'Dieses Image unterstützt keinen Passwort-Reset über die BOOT-Taste. Wenn das Passwort verloren geht, schreiben Sie die SD-Karte neu und erstellen Sie ein neues Konto.',
+          'Passwörter lassen sich auf diesem System nicht zurücksetzen, auch nicht mit der BOOT-Taste. Wenn Sie Ihres verlieren, schreiben Sie die SD-Karte neu und erstellen Sie ein neues Konto.',
         change: 'Dies ändert das Passwort für die Web-Anmeldung und das Root-Passwort für die SSH-Anmeldung'
       },
       placeholderCurrentPassword: 'Aktuelles Passwort',
@@ -77,7 +76,7 @@ const de = {
         'Bitte überprüfen Sie den Netzwerk-Status des Geräts und greifen Sie über die neue IP Adresse darauf zu',
       failed: 'Aktion fehlgeschlagen, bitte erneut versuchen',
       invalidMode:
-        'Der aktuelle Modus unterstützt keine Netzwerkeinrichtung. Bitte gehen Sie zu Ihrem Gerät und aktivieren Sie den Wi-Fi-Konfigurationsmodus.',
+        'Der aktuelle Modus unterstützt keine Netzwerkeinrichtung. Bitte gehen Sie zum Gerät und aktivieren Sie den Wi-Fi-Konfigurationsmodus.',
       confirmBtn: 'Ok',
       finishBtn: 'Fertig',
       ap: {
@@ -99,7 +98,7 @@ const de = {
         'Aktivieren Sie HTTPS unter „Einstellungen > Netzwerk > Dienste“, um diesen Modus zu verwenden',
       videoWebrtcBlockedByFirewall:
         'H.264 WebRTC ist in den Firewall-Modi Eingeschränkt und Paranoid deaktiviert',
-      transferRunningTitle: 'Image-Übertragung läuft',
+      transferRunningTitle: 'Videomodus wechseln?',
       transferRunningDesc:
         'Beim Wechsel des Videomodus wird die Seite neu geladen, wodurch der laufende Image-Upload oder -Download abgebrochen wird.',
       transferRunningOk: 'Modus wechseln',
@@ -142,7 +141,7 @@ const de = {
       virtual: 'Bildschirmtastatur',
       readClipboard: 'Aus der Zwischenablage lesen',
       clipboardPermissionDenied:
-        'Berechtigung für die Zwischenablage verweigert, erlauben Sie den Zugriff in Ihrem Browser',
+        'Berechtigung für die Zwischenablage verweigert, erlauben Sie den Zugriff im Browser',
       clipboardReadError: 'Zwischenablage konnte nicht gelesen werden',
       dropdownEnglish: 'Englisch',
       dropdownGerman: 'Deutsch',
@@ -162,11 +161,12 @@ const de = {
         captureTips:
           'Das Erfassen systemweiter Tasten, z. B. der Windows-Taste, erfordert die Vollbildberechtigung',
         enterFullScreen: 'Vollbildmodus umschalten',
-        removeConfirm: 'Möchten Sie diese Tastenkombination wirklich entfernen?'
+        removeConfirm: 'Diese Tastenkombination entfernen?'
       },
       leaderKey: {
         title: 'Leader-Taste',
-        desc: 'Browserbeschränkungen umgehen und Systemverknüpfungen direkt an den Remote-Host senden',
+        desc:
+          'Browserbeschränkungen umgehen und Systemverknüpfungen direkt an den Remote-Host senden.',
         simultaneous: {
           title: 'Simultanmodus',
           desc1: 'Halten Sie die Leader-Taste gedrückt und drücken Sie dann die Tastenkombination.',
@@ -221,12 +221,13 @@ const de = {
       resetHid: 'HID zurücksetzen',
       hidOnly: {
         title: 'HID-Only-Modus',
-        desc: 'Wenn Maus oder Tastatur nicht mehr reagieren und ein Zurücksetzen von HID nicht hilft, kann ein Kompatibilitätsproblem zwischen dem Gerät und dem Host vorliegen.',
-        tip1: 'Beim Aktivieren des HID-Only-Modus werden die virtuelle Festplatte und das virtuelle Netzwerk getrennt',
-        tip2: 'Im HID-Only-Modus ist das Einbinden von Images deaktiviert',
-        tip3: 'Das Gerät wird nach dem Wechsel in den neuen Modus automatisch neu gestartet',
+        enableDesc:
+          'Die virtuelle Festplatte und das virtuelle Netzwerk werden ausgeschaltet, und das Einbinden von Images wird deaktiviert. Das Gerät startet neu, um den Modus anzuwenden.',
+        disableDesc: 'Das Gerät startet neu, um den Modus anzuwenden.',
         enable: 'HID-Only-Modus aktivieren',
-        disable: 'HID-Only-Modus deaktivieren'
+        enableConfirmTitle: 'HID-Only-Modus aktivieren?',
+        disable: 'HID-Only-Modus deaktivieren',
+        disableConfirmTitle: 'HID-Only-Modus deaktivieren?'
       }
     },
     image: {
@@ -244,18 +245,20 @@ const de = {
       mountDesc:
         'In einigen Systemen ist es notwendig, die virtuelle Festplatte auf dem entfernten Host auszuwerfen, bevor das Image eingebunden werden kann',
       diskOnWarn:
-        'Beim Einbinden des Images wird das virtuelle Laufwerk ausgeschaltet, sodass der Computer nicht mehr auf /data zugreifen kann. Fortfahren?',
+        'Beim Einbinden des Images wird das virtuelle Laufwerk ausgeschaltet, sodass der Computer nicht mehr auf /data zugreifen kann.',
       diskOffWarn:
-        'Das virtuelle Laufwerk ist ausgeschaltet und muss zum Einbinden des Images aktiviert werden. Die USB-Geräte am Computer werden neu erkannt. Fortfahren?',
+        'Das virtuelle Laufwerk ist aus, daher wird es beim Einbinden des Images eingeschaltet. Der Computer erkennt seine USB-Geräte neu.',
       unmountFailed: 'Aushängen fehlgeschlagen',
       unmountDesc:
         'Auf einigen Systemen müssen Sie das Image manuell vom Remote-Host auswerfen, bevor Sie die Bereitstellung aufheben',
       forceEject: 'Auswerfen erzwingen',
+      forceEjectConfirmTitle: 'Auswerfen erzwingen?',
       forceEjectConfirm:
-        'Der Host hat das optische Laufwerk gesperrt. Beim erzwungenen Auswerfen wird das virtuelle USB-Gerät kurz getrennt, sodass Tastatur und Maus kurzzeitig ausfallen können. Fortfahren?',
+        'Der Host hat das optische Laufwerk gesperrt. Beim erzwungenen Auswerfen wird das virtuelle USB-Gerät kurz getrennt, sodass Tastatur und Maus kurzzeitig ausfallen können.',
       usbReconnect: 'USB neu verbinden',
+      usbReconnectConfirmTitle: 'USB neu verbinden?',
       usbReconnectConfirm:
-        'USB-Gadget nur neu verbinden, wenn der Remote-Host den Medienwechsel nicht erkannt hat. Tastatur und Maus können kurz getrennt werden.',
+        'Verwenden Sie dies nur, wenn der Host den Medienwechsel nicht bemerkt hat. Tastatur und Maus können kurz getrennt werden.',
       usbReconnectSuccess: 'USB neu verbunden',
       usbReconnectFailed: 'USB-Neuverbindung fehlgeschlagen',
       addImage: 'Bild hinzufügen',
@@ -268,10 +271,19 @@ const de = {
       download: 'Herunterladen',
       upload: 'Hochladen',
       mountTitle: 'Bild einbinden',
+      mountConfirmTitle: 'Bild einbinden?',
       deleteTitle: 'Bild löschen',
-      deleteConfirm: 'Sind Sie sicher, dass Sie dieses Bild löschen möchten?',
+      deleteConfirm: 'Dieses Bild löschen?',
       tips: {
         title: 'So laden Sie Dateien hoch',
+        webNote:
+          'Das virtuelle Laufwerk muss ausgeschaltet sein. Der Dialog bietet an, es auszuschalten, falls es an ist.',
+        web1:
+          'Wählen Sie Bild hinzufügen und legen Sie eine Datei im Feld ab oder klicken Sie auf das Feld, um eine auszuwählen.',
+        web2:
+          'Oder geben Sie einen Link zum Herunterladen des Images ein. Remote-ISO-Download muss unter Einstellungen > Benutzer > Voreinstellungen aktiviert sein. Eine SHA-256-Prüfsumme ist optional und prüft den Download.',
+        web3:
+          'Wählen Sie Hochladen oder Herunterladen. Die Übertragung läuft weiter, wenn Sie den Dialog schließen.',
         usb1: 'Verbinden Sie das Gerät über USB mit Ihrem Computer.',
         usb2: 'Stellen Sie sicher, dass die virtuelle Festplatte unter Einstellungen > Gerät > Virtuelle Festplatte eingebunden ist.',
         usb3: 'Öffnen Sie die virtuelle Festplatte auf Ihrem Computer und kopieren Sie die Image-Datei in das Stammverzeichnis der virtuellen Festplatte.',
@@ -279,7 +291,7 @@ const de = {
         scp2: 'Öffnen Sie ein Terminal auf Ihrem Computer und verwenden Sie den SCP-Befehl, um die Image-Datei in das Verzeichnis /data auf dem Gerät hochzuladen.',
         scp3: 'Beispiel: scp your-image-path root@your-device-ip:/data',
         tfCard: 'SD-Karte',
-        tf1: 'Diese Methode wird unter Linux-Systemen unterstützt',
+        tf1: 'Diese Methode funktioniert nur unter Linux.',
         tf2: 'Entnehmen Sie die SD-Karte aus dem Gerät. Bei der FULL-Version muss zuvor das Gehäuse geöffnet werden.',
         tf3: 'Stecken Sie die SD-Karte in einen Kartenleser und verbinden Sie diesen mit Ihrem Computer.',
         tf4: 'Kopieren Sie die Image-Datei in das Verzeichnis /data auf der SD-Karte.',
@@ -292,14 +304,14 @@ const de = {
       run: 'Ausführen',
       runBackground: 'Im Hintergrund ausführen',
       runFailed: 'Ausführung fehlgeschlagen',
-      delDesc: 'Möchten Sie diese Datei wirklich löschen?',
+      delDesc: 'Diese Datei löschen?',
       delete: 'Löschen',
       close: 'Schliessen',
       unlockDesc:
         'Skripte laufen auf dem Gerät als root. Geben Sie das Passwort des Webkontos ein, um ein Skript zu ersetzen oder auszuführen.',
-      unreviewedTitle: 'Ungeprüftes Skript',
+      unreviewedTitle: 'Ungeprüftes Skript ausführen?',
       unreviewedDesc:
-        'Dieses Skript ist neu oder wurde seit der letzten Ausführung ersetzt. Jeder mit Ihrer Sitzung könnte es hochgeladen haben. Sehen Sie es sich daher im Terminal an, bevor Sie es als root ausführen.',
+        'Dieses Skript ist neu oder wurde seit der letzten Ausführung ersetzt. Jeder mit dieser Sitzung könnte es hochgeladen haben. Sehen Sie es sich daher im Terminal an, bevor Sie es als root ausführen.',
       terminalRequired:
         'Skripte benötigen Zugriff auf das Web-Terminal. Aktivieren Sie zuerst das Terminal in den Einstellungen.'
     },
@@ -338,7 +350,7 @@ const de = {
       showAddress: 'Adresse anzeigen',
       showName: 'Namen anzeigen',
       rename: 'Umbenennen',
-      removeConfirm: 'Möchten Sie diese Adresse wirklich entfernen?'
+      removeConfirm: 'Diese Adresse entfernen?'
     },
     download: {
       input: 'URL des Remote-Images',
@@ -348,7 +360,6 @@ const de = {
       diskShared: 'Schalten Sie das virtuelle Laufwerk aus, um den Abbild-Download zu nutzen',
       mountedImage:
         'Dieses Image ist eingebunden, heben Sie die Einbindung auf, bevor Sie eine Datei mit demselben Namen hochladen',
-      diskOff: 'Virtuelles Laufwerk ausschalten',
       uploadbox: 'Datei hier ablegen oder klicken zum Auswählen',
       inputfile: 'Image-Datei',
       NoISO: 'Kein Image',
@@ -377,8 +388,8 @@ const de = {
       reset: 'Zurücksetzen',
       powerShort: 'Power-Taste: kurzer Klick',
       powerLong: 'Power-Taste: langer Klick',
-      resetConfirm: 'Reset-Aktion durchführen?',
-      powerConfirm: 'Power-Aktion durchführen?',
+      resetConfirm: 'Reset-Taste drücken?',
+      powerConfirm: 'Power-Taste drücken?',
       okBtn: 'Ja',
       cancelBtn: 'Nein'
     },
@@ -406,7 +417,7 @@ const de = {
         languageDesc: 'Sprache der Benutzeroberfläche',
         webTitle: 'Webtitel',
         webTitleDesc: 'Titel im Browser-Tab',
-        deviceWide: 'Gilt für das ganze Gerät, nicht nur für Ihr Konto',
+        deviceWide: 'Gilt für das ganze Gerät, nicht nur für dieses Konto',
         layoutMode: 'Oberflächenlayout',
         layoutModeDesc: 'Smartphone-/Touch-Layout in diesem Browser verwenden',
         layoutAuto: 'Automatisch',
@@ -429,12 +440,12 @@ const de = {
           icons: 'Untermenüsymbole',
           terminalWarningTitle: 'Webterminal aktivieren?',
           terminalWarningDesc:
-            'Das Terminal öffnet eine Root-Shell im Browser. Nur in einem vertrauenswürdigen Netzwerk aktivieren und danach wieder ausschalten.',
+            'Das Terminal gibt Ihnen über den Browser volle Kontrolle über das Gerät. Aktivieren Sie es nur in einem vertrauenswürdigen Netzwerk und schalten Sie es danach wieder aus.',
           terminalWarningConfirm: 'Aktivieren',
           remoteDownload: 'Remote-ISO herunterladen',
           remoteDownloadWarningTitle: 'Remote-ISO-Download aktivieren?',
           remoteDownloadWarningDesc:
-            'Das Gerät lädt eine ISO von einer URL und schreibt sie nach /data. Nur für vertrauenswürdige URLs aktivieren und danach wieder ausschalten.',
+            'Das Gerät lädt eine ISO von einem Link herunter und speichert sie in /data. Aktivieren Sie das nur für Links, denen Sie vertrauen, und schalten Sie es danach wieder aus.',
           remoteDownloadWarningConfirm: 'Aktivieren'
         }
       },
@@ -497,7 +508,7 @@ const de = {
           description: 'Eine Swap-Datei nutzen, wenn der Speicher knapp wird',
           size: 'Swap-Größe',
           sizeDescription: 'Grösse der Swap-Datei',
-          tip: 'Das Aktivieren dieser Funktion kann die Lebensdauer Ihrer SD-Karte verkürzen'
+          tip: 'Das Aktivieren dieser Funktion kann die Lebensdauer der SD-Karte verkürzen'
         },
         mouseJiggler: {
           title: 'Mausaktivitäts-Simulator',
@@ -512,7 +523,8 @@ const de = {
         },
         mdns: {
           description: 'Ermöglicht den Zugriff auf dieses Gerät über seinen .local-Namen',
-          tip: 'Nicht nötig, wenn Sie sich per IP-Adresse verbinden oder Ihr DNS den Hostnamen bereits auflöst'
+          tip:
+            'Nicht nötig, wenn Sie sich per IP-Adresse verbinden oder das DNS im Netzwerk den Hostnamen bereits auflöst'
         },
         hdmi: {
           description: 'HDMI/Monitor-Ausgabe aktivieren',
@@ -523,17 +535,19 @@ const de = {
         hidOnly: 'HID-Only-Modus',
         hidOnlyDesc:
           'Verbessert die Kompatibilität mit dem Host, wenn Maus oder Tastatur nicht mehr reagieren',
-        hidOnlyTip: 'Virtuelle Geräte werden beendet, es bleibt nur die einfache HID-Steuerung',
+        hidOnlyTip: 'Virtuelle Geräte werden beendet, es bleiben nur Tastatur und Maus',
         disk: 'Virtuelle Festplatte',
         diskDesc: 'SD-Karte am entfernten Host einbinden',
         diskLocked:
           'Aus, solange ein Image eingebunden ist, und Einschalten bricht die Einbindung ab',
         diskEnable: 'Virtuelle Festplatte aktivieren',
+        diskEnableConfirmTitle: 'Virtuelle Festplatte aktivieren?',
         networkChange: 'Virtuelles Netzwerk ändern',
+        networkChangeConfirmTitle: 'Virtuelles Netzwerk ändern?',
         diskCancelMount:
-          'Das Aktivieren der virtuellen Festplatte bricht das eingebundene Image ab. Fortfahren?',
+          'Das Aktivieren der virtuellen Festplatte bricht das eingebundene Image ab.',
         networkCancelMount:
-          'Das Ändern des virtuellen Netzwerks startet die USB-Verbindung neu. Dadurch wird das eingebundene Image abgebrochen und die virtuelle Festplatte aktiviert. Fortfahren?',
+          'Das Ändern des virtuellen Netzwerks startet die USB-Verbindung neu. Dadurch wird das eingebundene Image abgebrochen und die virtuelle Festplatte aktiviert.',
         diskTransferRunning:
           'Eine Image-Übertragung läuft. Warten Sie, bis sie beendet ist, bevor Sie die virtuelle Festplatte aktivieren.',
         network: 'Virtuelles Netzwerk',
@@ -551,9 +565,9 @@ const de = {
           systemUpdate: 'Systemupdate'
         },
         reboot: 'Neustarten',
-        rebootDesc: 'Sind Sie sicher dass Sie das Gerät neustarten möchten?',
+        rebootDesc: 'Gerät neu starten?',
         poweroff: 'Ausschalten',
-        poweroffDesc: 'Möchten Sie das Gerät wirklich ausschalten?'
+        poweroffDesc: 'Gerät ausschalten?'
       },
       network: {
         title: 'IP & DNS',
@@ -564,18 +578,18 @@ const de = {
           description: 'Wi-Fi konfigurieren',
           apMode: 'AP-Modus ist aktiviert, verbinden Sie sich per QR-Code mit dem Wi-Fi',
           connect: 'Wi-Fi verbinden',
-          connectDesc1: 'Bitte geben Sie die Netzwerk-SSID und das Passwort ein',
-          disconnect: 'Möchten Sie die Netzwerkverbindung wirklich trennen?',
+          connectDesc1: 'Geben Sie Netzwerkname und Passwort ein.',
+          disconnect: 'Von diesem Netzwerk trennen?',
           disconnectBtn: 'Trennen',
           connected: 'Verbunden',
-          ssid: 'Name',
+          ssid: 'Netzwerkname',
           password: 'Passwort',
           joinBtn: 'Verbinden'
         },
         tls: {
           description: 'Oberfläche über HTTPS bereitstellen',
           tip: 'HTTPS kann die Latenz erhöhen, besonders im MJPEG-Videomodus',
-          restartTitle: 'Der Server wird neu gestartet',
+          restartTitle: 'Server neu starten?',
           restartDesc:
             'Die Protokolländerung startet den Server neu. Der Browser wechselt nach {{seconds}} Sekunden zur neuen Adresse:',
           restartOk: 'Übernehmen und neu starten',
@@ -603,7 +617,7 @@ const de = {
           editTitle: 'Vertrauenswürdige Proxys bearbeiten',
           editDescription: 'Proxys zur Liste hinzufügen oder daraus entfernen',
           dialogDescription:
-            'Geben Sie die Adresse jedes Reverse-Proxys so ein, wie dieses Gerät sie sieht, oder einen Bereich wie 10.0.0.0/24. Ein gelisteter Proxy teilt dem Gerät mit, welche Client-Adresse und welches Protokoll gelten. Alles, was er weiterleitet, wird geglaubt, also nur Proxys eintragen, die Sie selbst betreiben.'
+            'Geben Sie jeden Reverse-Proxy so ein, wie dieses Gerät ihn sieht, als Adresse oder als Bereich wie 10.0.0.0/24. Das Gerät vertraut dem, was ein gelisteter Proxy über den Client meldet, also tragen Sie nur Proxys ein, die Sie selbst betreiben.'
         },
         certificate: {
           title: 'Zertifikat',
@@ -637,9 +651,9 @@ const de = {
             'Das Gerät holt ein Zertifikat von Tailscale, was bis zu einer Minute dauern kann. Schlägt die Anfrage fehl, bleibt das aktuelle Zertifikat in Gebrauch.',
           applySelfSigned:
             'Das Gerät kehrt zu seinem eigenen selbstsignierten Zertifikat zurück. Browser warnen davor.',
-          openTitle: 'Neue Adresse öffnen',
+          openTitle: 'Neue Adresse öffnen?',
           openDesc:
-            'Das Zertifikat ist bereit. Öffnen Sie die Adresse unten und melden Sie sich an, um es beizubehalten. Ohne Ihre Bestätigung innerhalb von 3 Minuten kehrt das vorherige Zertifikat zurück.',
+            'Das Zertifikat ist bereit. Öffnen Sie die Adresse unten und melden Sie sich an, um es beizubehalten. Ohne Bestätigung innerhalb von 3 Minuten kehrt das vorherige Zertifikat zurück.',
           openOk: 'Öffnen',
           blockedClock:
             'Zertifikate können erst angefordert werden, wenn die Gerätezeit synchronisiert ist',
@@ -825,25 +839,28 @@ const de = {
             httpsOnly: 'Nur HTTPS'
           },
           moderate: {
-            apply: 'Zu Moderat wechseln'
+            apply: 'Zu Moderat wechseln',
+            confirmTitle: 'Zum Modus Moderat wechseln?',
+            confirmDesc:
+              'Nur Geräte im lokalen Netzwerk können neue Verbindungen zum Gerät aufbauen. Ausgehender Datenverkehr bleibt offen.'
           },
           restricted: {
-            enable: 'Eingeschränkt aktivieren',
-            confirmTitle: 'Firewall-Modus Eingeschränkt aktivieren?',
+            enable: 'Zu Eingeschränkt wechseln',
+            confirmTitle: 'Zum Modus Eingeschränkt wechseln?',
             confirmDesc:
-              'Eingehender Adminzugriff wird für HTTPS und SSH auf private IPv4-, IPv4 link-local/loopback-, IPv6 link-local- oder IPv6 loopback-Quellbereiche begrenzt. Öffentliche Quellbereiche sind nicht erlaubt. Ausgehendes DNS, NTP, Remote-Syslog, Online-Updates, DHCP, bestehende Verbindungen und notwendiger IPv6-Steuerverkehr bleiben verfügbar. WebRTC/ICE UDP und anderer ein-/ausgehender Verkehr werden blockiert.'
+              'Nur Geräte im lokalen Netzwerk erreichen HTTPS und SSH. Ausgehendes DNS, Zeitsynchronisierung, Protokolle und Updates funktionieren weiter. WebRTC und aller übrige Datenverkehr werden blockiert.'
           },
           paranoid: {
-            enable: 'Paranoid aktivieren',
-            confirmTitle: 'Firewall-Modus Paranoid aktivieren?',
+            enable: 'Zu Paranoid wechseln',
+            confirmTitle: 'Zum Modus Paranoid wechseln?',
             confirmDesc:
-              'Nur HTTPS-Zugriff aus privaten IPv4-, IPv4 link-local/loopback-, IPv6 link-local- oder IPv6 loopback-Quellbereichen bleibt verfügbar. SSH, HTTP, mDNS, NTP, GitHub-Downloads und anderer Verkehr werden außer minimalem DHCP/IPv6-Steuerverkehr blockiert.'
+              'Nur HTTPS aus dem lokalen Netzwerk bleibt offen. SSH, Online-Updates und aller übrige Datenverkehr werden blockiert.'
           },
           baseline: {
             apply: 'Zu Basis wechseln',
-            confirmTitle: 'Zum offenen Modus Basis wechseln?',
+            confirmTitle: 'Zum Modus Basis wechseln?',
             confirmDesc:
-              'Der Firewall-Dienst bleibt aktiv, aber die Beschränkung auf lokale Quellbereiche entfällt. Öffentliche Quellbereiche können exponierte Dienste des Geräts erreichen, wenn das Netzwerk sie weiterleitet.'
+              'Die Firewall bleibt aktiv, aber jeder, der das Gerät über das Netzwerk erreicht, kann sich mit seinen Diensten verbinden.'
           },
           publicHttps: {
             title: 'Öffentlicher Webzugriff',
@@ -1018,7 +1035,7 @@ const de = {
       },
       tailscale: {
         title: 'Tailscale',
-        enableDesc: 'Greifen Sie über Ihr Tailscale-Netzwerk auf diesen KVM zu',
+        enableDesc: 'Greifen Sie über das Tailscale-Netzwerk auf diesen KVM zu',
         service: 'Dienst',
         performance: 'Leistung',
         memory: {
@@ -1038,9 +1055,9 @@ const de = {
         bootTitle: 'Automatischer Dienststart',
         stop: 'Tailscale stoppen?',
         bootDesc: 'Startet Tailscale jetzt und bei jedem Start des Geräts, beim Ausschalten wird es gestoppt',
-        stopConfirm: 'Der Dienst wird gestoppt und nicht mehr automatisch gestartet. Dieses KVM ist dann nicht mehr über Ihr Tailscale-Netzwerk erreichbar.',
+        stopConfirm:
+          'Der Dienst wird gestoppt und nicht mehr automatisch gestartet. Dieses KVM ist dann nicht mehr über das Tailscale-Netzwerk erreichbar.',
         startTimeout: 'Tailscale braucht zu lange zum Starten, prüfen Sie es gleich noch einmal',
-        loading: 'Lädt...',
         notInstall: 'Tailscale ist nicht installiert',
         install: 'Installieren',
         installing: 'Installiere',
@@ -1054,7 +1071,7 @@ const de = {
         refresh: 'Aktuelle Seite neu laden',
         notRunning: 'Tailscale läuft nicht. Schalten Sie "Automatischer Dienststart" ein, um es zu starten.',
         notLogin:
-          'Das Gerät wurde noch nicht verknüpft. Melden Sie sich an, um es mit Ihrem Konto zu verknüpfen.',
+          'Das Gerät wurde noch nicht verknüpft. Melden Sie sich an, um es mit Ihrem Tailscale-Konto zu verknüpfen.',
         urlPeriod: 'Diese URL ist für 10 Minuten gültig',
         loginAt: 'Melden Sie sich an unter',
         login: 'Anmelden',
@@ -1063,9 +1080,9 @@ const de = {
         deviceIP: 'Geräte-IP',
         account: 'Konto',
         logout: 'Abmelden',
-        logoutDesc: 'Möchten Sie sich wirklich abmelden?',
+        logoutDesc: 'Von Tailscale abmelden?',
         uninstall: 'Deinstallieren',
-        uninstallDesc: 'Sind Sie sicher, dass Sie Tailscale deinstallieren möchten?',
+        uninstallDesc: 'Tailscale deinstallieren?',
         okBtn: 'Ja',
         cancelBtn: 'Nein'
       },
@@ -1114,11 +1131,11 @@ const de = {
           installFailed: 'Installation fehlgeschlagen',
           installConfirmTitle: 'Systemupdate installieren?',
           installConfirmDesc:
-            'Dies ersetzt Basissystemdateien aus dem verifizierten Paket. Ein Neustart ist erforderlich.',
+            'Die Systemdateien werden durch das geprüfte Paket ersetzt. Ein Neustart ist erforderlich.',
           rawInstallConfirmDesc:
-            'Dieses verifizierte Paket schreibt raw Boot-/Rootfs-Images auf die SD-Kartenpartitionen und startet automatisch neu. Das Schreiben kann mehrere Minuten dauern; Strom angeschlossen lassen.',
+            'Das System wird auf die SD-Karte geschrieben und das Gerät startet neu. Das dauert einige Minuten, lassen Sie die Stromversorgung angeschlossen.',
           rawInstallWarning:
-            'Für raw Partitionsupdates gibt es keinen automatischen Rollback. Falls der Boot fehlschlägt, stellen Sie die SD-Karte manuell wieder her.',
+            'Es gibt keine automatische Wiederherstellung. Wenn der Start fehlschlägt, schreiben Sie die SD-Karte neu.',
           rawWaitTitle: 'Systemupdate wird installiert',
           rawWaitWriting: 'Das neue System wird auf die SD-Karte geschrieben',
           rawWaitRestarting:
@@ -1134,7 +1151,7 @@ const de = {
           rollbackFailed: 'Rollback fehlgeschlagen',
           rollbackConfirmTitle: 'Systemupdate zurückrollen?',
           rollbackConfirmDesc:
-            'Dies stellt Dateien aus der letzten Systemupdate-Sicherung wieder her. Ein Neustart ist erforderlich.',
+            'Die Systemdateien werden aus der letzten Sicherung wiederhergestellt. Ein Neustart ist erforderlich.',
           stagedDesc:
             'Das Systemupdate wurde heruntergeladen und verifiziert, es kann jetzt installiert werden',
           refresh: 'Aktualisieren',
@@ -1168,7 +1185,7 @@ const de = {
           invalidFile: 'Ein Paket mit der Endung .tar oder .tar.gz auswählen.',
           diskTitle: 'Virtuelles Laufwerk ausschalten?',
           diskWarn:
-            'Das Paket wird auf /data gespeichert, das bei eingeschaltetem virtuellem Laufwerk schreibgeschützt ist. Nach dem Ausschalten kann der Computer nicht mehr auf /data zugreifen. Fortfahren?',
+            'Das Paket wird auf /data gespeichert, das bei eingeschaltetem virtuellem Laufwerk schreibgeschützt ist. Nach dem Ausschalten kann der Computer nicht mehr auf /data zugreifen.',
           uploading: 'Wird hochgeladen',
           verifying: 'Paket wird geprüft und bereitgestellt',
           keyTitle: 'Öffentlicher Schlüssel',
@@ -1189,7 +1206,7 @@ const de = {
         passwordDesc: 'Das Passwort ändern, mit dem Sie sich an der Weboberfläche anmelden',
         updateBtn: 'Ändern',
         logoutBtn: 'Abmelden',
-        logoutDesc: 'Möchten Sie sich wirklich abmelden?',
+        logoutDesc: 'Abmelden?',
         okBtn: 'Ja',
         cancelBtn: 'Nein',
         session: {
@@ -1213,7 +1230,7 @@ const de = {
           continue: 'Weiter',
           disableTitle: 'Zwei-Faktor-Authentifizierung deaktivieren?',
           disableDescription:
-            'Ihr Konto ist dann nur noch durch das Passwort geschützt. Bestätigen Sie mit Ihrem Passwort, um fortzufahren.',
+            'Dieses Konto ist dann nur noch durch das Passwort geschützt. Bestätigen Sie mit Ihrem Passwort, um fortzufahren.',
           disableFailed: 'Die Zwei-Faktor-Authentifizierung konnte nicht deaktiviert werden',
           passwordPlaceholder: 'Aktuelles Passwort',
           enrollFailed: 'Die Einrichtung konnte nicht gestartet werden',
@@ -1249,7 +1266,7 @@ const de = {
           requireOff: 'Aktivieren Sie zuerst die Authenticator-App',
           requiredTitle: 'Zwei-Faktor-Authentifizierung ist erforderlich',
           requiredDescription:
-            'Dieses Gerät verlangt einen zweiten Faktor, aber Ihr Konto hat noch keinen eingerichtet. Richten Sie ihn jetzt ein, um fortzufahren.'
+            'Dieses Gerät verlangt einen zweiten Faktor, aber dieses Konto hat noch keinen eingerichtet. Richten Sie ihn jetzt ein, um fortzufahren.'
         }
       }
     },
@@ -1367,8 +1384,8 @@ const de = {
       },
       uninstall: {
         confirmTitle: 'PicoClaw deinstallieren',
-        confirmContent:
-          'Sind Sie sicher, dass Sie PicoClaw deinstallieren möchten? Dadurch werden die ausführbare Datei und alle Konfigurationsdateien gelöscht.',
+        confirmQuestion: 'PicoClaw deinstallieren?',
+        confirmContent: 'Dadurch werden das Programm und alle seine Einstellungen gelöscht.',
         confirmOk: 'Deinstallieren'
       },
       history: {
@@ -1378,8 +1395,8 @@ const de = {
         emptyDescription: 'Frühere PicoClaw-Sitzungen werden hier angezeigt.',
         loadFailed: 'Der Sitzungsverlauf konnte nicht geladen werden',
         deleteFailed: 'Sitzung konnte nicht gelöscht werden',
-        deleteConfirmTitle: 'Sitzung löschen',
-        deleteConfirmContent: 'Sind Sie sicher, dass Sie „{{title}}“ löschen möchten?',
+        deleteConfirmTitle: 'Sitzung löschen?',
+        deleteConfirmContent: '„{{title}}“ löschen?',
         deleteConfirmOk: 'Löschen',
         messageCount_one: '{{count}} Nachricht',
         messageCount_other: '{{count}} Nachrichten'

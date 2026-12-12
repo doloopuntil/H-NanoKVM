@@ -25,7 +25,7 @@ const da = {
       login: 'Log ind',
       placeholderUsername: 'Indtast brugernavn',
       placeholderPassword: 'Indtast adgangskode',
-      placeholderPassword2: 'Indtast adgangskode igen',
+      placeholderPassword2: 'Gentag adgangskoden',
       noEmptyUsername: 'Brugernavn må ikke være tomt',
       noEmptyPassword: 'Adgangskode må ikke være tom',
       invalidUser: 'Ugyldigt brugernavn eller adgangskode',
@@ -33,12 +33,11 @@ const da = {
       globalLocked: 'System under beskyttelse, prøv venligst igen senere',
       error: 'Uventet fejl',
       changePassword: 'Skift adgangskode',
-      changePasswordDesc: 'For sikkerheden af din enhed, bedes du ændre web-login adgangskoden',
+      changePasswordDesc: 'For sikkerheden af denne enhed, bedes du ændre web-login adgangskoden',
       differentPassword: 'Adgangskoder er ikke ens',
       illegalUsername: 'Brugernavn indeholder ugyldige tegn',
       illegalPassword:
         'Adgangskoden skal være på mindst 8 tegn og må ikke indeholde anførselstegn eller skråstreger',
-      forgetPassword: 'Glem adgangskode',
       ok: 'OK',
       cancel: 'Annuller',
       loginButtonText: 'Log ind',
@@ -49,7 +48,7 @@ const da = {
       setupButtonText: 'Opret konto',
       tips: {
         noPasswordReset:
-          'Dette image understøtter ikke nulstilling af adgangskode med BOOT-knappen. Hvis adgangskoden mistes, skriv SD-kortet igen og opret en ny konto.',
+          'Adgangskoder kan ikke nulstilles på dette system, heller ikke med BOOT-knappen. Hvis du mister din, skal du skrive SD-kortet igen og oprette en ny konto.',
         change: 'Dette ændrer adgangskoden til weblogin og root-adgangskoden til SSH-login'
       },
       placeholderCurrentPassword: 'Nuværende adgangskode',
@@ -75,7 +74,7 @@ const da = {
       success: 'Gå hen til enheden og kontrollér dens netværksstatus',
       failed: 'Handlingen mislykkedes, prøv igen',
       invalidMode:
-        'Den aktuelle tilstand understøtter ikke netværksopsætning. Gå til din enhed og aktiver Wi-Fi konfigurationstilstand.',
+        'Den aktuelle tilstand understøtter ikke netværksopsætning. Gå til enheden og aktiver Wi-Fi konfigurationstilstand.',
       confirmBtn: 'Ok',
       finishBtn: 'Færdig',
       ap: {
@@ -97,7 +96,7 @@ const da = {
         'Aktivér HTTPS under "Indstillinger > Netværk > Tjenester" for at bruge denne tilstand',
       videoWebrtcBlockedByFirewall:
         'H.264 WebRTC er deaktiveret i firewalltilstandene Begrænset og Paranoid',
-      transferRunningTitle: 'Billedoverførsel i gang',
+      transferRunningTitle: 'Skift videotilstand?',
       transferRunningDesc:
         'Hvis du skifter videotilstand, genindlæses siden, og den igangværende upload eller download af billedet annulleres.',
       transferRunningOk: 'Skift tilstand',
@@ -140,7 +139,7 @@ const da = {
       virtual: 'Skærmtastatur',
       readClipboard: 'Læs fra udklipsholder',
       clipboardPermissionDenied:
-        'Udklipsholdertilladelse nægtet, tillad udklipsholderadgang i din browser',
+        'Udklipsholdertilladelse nægtet, tillad udklipsholderadgang i browseren',
       clipboardReadError: 'Kunne ikke læse udklipsholderen',
       dropdownEnglish: 'Engelsk',
       dropdownGerman: 'Tysk',
@@ -159,11 +158,11 @@ const da = {
         save: 'Gem',
         captureTips: 'Optagelse af systemtaster, såsom Windows-tasten, kræver fuldskærmstilladelse',
         enterFullScreen: 'Skift fuldskærmstilstand',
-        removeConfirm: 'Er du sikker på at du vil fjerne denne genvej?'
+        removeConfirm: 'Fjern denne genvej?'
       },
       leaderKey: {
         title: 'Leader-tast',
-        desc: 'Omgå browserbegrænsninger og send systemgenveje direkte til fjernværten',
+        desc: 'Omgå browserbegrænsninger og send systemgenveje direkte til fjernværten.',
         simultaneous: {
           title: 'Samtidig tilstand',
           desc1: 'Hold Leader-tasten nede, og tryk derefter på genvejen.',
@@ -217,12 +216,13 @@ const da = {
       resetHid: 'Nulstil HID',
       hidOnly: {
         title: 'HID-Only-tilstand',
-        desc: 'Hvis mus eller tastatur holder op med at reagere, og nulstilling af HID ikke hjælper, kan det være et kompatibilitetsproblem mellem enheden og værten.',
-        tip1: 'Aktivering af HID-Only-tilstand afmonterer den virtuelle disk og det virtuelle netværk',
-        tip2: 'I HID-Only-tilstand er montering af billeder deaktiveret',
-        tip3: 'Enheden genstarter automatisk efter at have skiftet tilstand',
+        enableDesc:
+          'Den virtuelle disk og det virtuelle netværk slås fra, og montering af billeder deaktiveres. Enheden genstarter for at anvende tilstanden.',
+        disableDesc: 'Enheden genstarter for at anvende tilstanden.',
         enable: 'Aktivér HID-Only-tilstand',
-        disable: 'Deaktivér HID-Only-tilstand'
+        enableConfirmTitle: 'Aktivér HID-Only-tilstand?',
+        disable: 'Deaktivér HID-Only-tilstand',
+        disableConfirmTitle: 'Deaktivér HID-Only-tilstand?'
       }
     },
     image: {
@@ -240,18 +240,20 @@ const da = {
       mountDesc:
         'På nogle systemer kan det være nødvendigt at skubbe den virtuelle disk ud på fjerncomputeren før du kan montere diskbilledet',
       diskOnWarn:
-        'Når billedet monteres, slukkes den virtuelle disk, så computeren ikke længere har adgang til /data. Fortsæt?',
+        'Når billedet monteres, slukkes den virtuelle disk, så computeren ikke længere har adgang til /data.',
       diskOffWarn:
-        'Den virtuelle disk er slukket og skal aktiveres for at montere billedet. USB-enhederne på computeren genopregistreres. Fortsæt?',
+        'Den virtuelle disk er slukket, så monteringen af billedet tænder den. Computeren registrerer sine USB-enheder igen.',
       unmountFailed: 'Afmontering mislykkedes',
       unmountDesc:
         'På nogle systemer skal du manuelt skubbe ud fra fjernværten, før du afmonterer billedet',
       forceEject: 'Skub ud med tvang',
+      forceEjectConfirmTitle: 'Skub diskbilledet ud med tvang?',
       forceEjectConfirm:
-        'Værten har låst det optiske drev. Når du skubber ud med tvang, afbrydes den virtuelle USB-enhed et øjeblik, så tastaturet og musen kortvarigt kan miste forbindelsen. Vil du fortsætte?',
+        'Værten har låst det optiske drev. Når du skubber ud med tvang, afbrydes den virtuelle USB-enhed et øjeblik, så tastaturet og musen kortvarigt kan miste forbindelsen.',
       usbReconnect: 'Tilslut USB igen',
+      usbReconnectConfirmTitle: 'Tilslut USB igen?',
       usbReconnectConfirm:
-        'Genopret kun USB-gadgeten, hvis fjernværten ikke opdagede medieskiftet. Tastatur og mus kan kortvarigt afbrydes.',
+        'Brug kun dette, hvis værten ikke opdagede mediaskiftet. Tastaturet og musen kan kortvarigt miste forbindelsen.',
       usbReconnectSuccess: 'USB tilsluttet igen',
       usbReconnectFailed: 'Kunne ikke tilslutte USB igen',
       addImage: 'Tilføj diskbillede',
@@ -263,10 +265,18 @@ const da = {
       download: 'Download',
       upload: 'Upload',
       mountTitle: 'Monter diskbillede',
+      mountConfirmTitle: 'Monter diskbillede?',
       deleteTitle: 'Slet diskbillede',
-      deleteConfirm: 'Er du sikker på, at du vil slette dette billede?',
+      deleteConfirm: 'Slet dette billede?',
       tips: {
         title: 'Sådan uploader du',
+        webNote:
+          'Den virtuelle disk skal være slukket. Dialogen tilbyder at slukke den, hvis den er tændt.',
+        web1:
+          'Vælg Tilføj diskbillede, og slip en fil i feltet, eller klik på feltet for at vælge en.',
+        web2:
+          'Eller angiv et link til at downloade billedet. Ekstern ISO-download skal være slået til under Indstillinger > Bruger > Præferencer. En SHA-256-kontrolsum er valgfri og kontrollerer downloadet.',
+        web3: 'Vælg Upload eller Download. Overførslen fortsætter, hvis du lukker dialogen.',
         usb1: 'Forbind enheden til din computer via USB.',
         usb2: 'Sørg for, at den virtuelle disk er monteret under Indstillinger > Enhed > Virtuel disk.',
         usb3: 'Åben den virtuelle disk på din computer og kopier diskbilledet til roden af den virtuelle disk.',
@@ -274,7 +284,7 @@ const da = {
         scp2: 'Åben en terminal på din computer og brug SCP-kommandoen for at uploade diskbilledet til /data mappen på enheden.',
         scp3: 'Eksempel: scp sti-til-dit-diskbillede root@din-enheds-ip:/data',
         tfCard: 'microSD-kort',
-        tf1: 'Denne metode er understøttet af Linux systemer',
+        tf1: 'Denne metode virker kun på Linux.',
         tf2: 'Tag SD-kortet ud af enheden. På FULL-versionen skal du først åbne kabinettet.',
         tf3: 'Indsæt microSD-kortet i en kortlæser og tilslut den til en computer.',
         tf4: 'Kopier diskbilledet til /data mappen på microSD-kortet.',
@@ -287,14 +297,14 @@ const da = {
       run: 'Kør',
       runBackground: 'Kør i baggrunden',
       runFailed: 'Kørsel mislykkedes',
-      delDesc: 'Er du sikker på at du vil slette denne fil?',
+      delDesc: 'Slet denne fil?',
       delete: 'Slet',
       close: 'Luk',
       unlockDesc:
         'Scripts kører som root på enheden. Indtast adgangskoden til webkontoen for at erstatte eller køre et script.',
-      unreviewedTitle: 'Ugennemgået script',
+      unreviewedTitle: 'Kør ugennemgået script?',
       unreviewedDesc:
-        'Dette script er nyt eller blev erstattet, siden du sidst kørte det. Alle med din session kan have uploadet det, så se det i terminalen, før du kører det som root.',
+        'Dette script er nyt eller blev erstattet, siden du sidst kørte det. Alle med denne session kan have uploadet det, så se det i terminalen, før du kører det som root.',
       terminalRequired:
         'Scripts kræver adgang til webterminalen. Aktivér først terminalen i indstillingerne.'
     },
@@ -333,7 +343,7 @@ const da = {
       showAddress: 'Vis adresse',
       showName: 'Vis navn',
       rename: 'Omdøb',
-      removeConfirm: 'Er du sikker på at du vil fjerne denne adresse?'
+      removeConfirm: 'Fjern denne adresse?'
     },
     download: {
       input: 'URL til fjernbillede',
@@ -342,7 +352,6 @@ const da = {
         'Billeder kan ikke downloades eller uploades lige nu, fordi lageret ikke kan skrives til. Hvis et billede er monteret, skal du afmontere det og derefter slukke den virtuelle disk, så lageret igen kan skrives til.',
       diskShared: 'Sluk den virtuelle disk for at bruge billeddownloaden',
       mountedImage: 'Dette image er monteret, afmontér det, før du uploader en fil med samme navn',
-      diskOff: 'Sluk den virtuelle disk',
       uploadbox: 'Slip filen her, eller klik for at vælge',
       inputfile: 'Billedfil',
       NoISO: 'Intet image',
@@ -371,8 +380,8 @@ const da = {
       reset: 'Nulstillingsknap',
       powerShort: 'Tænd/sluk-knap: kort tryk',
       powerLong: 'Tænd/sluk-knap: langt tryk',
-      resetConfirm: 'Udføre nulstilling?',
-      powerConfirm: 'Udføre strømhandlingen?',
+      resetConfirm: 'Tryk på nulstillingsknappen?',
+      powerConfirm: 'Tryk på tænd/sluk-knappen?',
       okBtn: 'Ja',
       cancelBtn: 'Nej'
     },
@@ -400,7 +409,7 @@ const da = {
         languageDesc: 'Grænsefladens sprog',
         webTitle: 'Webtitel',
         webTitleDesc: 'Titel vist i browserfanen',
-        deviceWide: 'Gælder for hele enheden, ikke kun din konto',
+        deviceWide: 'Gælder for hele enheden, ikke kun denne konto',
         layoutMode: 'Grænsefladelayout',
         layoutModeDesc: 'Brug telefon-/touchlayout i denne browser',
         layoutAuto: 'Automatisk',
@@ -423,12 +432,12 @@ const da = {
           icons: 'Undermenuikoner',
           terminalWarningTitle: 'Aktivér webterminal?',
           terminalWarningDesc:
-            'Terminalen åbner en root-shell i browseren. Aktivér kun på et betroet netværk og slå den fra, når du er færdig.',
+            'Terminalen giver fuld kontrol over enheden fra browseren. Aktivér den kun på et pålideligt netværk, og slå den fra, når du er færdig.',
           terminalWarningConfirm: 'Aktivér',
           remoteDownload: 'Hent ekstern ISO',
           remoteDownloadWarningTitle: 'Aktivér ekstern ISO-download?',
           remoteDownloadWarningDesc:
-            "Enheden henter en ISO fra en URL og skriver den til /data. Aktivér kun for betroede URL'er og slå fra, når du er færdig.",
+            'Enheden henter en ISO fra et link og gemmer den i /data. Aktivér det kun til links, du stoler på, og slå det fra, når du er færdig.',
           remoteDownloadWarningConfirm: 'Aktivér'
         }
       },
@@ -491,7 +500,7 @@ const da = {
           description: 'Brug en swap-fil, når hukommelsen er ved at slippe op',
           size: 'Swap-størrelse',
           sizeDescription: 'Størrelsen på swap-filen',
-          tip: 'Aktivering af denne funktion kan forkorte dit SD-korts brugbare levetid'
+          tip: 'Aktivering af denne funktion kan forkorte SD-kortets brugbare levetid'
         },
         mouseJiggler: {
           title: 'Mus-jiggler',
@@ -506,7 +515,8 @@ const da = {
         },
         mdns: {
           description: 'Gør det muligt at nå enheden via dens .local-navn',
-          tip: 'Ikke nødvendigt, hvis du forbinder via IP-adresse, eller din DNS allerede kan slå værtsnavnet op'
+          tip:
+            'Ikke nødvendigt, hvis du forbinder via IP-adresse, eller netværkets DNS allerede kan slå værtsnavnet op'
         },
         hdmi: {
           description: 'Aktiver HDMI/monitor output',
@@ -516,16 +526,17 @@ const da = {
         hidOnly: 'HID-Only-tilstand',
         hidOnlyDesc:
           'Forbedrer kompatibiliteten med værten, hvis mus eller tastatur holder op med at reagere',
-        hidOnlyTip: 'Virtuelle enheder stopper, og kun grundlæggende HID-styring er tilbage',
+        hidOnlyTip: 'Virtuelle enheder stopper, og kun tastatur og mus er tilbage',
         disk: 'Virtuel disk',
         diskDesc: 'Monter SD-kortet på den eksterne vært',
         diskLocked: 'Slukket, mens et billede er monteret, og aktivering annullerer monteringen',
         diskEnable: 'Aktivér virtuel disk',
+        diskEnableConfirmTitle: 'Aktivér virtuel disk?',
         networkChange: 'Skift virtuelt netværk',
-        diskCancelMount:
-          'Hvis du aktiverer den virtuelle disk, annulleres det monterede billede. Fortsæt?',
+        networkChangeConfirmTitle: 'Skift virtuelt netværk?',
+        diskCancelMount: 'Hvis du aktiverer den virtuelle disk, annulleres det monterede billede.',
         networkCancelMount:
-          'Hvis du ændrer det virtuelle netværk, genstartes USB-forbindelsen. Det annullerer det monterede billede og aktiverer den virtuelle disk. Fortsæt?',
+          'Hvis du ændrer det virtuelle netværk, genstartes USB-forbindelsen. Det annullerer det monterede billede og aktiverer den virtuelle disk.',
         diskTransferRunning:
           'Der er en billedoverførsel i gang. Vent, til den er færdig, før du aktiverer den virtuelle disk.',
         network: 'Virtuelt netværk',
@@ -543,9 +554,9 @@ const da = {
           systemUpdate: 'Systemopdatering'
         },
         reboot: 'Genstart',
-        rebootDesc: 'Er du sikker på, at du vil genstarte enheden?',
+        rebootDesc: 'Genstart enheden?',
         poweroff: 'Sluk',
-        poweroffDesc: 'Er du sikker på, at du vil slukke enheden?'
+        poweroffDesc: 'Sluk enheden?'
       },
       network: {
         title: 'IP & DNS',
@@ -556,18 +567,18 @@ const da = {
           description: 'Konfigurer Wi-Fi',
           apMode: 'AP-tilstand er aktiveret, opret forbindelse til Wi-Fi ved at scanne QR-koden',
           connect: 'Tilslut Wi-Fi',
-          connectDesc1: 'Indtast netværkets SSID og adgangskode',
-          disconnect: 'Er du sikker på, at du vil afbryde netværket?',
+          connectDesc1: 'Angiv netværksnavn og adgangskode.',
+          disconnect: 'Afbryd forbindelsen til dette netværk?',
           disconnectBtn: 'Afbryd',
           connected: 'Forbundet',
-          ssid: 'Navn',
+          ssid: 'Netværksnavn',
           password: 'Adgangskode',
           joinBtn: 'Tilslut'
         },
         tls: {
           description: 'Server grænsefladen via HTTPS',
           tip: 'HTTPS kan øge latensen, især i MJPEG-videotilstand',
-          restartTitle: 'Serveren genstarter',
+          restartTitle: 'Genstart serveren?',
           restartDesc:
             'Protokolændringen genstarter serveren. Browseren skifter til den nye adresse efter {{seconds}} sekunder:',
           restartOk: 'Anvend og genstart',
@@ -595,7 +606,7 @@ const da = {
           editTitle: 'Rediger betroede proxyer',
           editDescription: 'Tilføj eller fjern proxyer fra listen',
           dialogDescription:
-            'Angiv adressen på hver omvendt proxy, som denne enhed ser den, eller et område som 10.0.0.0/24. En proxy på listen fortæller enheden, hvilken klientadresse og hvilken protokol der skal bruges. Alt, den videresender, tros på, så angiv kun proxyer, du selv styrer.'
+            'Angiv hver omvendt proxy, som denne enhed ser den, med adresse eller et område som 10.0.0.0/24. Enheden stoler på det, en proxy på listen oplyser om klienten, så angiv kun proxyer, du selv styrer.'
         },
         certificate: {
           title: 'Certifikat',
@@ -628,9 +639,9 @@ const da = {
             'Enheden henter et certifikat fra Tailscale, hvilket kan tage op til et minut. Hvis anmodningen mislykkes, bruges det nuværende certifikat fortsat.',
           applySelfSigned:
             'Enheden vender tilbage til sit eget selvsignerede certifikat. Browsere advarer om det.',
-          openTitle: 'Åbn den nye adresse',
+          openTitle: 'Åbn den nye adresse?',
           openDesc:
-            'Certifikatet er klart. Åbn adressen nedenfor og log ind for at beholde det. Uden din bekræftelse inden for 3 minutter vender det forrige certifikat tilbage.',
+            'Certifikatet er klart. Åbn adressen nedenfor og log ind for at beholde det. Uden bekræftelse inden for 3 minutter vender det forrige certifikat tilbage.',
           openOk: 'Åbn',
           blockedClock: 'Certifikater kan ikke anmodes, før enhedens ur er synkroniseret',
           blockedParanoid: "Firewalltilstanden Paranoid blokerer certifikater fra Tailscale og Let's Encrypt",
@@ -777,7 +788,7 @@ const da = {
           servers: {
             title: 'NTP-servere',
             description:
-              'Brug standardens offentlige servere, din lokale router eller egne NTP-servere',
+              'Brug standardens offentlige servere, en lokal router eller egne NTP-servere',
             useRouter: 'Brug router',
             useDefaults: 'Brug standarder',
             presets: 'Serverforvalg',
@@ -815,25 +826,28 @@ const da = {
             httpsOnly: 'Kun HTTPS'
           },
           moderate: {
-            apply: 'Skift til Moderat'
+            apply: 'Skift til Moderat',
+            confirmTitle: 'Skifte til tilstanden Moderat?',
+            confirmDesc:
+              'Kun enheder på det lokale netværk kan oprette nye forbindelser til enheden. Udgående trafik forbliver åben.'
           },
           restricted: {
-            enable: 'Aktivér Begrænset',
-            confirmTitle: 'Aktivér firewalltilstanden Begrænset?',
+            enable: 'Skift til Begrænset',
+            confirmTitle: 'Skifte til tilstanden Begrænset?',
             confirmDesc:
-              'Indgående administrativ adgang begrænses til private IPv4-, IPv4 link-local/loopback-, IPv6 link-local- eller IPv6 loopback-kilder for HTTPS og SSH. Offentlige kildeområder tillades ikke. Udgående DNS, NTP, fjern-syslog, onlineopdateringer, DHCP, etablerede forbindelser og nødvendig IPv6-kontroltrafik forbliver tilgængelige. WebRTC/ICE UDP og anden ind-/udgående trafik blokeres.'
+              'Kun enheder på det lokale netværk kan nå HTTPS og SSH. Udgående DNS, tidssynkronisering, logge og opdateringer virker stadig. WebRTC og al anden trafik blokeres.'
           },
           paranoid: {
-            enable: 'Aktivér Paranoid',
-            confirmTitle: 'Aktivér firewalltilstanden Paranoid?',
+            enable: 'Skift til Paranoid',
+            confirmTitle: 'Skifte til tilstanden Paranoid?',
             confirmDesc:
-              'Kun HTTPS-adgang fra private IPv4, IPv4 link-local/loopback, IPv6 link-local eller IPv6 loopback forbliver tilgængelig. SSH, HTTP, mDNS, NTP, GitHub-downloads og anden trafik blokeres bortset fra minimal DHCP/IPv6-kontroltrafik.'
+              'Kun HTTPS fra det lokale netværk forbliver åbent. SSH, onlineopdateringer og al anden trafik blokeres.'
           },
           baseline: {
             apply: 'Skift til Basis',
-            confirmTitle: 'Skifte til den åbne tilstand Basis?',
+            confirmTitle: 'Skifte til tilstanden Basis?',
             confirmDesc:
-              'Firewalltjenesten forbliver aktiv, men begrænsningen til lokale kildeintervaller fjernes. Offentlige kildeintervaller kan nå eksponerede tjenester på enheden, hvis netværket router dem.'
+              'Firewallen forbliver slået til, men alle, der kan nå enheden via netværket, kan oprette forbindelse til dens tjenester.'
           },
           publicHttps: {
             title: 'Offentlig webadgang',
@@ -1005,7 +1019,7 @@ const da = {
       },
       tailscale: {
         title: 'Tailscale',
-        enableDesc: 'Få adgang til denne KVM gennem dit Tailscale-netværk',
+        enableDesc: 'Få adgang til denne KVM gennem Tailscale-netværket',
         service: 'Tjeneste',
         performance: 'Ydeevne',
         memory: {
@@ -1025,9 +1039,9 @@ const da = {
         bootTitle: 'Automatisk start af tjenesten',
         stop: 'Stop Tailscale?',
         bootDesc: 'Starter Tailscale nu og hver gang enheden starter, og stopper det, når det slås fra',
-        stopConfirm: 'Tjenesten stoppes og starter ikke automatisk. Denne KVM kan ikke længere nås via dit Tailscale-netværk.',
+        stopConfirm:
+          'Tjenesten stoppes og starter ikke automatisk. Denne KVM kan ikke længere nås via Tailscale-netværket.',
         startTimeout: 'Tailscale er længe om at starte, tjek igen om lidt',
-        loading: 'Indlæser...',
         notInstall: 'Tailscale er ikke installeret',
         install: 'Installer',
         installing: 'Installerer',
@@ -1041,7 +1055,7 @@ const da = {
         refresh: 'Opdater siden',
         notRunning: 'Tailscale kører ikke. Slå "Automatisk start af tjenesten" til for at starte det.',
         notLogin:
-          'Enheden er ikke tilknyttet endnu. Log ind for at knytte den til din konto.',
+          'Enheden er ikke tilknyttet endnu. Log ind for at knytte den til din Tailscale-konto.',
         urlPeriod: 'Denne URL er gyldig i 10 minutter',
         loginAt: 'Log ind på',
         login: 'Log ind',
@@ -1050,9 +1064,9 @@ const da = {
         deviceIP: 'Enhedens IP',
         account: 'Konto',
         logout: 'Log ud',
-        logoutDesc: 'Er du sikker på, at du vil logge ud?',
+        logoutDesc: 'Log ud af Tailscale?',
         uninstall: 'Afinstaller',
-        uninstallDesc: 'Er du sikker på, at du vil afinstallere Tailscale?',
+        uninstallDesc: 'Afinstaller Tailscale?',
         okBtn: 'Ja',
         cancelBtn: 'Nej'
       },
@@ -1099,11 +1113,11 @@ const da = {
           installFailed: 'Installation mislykkedes',
           installConfirmTitle: 'Installer systemopdatering?',
           installConfirmDesc:
-            'Dette erstatter basissystemfiler fra den verificerede pakke. Genstart kræves.',
+            'Systemfilerne erstattes af den verificerede pakke. En genstart er påkrævet.',
           rawInstallConfirmDesc:
-            'Denne verificerede pakke skriver raw boot/rootfs-images til SD-kortets partitioner og genstarter automatisk. Skrivning kan tage flere minutter; hold strømmen tilsluttet.',
+            'Systemet skrives til SD-kortet, og enheden genstarter. Det tager flere minutter, så hold strømmen tilsluttet.',
           rawInstallWarning:
-            'Der er ingen automatisk rollback for raw partitionsopdateringer. Hvis boot fejler, gendan SD-kortet manuelt.',
+            'Der er ingen automatisk tilbagerulning. Hvis opstarten mislykkes, skal SD-kortet skrives igen.',
           rawWaitTitle: 'Installerer systemopdatering',
           rawWaitWriting: 'Det nye system skrives til SD-kortet',
           rawWaitRestarting: 'Enheden genstarter. Denne side genindlæses, når den er tilbage.',
@@ -1118,7 +1132,7 @@ const da = {
           rollbackFailed: 'Rollback mislykkedes',
           rollbackConfirmTitle: 'Rollback systemopdatering?',
           rollbackConfirmDesc:
-            'Dette gendanner filer fra den seneste systemopdateringsbackup. Genstart kræves.',
+            'Systemfilerne gendannes fra den seneste sikkerhedskopi. En genstart er påkrævet.',
           stagedDesc: 'Systemopdateringen er downloadet og verificeret, du kan installere den nu',
           refresh: 'Opdater',
           releaseNotes: 'Udgivelsesnoter',
@@ -1150,7 +1164,7 @@ const da = {
           invalidFile: 'Vælg en pakke, der ender på .tar eller .tar.gz.',
           diskTitle: 'Slukke den virtuelle disk?',
           diskWarn:
-            'Pakken gemmes på /data, som er skrivebeskyttet, mens den virtuelle disk er tændt. Når den virtuelle disk slukkes, har computeren ikke længere adgang til /data. Fortsæt?',
+            'Pakken gemmes på /data, som er skrivebeskyttet, mens den virtuelle disk er tændt. Når den virtuelle disk slukkes, har computeren ikke længere adgang til /data.',
           uploading: 'Uploader',
           verifying: 'Verificerer og klargør pakken',
           keyTitle: 'Offentlig nøgle',
@@ -1170,7 +1184,7 @@ const da = {
         passwordDesc: 'Skift den adgangskode, der bruges til at logge ind på webgrænsefladen',
         updateBtn: 'Skift',
         logoutBtn: 'Log ud',
-        logoutDesc: 'Er du sikker på, at du vil logge ud?',
+        logoutDesc: 'Log ud?',
         okBtn: 'Ja',
         cancelBtn: 'Nej',
         session: {
@@ -1192,7 +1206,7 @@ const da = {
           continue: 'Fortsæt',
           disableTitle: 'Deaktiver totrinsgodkendelse?',
           disableDescription:
-            'Din konto vil kun være beskyttet af adgangskoden. Bekræft med din adgangskode for at fortsætte.',
+            'Denne konto vil kun være beskyttet af adgangskoden. Bekræft med din adgangskode for at fortsætte.',
           disableFailed: 'Totrinsgodkendelse kunne ikke deaktiveres',
           passwordPlaceholder: 'Nuværende adgangskode',
           enrollFailed: 'Opsætningen kunne ikke startes',
@@ -1228,7 +1242,7 @@ const da = {
           requireOff: 'Slå først godkendelsesappen til',
           requiredTitle: 'Totrinsgodkendelse er påkrævet',
           requiredDescription:
-            'Denne enhed er sat til at kræve en anden faktor, men din konto har endnu ikke opsat en. Opsæt den nu for at fortsætte.'
+            'Denne enhed er sat til at kræve en anden faktor, men denne konto har endnu ikke opsat en. Opsæt den nu for at fortsætte.'
         }
       }
     },
@@ -1345,8 +1359,8 @@ const da = {
       },
       uninstall: {
         confirmTitle: 'Afinstaller PicoClaw',
-        confirmContent:
-          'Er du sikker på, at du vil afinstallere PicoClaw? Dette vil slette den eksekverbare fil og alle konfigurationsfiler.',
+        confirmQuestion: 'Afinstaller PicoClaw?',
+        confirmContent: 'Det sletter programmet og alle dets indstillinger.',
         confirmOk: 'Afinstaller'
       },
       history: {
@@ -1356,8 +1370,8 @@ const da = {
         emptyDescription: 'Tidligere PicoClaw sessioner vil blive vist her.',
         loadFailed: 'Kunne ikke indlæse sessionshistorikken',
         deleteFailed: 'Kunne ikke slette session',
-        deleteConfirmTitle: 'Slet session',
-        deleteConfirmContent: 'Er du sikker på, at du vil slette "{{title}}"?',
+        deleteConfirmTitle: 'Slet session?',
+        deleteConfirmContent: 'Slet "{{title}}"?',
         deleteConfirmOk: 'Slet',
         messageCount_one: '{{count}} besked',
         messageCount_other: '{{count}} beskeder'

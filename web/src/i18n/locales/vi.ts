@@ -25,7 +25,7 @@ const vi = {
       login: 'Đăng nhập',
       placeholderUsername: 'Vui lòng nhập tên người dùng',
       placeholderPassword: 'Vui lòng nhập mật khẩu',
-      placeholderPassword2: 'Vui lòng nhập lại mật khẩu',
+      placeholderPassword2: 'Nhập lại mật khẩu',
       noEmptyUsername: 'Tên người dùng không được để trống',
       noEmptyPassword: 'Mật khẩu không được để trống',
       invalidUser: 'Tên người dùng hoặc mật khẩu không hợp lệ',
@@ -33,12 +33,11 @@ const vi = {
       globalLocked: 'Hệ thống đang được bảo vệ, vui lòng thử lại sau',
       error: 'Lỗi không mong đợi',
       changePassword: 'Đổi mật khẩu',
-      changePasswordDesc: 'Để bảo mật thiết bị của bạn, vui lòng thay đổi mật khẩu đăng nhập web',
+      changePasswordDesc: 'Để bảo mật thiết bị này, vui lòng thay đổi mật khẩu đăng nhập web',
       differentPassword: 'Mật khẩu không khớp',
       illegalUsername: 'Tên người dùng chứa ký tự không hợp lệ',
       illegalPassword:
         'Mật khẩu phải có ít nhất 8 ký tự và không được chứa dấu nháy hoặc dấu gạch chéo',
-      forgetPassword: 'Quên mật khẩu',
       ok: 'OK',
       cancel: 'Hủy',
       loginButtonText: 'Đăng nhập',
@@ -49,7 +48,7 @@ const vi = {
       setupButtonText: 'Tạo tài khoản',
       tips: {
         noPasswordReset:
-          'Image này không hỗ trợ đặt lại mật khẩu bằng nút BOOT. Nếu mất mật khẩu, hãy ghi lại thẻ SD và tạo tài khoản mới.',
+          'Hệ thống này không thể đặt lại mật khẩu, kể cả bằng nút BOOT. Nếu bạn mất mật khẩu, hãy ghi lại thẻ SD và tạo tài khoản mới.',
         change: 'Thao tác này sẽ thay đổi mật khẩu đăng nhập web và mật khẩu root để đăng nhập SSH'
       },
       placeholderCurrentPassword: 'Mật khẩu hiện tại',
@@ -75,7 +74,7 @@ const vi = {
       success: 'Hãy đến thiết bị để kiểm tra trạng thái mạng',
       failed: 'Thao tác thất bại, vui lòng thử lại',
       invalidMode:
-        'Chế độ hiện tại không hỗ trợ thiết lập mạng. Vui lòng truy cập thiết bị của bạn và bật chế độ cấu hình Wi-Fi.',
+        'Chế độ hiện tại không hỗ trợ thiết lập mạng. Vui lòng truy cập thiết bị và bật chế độ cấu hình Wi-Fi.',
       confirmBtn: 'Ok',
       finishBtn: 'Hoàn tất',
       ap: {
@@ -96,7 +95,7 @@ const vi = {
       videoDirectTips: 'Bật HTTPS trong "Cài đặt > Mạng > Dịch vụ" để sử dụng chế độ này',
       videoWebrtcBlockedByFirewall:
         'H.264 WebRTC bị tắt trong các chế độ tường lửa Hạn chế và Hoang tưởng',
-      transferRunningTitle: 'Đang truyền image',
+      transferRunningTitle: 'Đổi chế độ video?',
       transferRunningDesc:
         'Đổi chế độ video sẽ tải lại trang và hủy việc tải lên hoặc tải xuống image đang chạy.',
       transferRunningOk: 'Đổi chế độ',
@@ -139,7 +138,7 @@ const vi = {
       virtual: 'Bàn phím trên màn hình',
       readClipboard: 'Đọc từ clipboard',
       clipboardPermissionDenied:
-        'Quyền bảng nhớ tạm bị từ chối, hãy cho phép truy cập clipboard trong trình duyệt của bạn',
+        'Quyền bảng nhớ tạm bị từ chối, hãy cho phép truy cập clipboard trong trình duyệt',
       clipboardReadError: 'Không đọc được bảng nhớ tạm',
       dropdownEnglish: 'Tiếng Anh',
       dropdownGerman: 'Tiếng Đức',
@@ -159,11 +158,12 @@ const vi = {
         captureTips:
           'Việc ghi nhận các phím cấp hệ thống, như phím Windows, yêu cầu quyền toàn màn hình',
         enterFullScreen: 'Chuyển sang chế độ toàn màn hình',
-        removeConfirm: 'Bạn có chắc chắn muốn gỡ bỏ phím tắt này không?'
+        removeConfirm: 'Gỡ bỏ phím tắt này?'
       },
       leaderKey: {
         title: 'Phím Leader',
-        desc: 'Bỏ qua các hạn chế của trình duyệt và gửi các phím tắt hệ thống trực tiếp đến máy chủ từ xa',
+        desc:
+          'Bỏ qua các hạn chế của trình duyệt và gửi các phím tắt hệ thống trực tiếp đến máy chủ từ xa.',
         simultaneous: {
           title: 'Chế độ đồng thời',
           desc1: 'Nhấn giữ phím Leader, rồi nhấn phím tắt.',
@@ -216,12 +216,13 @@ const vi = {
       resetHid: 'Đặt lại HID',
       hidOnly: {
         title: 'Chế độ HID-Only',
-        desc: 'Nếu chuột hoặc bàn phím ngừng phản hồi và việc đặt lại HID không có tác dụng, có thể là sự cố tương thích giữa thiết bị và máy chủ.',
-        tip1: 'Bật chế độ HID-Only sẽ gỡ đĩa ảo và mạng ảo',
-        tip2: 'Trong chế độ HID-Only, tính năng gắn image bị tắt',
-        tip3: 'Thiết bị sẽ tự động khởi động lại sau khi chuyển chế độ',
+        enableDesc:
+          'Đĩa ảo và mạng ảo sẽ bị tắt, và tính năng gắn image bị tắt. Thiết bị sẽ khởi động lại để áp dụng chế độ.',
+        disableDesc: 'Thiết bị sẽ khởi động lại để áp dụng chế độ.',
         enable: 'Bật chế độ HID-Only',
-        disable: 'Tắt chế độ HID-Only'
+        enableConfirmTitle: 'Bật chế độ HID-Only?',
+        disable: 'Tắt chế độ HID-Only',
+        disableConfirmTitle: 'Tắt chế độ HID-Only?'
       }
     },
     image: {
@@ -237,18 +238,20 @@ const vi = {
       cdRom: 'CD-ROM',
       mountFailed: 'Mount thất bại',
       mountDesc: 'Trong một số hệ thống, cần phải eject đĩa ảo trên máy remote trước khi mount',
-      diskOnWarn: 'Gắn image sẽ tắt đĩa ảo, nên máy tính không còn truy cập được /data. Tiếp tục?',
+      diskOnWarn: 'Gắn image sẽ tắt đĩa ảo, nên máy tính không còn truy cập được /data.',
       diskOffWarn:
-        'Đĩa ảo đang tắt và cần được bật để gắn image. Các thiết bị USB trên máy tính sẽ được nhận diện lại. Tiếp tục?',
+        'Đĩa ảo đang tắt, nên gắn image sẽ bật nó. Máy tính nhận lại các thiết bị USB của mình.',
       unmountFailed: 'Gỡ gắn không thành công',
       unmountDesc:
         'Trên một số hệ thống, bạn cần đẩy hình ảnh ra khỏi máy chủ từ xa theo cách thủ công trước khi ngắt kết nối hình ảnh',
       forceEject: 'Buộc đẩy ra',
+      forceEjectConfirmTitle: 'Buộc đẩy hình ảnh ra?',
       forceEjectConfirm:
-        'Máy chủ đã khóa ổ đĩa quang. Buộc đẩy ra sẽ ngắt kết nối thiết bị USB ảo trong giây lát, vì vậy bàn phím và chuột có thể bị ngắt kết nối ngắn. Tiếp tục?',
+        'Máy chủ đã khóa ổ đĩa quang. Buộc đẩy ra sẽ ngắt kết nối thiết bị USB ảo trong giây lát, vì vậy bàn phím và chuột có thể bị ngắt kết nối ngắn.',
       usbReconnect: 'Kết nối lại USB',
+      usbReconnectConfirmTitle: 'Kết nối lại USB?',
       usbReconnectConfirm:
-        'Chỉ kết nối lại USB gadget nếu máy từ xa không nhận thấy thay đổi media. Bàn phím và chuột có thể ngắt kết nối trong chốc lát.',
+        'Chỉ dùng khi máy chủ không nhận ra việc đổi phương tiện. Bàn phím và chuột có thể bị ngắt kết nối trong giây lát.',
       usbReconnectSuccess: 'Đã kết nối lại USB',
       usbReconnectFailed: 'Kết nối lại USB thất bại',
       addImage: 'Thêm hình ảnh',
@@ -260,10 +263,16 @@ const vi = {
       download: 'Tải xuống',
       upload: 'Tải lên',
       mountTitle: 'Mount hình ảnh',
+      mountConfirmTitle: 'Mount hình ảnh?',
       deleteTitle: 'Xóa hình ảnh',
-      deleteConfirm: 'Bạn có chắc chắn muốn xóa hình ảnh này không?',
+      deleteConfirm: 'Xóa hình ảnh này?',
       tips: {
         title: 'Cách tải lên',
+        webNote: 'Đĩa ảo phải tắt. Hộp thoại sẽ đề nghị tắt nếu nó đang bật.',
+        web1: 'Chọn Thêm hình ảnh, rồi thả tệp vào khung hoặc bấm vào khung để chọn tệp.',
+        web2:
+          'Hoặc nhập liên kết để tải image xuống. Tải ISO từ xa phải được bật trong Cài đặt > Người dùng > Tùy chọn. Checksum SHA-256 là tùy chọn và dùng để xác minh bản tải xuống.',
+        web3: 'Chọn Tải lên hoặc Tải xuống. Quá trình truyền vẫn tiếp tục nếu bạn đóng hộp thoại.',
         usb1: 'Kết nối thiết bị với máy tính của bạn qua USB.',
         usb2: 'Đảm bảo rằng đĩa ảo đã được gắn kết trong Cài đặt > Thiết bị > Đĩa ảo.',
         usb3: 'Mở đĩa ảo trên máy tính của bạn và sao chép vào thư mục gốc của đĩa ảo.',
@@ -271,7 +280,7 @@ const vi = {
         scp2: 'Mở terminal trên máy tính và sử dụng lệnh SCP để tải đĩa ảo lên thư mục /data trên thiết bị.',
         scp3: 'Ví dụ: scp đường-dẫn-image root@ip-của-thiết-bị:/data',
         tfCard: 'Thẻ SD',
-        tf1: 'Phương pháp này được hỗ trợ trên hệ thống Linux',
+        tf1: 'Phương pháp này chỉ hoạt động trên Linux.',
         tf2: 'Lấy thẻ SD ra khỏi thiết bị. Với phiên bản FULL, hãy tháo vỏ trước.',
         tf3: 'Chèn thẻ SD vào đầu đọc thẻ và kết nối với máy tính của bạn.',
         tf4: 'Sao chép tệp hình ảnh vào thư mục /data trên thẻ SD.',
@@ -284,14 +293,14 @@ const vi = {
       run: 'Chạy',
       runBackground: 'Chạy nền',
       runFailed: 'Chạy thất bại',
-      delDesc: 'Bạn có chắc chắn muốn xóa tệp này không?',
+      delDesc: 'Xóa tệp này?',
       delete: 'Xóa',
       close: 'Đóng',
       unlockDesc:
         'Các script chạy với quyền root trên thiết bị. Nhập mật khẩu tài khoản web để thay thế hoặc chạy script.',
-      unreviewedTitle: 'Script chưa được xem xét',
+      unreviewedTitle: 'Chạy script chưa được xem xét?',
       unreviewedDesc:
-        'Script này là script mới hoặc đã bị thay thế kể từ lần bạn chạy gần nhất. Bất kỳ ai có phiên của bạn đều có thể đã tải nó lên, vì vậy hãy xem nó trong terminal trước khi chạy với quyền root.',
+        'Script này là script mới hoặc đã bị thay thế kể từ lần bạn chạy gần nhất. Bất kỳ ai có phiên này đều có thể đã tải nó lên, vì vậy hãy xem nó trong terminal trước khi chạy với quyền root.',
       terminalRequired:
         'Script cần quyền truy cập terminal web. Hãy bật terminal trong phần cài đặt trước.'
     },
@@ -330,7 +339,7 @@ const vi = {
       showAddress: 'Hiện địa chỉ',
       showName: 'Hiện tên',
       rename: 'Đổi tên',
-      removeConfirm: 'Bạn có chắc chắn muốn gỡ bỏ địa chỉ này không?'
+      removeConfirm: 'Gỡ bỏ địa chỉ này?'
     },
     download: {
       input: 'URL của image từ xa',
@@ -339,7 +348,6 @@ const vi = {
         'Hiện không thể tải xuống hoặc tải lên image vì bộ nhớ không ghi được. Nếu có image đang được gắn, hãy gỡ gắn, rồi tắt đĩa ảo để bộ nhớ ghi được trở lại.',
       diskShared: 'Tắt đĩa ảo để dùng tính năng tải image',
       mountedImage: 'Ảnh đĩa này đang được gắn, hãy gỡ gắn trước khi tải lên tệp cùng tên',
-      diskOff: 'Tắt đĩa ảo',
       uploadbox: 'Thả file vào đây hoặc bấm vào để chọn',
       inputfile: 'File hình ảnh',
       NoISO: 'Không có image',
@@ -367,8 +375,8 @@ const vi = {
       reset: 'Đặt lại',
       powerShort: 'Nút nguồn: nhấp ngắn',
       powerLong: 'Nút nguồn: nhấp dài',
-      resetConfirm: 'Thực hiện thao tác đặt lại?',
-      powerConfirm: 'Thực hiện thao tác nguồn điện?',
+      resetConfirm: 'Nhấn nút đặt lại?',
+      powerConfirm: 'Nhấn nút nguồn?',
       okBtn: 'Có',
       cancelBtn: 'Không'
     },
@@ -396,7 +404,7 @@ const vi = {
         languageDesc: 'Ngôn ngữ của giao diện',
         webTitle: 'Tiêu đề trang web',
         webTitleDesc: 'Tiêu đề hiển thị trên tab trình duyệt',
-        deviceWide: 'Áp dụng cho toàn bộ thiết bị, không chỉ tài khoản của bạn',
+        deviceWide: 'Áp dụng cho toàn bộ thiết bị, không chỉ tài khoản này',
         layoutMode: 'Bố cục giao diện',
         layoutModeDesc: 'Dùng bố cục điện thoại/cảm ứng trong trình duyệt này',
         layoutAuto: 'Tự động',
@@ -419,12 +427,12 @@ const vi = {
           icons: 'Biểu tượng menu con',
           terminalWarningTitle: 'Bật terminal web?',
           terminalWarningDesc:
-            'Terminal mở root shell trong trình duyệt. Chỉ bật trên mạng tin cậy và tắt khi hoàn tất.',
+            'Terminal cho phép điều khiển toàn bộ thiết bị từ trình duyệt. Chỉ bật khi dùng mạng đáng tin cậy và tắt khi dùng xong.',
           terminalWarningConfirm: 'Bật',
           remoteDownload: 'Tải ISO từ xa',
           remoteDownloadWarningTitle: 'Bật tải ISO từ xa?',
           remoteDownloadWarningDesc:
-            'Thiết bị sẽ tải ISO từ URL và ghi vào /data. Chỉ bật cho URL tin cậy và tắt khi hoàn tất.',
+            'Thiết bị sẽ tải ISO từ một liên kết và lưu vào /data. Chỉ bật cho các liên kết đáng tin cậy và tắt khi dùng xong.',
           remoteDownloadWarningConfirm: 'Bật'
         }
       },
@@ -486,7 +494,7 @@ const vi = {
           description: 'Dùng tệp hoán đổi khi bộ nhớ sắp hết',
           size: 'Kích thước Swap',
           sizeDescription: 'Kích thước tệp hoán đổi',
-          tip: 'Kích hoạt tính năng này có thể rút ngắn thời gian sử dụng thẻ SD của bạn'
+          tip: 'Kích hoạt tính năng này có thể rút ngắn thời gian sử dụng thẻ SD'
         },
         mouseJiggler: {
           title: 'Máy lắc lư chuột',
@@ -501,7 +509,8 @@ const vi = {
         },
         mdns: {
           description: 'Cho phép truy cập thiết bị này bằng tên .local',
-          tip: 'Không cần nếu bạn kết nối bằng địa chỉ IP hoặc DNS của bạn đã phân giải được tên máy'
+          tip:
+            'Không cần nếu bạn kết nối bằng địa chỉ IP hoặc DNS của mạng đã phân giải được tên máy'
         },
         hdmi: {
           description: 'Kích hoạt HDMI/đầu ra màn hình',
@@ -512,15 +521,17 @@ const vi = {
         hidOnly: 'Chế độ HID-Only',
         hidOnlyDesc:
           'Cải thiện khả năng tương thích với máy chủ nếu chuột hoặc bàn phím ngừng phản hồi',
-        hidOnlyTip: 'Các thiết bị ảo ngừng hoạt động, chỉ còn điều khiển HID cơ bản',
+        hidOnlyTip: 'Các thiết bị ảo ngừng hoạt động, chỉ còn bàn phím và chuột',
         disk: 'Đĩa ảo',
         diskDesc: 'Gắn thẻ SD vào máy chủ từ xa',
         diskLocked: 'Tắt khi đang gắn image, và bật sẽ hủy việc gắn',
         diskEnable: 'Bật đĩa ảo',
+        diskEnableConfirmTitle: 'Bật đĩa ảo?',
         networkChange: 'Thay đổi mạng ảo',
-        diskCancelMount: 'Bật đĩa ảo sẽ hủy image đang gắn. Tiếp tục?',
+        networkChangeConfirmTitle: 'Thay đổi mạng ảo?',
+        diskCancelMount: 'Bật đĩa ảo sẽ hủy image đang gắn.',
         networkCancelMount:
-          'Thay đổi mạng ảo sẽ khởi động lại kết nối USB. Việc này hủy image đang gắn và bật đĩa ảo. Tiếp tục?',
+          'Thay đổi mạng ảo sẽ khởi động lại kết nối USB. Việc này hủy image đang gắn và bật đĩa ảo.',
         diskTransferRunning:
           'Đang có một lượt truyền image. Hãy chờ hoàn tất trước khi bật đĩa ảo.',
         network: 'Mạng ảo',
@@ -538,9 +549,9 @@ const vi = {
           systemUpdate: 'Cập nhật hệ thống'
         },
         reboot: 'Khởi động lại',
-        rebootDesc: 'Bạn có chắc chắn muốn khởi động lại thiết bị không?',
+        rebootDesc: 'Khởi động lại thiết bị?',
         poweroff: 'Tắt nguồn',
-        poweroffDesc: 'Bạn có chắc muốn tắt thiết bị?'
+        poweroffDesc: 'Tắt thiết bị?'
       },
       network: {
         title: 'IP & DNS',
@@ -551,18 +562,18 @@ const vi = {
           description: 'Cấu hình Wi-Fi',
           apMode: 'Chế độ AP đang bật, hãy kết nối Wi-Fi bằng cách quét mã QR',
           connect: 'Kết nối Wi-Fi',
-          connectDesc1: 'Vui lòng nhập SSID mạng và mật khẩu',
-          disconnect: 'Bạn có chắc muốn ngắt kết nối mạng không?',
+          connectDesc1: 'Nhập tên mạng và mật khẩu.',
+          disconnect: 'Ngắt kết nối khỏi mạng này?',
           disconnectBtn: 'Ngắt kết nối',
           connected: 'Đã kết nối',
-          ssid: 'Tên',
+          ssid: 'Tên mạng',
           password: 'Mật khẩu',
           joinBtn: 'Tham gia'
         },
         tls: {
           description: 'Phục vụ giao diện qua HTTPS',
           tip: 'HTTPS có thể làm tăng độ trễ, đặc biệt ở chế độ video MJPEG',
-          restartTitle: 'Máy chủ sẽ khởi động lại',
+          restartTitle: 'Khởi động lại máy chủ?',
           restartDesc:
             'Việc thay đổi giao thức sẽ khởi động lại máy chủ. Trình duyệt sẽ chuyển sang địa chỉ mới sau {{seconds}} giây:',
           restartOk: 'Áp dụng và khởi động lại',
@@ -589,7 +600,7 @@ const vi = {
           editTitle: 'Sửa proxy tin cậy',
           editDescription: 'Thêm hoặc xóa proxy khỏi danh sách',
           dialogDescription:
-            'Nhập địa chỉ của từng proxy ngược như thiết bị này nhìn thấy, hoặc một dải như 10.0.0.0/24. Proxy trong danh sách cho thiết bị biết dùng địa chỉ và giao thức máy khách nào. Mọi thứ nó chuyển tiếp đều được tin, vì vậy chỉ thêm các proxy do bạn kiểm soát.'
+            'Nhập từng proxy ngược như thiết bị này nhìn thấy, bằng địa chỉ hoặc dải như 10.0.0.0/24. Thiết bị tin những gì proxy trong danh sách báo về máy khách, nên chỉ thêm proxy do bạn kiểm soát.'
         },
         certificate: {
           title: 'Chứng chỉ',
@@ -622,7 +633,7 @@ const vi = {
             'Thiết bị lấy chứng chỉ từ Tailscale, việc này có thể mất tới một phút. Nếu yêu cầu thất bại, chứng chỉ hiện tại vẫn được dùng.',
           applySelfSigned:
             'Thiết bị quay lại chứng chỉ tự ký của chính nó. Trình duyệt sẽ cảnh báo về chứng chỉ này.',
-          openTitle: 'Mở địa chỉ mới',
+          openTitle: 'Mở địa chỉ mới?',
           openDesc:
             'Chứng chỉ đã sẵn sàng. Hãy mở địa chỉ bên dưới và đăng nhập để giữ nó. Nếu bạn không xác nhận trong 3 phút, chứng chỉ trước sẽ quay lại.',
           openOk: 'Mở',
@@ -808,25 +819,28 @@ const vi = {
             httpsOnly: 'Chỉ HTTPS'
           },
           moderate: {
-            apply: 'Chuyển sang Vừa phải'
+            apply: 'Chuyển sang Vừa phải',
+            confirmTitle: 'Chuyển sang chế độ Vừa phải?',
+            confirmDesc:
+              'Chỉ các thiết bị trong mạng cục bộ mới mở được kết nối mới tới thiết bị. Lưu lượng đi ra vẫn mở.'
           },
           restricted: {
-            enable: 'Bật Hạn chế',
-            confirmTitle: 'Bật chế độ Hạn chế?',
+            enable: 'Chuyển sang Hạn chế',
+            confirmTitle: 'Chuyển sang chế độ Hạn chế?',
             confirmDesc:
-              'Truy cập quản trị đi vào sẽ bị giới hạn cho HTTPS và SSH ở các dải nguồn private IPv4, IPv4 link-local/loopback, IPv6 link-local hoặc IPv6 loopback. Không cho phép dải nguồn công khai. DNS, NTP, syslog từ xa, cập nhật online, DHCP, kết nối đã thiết lập và lưu lượng điều khiển IPv6 thiết yếu đi ra vẫn khả dụng. WebRTC/ICE UDP và lưu lượng đi vào/đi ra khác sẽ bị chặn.'
+              'Chỉ thiết bị trong mạng cục bộ mới truy cập được HTTPS và SSH. DNS, đồng bộ thời gian, nhật ký và cập nhật chiều đi vẫn hoạt động. WebRTC và mọi lưu lượng khác bị chặn.'
           },
           paranoid: {
-            enable: 'Bật Hoang tưởng',
-            confirmTitle: 'Bật chế độ Hoang tưởng?',
+            enable: 'Chuyển sang Hoang tưởng',
+            confirmTitle: 'Chuyển sang chế độ Hoang tưởng?',
             confirmDesc:
-              'Chỉ truy cập HTTPS từ các dải nguồn private IPv4, IPv4 link-local/loopback, IPv6 link-local hoặc IPv6 loopback còn khả dụng. SSH, HTTP, mDNS, NTP, tải xuống GitHub và lưu lượng khác sẽ bị chặn ngoại trừ DHCP/điều khiển IPv6 tối thiểu.'
+              'Chỉ HTTPS từ mạng cục bộ vẫn mở. SSH, cập nhật trực tuyến và mọi lưu lượng khác bị chặn.'
           },
           baseline: {
             apply: 'Chuyển sang Cơ bản',
-            confirmTitle: 'Chuyển sang chế độ Cơ bản mở?',
+            confirmTitle: 'Chuyển sang chế độ Cơ bản?',
             confirmDesc:
-              'Dịch vụ tường lửa vẫn hoạt động nhưng bỏ hạn chế chỉ cho dải nguồn cục bộ. Các dải nguồn công khai có thể truy cập các dịch vụ của thiết bị đang mở nếu mạng định tuyến cho chúng.'
+              'Tường lửa vẫn bật, nhưng bất kỳ ai truy cập được thiết bị qua mạng đều có thể kết nối với các dịch vụ của nó.'
           },
           publicHttps: {
             title: 'Truy cập web công khai',
@@ -997,7 +1011,7 @@ const vi = {
       },
       tailscale: {
         title: 'Tailscale',
-        enableDesc: 'Truy cập KVM này qua mạng Tailscale của bạn',
+        enableDesc: 'Truy cập KVM này qua mạng Tailscale',
         service: 'Dịch vụ',
         performance: 'Hiệu năng',
         memory: {
@@ -1017,9 +1031,9 @@ const vi = {
         bootTitle: 'Tự động khởi động dịch vụ',
         stop: 'Dừng Tailscale?',
         bootDesc: 'Khởi động Tailscale ngay và mỗi lần thiết bị khởi động, tắt mục này sẽ dừng nó',
-        stopConfirm: 'Dịch vụ sẽ bị dừng và không tự động khởi động. KVM này sẽ không còn truy cập được qua mạng Tailscale của bạn.',
+        stopConfirm:
+          'Dịch vụ sẽ bị dừng và không tự động khởi động. KVM này sẽ không còn truy cập được qua mạng Tailscale.',
         startTimeout: 'Tailscale khởi động quá lâu, hãy kiểm tra lại sau ít phút',
-        loading: 'Đang tải...',
         notInstall: 'Tailscale chưa được cài đặt',
         install: 'Cài đặt',
         installing: 'Đang cài đặt',
@@ -1033,7 +1047,7 @@ const vi = {
         refresh: 'Làm mới trang hiện tại',
         notRunning: 'Tailscale chưa chạy. Hãy bật "Tự động khởi động dịch vụ" để khởi động.',
         notLogin:
-          'Thiết bị chưa được liên kết. Đăng nhập để liên kết thiết bị với tài khoản của bạn.',
+          'Thiết bị chưa được liên kết. Đăng nhập để liên kết thiết bị với tài khoản Tailscale của bạn.',
         urlPeriod: 'URL này có hiệu lực trong 10 phút',
         loginAt: 'Đăng nhập tại',
         login: 'Đăng nhập',
@@ -1042,9 +1056,9 @@ const vi = {
         deviceIP: 'IP thiết bị',
         account: 'Tài khoản',
         logout: 'Đăng xuất',
-        logoutDesc: 'Bạn có chắc chắn muốn đăng xuất không?',
+        logoutDesc: 'Đăng xuất khỏi Tailscale?',
         uninstall: 'Gỡ cài đặt',
-        uninstallDesc: 'Bạn có chắc chắn muốn gỡ cài đặt Tailscale không?',
+        uninstallDesc: 'Gỡ cài đặt Tailscale?',
         okBtn: 'Có',
         cancelBtn: 'Không'
       },
@@ -1091,11 +1105,11 @@ const vi = {
           installFailed: 'Cài đặt thất bại',
           installConfirmTitle: 'Cài đặt cập nhật hệ thống?',
           installConfirmDesc:
-            'Việc này sẽ thay thế tệp hệ thống nền từ gói đã xác minh. Sẽ cần khởi động lại.',
+            'Các tệp hệ thống sẽ được thay bằng gói đã xác minh. Cần khởi động lại.',
           rawInstallConfirmDesc:
-            'Gói đã xác minh này sẽ ghi image raw boot/rootfs vào các phân vùng thẻ SD và tự động khởi động lại. Việc ghi có thể mất vài phút; giữ nguồn điện kết nối.',
+            'Hệ thống được ghi vào thẻ SD rồi thiết bị khởi động lại. Quá trình mất vài phút, nên hãy giữ nguồn điện luôn kết nối.',
           rawInstallWarning:
-            'Không có rollback tự động cho cập nhật phân vùng raw. Nếu boot thất bại, hãy khôi phục thẻ SD thủ công.',
+            'Không có tính năng tự động khôi phục. Nếu khởi động thất bại, hãy ghi lại thẻ SD.',
           rawWaitTitle: 'Đang cài đặt bản cập nhật hệ thống',
           rawWaitWriting: 'Đang ghi hệ thống mới vào thẻ SD',
           rawWaitRestarting:
@@ -1110,7 +1124,7 @@ const vi = {
           rollbackFailed: 'Rollback thất bại',
           rollbackConfirmTitle: 'Rollback cập nhật hệ thống?',
           rollbackConfirmDesc:
-            'Việc này sẽ khôi phục tệp từ bản sao lưu cập nhật hệ thống mới nhất. Sẽ cần khởi động lại.',
+            'Các tệp hệ thống sẽ được khôi phục từ bản sao lưu mới nhất. Cần khởi động lại.',
           stagedDesc:
             'Bản cập nhật hệ thống đã được tải xuống và xác minh, bạn có thể cài đặt ngay',
           refresh: 'Làm mới',
@@ -1143,7 +1157,7 @@ const vi = {
           invalidFile: 'Chọn một gói có đuôi .tar hoặc .tar.gz.',
           diskTitle: 'Tắt đĩa ảo?',
           diskWarn:
-            'Gói được lưu vào /data, vốn chỉ đọc khi đĩa ảo đang bật. Sau khi tắt, máy tính không còn truy cập được /data. Tiếp tục?',
+            'Gói được lưu vào /data, vốn chỉ đọc khi đĩa ảo đang bật. Sau khi tắt, máy tính không còn truy cập được /data.',
           uploading: 'Đang tải lên',
           verifying: 'Đang xác minh và chuẩn bị gói',
           keyTitle: 'Khóa công khai',
@@ -1163,7 +1177,7 @@ const vi = {
         passwordDesc: 'Đổi mật khẩu dùng để đăng nhập vào giao diện web',
         updateBtn: 'Đổi',
         logoutBtn: 'Đăng xuất',
-        logoutDesc: 'Bạn có chắc chắn muốn đăng xuất không?',
+        logoutDesc: 'Đăng xuất?',
         okBtn: 'Có',
         cancelBtn: 'Không',
         session: {
@@ -1185,7 +1199,7 @@ const vi = {
           continue: 'Tiếp tục',
           disableTitle: 'Tắt xác thực hai yếu tố?',
           disableDescription:
-            'Tài khoản của bạn sẽ chỉ được bảo vệ bằng mật khẩu. Xác nhận bằng mật khẩu để tiếp tục.',
+            'Tài khoản này sẽ chỉ được bảo vệ bằng mật khẩu. Xác nhận bằng mật khẩu để tiếp tục.',
           disableFailed: 'Không thể tắt xác thực hai yếu tố',
           passwordPlaceholder: 'Mật khẩu hiện tại',
           enrollFailed: 'Không thể bắt đầu thiết lập',
@@ -1220,7 +1234,7 @@ const vi = {
           requireOff: 'Hãy bật ứng dụng xác thực trước',
           requiredTitle: 'Cần xác thực hai yếu tố',
           requiredDescription:
-            'Thiết bị này được cấu hình để yêu cầu yếu tố thứ hai, nhưng tài khoản của bạn chưa thiết lập. Hãy thiết lập ngay để tiếp tục.'
+            'Thiết bị này được cấu hình để yêu cầu yếu tố thứ hai, nhưng tài khoản này chưa thiết lập. Hãy thiết lập ngay để tiếp tục.'
         }
       }
     },
@@ -1338,8 +1352,8 @@ const vi = {
       },
       uninstall: {
         confirmTitle: 'Gỡ cài đặt PicoClaw',
-        confirmContent:
-          'Bạn có chắc chắn muốn gỡ cài đặt PicoClaw không? Thao tác này sẽ xóa tệp thực thi và tất cả các tệp cấu hình.',
+        confirmQuestion: 'Gỡ cài đặt PicoClaw?',
+        confirmContent: 'Thao tác này xóa chương trình và mọi cài đặt của nó.',
         confirmOk: 'Gỡ cài đặt'
       },
       history: {
@@ -1349,8 +1363,8 @@ const vi = {
         emptyDescription: 'Các phiên PicoClaw trước đó sẽ xuất hiện ở đây.',
         loadFailed: 'Không tải được lịch sử phiên',
         deleteFailed: 'Không xóa được phiên',
-        deleteConfirmTitle: 'Xóa phiên',
-        deleteConfirmContent: 'Bạn có chắc chắn muốn xóa "{{title}}" không?',
+        deleteConfirmTitle: 'Xóa phiên?',
+        deleteConfirmContent: 'Xóa "{{title}}"?',
         deleteConfirmOk: 'Xóa',
         messageCount_other: '{{count}} tin nhắn'
       },

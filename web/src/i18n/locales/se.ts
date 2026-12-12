@@ -25,7 +25,7 @@ const se = {
       login: 'Logga in',
       placeholderUsername: 'Användarnamn',
       placeholderPassword: 'Lösenord',
-      placeholderPassword2: 'Vänligen ange lösenordet igen',
+      placeholderPassword2: 'Upprepa lösenordet',
       noEmptyUsername: 'Användarnamn krävs',
       noEmptyPassword: 'Lösenord krävs',
       invalidUser: 'Ogiltigt användarnamn eller lösenord',
@@ -33,12 +33,11 @@ const se = {
       globalLocked: 'System under skydd, försök igen senare',
       error: 'Oväntat fel',
       changePassword: 'Byt lösenord',
-      changePasswordDesc: 'För din enhets säkerhet, byt lösenord',
+      changePasswordDesc: 'För den här enhetens säkerhet, byt lösenord',
       differentPassword: 'Lösenorden matchar inte',
       illegalUsername: 'Användarnamnet innehåller ogiltiga tecken',
       illegalPassword:
         'Lösenordet måste vara minst 8 tecken och får inte innehålla citattecken eller snedstreck',
-      forgetPassword: 'Glömt lösenord',
       ok: 'Ok',
       cancel: 'Avbryt',
       loginButtonText: 'Logga in',
@@ -49,7 +48,7 @@ const se = {
       setupButtonText: 'Skapa konto',
       tips: {
         noPasswordReset:
-          'Denna image stöder inte lösenordsåterställning via BOOT-knappen. Om lösenordet förloras, skriv om SD-kortet och skapa ett nytt konto.',
+          'Lösenord kan inte återställas i det här systemet, inte heller med BOOT-knappen. Om du förlorar ditt måste du skriva om SD-kortet och skapa ett nytt konto.',
         change: 'Detta ändrar lösenordet för webbinloggning och root-lösenordet för SSH-inloggning'
       },
       placeholderCurrentPassword: 'Nuvarande lösenord',
@@ -75,7 +74,7 @@ const se = {
       success: 'Kontrollera nätverksstatusen för enheten och besök den nya IP-adressen',
       failed: 'Åtgärden misslyckades, försök igen',
       invalidMode:
-        'Det aktuella läget stöder inte nätverksinstallation. Gå till din enhet och aktivera Wi-Fi konfigurationsläge.',
+        'Det aktuella läget stöder inte nätverksinstallation. Gå till enheten och aktivera Wi-Fi konfigurationsläge.',
       confirmBtn: 'Ok',
       finishBtn: 'Färdig',
       ap: {
@@ -97,7 +96,7 @@ const se = {
         'Aktivera HTTPS under "Inställningar > Nätverk > Tjänster" för att använda detta läge',
       videoWebrtcBlockedByFirewall:
         'H.264 WebRTC är inaktiverat i brandväggslägena Begränsad och Paranoid',
-      transferRunningTitle: 'Avbildningsöverföring pågår',
+      transferRunningTitle: 'Ändra videoläge?',
       transferRunningDesc:
         'Om du byter videoläge laddas sidan om, och den pågående uppladdningen eller nedladdningen av avbildningen avbryts.',
       transferRunningOk: 'Byt läge',
@@ -140,7 +139,7 @@ const se = {
       virtual: 'Skärmtangentbord',
       readClipboard: 'Läs från urklipp',
       clipboardPermissionDenied:
-        'Behörighet till Urklipp nekad, tillåt åtkomst till Urklipp i din webbläsare',
+        'Behörighet till Urklipp nekad, tillåt åtkomst till Urklipp i webbläsaren',
       clipboardReadError: 'Misslyckades med att läsa urklipp',
       dropdownEnglish: 'Engelska',
       dropdownGerman: 'Tyska',
@@ -159,11 +158,11 @@ const se = {
         save: 'Spara',
         captureTips: 'Att fånga systemtangenter, som Windows-tangenten, kräver helskärmsbehörighet',
         enterFullScreen: 'Växla helskärmsläge',
-        removeConfirm: 'Är du säker på att du vill ta bort denna genväg?'
+        removeConfirm: 'Ta bort den här genvägen?'
       },
       leaderKey: {
         title: 'Leader-tangent',
-        desc: 'Gå förbi webbläsarbegränsningar och skicka systemgenvägar direkt till fjärrvärden',
+        desc: 'Gå förbi webbläsarbegränsningar och skicka systemgenvägar direkt till fjärrvärden.',
         simultaneous: {
           title: 'Samtidigt läge',
           desc1: 'Håll ned Leader-tangenten och tryck sedan på genvägen.',
@@ -217,12 +216,13 @@ const se = {
       resetHid: 'Återställ HID',
       hidOnly: {
         title: 'HID-Only-läge',
-        desc: 'Om musen eller tangentbordet slutar svara och det inte hjälper att återställa HID kan det vara ett kompatibilitetsproblem mellan enheten och värden.',
-        tip1: 'När HID-Only-läge aktiveras avmonteras den virtuella disken och det virtuella nätverket',
-        tip2: 'I HID-Only-läge är montering av avbildningar inaktiverad',
-        tip3: 'Enheten kommer automatiskt att starta om efter lägesbyte',
+        enableDesc:
+          'Den virtuella disken och det virtuella nätverket stängs av, och montering av avbildningar inaktiveras. Enheten startar om för att tillämpa läget.',
+        disableDesc: 'Enheten startar om för att tillämpa läget.',
         enable: 'Aktivera HID-Only-läge',
-        disable: 'Inaktivera HID-Only-läge'
+        enableConfirmTitle: 'Aktivera HID-Only-läge?',
+        disable: 'Inaktivera HID-Only-läge',
+        disableConfirmTitle: 'Inaktivera HID-Only-läge?'
       }
     },
     image: {
@@ -240,18 +240,20 @@ const se = {
       mountDesc:
         'I vissa system måste den virtuella disken avmonteras på fjärrvärden innan avbildningen monteras',
       diskOnWarn:
-        'Montering av avbildningen stänger av den virtuella disken, så datorn kommer inte åt /data. Fortsätta?',
+        'Montering av avbildningen stänger av den virtuella disken, så datorn kommer inte åt /data.',
       diskOffWarn:
-        'Den virtuella disken är avstängd och måste aktiveras för att montera avbildningen. Datorns USB-enheter ansluts på nytt. Fortsätta?',
+        'Den virtuella disken är avstängd, så montering av avbildningen slår på den. Datorn upptäcker sina USB-enheter på nytt.',
       unmountFailed: 'Avmontering misslyckades',
       unmountDesc:
         'I vissa system måste du manuellt mata ut från fjärrvärden innan du avmonterar avbildningen',
       forceEject: 'Tvinga utmatning',
+      forceEjectConfirmTitle: 'Tvinga utmatning av avbildningen?',
       forceEjectConfirm:
-        'Värden har låst den optiska enheten. Tvingad utmatning kopplar bort den virtuella USB-enheten ett ögonblick, så tangentbordet och musen kan kopplas bort en kort stund. Vill du fortsätta?',
+        'Värden har låst den optiska enheten. Tvingad utmatning kopplar bort den virtuella USB-enheten ett ögonblick, så tangentbordet och musen kan kopplas bort en kort stund.',
       usbReconnect: 'Återanslut USB',
+      usbReconnectConfirmTitle: 'Återanslut USB?',
       usbReconnectConfirm:
-        'Återanslut USB-gadgeten endast om fjärrvärden inte upptäckte mediebytet. Tangentbord och mus kan kopplas från kortvarigt.',
+        'Använd detta bara om värden inte märkte mediebytet. Tangentbordet och musen kan kopplas bort en kort stund.',
       usbReconnectSuccess: 'USB återansluten',
       usbReconnectFailed: 'USB-återanslutning misslyckades',
       addImage: 'Lägg till avbildning',
@@ -263,10 +265,18 @@ const se = {
       download: 'Ladda ned',
       upload: 'Ladda upp',
       mountTitle: 'Montera avbildning',
+      mountConfirmTitle: 'Montera avbildning?',
       deleteTitle: 'Ta bort avbildning',
-      deleteConfirm: 'Är du säker på att du vill ta bort denna avbildning?',
+      deleteConfirm: 'Ta bort den här avbildningen?',
       tips: {
         title: 'Hur man laddar upp',
+        webNote:
+          'Den virtuella disken måste vara avstängd. Dialogrutan erbjuder att stänga av den om den är på.',
+        web1:
+          'Välj Lägg till avbildning och släpp en fil i rutan eller klicka på rutan för att välja en.',
+        web2:
+          'Eller ange en länk för att ladda ned avbildningen. Fjärrnedladdning av ISO måste vara på i Inställningar > Användare > Preferenser. En SHA-256-kontrollsumma är valfri och verifierar nedladdningen.',
+        web3: 'Välj Ladda upp eller Ladda ned. Överföringen fortsätter om du stänger dialogrutan.',
         usb1: 'Anslut enheten till din dator via USB.',
         usb2: 'Säkerställ att den virtuella disken är monterad under Inställningar > Enhet > Virtuell disk.',
         usb3: 'Öppna den virtuella disken på din dator och kopiera avbildningsfilen till rotkatalogen.',
@@ -274,7 +284,7 @@ const se = {
         scp2: 'Öppna en terminal på din dator och använd SCP-kommandot för att ladda upp avbildningen till /data på enheten.',
         scp3: 'Exempel: scp din-avbildningssökväg root@din-enhets-ip:/data',
         tfCard: 'SD-kort',
-        tf1: 'Denna metod stöds på Linux-system',
+        tf1: 'Den här metoden fungerar bara på Linux.',
         tf2: 'Ta ut SD-kortet från enheten. På FULL-versionen öppnar du chassit först.',
         tf3: 'Sätt in SD-kortet i en kortläsare och anslut till din dator.',
         tf4: 'Kopiera avbildningsfilen till /data på SD-kortet.',
@@ -287,14 +297,14 @@ const se = {
       run: 'Kör',
       runBackground: 'Kör i bakgrunden',
       runFailed: 'Körning misslyckades',
-      delDesc: 'Är du säker på att du vill ta bort denna fil?',
+      delDesc: 'Ta bort den här filen?',
       delete: 'Ta bort',
       close: 'Stäng',
       unlockDesc:
         'Skript körs som root på enheten. Ange webbkontots lösenord för att ersätta eller köra ett skript.',
-      unreviewedTitle: 'Ogranskat skript',
+      unreviewedTitle: 'Kör ogranskat skript?',
       unreviewedDesc:
-        'Det här skriptet är nytt eller byttes ut sedan du senast körde det. Vem som helst med din session kan ha laddat upp det, så titta på det i terminalen innan du kör det som root.',
+        'Det här skriptet är nytt eller byttes ut sedan du senast körde det. Vem som helst med den här sessionen kan ha laddat upp det, så titta på det i terminalen innan du kör det som root.',
       terminalRequired:
         'Skript kräver åtkomst till webbterminalen. Aktivera först terminalen i inställningarna.'
     },
@@ -333,7 +343,7 @@ const se = {
       showAddress: 'Visa adress',
       showName: 'Visa namn',
       rename: 'Byt namn',
-      removeConfirm: 'Är du säker på att du vill ta bort denna adress?'
+      removeConfirm: 'Ta bort den här adressen?'
     },
     download: {
       input: 'URL till fjärravbildning',
@@ -343,7 +353,6 @@ const se = {
       diskShared: 'Stäng av den virtuella disken för att använda nedladdningen',
       mountedImage:
         'Den här diskavbilden är monterad, avmontera den innan du laddar upp en fil med samma namn',
-      diskOff: 'Stäng av den virtuella disken',
       uploadbox: 'Släpp filen här eller klicka för att välja',
       inputfile: 'Bildfil',
       NoISO: 'Ingen image',
@@ -372,8 +381,8 @@ const se = {
       reset: 'Starta om',
       powerShort: 'Strömknapp: kort tryck',
       powerLong: 'Strömknapp: långt tryck',
-      resetConfirm: 'Utföra omstart?',
-      powerConfirm: 'Utföra strömåtgärd?',
+      resetConfirm: 'Trycka på återställningsknappen?',
+      powerConfirm: 'Trycka på strömknappen?',
       okBtn: 'Ja',
       cancelBtn: 'Nej'
     },
@@ -401,7 +410,7 @@ const se = {
         languageDesc: 'Gränssnittets språk',
         webTitle: 'Webbtitel',
         webTitleDesc: 'Titel som visas i webbläsarfliken',
-        deviceWide: 'Gäller hela enheten, inte bara ditt konto',
+        deviceWide: 'Gäller hela enheten, inte bara det här kontot',
         layoutMode: 'Gränssnittslayout',
         layoutModeDesc: 'Använd telefon-/touchlayout i den här webbläsaren',
         layoutAuto: 'Automatiskt',
@@ -424,12 +433,12 @@ const se = {
           icons: 'Undermenyikoner',
           terminalWarningTitle: 'Aktivera webbterminal?',
           terminalWarningDesc:
-            'Terminalen öppnar ett root-shell i webbläsaren. Aktivera endast på ett betrott nätverk och stäng av när du är klar.',
+            'Terminalen ger full kontroll över enheten från webbläsaren. Aktivera den bara i ett pålitligt nätverk och stäng av den när du är klar.',
           terminalWarningConfirm: 'Aktivera',
           remoteDownload: 'Hämta ISO på distans',
           remoteDownloadWarningTitle: 'Aktivera fjärrnedladdning av ISO?',
           remoteDownloadWarningDesc:
-            'Enheten hämtar en ISO från en URL och skriver den till /data. Aktivera endast för betrodda URL:er och stäng av när du är klar.',
+            'Enheten laddar ned en ISO från en länk och sparar den i /data. Aktivera det bara för länkar du litar på och stäng av det när du är klar.',
           remoteDownloadWarningConfirm: 'Aktivera'
         }
       },
@@ -492,7 +501,7 @@ const se = {
           description: 'Använd en swap-fil när minnet börjar ta slut',
           size: 'Swap-storlek',
           sizeDescription: 'Swap-filens storlek',
-          tip: 'Aktivering av denna funktion kan förkorta livslängden på ditt SD-kort'
+          tip: 'Aktivering av denna funktion kan förkorta livslängden på SD-kortet'
         },
         mouseJiggler: {
           title: 'Musvickare',
@@ -507,7 +516,8 @@ const se = {
         },
         mdns: {
           description: 'Gör att enheten kan nås via sitt .local-namn',
-          tip: 'Behövs inte om du ansluter via IP-adress eller din DNS redan löser värdnamnet'
+          tip:
+            'Behövs inte om du ansluter via IP-adress eller nätverkets DNS redan löser värdnamnet'
         },
         hdmi: {
           description: 'Aktivera HDMI/monitorutgång',
@@ -518,16 +528,17 @@ const se = {
         hidOnly: 'HID-Only-läge',
         hidOnlyDesc:
           'Förbättrar kompatibiliteten med värden om musen eller tangentbordet slutar svara',
-        hidOnlyTip: 'Virtuella enheter stoppas och bara grundläggande HID-styrning finns kvar',
+        hidOnlyTip: 'Virtuella enheter stoppas och bara tangentbord och mus finns kvar',
         disk: 'Virtuell disk',
         diskDesc: 'Montera SD-kortet på fjärrvärden',
         diskLocked: 'Avstängd medan en avbildning är monterad, och aktivering avbryter monteringen',
         diskEnable: 'Aktivera virtuell disk',
+        diskEnableConfirmTitle: 'Aktivera virtuell disk?',
         networkChange: 'Ändra virtuellt nätverk',
-        diskCancelMount:
-          'Om du aktiverar den virtuella disken avbryts den monterade avbildningen. Fortsätta?',
+        networkChangeConfirmTitle: 'Ändra virtuellt nätverk?',
+        diskCancelMount: 'Om du aktiverar den virtuella disken avbryts den monterade avbildningen.',
         networkCancelMount:
-          'Om du ändrar det virtuella nätverket startas USB-anslutningen om. Det avbryter den monterade avbildningen och aktiverar den virtuella disken. Fortsätta?',
+          'Om du ändrar det virtuella nätverket startas USB-anslutningen om. Det avbryter den monterade avbildningen och aktiverar den virtuella disken.',
         diskTransferRunning:
           'En avbildningsöverföring pågår. Vänta tills den är klar innan du aktiverar den virtuella disken.',
         network: 'Virtuellt nätverk',
@@ -545,9 +556,9 @@ const se = {
           systemUpdate: 'Systemuppdatering'
         },
         reboot: 'Starta om',
-        rebootDesc: 'Är du säker på att du vill starta om enheten?',
+        rebootDesc: 'Starta om enheten?',
         poweroff: 'Stäng av',
-        poweroffDesc: 'Vill du verkligen stänga av enheten?'
+        poweroffDesc: 'Stänga av enheten?'
       },
       network: {
         title: 'IP & DNS',
@@ -558,18 +569,18 @@ const se = {
           description: 'Konfigurera Wi-Fi',
           apMode: 'AP-läge är aktiverat, anslut till Wi-Fi genom att skanna QR-koden',
           connect: 'Anslut Wi-Fi',
-          connectDesc1: 'Ange nätverkets SSID och lösenord',
-          disconnect: 'Är du säker på att du vill koppla från nätverket?',
+          connectDesc1: 'Ange nätverkets namn och lösenord.',
+          disconnect: 'Koppla från det här nätverket?',
           disconnectBtn: 'Koppla från',
           connected: 'Ansluten',
-          ssid: 'Namn',
+          ssid: 'Nätverksnamn',
           password: 'Lösenord',
           joinBtn: 'Anslut'
         },
         tls: {
           description: 'Servera gränssnittet över HTTPS',
           tip: 'HTTPS kan öka fördröjningen, särskilt i MJPEG-videoläge',
-          restartTitle: 'Servern startar om',
+          restartTitle: 'Starta om servern?',
           restartDesc:
             'Protokolländringen startar om servern. Webbläsaren byter till den nya adressen efter {{seconds}} sekunder:',
           restartOk: 'Verkställ och starta om',
@@ -597,7 +608,7 @@ const se = {
           editTitle: 'Redigera betrodda proxyservrar',
           editDescription: 'Lägg till proxyservrar i listan eller ta bort dem',
           dialogDescription:
-            'Ange adressen till varje omvänd proxyserver så som den här enheten ser den, eller ett intervall som 10.0.0.0/24. En proxyserver i listan talar om för enheten vilken klientadress och vilket protokoll som ska användas. Allt den vidarebefordrar tros på, så ange bara proxyservrar som du själv styr.'
+            'Ange varje omvänd proxyserver så som den här enheten ser den, som adress eller intervall som 10.0.0.0/24. Enheten litar på det som en listad proxy rapporterar om klienten, så ange bara proxyservrar du styr själv.'
         },
         certificate: {
           title: 'Certifikat',
@@ -630,9 +641,9 @@ const se = {
             'Enheten hämtar ett certifikat från Tailscale, vilket kan ta upp till en minut. Om begäran misslyckas används det nuvarande certifikatet fortfarande.',
           applySelfSigned:
             'Enheten går tillbaka till sitt eget självsignerade certifikat. Webbläsare varnar för det.',
-          openTitle: 'Öppna den nya adressen',
+          openTitle: 'Öppna den nya adressen?',
           openDesc:
-            'Certifikatet är klart. Öppna adressen nedan och logga in för att behålla det. Utan din bekräftelse inom 3 minuter kommer det förra certifikatet tillbaka.',
+            'Certifikatet är klart. Öppna adressen nedan och logga in för att behålla det. Utan bekräftelse inom 3 minuter kommer det förra certifikatet tillbaka.',
           openOk: 'Öppna',
           blockedClock: 'Certifikat kan inte begäras förrän enhetens klocka är synkroniserad',
           blockedParanoid: "Brandväggsläget Paranoid blockerar certifikat från Tailscale och Let's Encrypt",
@@ -778,7 +789,7 @@ const se = {
           },
           servers: {
             title: 'NTP-servrar',
-            description: 'Använd standardservrarna, din lokala router eller egna NTP-servrar',
+            description: 'Använd standardservrarna, en lokal router eller egna NTP-servrar',
             useRouter: 'Använd router',
             useDefaults: 'Använd standardvärden',
             presets: 'Serverförval',
@@ -816,25 +827,28 @@ const se = {
             httpsOnly: 'Endast HTTPS'
           },
           moderate: {
-            apply: 'Byt till Måttlig'
+            apply: 'Byt till Måttlig',
+            confirmTitle: 'Byta till läget Måttlig?',
+            confirmDesc:
+              'Bara enheter i det lokala nätverket kan öppna nya anslutningar till enheten. Utgående trafik förblir öppen.'
           },
           restricted: {
-            enable: 'Aktivera Begränsad',
-            confirmTitle: 'Aktivera brandväggsläget Begränsad?',
+            enable: 'Byt till Begränsad',
+            confirmTitle: 'Byta till läget Begränsad?',
             confirmDesc:
-              'Inkommande administratörsåtkomst begränsas till private IPv4-, IPv4 link-local/loopback-, IPv6 link-local- eller IPv6 loopback-källor för HTTPS och SSH. Offentliga källintervall tillåts inte. Utgående DNS, NTP, fjärr-syslog, onlineuppdateringar, DHCP, etablerade anslutningar och nödvändig IPv6-kontrolltrafik förblir tillgängliga. WebRTC/ICE UDP och annan in-/utgående trafik blockeras.'
+              'Bara enheter i det lokala nätverket kan nå HTTPS och SSH. Utgående DNS, tidssynkronisering, loggar och uppdateringar fungerar som vanligt. WebRTC och all annan trafik blockeras.'
           },
           paranoid: {
-            enable: 'Aktivera Paranoid',
-            confirmTitle: 'Aktivera brandväggsläget Paranoid?',
+            enable: 'Byt till Paranoid',
+            confirmTitle: 'Byta till läget Paranoid?',
             confirmDesc:
-              'Endast HTTPS-åtkomst från private IPv4, IPv4 link-local/loopback, IPv6 link-local eller IPv6 loopback är tillgänglig. SSH, HTTP, mDNS, NTP, GitHub-nedladdningar och annan trafik blockeras utom minimal DHCP/IPv6-kontroll.'
+              'Bara HTTPS från det lokala nätverket förblir öppet. SSH, onlineuppdateringar och all annan trafik blockeras.'
           },
           baseline: {
             apply: 'Byt till Bas',
-            confirmTitle: 'Byta till öppet läge Bas?',
+            confirmTitle: 'Byta till läget Bas?',
             confirmDesc:
-              'Brandväggstjänsten förblir aktiv, men begränsningen till lokala källintervall tas bort. Offentliga källintervall kan nå exponerade tjänster på enheten om nätverket routar dem.'
+              'Brandväggen förblir på, men alla som når enheten via nätverket kan ansluta till dess tjänster.'
           },
           publicHttps: {
             title: 'Offentlig webbåtkomst',
@@ -1007,7 +1021,7 @@ const se = {
       },
       tailscale: {
         title: 'Tailscale',
-        enableDesc: 'Nå den här KVM:en genom ditt Tailscale-nätverk',
+        enableDesc: 'Nå den här KVM:en genom Tailscale-nätverket',
         service: 'Tjänst',
         performance: 'Prestanda',
         memory: {
@@ -1027,9 +1041,9 @@ const se = {
         bootTitle: 'Automatisk start av tjänsten',
         stop: 'Stoppa Tailscale?',
         bootDesc: 'Startar Tailscale nu och varje gång enheten startar, att stänga av stoppar det',
-        stopConfirm: 'Tjänsten stoppas och startar inte automatiskt. Den här KVM:en går inte längre att nå via ditt Tailscale-nätverk.',
+        stopConfirm:
+          'Tjänsten stoppas och startar inte automatiskt. Den här KVM:en går inte längre att nå via Tailscale-nätverket.',
         startTimeout: 'Tailscale tar för lång tid att starta, kontrollera igen om en stund',
-        loading: 'Laddar...',
         notInstall: 'Tailscale är inte installerat',
         install: 'Installera',
         installing: 'Installerar',
@@ -1042,7 +1056,8 @@ const se = {
         upTailscaled: 'Ladda upp tailscaled till katalogen /usr/sbin/ på enheten',
         refresh: 'Uppdatera sidan',
         notRunning: 'Tailscale körs inte. Slå på "Automatisk start av tjänsten" för att starta det.',
-        notLogin: 'Enheten är ännu inte bunden. Logga in för att binda den till ditt konto.',
+        notLogin:
+          'Enheten är ännu inte bunden. Logga in för att binda den till ditt Tailscale-konto.',
         urlPeriod: 'Denna URL är giltig i 10 minuter',
         loginAt: 'Logga in på',
         login: 'Logga in',
@@ -1051,9 +1066,9 @@ const se = {
         deviceIP: 'Enhets-IP',
         account: 'Konto',
         logout: 'Logga ut',
-        logoutDesc: 'Är du säker på att du vill logga ut?',
+        logoutDesc: 'Logga ut från Tailscale?',
         uninstall: 'Avinstallera',
-        uninstallDesc: 'Är du säker på att du vill avinstallera Tailscale?',
+        uninstallDesc: 'Avinstallera Tailscale?',
         okBtn: 'Ja',
         cancelBtn: 'Nej'
       },
@@ -1100,12 +1115,11 @@ const se = {
           install: 'Installera',
           installFailed: 'Installation misslyckades',
           installConfirmTitle: 'Installera systemuppdatering?',
-          installConfirmDesc:
-            'Detta ersätter bassystemfiler från det verifierade paketet. Omstart krävs.',
+          installConfirmDesc: 'Systemfilerna ersätts av det verifierade paketet. En omstart krävs.',
           rawInstallConfirmDesc:
-            'Detta verifierade paket skriver raw boot/rootfs-images till SD-kortets partitioner och startar om automatiskt. Skrivning kan ta flera minuter; håll strömmen ansluten.',
+            'Systemet skrivs till SD-kortet och enheten startar om. Det tar flera minuter, så låt strömmen vara ansluten.',
           rawInstallWarning:
-            'Det finns ingen automatisk rollback för raw partitionsuppdateringar. Om boot misslyckas, återställ SD-kortet manuellt.',
+            'Det finns ingen automatisk återställning. Om starten misslyckas måste SD-kortet skrivas om.',
           rawWaitTitle: 'Installerar systemuppdatering',
           rawWaitWriting: 'Det nya systemet skrivs till SD-kortet',
           rawWaitRestarting: 'Enheten startar om. Den här sidan läses in igen när den är tillbaka.',
@@ -1120,7 +1134,7 @@ const se = {
           rollbackFailed: 'Rollback misslyckades',
           rollbackConfirmTitle: 'Rollback systemuppdatering?',
           rollbackConfirmDesc:
-            'Detta återställer filer från den senaste systemuppdateringskopian. Omstart krävs.',
+            'Systemfilerna återställs från den senaste säkerhetskopian. En omstart krävs.',
           stagedDesc:
             'Systemuppdateringen har laddats ned och verifierats, du kan installera den nu',
           refresh: 'Uppdatera',
@@ -1153,7 +1167,7 @@ const se = {
           invalidFile: 'Välj ett paket som slutar på .tar eller .tar.gz.',
           diskTitle: 'Stänga av den virtuella disken?',
           diskWarn:
-            'Paketet sparas på /data, som är skrivskyddat medan den virtuella disken är på. När den stängs av kommer datorn inte åt /data. Fortsätta?',
+            'Paketet sparas på /data, som är skrivskyddat medan den virtuella disken är på. När den stängs av kommer datorn inte åt /data.',
           uploading: 'Laddar upp',
           verifying: 'Verifierar och förbereder paketet',
           keyTitle: 'Offentlig nyckel',
@@ -1173,7 +1187,7 @@ const se = {
         passwordDesc: 'Ändra lösenordet som används för att logga in i webbgränssnittet',
         updateBtn: 'Byt',
         logoutBtn: 'Logga ut',
-        logoutDesc: 'Är du säker på att du vill logga ut?',
+        logoutDesc: 'Logga ut?',
         okBtn: 'Ja',
         cancelBtn: 'Nej',
         session: {
@@ -1195,7 +1209,7 @@ const se = {
           continue: 'Fortsätt',
           disableTitle: 'Inaktivera tvåfaktorsautentisering?',
           disableDescription:
-            'Ditt konto skyddas då bara av lösenordet. Bekräfta med ditt lösenord för att fortsätta.',
+            'Det här kontot skyddas då bara av lösenordet. Bekräfta med ditt lösenord för att fortsätta.',
           disableFailed: 'Det gick inte att inaktivera tvåfaktorsautentisering',
           passwordPlaceholder: 'Nuvarande lösenord',
           enrollFailed: 'Det gick inte att starta konfigurationen',
@@ -1231,7 +1245,7 @@ const se = {
           requireOff: 'Slå på autentiseringsappen först',
           requiredTitle: 'Tvåfaktorsautentisering krävs',
           requiredDescription:
-            'Den här enheten är inställd på att kräva en andra faktor, men ditt konto har inte konfigurerat någon än. Konfigurera den nu för att fortsätta.'
+            'Den här enheten är inställd på att kräva en andra faktor, men det här kontot har inte konfigurerat någon än. Konfigurera den nu för att fortsätta.'
         }
       }
     },
@@ -1348,8 +1362,8 @@ const se = {
       },
       uninstall: {
         confirmTitle: 'Avinstallera PicoClaw',
-        confirmContent:
-          'Är du säker på att du vill avinstallera PicoClaw? Detta kommer att radera den körbara filen och alla konfigurationsfiler.',
+        confirmQuestion: 'Avinstallera PicoClaw?',
+        confirmContent: 'Detta raderar programmet och alla dess inställningar.',
         confirmOk: 'Avinstallera'
       },
       history: {
@@ -1359,8 +1373,8 @@ const se = {
         emptyDescription: 'Tidigare PicoClaw-sessioner kommer att visas här.',
         loadFailed: 'Det gick inte att ladda sessionshistoriken',
         deleteFailed: 'Det gick inte att ta bort sessionen',
-        deleteConfirmTitle: 'Ta bort session',
-        deleteConfirmContent: 'Är du säker på att du vill ta bort "{{title}}"?',
+        deleteConfirmTitle: 'Ta bort session?',
+        deleteConfirmContent: 'Ta bort "{{title}}"?',
         deleteConfirmOk: 'Ta bort',
         messageCount_one: '{{count}} meddelande',
         messageCount_other: '{{count}} meddelanden'

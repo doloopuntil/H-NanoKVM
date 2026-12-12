@@ -25,7 +25,7 @@ const tr = {
       login: 'Giriş',
       placeholderUsername: 'Kullanıcı adı',
       placeholderPassword: 'Şifre',
-      placeholderPassword2: 'Şifrenizi tekrar girin',
+      placeholderPassword2: 'Şifreyi tekrar girin',
       noEmptyUsername: 'Kullanıcı adı gereklidir',
       noEmptyPassword: 'Şifre gereklidir',
       invalidUser: 'Yanlış kullanıcı adı ya da şifre',
@@ -38,7 +38,6 @@ const tr = {
       illegalUsername: 'Kullanıcı adı istenmeyen karakterler içermektedir',
       illegalPassword:
         'Şifre en az 8 karakter olmalı ve tırnak işareti veya eğik çizgi içermemelidir',
-      forgetPassword: 'Şifremi unuttum',
       ok: 'Tamam',
       cancel: 'İptal',
       loginButtonText: 'Giriş',
@@ -49,7 +48,7 @@ const tr = {
       setupButtonText: 'Hesap oluştur',
       tips: {
         noPasswordReset:
-          'Bu imajı BOOT düğmesinden parola sıfırlamayı desteklemez. Parola kaybolursa SD kartı yeniden yazın ve yeni hesap oluşturun.',
+          'Bu sistemde şifreler sıfırlanamaz, BOOT düğmesiyle de olmaz. Şifrenizi kaybederseniz SD kartı yeniden yazın ve yeni bir hesap oluşturun.',
         change: 'Bu işlem arayüz giriş şifresini ve SSH girişi için root şifresini değiştirecektir'
       },
       placeholderCurrentPassword: 'Mevcut şifre',
@@ -75,7 +74,7 @@ const tr = {
       success: 'Ağ durumunu kontrol etmek için cihazın başına gidin',
       failed: 'İşlem başarısız oldu, lütfen tekrar deneyiniz',
       invalidMode:
-        'Geçerli mod ağ kurulumunu desteklemiyor. Lütfen cihazınıza gidin ve Wi-Fi yapılandırma modunu etkinleştirin.',
+        'Geçerli mod ağ kurulumunu desteklemiyor. Lütfen cihaza gidin ve Wi-Fi yapılandırma modunu etkinleştirin.',
       confirmBtn: 'Tamam',
       finishBtn: 'Bitti',
       ap: {
@@ -97,7 +96,7 @@ const tr = {
         'Bu modu kullanmak için "Ayarlar > Ağ > Hizmetler" bölümünde HTTPS\'i etkinleştirin',
       videoWebrtcBlockedByFirewall:
         'H.264 WebRTC, Kısıtlı ve Paranoyak güvenlik duvarı modlarında devre dışıdır',
-      transferRunningTitle: 'İmaj aktarımı sürüyor',
+      transferRunningTitle: 'Video modu değiştirilsin mi?',
       transferRunningDesc:
         'Video modunu değiştirmek sayfayı yeniden yükler ve devam eden imaj yükleme veya indirme işlemini iptal eder.',
       transferRunningOk: 'Modu değiştir',
@@ -139,7 +138,7 @@ const tr = {
       local: 'Mobil klavye',
       virtual: 'Ekran klavyesi',
       readClipboard: 'Panodan oku',
-      clipboardPermissionDenied: 'Pano izni reddedildi, tarayıcınızda pano erişimine izin verin',
+      clipboardPermissionDenied: 'Pano izni reddedildi, tarayıcıda pano erişimine izin verin',
       clipboardReadError: 'Pano okunamadı',
       dropdownEnglish: 'İngilizce',
       dropdownGerman: 'Almanca',
@@ -159,11 +158,12 @@ const tr = {
         captureTips:
           'Windows tuşu gibi sistem düzeyi tuşları yakalamak için tam ekran izni gerekir',
         enterFullScreen: 'Tam ekran moduna geçiş yapın',
-        removeConfirm: 'Bu kısayolu kaldırmak istediğinizden emin misiniz?'
+        removeConfirm: 'Bu kısayol kaldırılsın mı?'
       },
       leaderKey: {
         title: 'Leader tuşu',
-        desc: 'Tarayıcı kısıtlamalarını atlayın ve sistem kısayollarını doğrudan uzak ana bilgisayara gönderin',
+        desc:
+          'Tarayıcı kısıtlamalarını atlayın ve sistem kısayollarını doğrudan uzak ana bilgisayara gönderin.',
         simultaneous: {
           title: 'Eşzamanlı mod',
           desc1: 'Leader tuşunu basılı tutun, ardından kısayola basın.',
@@ -216,12 +216,13 @@ const tr = {
       resetHid: "HID'yi sıfırla",
       hidOnly: {
         title: 'HID-Only modu',
-        desc: "Fare veya klavye yanıt vermeyi bırakır ve HID'i sıfırlamak yardımcı olmazsa, cihaz ile ana bilgisayar arasında bir uyumluluk sorunu olabilir.",
-        tip1: 'HID-Only modunu etkinleştirmek sanal diski ve sanal ağı bağlantıdan çıkarır',
-        tip2: 'HID-Only modunda imaj bağlama devre dışıdır',
-        tip3: 'Cihaz mod değişiminden sonra kendiliğinden yeniden başlatılacaktır',
+        enableDesc:
+          'Sanal disk ve sanal ağ kapatılır, imaj bağlama devre dışı kalır. Cihaz, modu uygulamak için yeniden başlar.',
+        disableDesc: 'Cihaz, modu uygulamak için yeniden başlar.',
         enable: 'HID-Only modunu etkinleştir',
-        disable: 'HID-Only modunu devre dışı bırak'
+        enableConfirmTitle: 'HID-Only modu etkinleştirilsin mi?',
+        disable: 'HID-Only modunu devre dışı bırak',
+        disableConfirmTitle: 'HID-Only modu devre dışı bırakılsın mı?'
       }
     },
     image: {
@@ -238,19 +239,20 @@ const tr = {
       mountFailed: 'Bağlama başarısız oldu',
       mountDesc:
         'Bazı sistemlerde, disk imajını bağlamadan önce uzak ana bilgisayardaki sanal diski çıkarmak gerekir',
-      diskOnWarn:
-        'İmajı bağlamak sanal diski kapatır, böylece bilgisayar /data dizinine erişemez. Devam edilsin mi?',
+      diskOnWarn: 'İmajı bağlamak sanal diski kapatır, böylece bilgisayar /data dizinine erişemez.',
       diskOffWarn:
-        'Sanal disk kapalı ve imajı bağlamak için açılması gerekiyor. Bilgisayardaki USB aygıtları yeniden tanımlanır. Devam edilsin mi?',
+        'Sanal disk kapalı, bu yüzden imajı bağlamak onu açar. Bilgisayar USB aygıtlarını yeniden algılar.',
       unmountFailed: 'Bağlantıyı kaldırma başarısız oldu',
       unmountDesc:
         'Bazı sistemlerde, görüntünün bağlantısını kesmeden önce uzak ana bilgisayardan manuel olarak çıkarmanız gerekir',
       forceEject: 'Çıkarmayı zorla',
+      forceEjectConfirmTitle: 'İmajın çıkarılması zorlansın mı?',
       forceEjectConfirm:
-        'Ana bilgisayar optik sürücüyü kilitledi. Çıkarmayı zorlamak, sanal USB aygıtının bağlantısını kısa süreliğine keser; bu nedenle klavye ve fare kısa süreliğine bağlantıyı kaybedebilir. Devam edilsin mi?',
+        'Ana bilgisayar optik sürücüyü kilitledi. Çıkarmayı zorlamak, sanal USB aygıtının bağlantısını kısa süreliğine keser; bu nedenle klavye ve fare kısa süreliğine bağlantıyı kaybedebilir.',
       usbReconnect: "USB'yi yeniden bağla",
+      usbReconnectConfirmTitle: 'USB yeniden bağlansın mı?',
       usbReconnectConfirm:
-        "USB gadget'ı yalnızca uzak makine medya değişikliğini fark etmediyse yeniden bağlayın. Klavye ve fare kısa süreli kesilebilir.",
+        'Bunu yalnızca ana bilgisayar ortam değişikliğini fark etmediyse kullanın. Klavye ve fare kısa süreliğine bağlantıyı kaybedebilir.',
       usbReconnectSuccess: 'USB yeniden bağlandı',
       usbReconnectFailed: 'USB yeniden bağlanamadı',
       addImage: 'İmaj ekle',
@@ -262,10 +264,17 @@ const tr = {
       download: 'İndir',
       upload: 'Yükle',
       mountTitle: 'İmajı bağla',
+      mountConfirmTitle: 'İmaj bağlansın mı?',
       deleteTitle: 'İmajı sil',
-      deleteConfirm: 'Bu resmi silmek istediğinizden emin misiniz?',
+      deleteConfirm: 'Bu resim silinsin mi?',
       tips: {
         title: 'Nasıl yüklenir',
+        webNote: 'Sanal disk kapalı olmalıdır. Açıksa iletişim kutusu kapatmayı önerir.',
+        web1:
+          "İmaj ekle'yi seçin, ardından bir dosyayı kutuya bırakın veya dosya seçmek için kutuya tıklayın.",
+        web2:
+          'Ya da imajı indirmek için bir bağlantı girin. Uzak ISO indirme, Ayarlar > Kullanıcı > Tercihler içinde açık olmalıdır. SHA-256 sağlama toplamı isteğe bağlıdır ve indirmeyi doğrular.',
+        web3: "Yükle veya İndir'i seçin. İletişim kutusunu kapatsanız da aktarım sürer.",
         usb1: 'Cihazı bilgisayarınıza USB ile bağlayın.',
         usb2: 'Sanal diskin Ayarlar > Cihaz > Sanal Disk bölümünde bağlı olduğundan emin olun.',
         usb3: 'Sanal diski bilgisayarınızda açın ve disk imajı dosyanızı sanal diskin kök dizinine kopyalayın.',
@@ -273,7 +282,7 @@ const tr = {
         scp2: 'Bilgisayarınızda uçbirimi açın ve disk imajı dosyanızı SCP komutunu kullanarak cihazın /data dizinine yükleyin.',
         scp3: 'Örnek: scp disk-imajı-yolu root@cihaz-ip:/data',
         tfCard: 'micro SD kart',
-        tf1: 'Bu yöntem Linux sistemlerde desteklenmektedir',
+        tf1: "Bu yöntem yalnızca Linux'ta çalışır.",
         tf2: 'Cihazdan SD kartı çıkarın. FULL sürümde önce kutuyu sökün.',
         tf3: 'micro SD kartı kart okuyucusuna takın ve bilgisayarınıza bağlayın.',
         tf4: 'Disk imajı dosyanızı micro SD kartın /data dizinine kopyalayın.',
@@ -286,14 +295,14 @@ const tr = {
       run: 'Çalıştır',
       runBackground: 'Arka planda çalıştır',
       runFailed: 'Çalıştırma başarısız oldu',
-      delDesc: 'Bu dosyayı silmek istediğinizden emin misiniz?',
+      delDesc: 'Bu dosya silinsin mi?',
       delete: 'Sil',
       close: 'Kapat',
       unlockDesc:
         'Betikler cihaz üzerinde root olarak çalışır. Bir betiği değiştirmek veya çalıştırmak için web hesabı parolasını girin.',
-      unreviewedTitle: 'İncelenmemiş betik',
+      unreviewedTitle: 'İncelenmemiş betik çalıştırılsın mı?',
       unreviewedDesc:
-        'Bu betik yeni ya da en son çalıştırmanızdan sonra değiştirilmiş. Oturumunuza sahip herkes yüklemiş olabilir, bu yüzden root olarak çalıştırmadan önce terminalde inceleyin.',
+        'Bu betik yeni ya da en son çalıştırmanızdan sonra değiştirilmiş. Bu oturuma sahip herkes yüklemiş olabilir, bu yüzden root olarak çalıştırmadan önce terminalde inceleyin.',
       terminalRequired:
         'Betikler web terminali erişimi gerektirir. Önce ayarlardan terminali etkinleştirin.'
     },
@@ -332,7 +341,7 @@ const tr = {
       showAddress: 'Adresi göster',
       showName: 'Adı göster',
       rename: 'Yeniden adlandır',
-      removeConfirm: 'Bu adresi kaldırmak istediğinizden emin misiniz?'
+      removeConfirm: 'Bu adres kaldırılsın mı?'
     },
     download: {
       input: "Uzak imaj URL'si",
@@ -341,7 +350,6 @@ const tr = {
         'Depolama yazılabilir olmadığı için şu anda imaj indirilemiyor veya yüklenemiyor. Bir imaj bağlıysa bağlantısını kaldırın, ardından depolamayı yeniden yazılabilir yapmak için sanal diski kapatın.',
       diskShared: 'İmaj indirmeyi kullanmak için sanal diski kapatın',
       mountedImage: 'Bu imaj bağlı, aynı adlı bir dosyayı yüklemeden önce bağlantısını kesin',
-      diskOff: 'Sanal diski kapat',
       uploadbox: 'Dosyayı buraya bırakın veya seçmek için tıklayın',
       inputfile: 'İmaj dosyası',
       NoISO: 'İmaj yok',
@@ -369,8 +377,8 @@ const tr = {
       reset: 'Sıfırla',
       powerShort: 'Güç düğmesi: bas-çek',
       powerLong: 'Güç düğmesi: uzun bas',
-      resetConfirm: 'Sıfırlama işlemini yürütmek istiyor musunuz?',
-      powerConfirm: 'Güç işlemini yürütmek istiyor musunuz?',
+      resetConfirm: 'Sıfırlama düğmesine basılsın mı?',
+      powerConfirm: 'Güç düğmesine basılsın mı?',
       okBtn: 'Evet',
       cancelBtn: 'Hayır'
     },
@@ -399,7 +407,7 @@ const tr = {
         languageDesc: 'Arayüz dili',
         webTitle: 'Site başlığı',
         webTitleDesc: 'Tarayıcı sekmesinde gösterilen başlık',
-        deviceWide: 'Yalnızca hesabınız için değil, tüm cihaz için geçerlidir',
+        deviceWide: 'Yalnızca bu hesap için değil, tüm cihaz için geçerlidir',
         layoutMode: 'Arayüz yerleşimi',
         layoutModeDesc: 'Bu tarayıcıda telefon/dokunmatik yerleşimi kullan',
         layoutAuto: 'Otomatik',
@@ -422,12 +430,12 @@ const tr = {
           icons: 'Alt menü simgeleri',
           terminalWarningTitle: 'Web terminali etkinleştirilsin mi?',
           terminalWarningDesc:
-            'Terminal tarayıcıda root shell açar. Yalnızca güvenilir ağda etkinleştirin ve işiniz bitince kapatın.',
+            'Terminal, tarayıcıdan cihazın tam denetimini verir. Yalnızca güvenilir bir ağda etkinleştirin ve işiniz bitince kapatın.',
           terminalWarningConfirm: 'Etkinleştir',
           remoteDownload: 'Uzak ISO indir',
           remoteDownloadWarningTitle: 'Uzak ISO indirme etkinleştirilsin mi?',
           remoteDownloadWarningDesc:
-            "Cihaz bir URL'den ISO alıp /data içine yazar. Yalnızca güvenilir URL'ler için etkinleştirin ve işiniz bitince kapatın.",
+            'Cihaz bir bağlantıdan ISO indirir ve /data dizinine kaydeder. Yalnızca güvendiğiniz bağlantılar için etkinleştirin ve işiniz bitince kapatın.',
           remoteDownloadWarningConfirm: 'Etkinleştir'
         }
       },
@@ -490,7 +498,7 @@ const tr = {
           description: 'Bellek azaldığında bir swap dosyası kullan',
           size: 'Swap boyutu',
           sizeDescription: 'Swap dosyasının boyutu',
-          tip: 'Bu özelliği aktifleştirmek micro SD kartınızın ömrünü kısaltabilir'
+          tip: 'Bu özelliği aktifleştirmek SD kartın ömrünü kısaltabilir'
         },
         mouseJiggler: {
           title: 'Fare oynatıcı',
@@ -505,7 +513,8 @@ const tr = {
         },
         mdns: {
           description: 'Bu cihaza .local adıyla erişmenizi sağlar',
-          tip: "IP adresiyle bağlanıyorsanız veya DNS'iniz ana makine adını zaten çözüyorsa gerekmez"
+          tip:
+            'IP adresiyle bağlanıyorsanız veya ağdaki DNS ana makine adını zaten çözüyorsa gerekmez'
         },
         hdmi: {
           description: 'HDMI/Monitör çıktısını aktifleştir',
@@ -515,15 +524,17 @@ const tr = {
         },
         hidOnly: 'HID-Only modu',
         hidOnlyDesc: 'Fare veya klavye yanıt vermeyi bırakırsa ana bilgisayarla uyumluluğu artırır',
-        hidOnlyTip: 'Sanal aygıtlar durur, yalnızca temel HID denetimi kalır',
+        hidOnlyTip: 'Sanal aygıtlar durur, yalnızca klavye ve fare kalır',
         disk: 'Sanal disk',
         diskDesc: 'SD kartı uzak ana bilgisayara bağla',
         diskLocked: 'Bir imaj bağlıyken kapalı, açmak ise bağlamayı iptal eder',
         diskEnable: 'Sanal diski etkinleştir',
+        diskEnableConfirmTitle: 'Sanal disk etkinleştirilsin mi?',
         networkChange: 'Sanal ağı değiştir',
-        diskCancelMount: 'Sanal diski etkinleştirmek bağlı imajı iptal eder. Devam edilsin mi?',
+        networkChangeConfirmTitle: 'Sanal ağ değiştirilsin mi?',
+        diskCancelMount: 'Sanal diski etkinleştirmek bağlı imajı iptal eder.',
         networkCancelMount:
-          'Sanal ağı değiştirmek USB bağlantısını yeniden başlatır. Bu, bağlı imajı iptal eder ve sanal diski etkinleştirir. Devam edilsin mi?',
+          'Sanal ağı değiştirmek USB bağlantısını yeniden başlatır. Bu, bağlı imajı iptal eder ve sanal diski etkinleştirir.',
         diskTransferRunning:
           'Bir imaj aktarımı sürüyor. Sanal diski etkinleştirmeden önce bitmesini bekleyin.',
         network: 'Sanal ağ',
@@ -541,9 +552,9 @@ const tr = {
           systemUpdate: 'Sistem güncellemesi'
         },
         reboot: 'Yeniden başlat',
-        rebootDesc: 'Cihazı yeniden başlatmak istediğinizden emin misiniz?',
+        rebootDesc: 'Cihaz yeniden başlatılsın mı?',
         poweroff: 'Kapat',
-        poweroffDesc: 'Cihazı kapatmak istediğinize emin misiniz?'
+        poweroffDesc: 'Cihaz kapatılsın mı?'
       },
       network: {
         title: 'IP & DNS',
@@ -554,18 +565,18 @@ const tr = {
           description: 'Wi-Fi ayarlayın',
           apMode: "AP modu etkin, QR kodu tarayarak Wi-Fi'ye bağlanın",
           connect: "Wi-Fi'ye bağlan",
-          connectDesc1: "Lütfen ağ SSID'sini ve parolayı girin",
-          disconnect: 'Ağ bağlantısını kesmek istediğinizden emin misiniz?',
+          connectDesc1: 'Ağ adını ve şifreyi girin.',
+          disconnect: 'Bu ağ bağlantısı kesilsin mi?',
           disconnectBtn: 'Bağlantıyı kes',
           connected: 'Bağlandı',
-          ssid: 'Ad',
+          ssid: 'Ağ adı',
           password: 'Parola',
           joinBtn: 'Katıl'
         },
         tls: {
           description: 'Arayüzü HTTPS üzerinden sun',
           tip: 'HTTPS gecikmeyi artırabilir, özellikle MJPEG video modunda',
-          restartTitle: 'Sunucu yeniden başlatılacak',
+          restartTitle: 'Sunucu yeniden başlatılsın mı?',
           restartDesc:
             'Protokol değişikliği sunucuyu yeniden başlatır. Tarayıcı {{seconds}} saniye sonra yeni adrese geçecek:',
           restartOk: 'Uygula ve yeniden başlat',
@@ -593,7 +604,7 @@ const tr = {
           editTitle: "Güvenilen proxy'leri düzenle",
           editDescription: 'Listeye proxy ekleyin veya listeden kaldırın',
           dialogDescription:
-            "Her ters proxy'nin adresini bu cihazın gördüğü şekilde veya 10.0.0.0/24 gibi bir aralık olarak girin. Listedeki bir proxy cihaza hangi istemci adresinin ve protokolünün kullanılacağını söyler. İlettiği her şeye inanılır, bu yüzden yalnızca kendi yönettiğiniz proxy'leri ekleyin."
+            "Her ters proxy'yi bu cihazın gördüğü şekilde, adres veya 10.0.0.0/24 gibi bir aralık olarak girin. Cihaz, listedeki bir proxy'nin istemci hakkında bildirdiklerine güvenir; bu yüzden yalnızca kendi denetlediğiniz proxy'leri ekleyin."
         },
         certificate: {
           title: 'Sertifika',
@@ -627,7 +638,7 @@ const tr = {
             "Cihaz Tailscale'den sertifika alır; bu bir dakikaya kadar sürebilir. İstek başarısız olursa mevcut sertifika kullanılmaya devam eder.",
           applySelfSigned:
             'Cihaz kendi kendinden imzalı sertifikasına döner. Tarayıcılar uyarı gösterir.',
-          openTitle: 'Yeni adresi aç',
+          openTitle: 'Yeni adres açılsın mı?',
           openDesc:
             'Sertifika hazır. Aşağıdaki adresi açın ve korumak için oturum açın. 3 dakika içinde onaylamazsanız önceki sertifika geri gelir.',
           openOk: 'Aç',
@@ -776,7 +787,7 @@ const tr = {
           servers: {
             title: 'NTP sunucuları',
             description:
-              'Varsayılan genel sunucuları, yerel yönlendiricinizi veya özel NTP sunucularını kullanın',
+              'Varsayılan genel sunucuları, yerel bir yönlendiriciyi veya özel NTP sunucularını kullanın',
             useRouter: 'Yönlendiriciyi kullan',
             useDefaults: 'Varsayılanları kullan',
             presets: 'Sunucu ön ayarları',
@@ -814,25 +825,28 @@ const tr = {
             httpsOnly: 'Yalnızca HTTPS'
           },
           moderate: {
-            apply: 'Orta moda geç'
+            apply: 'Orta moda geç',
+            confirmTitle: 'Orta moduna geçilsin mi?',
+            confirmDesc:
+              'Cihaza yalnızca yerel ağdaki cihazlar yeni bağlantı açabilir. Giden trafik açık kalır.'
           },
           restricted: {
-            enable: 'Kısıtlı modu etkinleştir',
-            confirmTitle: 'Kısıtlı modu etkinleştirilsin mi?',
+            enable: 'Kısıtlı moda geç',
+            confirmTitle: 'Kısıtlı moduna geçilsin mi?',
             confirmDesc:
-              'Gelen yönetim erişimi HTTPS ve SSH için private IPv4, IPv4 link-local/loopback, IPv6 link-local veya IPv6 loopback kaynak aralıklarıyla sınırlanır. Genel kaynak aralıklarına izin verilmez. Giden DNS, NTP, uzak syslog, çevrimiçi güncellemeler, DHCP, kurulmuş bağlantılar ve gerekli IPv6 kontrol trafiği kullanılabilir kalır. WebRTC/ICE UDP ve diğer gelen/giden trafik engellenir.'
+              "HTTPS ve SSH'ye yalnızca yerel ağdaki cihazlar erişebilir. Giden DNS, saat eşitleme, günlükler ve güncellemeler çalışmaya devam eder. WebRTC ve diğer tüm trafik engellenir."
           },
           paranoid: {
-            enable: 'Paranoyak modu etkinleştir',
-            confirmTitle: 'Paranoyak modu etkinleştirilsin mi?',
+            enable: 'Paranoyak moda geç',
+            confirmTitle: 'Paranoyak moduna geçilsin mi?',
             confirmDesc:
-              'Yalnızca private IPv4, IPv4 link-local/loopback, IPv6 link-local veya IPv6 loopback kaynak aralıklarından HTTPS erişimi kullanılabilir kalır. SSH, HTTP, mDNS, NTP, GitHub indirmeleri ve diğer trafik minimal DHCP/IPv6 kontrolü dışında engellenir.'
+              'Yalnızca yerel ağdan gelen HTTPS açık kalır. SSH, çevrimiçi güncellemeler ve diğer tüm trafik engellenir.'
           },
           baseline: {
             apply: 'Temel moda geç',
-            confirmTitle: 'Açık Temel moduna geçilsin mi?',
+            confirmTitle: 'Temel moduna geçilsin mi?',
             confirmDesc:
-              'Güvenlik duvarı hizmeti etkin kalır, ancak yalnızca yerel kaynak aralığı kısıtlaması kaldırılır. Ağ yönlendiriyorsa genel kaynak aralıkları cihazın açıkta kalan hizmetlerine ulaşabilir.'
+              'Güvenlik duvarı açık kalır, ancak cihaza ağ üzerinden ulaşabilen herkes hizmetlerine bağlanabilir.'
           },
           publicHttps: {
             title: 'Herkese açık web erişimi',
@@ -1005,7 +1019,7 @@ const tr = {
       },
       tailscale: {
         title: 'Tailscale',
-        enableDesc: "Bu KVM'ye Tailscale ağınız üzerinden erişin",
+        enableDesc: "Bu KVM'ye Tailscale ağı üzerinden erişin",
         service: 'Hizmet',
         performance: 'Performans',
         memory: {
@@ -1025,9 +1039,9 @@ const tr = {
         bootTitle: 'Hizmetin otomatik başlatılması',
         stop: "Tailscale'i durdur?",
         bootDesc: "Tailscale'i şimdi ve cihaz her açıldığında başlatır, kapatmak durdurur",
-        stopConfirm: 'Hizmet durdurulacak ve otomatik olarak başlamayacak. Bu KVM artık Tailscale ağınız üzerinden erişilemeyecek.',
+        stopConfirm:
+          'Hizmet durdurulacak ve otomatik olarak başlamayacak. Bu KVM artık Tailscale ağı üzerinden erişilemeyecek.',
         startTimeout: 'Tailscale çok uzun sürede başlıyor, birazdan tekrar kontrol edin',
-        loading: 'Yükleniyor...',
         notInstall: 'Tailscale yüklü değil',
         install: 'Yükle',
         installing: 'Yükleniyor',
@@ -1040,7 +1054,7 @@ const tr = {
         upTailscaled: 'tailscaled dosyasını cihazın /usr/sbin dizinine yükleyin',
         refresh: 'İçinde bulunduğunuz sayfayı yenileyin',
         notRunning: 'Tailscale çalışmıyor. Başlatmak için "Hizmetin otomatik başlatılması" seçeneğini açın.',
-        notLogin: 'Cihaz henüz bağlanmadı. Hesabınıza bağlamak için giriş yapın.',
+        notLogin: 'Cihaz henüz bağlanmadı. Tailscale hesabınıza bağlamak için giriş yapın.',
         urlPeriod: 'Adres sadece 10 dakika boyunca geçerlidir',
         loginAt: 'Şu adreste oturum açın',
         login: 'Giriş yap',
@@ -1049,9 +1063,9 @@ const tr = {
         deviceIP: 'Cihaz IP adresi',
         account: 'Hesap',
         logout: 'Çıkış yap',
-        logoutDesc: 'Çıkış yapmak istediğinizden emin misiniz?',
+        logoutDesc: 'Tailscale oturumu kapatılsın mı?',
         uninstall: 'Kaldır',
-        uninstallDesc: "Tailscale'i kaldırmak istediğinizden emin misiniz?",
+        uninstallDesc: 'Tailscale kaldırılsın mı?',
         okBtn: 'Evet',
         cancelBtn: 'Hayır'
       },
@@ -1099,11 +1113,11 @@ const tr = {
           installFailed: 'Yükleme başarısız',
           installConfirmTitle: 'Sistem güncellemesi yüklensin mi?',
           installConfirmDesc:
-            'Bu, doğrulanmış paketteki temel sistem dosyalarını değiştirecek. Yeniden başlatma gerekecek.',
+            'Sistem dosyaları doğrulanmış paketle değiştirilir. Yeniden başlatma gerekir.',
           rawInstallConfirmDesc:
-            'Bu doğrulanmış paket raw boot/rootfs imajlarını SD kart bölümlerine yazacak ve otomatik yeniden başlatacak. Yazma birkaç dakika sürebilir; güç bağlı kalsın.',
+            'Sistem SD karta yazılır ve cihaz yeniden başlar. Birkaç dakika sürer, bu yüzden gücü bağlı tutun.',
           rawInstallWarning:
-            'Raw bölüm güncellemeleri için otomatik rollback yoktur. Boot başarısız olursa SD kartı elle kurtarın.',
+            'Otomatik geri alma yoktur. Önyükleme başarısız olursa SD kartı yeniden yazın.',
           rawWaitTitle: 'Sistem güncellemesi yükleniyor',
           rawWaitWriting: 'Yeni sistem SD karta yazılıyor',
           rawWaitRestarting:
@@ -1117,7 +1131,7 @@ const tr = {
           rollbackFailed: 'Rollback başarısız',
           rollbackConfirmTitle: 'Sistem güncellemesi rollback edilsin mi?',
           rollbackConfirmDesc:
-            'Bu, dosyaları en son sistem güncellemesi yedeğinden geri yükler. Yeniden başlatma gerekecek.',
+            'Sistem dosyaları en son yedekten geri yüklenir. Yeniden başlatma gerekir.',
           stagedDesc: 'Sistem güncellemesi indirildi ve doğrulandı, şimdi yükleyebilirsiniz',
           refresh: 'Yenile',
           releaseNotes: 'Sürüm notları',
@@ -1150,7 +1164,7 @@ const tr = {
           invalidFile: 'Uzantısı .tar veya .tar.gz olan bir paket seçin.',
           diskTitle: 'Sanal disk kapatılsın mı?',
           diskWarn:
-            'Paket /data dizinine kaydedilir; sanal disk açıkken bu dizin salt okunurdur. Kapatıldığında bilgisayar /data dizinine erişemez. Devam edilsin mi?',
+            'Paket /data dizinine kaydedilir; sanal disk açıkken bu dizin salt okunurdur. Kapatıldığında bilgisayar /data dizinine erişemez.',
           uploading: 'Yükleniyor',
           verifying: 'Paket doğrulanıyor ve hazırlanıyor',
           keyTitle: 'Genel anahtar',
@@ -1170,7 +1184,7 @@ const tr = {
         passwordDesc: 'Web arayüzüne giriş yaparken kullanılan şifreyi değiştir',
         updateBtn: 'Değiştir',
         logoutBtn: 'Çıkış yap',
-        logoutDesc: 'Çıkış yapmak istediğinizden emin misiniz?',
+        logoutDesc: 'Çıkış yapılsın mı?',
         okBtn: 'Evet',
         cancelBtn: 'Hayır',
         session: {
@@ -1193,7 +1207,7 @@ const tr = {
           continue: 'Devam',
           disableTitle: 'İki adımlı doğrulama devre dışı bırakılsın mı?',
           disableDescription:
-            'Hesabınız yalnızca şifreyle korunacak. Devam etmek için şifrenizle doğrulayın.',
+            'Bu hesap yalnızca şifreyle korunacak. Devam etmek için şifrenizle doğrulayın.',
           disableFailed: 'İki adımlı doğrulama devre dışı bırakılamadı',
           passwordPlaceholder: 'Mevcut şifre',
           enrollFailed: 'Kurulum başlatılamadı',
@@ -1228,7 +1242,7 @@ const tr = {
           requireOff: 'Önce kimlik doğrulama uygulamasını açın',
           requiredTitle: 'İki adımlı doğrulama gerekli',
           requiredDescription:
-            'Bu cihaz ikinci bir adım gerektirecek şekilde yapılandırılmış, ancak hesabınızda henüz kurulu değil. Devam etmek için şimdi kurun.'
+            'Bu cihaz ikinci bir adım gerektirecek şekilde yapılandırılmış, ancak bu hesapta henüz kurulu değil. Devam etmek için şimdi kurun.'
         }
       }
     },
@@ -1345,8 +1359,8 @@ const tr = {
       },
       uninstall: {
         confirmTitle: "PicoClaw'ı kaldır",
-        confirmContent:
-          "PicoClaw'yi kaldırmak istediğinizden emin misiniz? Bu, yürütülebilir dosyayı ve tüm yapılandırma dosyalarını siler.",
+        confirmQuestion: 'PicoClaw kaldırılsın mı?',
+        confirmContent: 'Bu, programı ve tüm ayarlarını siler.',
         confirmOk: 'Kaldırma'
       },
       history: {
@@ -1356,8 +1370,8 @@ const tr = {
         emptyDescription: 'Önceki PicoClaw oturumlar burada görünecek.',
         loadFailed: 'Oturum geçmişi yüklenemedi',
         deleteFailed: 'Oturum silinemedi',
-        deleteConfirmTitle: 'Oturumu sil',
-        deleteConfirmContent: '"{{title}}" silmek istediğinizden emin misiniz?',
+        deleteConfirmTitle: 'Oturum silinsin mi?',
+        deleteConfirmContent: '"{{title}}" silinsin mi?',
         deleteConfirmOk: 'Sil',
         messageCount_one: '{{count}} mesaj',
         messageCount_other: '{{count}} mesaj'

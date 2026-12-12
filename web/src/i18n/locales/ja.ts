@@ -37,7 +37,6 @@ const ja = {
       differentPassword: 'パスワードが一致しません',
       illegalUsername: 'ユーザー名に不正な文字が含まれています',
       illegalPassword: 'パスワードは 8 文字以上で、引用符やスラッシュを含めることはできません',
-      forgetPassword: 'パスワードを忘れた',
       ok: 'OK',
       cancel: 'キャンセル',
       loginButtonText: 'ログイン',
@@ -48,7 +47,7 @@ const ja = {
       setupButtonText: 'アカウントを作成',
       tips: {
         noPasswordReset:
-          'このイメージは BOOT ボタンによるパスワードリセットに対応していません。パスワードを失った場合は SD カードを書き直して新しいアカウントを作成してください。',
+          'このシステムではパスワードをリセットできません。BOOT ボタンを使っても同様です。パスワードを忘れた場合は、SD カードを書き込み直して新しいアカウントを作成してください。',
         change: 'ウェブログインパスワードと、SSH ログイン用の root パスワードが変更されます'
       },
       placeholderCurrentPassword: '現在のパスワード',
@@ -96,7 +95,7 @@ const ja = {
         'このモードを使用するには「設定 > ネットワーク > サービス」で HTTPS を有効にしてください',
       videoWebrtcBlockedByFirewall:
         'H.264 WebRTC は制限付き/パラノイドファイアウォールモードでは無効です',
-      transferRunningTitle: 'イメージ転送中',
+      transferRunningTitle: 'ビデオモードを変更しますか?',
       transferRunningDesc:
         'ビデオモードを変更するとページが再読み込みされ、実行中のイメージのアップロードまたはダウンロードがキャンセルされます。',
       transferRunningOk: 'モードを変更',
@@ -159,11 +158,12 @@ const ja = {
         captureTips:
           'Windows キーなどのシステムレベルのキーを取得するには、全画面表示の許可が必要です',
         enterFullScreen: '全画面モードに切り替えます',
-        removeConfirm: 'このショートカットを削除してもよろしいですか？'
+        removeConfirm: 'このショートカットを削除しますか？'
       },
       leaderKey: {
         title: 'リーダーキー',
-        desc: 'ブラウザの制限を回避して、システムによってブロックされているショートカットキーをリモートホストに送信します',
+        desc:
+          'ブラウザの制限を回避して、システムによってブロックされているショートカットキーをリモートホストに送信します。',
         simultaneous: {
           title: '同時モード',
           desc1: 'リーダーキーを押したまま、ショートカットを押します。',
@@ -218,12 +218,13 @@ const ja = {
       resetHid: 'HID をリセット',
       hidOnly: {
         title: 'HID-Only モード',
-        desc: 'マウスやキーボードが反応しなくなり、HID のリセットでも改善しない場合は、デバイスとホストの互換性の問題かもしれません。',
-        tip1: 'HID-Only モードを有効にすると、仮想ディスクと仮想ネットワークがアンマウントされます',
-        tip2: 'HID-Only モードでは、イメージのマウントは無効です',
-        tip3: 'モードを切り替えると、デバイスは自動的に再起動します',
+        enableDesc:
+          '仮想ディスクと仮想ネットワークがオフになり、イメージのマウントは無効になります。モードを適用するためデバイスが再起動します。',
+        disableDesc: 'モードを適用するためデバイスが再起動します。',
         enable: 'HID-Only モードを有効化',
-        disable: 'HID-Only モードを無効化'
+        enableConfirmTitle: 'HID-Only モードを有効にしますか?',
+        disable: 'HID-Only モードを無効化',
+        disableConfirmTitle: 'HID-Only モードを無効にしますか?'
       }
     },
     image: {
@@ -241,18 +242,20 @@ const ja = {
       mountDesc:
         '一部のシステムでは、イメージをマウントする前にリモートホストで仮想ディスクをアンマウントする必要があります',
       diskOnWarn:
-        'イメージをマウントすると仮想ディスクがオフになり、コンピュータから /data にアクセスできなくなります。続行しますか？',
+        'イメージをマウントすると仮想ディスクがオフになり、コンピュータから /data にアクセスできなくなります。',
       diskOffWarn:
-        '仮想ディスクがオフになっているため、イメージのマウントには有効化が必要です。コンピュータの USB デバイスが再接続されます。続行しますか？',
+        '仮想ディスクがオフのため、イメージをマウントするとオンになります。コンピュータは USB デバイスを再検出します。',
       unmountFailed: 'アンマウントに失敗しました',
       unmountDesc:
         '一部のシステムでは、イメージをアンマウントする前にリモートホストから手動で取り出す必要があります',
       forceEject: '強制的に取り出す',
+      forceEjectConfirmTitle: 'イメージを強制的に取り出しますか?',
       forceEjectConfirm:
-        'ホストが光学ドライブをロックしています。強制的に取り出すと、仮想 USB デバイスが一時的に切断されるため、キーボードとマウスも一時的に切断される場合があります。続行しますか？',
+        'ホストが光学ドライブをロックしています。強制的に取り出すと、仮想 USB デバイスが一時的に切断されるため、キーボードとマウスも一時的に切断される場合があります。',
       usbReconnect: 'USB 再接続',
+      usbReconnectConfirmTitle: 'USB を再接続しますか?',
       usbReconnectConfirm:
-        'リモートホストがメディア変更を認識しなかった場合のみ USB ガジェットを再接続してください。キーボードとマウスが一時的に切断されることがあります。',
+        'ホストがメディアの変更に気づいていない場合にのみ使用してください。キーボードとマウスが一時的に切断されることがあります。',
       usbReconnectSuccess: 'USB を再接続しました',
       usbReconnectFailed: 'USB 再接続に失敗しました',
       addImage: 'イメージを追加',
@@ -264,10 +267,19 @@ const ja = {
       download: 'ダウンロード',
       upload: 'アップロード',
       mountTitle: 'イメージをマウント',
+      mountConfirmTitle: 'イメージをマウントしますか?',
       deleteTitle: 'イメージを削除',
-      deleteConfirm: 'このイメージを削除してもよろしいですか？',
+      deleteConfirm: 'このイメージを削除しますか？',
       tips: {
         title: 'アップロード方法',
+        webNote:
+          '仮想ディスクはオフにしておく必要があります。オンの場合は、ダイアログからオフにできます。',
+        web1:
+          '「イメージを追加」を選び、ボックスにファイルをドロップするか、ボックスをクリックしてファイルを選択します。',
+        web2:
+          'または、イメージをダウンロードするリンクを入力します。リモート ISO ダウンロードは「設定 > ユーザー > 環境設定」でオンにしておく必要があります。SHA-256 チェックサムは任意で、ダウンロードを検証します。',
+        web3:
+          '「アップロード」または「ダウンロード」を選びます。ダイアログを閉じても転送は続きます。',
         usb1: 'デバイスを USB 経由でコンピュータに接続します。',
         usb2: '設定 > デバイス > 仮想ディスク で仮想ディスクがマウントされていることを確認してください。',
         usb3: 'コンピュータ上で仮想ディスクを開き、イメージファイルを仮想ディスクのルートディレクトリにコピーします。',
@@ -275,7 +287,7 @@ const ja = {
         scp2: 'コンピュータでターミナルを開き、SCP コマンドを使用してイメージファイルをデバイスの /data ディレクトリにアップロードします。',
         scp3: '例：scp your-image-path root@your-device-ip:/data',
         tfCard: 'SD カード',
-        tf1: 'この方法は Linux システムでサポートされています',
+        tf1: 'この方法は Linux でのみ使用できます。',
         tf2: 'デバイスから SD カードを取り出します。FULL バージョンでは、先にケースを分解してください。',
         tf3: 'SD カードをカードリーダーに挿入してコンピュータに接続します。',
         tf4: 'コンピューターから SD カードの /data ディレクトリにイメージファイルをコピーします。',
@@ -288,14 +300,14 @@ const ja = {
       run: '実行',
       runBackground: 'バックグラウンドで実行',
       runFailed: '実行に失敗しました',
-      delDesc: 'このファイルを削除してもよろしいですか？',
+      delDesc: 'このファイルを削除しますか？',
       delete: '削除',
       close: '閉じる',
       unlockDesc:
         'スクリプトはデバイス上で root として実行されます。スクリプトを置き換えるか実行するには、Web アカウントのパスワードを入力してください。',
-      unreviewedTitle: '未確認のスクリプト',
+      unreviewedTitle: '未確認のスクリプトを実行しますか?',
       unreviewedDesc:
-        'このスクリプトは新規か、前回の実行後に置き換えられています。あなたのセッションを持つ誰かがアップロードした可能性があるため、root で実行する前にターミナルで内容を確認してください。',
+        'このスクリプトは新規か、前回の実行後に置き換えられています。このセッションを持つ誰かがアップロードした可能性があるため、root で実行する前にターミナルで内容を確認してください。',
       terminalRequired:
         'スクリプトには Web ターミナルへのアクセスが必要です。先に設定でターミナルを有効にしてください。'
     },
@@ -335,7 +347,7 @@ const ja = {
       showAddress: 'アドレスを表示',
       showName: '名前を表示',
       rename: '名前を変更',
-      removeConfirm: 'このアドレスを削除してもよろしいですか？'
+      removeConfirm: 'このアドレスを削除しますか？'
     },
     download: {
       input: 'リモートイメージの URL',
@@ -345,7 +357,6 @@ const ja = {
       diskShared: 'イメージのダウンロードを使用するには、仮想ディスクをオフにしてください',
       mountedImage:
         'このイメージはマウントされているため、同じ名前のファイルをアップロードする前にマウントを解除してください',
-      diskOff: '仮想ディスクをオフにする',
       uploadbox: 'ここにファイルをドロップするか、クリックして選択してください',
       inputfile: 'イメージファイル',
       NoISO: 'イメージなし',
@@ -374,8 +385,8 @@ const ja = {
       reset: 'リセット',
       powerShort: '電源ボタン：短押し',
       powerLong: '電源ボタン：長押し',
-      resetConfirm: '再起動を実行しますか？',
-      powerConfirm: '電源操作を実行しますか？',
+      resetConfirm: 'リセットボタンを押しますか？',
+      powerConfirm: '電源ボタンを押しますか？',
       okBtn: 'はい',
       cancelBtn: 'いいえ'
     },
@@ -404,7 +415,7 @@ const ja = {
         languageDesc: 'インターフェースの言語',
         webTitle: 'ウェブページタイトル',
         webTitleDesc: 'ブラウザのタブに表示されるタイトル',
-        deviceWide: 'アカウントだけでなく、デバイス全体に適用されます',
+        deviceWide: 'このアカウントだけでなく、デバイス全体に適用されます',
         layoutMode: 'インターフェースのレイアウト',
         layoutModeDesc: 'このブラウザーでスマートフォン/タッチ用レイアウトを使用します',
         layoutAuto: '自動',
@@ -427,12 +438,12 @@ const ja = {
           icons: 'メニューアイコン',
           terminalWarningTitle: 'Web ターミナルを有効にしますか?',
           terminalWarningDesc:
-            'ターミナルはブラウザで root shell を開きます。信頼できるネットワークでのみ有効にし、終了後は無効にしてください。',
+            'ターミナルを使うと、ブラウザからデバイスを完全に操作できます。信頼できるネットワークでのみ有効にし、使い終わったら無効にしてください。',
           terminalWarningConfirm: '有効にする',
           remoteDownload: 'リモート ISO をダウンロード',
           remoteDownloadWarningTitle: 'リモート ISO ダウンロードを有効にしますか?',
           remoteDownloadWarningDesc:
-            'デバイスは URL から ISO を取得して /data に書き込みます。信頼できる URL のみに有効化し、終了後は無効にしてください。',
+            'デバイスがリンクから ISO をダウンロードし、/data に保存します。信頼できるリンクにのみ有効にし、使い終わったら無効にしてください。',
           remoteDownloadWarningConfirm: '有効にする'
         }
       },
@@ -519,16 +530,17 @@ const ja = {
         },
         hidOnly: 'HID-Only モード',
         hidOnlyDesc: 'マウスやキーボードが反応しなくなった場合に、ホストとの互換性を高めます',
-        hidOnlyTip: '仮想デバイスが停止し、基本的なHID制御だけが残ります',
+        hidOnlyTip: '仮想デバイスが停止し、キーボードとマウスだけが残ります',
         disk: '仮想ディスク',
         diskDesc: 'リモートホストに SD カードをマウントします',
         diskLocked: 'イメージのマウント中はオフで、オンにするとマウントが解除されます',
         diskEnable: '仮想ディスクを有効化',
+        diskEnableConfirmTitle: '仮想ディスクを有効にしますか?',
         networkChange: '仮想ネットワークを変更',
-        diskCancelMount:
-          '仮想ディスクを有効にすると、マウント中のイメージは解除されます。続行しますか？',
+        networkChangeConfirmTitle: '仮想ネットワークを変更しますか?',
+        diskCancelMount: '仮想ディスクを有効にすると、マウント中のイメージは解除されます。',
         networkCancelMount:
-          '仮想ネットワークを変更すると、USB 接続が再起動します。マウント中のイメージは解除され、仮想ディスクが有効になります。続行しますか？',
+          '仮想ネットワークを変更すると、USB 接続が再起動します。マウント中のイメージは解除され、仮想ディスクが有効になります。',
         diskTransferRunning:
           'イメージ転送が実行中です。完了するまで待ってから仮想ディスクを有効にしてください。',
         network: '仮想ネットワークカード',
@@ -546,7 +558,7 @@ const ja = {
           systemUpdate: 'システム更新'
         },
         reboot: '再起動',
-        rebootDesc: 'デバイスを再起動してもよろしいですか?',
+        rebootDesc: 'デバイスを再起動しますか？',
         poweroff: '電源オフ',
         poweroffDesc: 'デバイスの電源を切りますか？'
       },
@@ -559,18 +571,18 @@ const ja = {
           description: 'Wi-Fi 設定',
           apMode: 'AP モードが有効になりました。QR コードをスキャンして Wi-Fi に接続してください',
           connect: 'Wi-Fi に接続',
-          connectDesc1: 'SSID とパスワードを入力してください',
-          disconnect: 'このネットワーク接続を切断しますか？',
+          connectDesc1: 'ネットワーク名とパスワードを入力してください。',
+          disconnect: 'このネットワークから切断しますか？',
           disconnectBtn: '切断',
           connected: '接続済み',
-          ssid: 'SSID',
+          ssid: 'ネットワーク名',
           password: 'パスワード',
           joinBtn: '接続'
         },
         tls: {
           description: 'HTTPS でインターフェースを提供する',
           tip: 'HTTPSは遅延を増やすことがあり、特にMJPEGビデオモードで顕著です',
-          restartTitle: 'サーバーを再起動します',
+          restartTitle: 'サーバーを再起動しますか?',
           restartDesc:
             'プロトコルの変更によりサーバーが再起動します。{{seconds}} 秒後にブラウザーは新しいアドレスへ切り替わります:',
           restartOk: '適用して再起動',
@@ -597,7 +609,7 @@ const ja = {
           editTitle: '信頼するプロキシを編集',
           editDescription: 'リストにプロキシを追加または削除します',
           dialogDescription:
-            '各リバースプロキシのアドレスを、このデバイスから見えるとおりに入力するか、10.0.0.0/24 のような範囲で入力してください。リストにあるプロキシは、使用するクライアントのアドレスとプロトコルをデバイスに伝えます。転送された内容はそのまま信じられるため、自分で管理しているプロキシだけを登録してください。'
+            '各リバースプロキシを、このデバイスから見えるとおりに、アドレスまたは 10.0.0.0/24 のような範囲で入力してください。デバイスは、リストにあるプロキシが報告するクライアント情報を信頼するため、自分で管理しているプロキシだけを登録してください。'
         },
         certificate: {
           title: '証明書',
@@ -630,7 +642,7 @@ const ja = {
             'デバイスはTailscaleから証明書を取得します。最大1分かかることがあります。要求が失敗した場合は、現在の証明書がそのまま使用されます。',
           applySelfSigned:
             'デバイスは自身の自己署名証明書に戻ります。ブラウザーは警告を表示します。',
-          openTitle: '新しいアドレスを開く',
+          openTitle: '新しいアドレスを開きますか?',
           openDesc:
             '証明書の準備ができました。下のアドレスを開いてサインインし、保持してください。3分以内に確認しない場合は、前の証明書に戻ります。',
           openOk: '開く',
@@ -816,25 +828,28 @@ const ja = {
             httpsOnly: 'HTTPS のみ'
           },
           moderate: {
-            apply: '標準に切り替え'
+            apply: '標準に切り替え',
+            confirmTitle: '標準モードに切り替えますか?',
+            confirmDesc:
+              'デバイスへの新しい接続は、ローカルネットワーク上のデバイスからのみ可能です。外向きの通信は引き続き許可されます。'
           },
           restricted: {
-            enable: '制限付きを有効化',
-            confirmTitle: '制限付きモードを有効にしますか?',
+            enable: '制限付きに切り替え',
+            confirmTitle: '制限付きモードに切り替えますか?',
             confirmDesc:
-              'HTTPS と SSH の受信管理アクセスは private IPv4、IPv4 link-local/loopback、IPv6 link-local、IPv6 loopback の送信元範囲に制限されます。公開送信元範囲は許可されません。外向き DNS、NTP、リモート syslog、オンライン更新、DHCP、確立済み接続、必須 IPv6 制御通信は利用可能なままです。WebRTC/ICE UDP とその他の受信/送信通信はブロックされます。'
+              'HTTPS と SSH にはローカルネットワーク内のデバイスだけが接続できます。送信方向の DNS、時刻同期、ログ、更新は引き続き使えます。WebRTC とその他の通信はすべてブロックされます。'
           },
           paranoid: {
-            enable: 'パラノイドを有効化',
-            confirmTitle: 'パラノイドモードを有効にしますか?',
+            enable: 'パラノイドに切り替え',
+            confirmTitle: 'パラノイドモードに切り替えますか?',
             confirmDesc:
-              'Private IPv4、IPv4 link-local/loopback、IPv6 link-local、IPv6 loopback の送信元範囲からの HTTPS アクセスのみが残ります。SSH、HTTP、mDNS、NTP、GitHub ダウンロード、その他の通信は最小限の DHCP/IPv6 制御通信を除きブロックされます。'
+              'ローカルネットワークからの HTTPS だけが利用できます。SSH、オンライン更新、その他の通信はすべてブロックされます。'
           },
           baseline: {
             apply: 'ベースラインに切り替え',
-            confirmTitle: 'オープンなベースラインモードに切り替えますか?',
+            confirmTitle: 'ベースラインモードに切り替えますか?',
             confirmDesc:
-              'ファイアウォールサービスは有効のままですが、ローカル専用の送信元範囲の制限が解除されます。ネットワークが経路を提供している場合、公開側の送信元範囲からデバイスの公開サービスに到達できる可能性があります。'
+              'ファイアウォールはオンのままですが、ネットワーク経由でデバイスに到達できる人は誰でもそのサービスに接続できます。'
           },
           publicHttps: {
             title: '公開Webアクセス',
@@ -1028,7 +1043,6 @@ const ja = {
         bootDesc: 'Tailscale を今すぐ開始し、デバイスの起動のたびに開始します。オフにすると停止します',
         stopConfirm: 'サービスは停止し、自動的には開始されません。この KVM は Tailscale ネットワーク経由で接続できなくなります。',
         startTimeout: 'Tailscale の起動に時間がかかっています。しばらくしてからもう一度確認してください',
-        loading: '読み込み中...',
         notInstall: 'Tailscale がインストールされていません',
         install: 'インストール',
         installing: 'インストール中',
@@ -1042,7 +1056,7 @@ const ja = {
         refresh: 'ページを更新します',
         notRunning: 'Tailscale は実行されていません。"サービスの自動開始" をオンにして開始してください。',
         notLogin:
-          'このデバイスはまだバインドされていません。ログインしてデバイスをアカウントにバインドしてください。',
+          'このデバイスはまだバインドされていません。ログインしてデバイスをTailscale アカウントにバインドしてください。',
         urlPeriod: 'この URL は 10 分間有効です',
         loginAt: '次の URL でログインしてください',
         login: 'ログイン',
@@ -1051,9 +1065,9 @@ const ja = {
         deviceIP: 'デバイスアドレス',
         account: 'アカウント',
         logout: 'ログアウト',
-        logoutDesc: 'ログアウトしてもよろしいですか？',
+        logoutDesc: 'Tailscale からログアウトしますか？',
         uninstall: 'アンインストール',
-        uninstallDesc: 'Tailscale をアンインストールしてもよろしいですか？',
+        uninstallDesc: 'Tailscale をアンインストールしますか？',
         okBtn: 'はい',
         cancelBtn: 'いいえ'
       },
@@ -1100,11 +1114,11 @@ const ja = {
           installFailed: 'インストールに失敗しました',
           installConfirmTitle: 'システム更新をインストールしますか?',
           installConfirmDesc:
-            '検証済みバンドルからベースシステムファイルを置き換えます。再起動が必要です。',
+            'システムファイルが検証済みのバンドルに置き換えられます。再起動が必要です。',
           rawInstallConfirmDesc:
-            'この検証済みバンドルは raw boot/rootfs イメージを SD カードパーティションに書き込み、自動的に再起動します。書き込みには数分かかる場合があります。電源を接続したままにしてください。',
+            'システムを SD カードに書き込み、その後に再起動します。数分かかるので、電源を接続したままにしてください。',
           rawInstallWarning:
-            'Raw パーティション更新には自動 rollback がありません。起動に失敗した場合は SD カードを手動で復旧してください。',
+            '自動ロールバックはありません。起動に失敗した場合は、SD カードを書き込み直してください。',
           rawWaitTitle: 'システム更新をインストール中',
           rawWaitWriting: '新しいシステムを SD カードに書き込んでいます',
           rawWaitRestarting:
@@ -1119,7 +1133,7 @@ const ja = {
           rollbackFailed: 'Rollback に失敗しました',
           rollbackConfirmTitle: 'システム更新を rollback しますか?',
           rollbackConfirmDesc:
-            '最新のシステム更新バックアップからファイルを復元します。再起動が必要です。',
+            'システムファイルが最新のバックアップから復元されます。再起動が必要です。',
           stagedDesc:
             'システムアップデートはダウンロードされ検証されました、今すぐインストールできます',
           refresh: '更新',
@@ -1153,7 +1167,7 @@ const ja = {
           invalidFile: '.tar または .tar.gz で終わるバンドルを選択してください。',
           diskTitle: '仮想ディスクをオフにしますか？',
           diskWarn:
-            'バンドルは /data に保存されますが、仮想ディスクがオンの間は読み取り専用です。オフにすると、コンピュータから /data にアクセスできなくなります。続行しますか？',
+            'バンドルは /data に保存されますが、仮想ディスクがオンの間は読み取り専用です。オフにすると、コンピュータから /data にアクセスできなくなります。',
           uploading: 'アップロード中',
           verifying: 'バンドルを検証して準備しています',
           keyTitle: '公開鍵',
@@ -1173,7 +1187,7 @@ const ja = {
         passwordDesc: 'ウェブインターフェースへのログインに使うパスワードを変更します',
         updateBtn: '変更',
         logoutBtn: 'ログアウト',
-        logoutDesc: 'ログアウトしてもよろしいですか？',
+        logoutDesc: 'ログアウトしますか？',
         okBtn: 'はい',
         cancelBtn: 'いいえ',
         session: {
@@ -1231,7 +1245,7 @@ const ja = {
           requireOff: '先に認証アプリをオンにしてください',
           requiredTitle: '二要素認証が必要です',
           requiredDescription:
-            'このデバイスは第 2 要素を必須としていますが、お使いのアカウントはまだ設定していません。続行するには今すぐ設定してください。'
+            'このデバイスは第 2 要素を必須としていますが、このアカウントはまだ設定していません。続行するには今すぐ設定してください。'
         }
       }
     },
@@ -1349,8 +1363,8 @@ const ja = {
       },
       uninstall: {
         confirmTitle: 'PicoClaw のアンインストール',
-        confirmContent:
-          'PicoClaw をアンインストールしてもよろしいですか?これにより、実行可能ファイルとすべての構成ファイルが削除されます。',
+        confirmQuestion: 'PicoClaw をアンインストールしますか?',
+        confirmContent: 'プログラムとそのすべての設定が削除されます。',
         confirmOk: 'アンインストール'
       },
       history: {
@@ -1360,8 +1374,8 @@ const ja = {
         emptyDescription: '以前の PicoClaw セッションがここに表示されます。',
         loadFailed: 'セッション履歴のロードに失敗しました',
         deleteFailed: 'セッションの削除に失敗しました',
-        deleteConfirmTitle: 'セッションを削除します',
-        deleteConfirmContent: '「{{title}}」を削除してもよろしいですか?',
+        deleteConfirmTitle: 'セッションを削除しますか?',
+        deleteConfirmContent: '「{{title}}」を削除しますか？',
         deleteConfirmOk: '削除',
         messageCount_other: '{{count}} メッセージ'
       },

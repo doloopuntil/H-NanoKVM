@@ -103,20 +103,17 @@ export const Image = () => {
   const content = (close: () => void) => (
     // on a phone the popover would close at a tap on a row; only `close` closes it
     <div data-menu-keep-open className="w-[min(400px,calc(100vw-48px))]">
-      <MenuHeader title={t('image.title')}>
-        <div className="flex items-center gap-2">
-          <Tips />
-          <Button
-            size="small"
-            icon={<PlusIcon size={16} />}
-            onClick={() => {
-              openDialog();
-              close();
-            }}
-          >
-            {t('image.addImage')}
-          </Button>
-        </div>
+      <MenuHeader title={t('image.title')} help={<Tips />}>
+        <Button
+          size="small"
+          icon={<PlusIcon size={16} />}
+          onClick={() => {
+            openDialog();
+            close();
+          }}
+        >
+          {t('image.addImage')}
+        </Button>
       </MenuHeader>
 
       {isTransferring && <TransferRow transfer={transfer} />}

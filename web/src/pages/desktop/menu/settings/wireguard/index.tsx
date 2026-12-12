@@ -175,6 +175,7 @@ export const Wireguard = () => {
     confirm({
       title: t('settings.wireguard.privateKey.generateConfirmTitle'),
       content: t('settings.wireguard.privateKey.generateConfirmDesc'),
+      okText: t('settings.wireguard.privateKey.generate'),
       danger: true,
       onOk: run
     });

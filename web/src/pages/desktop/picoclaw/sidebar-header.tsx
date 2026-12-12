@@ -110,7 +110,7 @@ export const SidebarHeader = ({
   const handleUninstallClick = () =>
     confirm({
       danger: true,
-      title: t('picoclaw.uninstall.confirmTitle'),
+      title: t('picoclaw.uninstall.confirmQuestion'),
       content: t('picoclaw.uninstall.confirmContent'),
       okText: t('picoclaw.uninstall.confirmOk'),
       onOk: () => onUninstallRuntime?.()

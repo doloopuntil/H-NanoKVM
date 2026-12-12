@@ -9,10 +9,16 @@ import { CheckIcon } from 'lucide-react';
 
 // The title of a popover and the hairline under it. What sits on the right of the title (a
 // button, a switch) is the children.
-export const MenuHeader = ({ title, children }: { title: string; children?: ReactNode }) => (
+type MenuHeaderProps = { title: string; help?: ReactNode; children?: ReactNode };
+
+// `help` is a help icon right of the title; `children` sit at the right end.
+export const MenuHeader = ({ title, help, children }: MenuHeaderProps) => (
   <>
     <div className="flex items-center justify-between px-1">
-      <span className="text-base font-bold text-neutral-300">{title}</span>
+      <span className="flex items-center gap-1.5">
+        <span className="text-base font-bold text-neutral-300">{title}</span>
+        {help}
+      </span>
       {children}
     </div>
 

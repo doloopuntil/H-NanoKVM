@@ -134,7 +134,7 @@ export const Images = ({
 
       const diskOn = !!rsp.data?.disk;
       confirm({
-        title: t('image.mountTitle'),
+        title: t('image.mountConfirmTitle'),
         okText: t('image.mountTitle'),
         content: (
           <div className="space-y-1">
@@ -181,7 +181,7 @@ export const Images = ({
         if (rsp.code === api.MEDIA_LOCKED_CODE) {
           confirm({
             danger: true,
-            title: t('image.forceEject'),
+            title: t('image.forceEjectConfirmTitle'),
             content: (
               <div className="space-y-1">
                 <p>{t('image.forceEjectConfirm')}</p>
@@ -229,7 +229,7 @@ export const Images = ({
 
   function confirmReconnectUsbGadget() {
     confirm({
-      title: t('image.usbReconnect'),
+      title: t('image.usbReconnectConfirmTitle'),
       content: t('image.usbReconnectConfirm'),
       okText: t('image.usbReconnect'),
       onOk: reconnectUsbGadget

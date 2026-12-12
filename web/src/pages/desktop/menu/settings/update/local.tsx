@@ -105,7 +105,7 @@ const BundleUpload = ({
       confirm({
         title: t('settings.update.local.diskTitle'),
         content: t('settings.update.local.diskWarn'),
-        okText: t('download.diskOff'),
+        okText: t('image.turnOff'),
         onOk: () => {
           void turnDiskOffAndUpload(file);
         }

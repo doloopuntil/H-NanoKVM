@@ -3,8 +3,6 @@ import { Modal } from 'antd';
 import { CircleQuestionMarkIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { DialogAction } from '@/components/dialog-parts.tsx';
-
 type LabelHelpProps = {
   text: string;
   children: ReactNode;
@@ -32,7 +30,6 @@ export const LabelHelp = ({ text, children }: LabelHelpProps) => {
 
       <Modal centered open={open} title={text} footer={null} onCancel={() => setOpen(false)}>
         {children}
-        <DialogAction onClick={() => setOpen(false)}>{t('common.close')}</DialogAction>
       </Modal>
     </>
   );

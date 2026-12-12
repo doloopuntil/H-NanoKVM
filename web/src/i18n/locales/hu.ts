@@ -25,7 +25,7 @@ const hu = {
       login: 'Bejelentkezés',
       placeholderUsername: 'Adja meg a felhasználónevet',
       placeholderPassword: 'Adja meg a jelszót',
-      placeholderPassword2: 'Adja meg újra a jelszót',
+      placeholderPassword2: 'Ismételje meg a jelszót',
       noEmptyUsername: 'A felhasználónév nem lehet üres',
       noEmptyPassword: 'A jelszó nem lehet üres',
       invalidUser: 'Érvénytelen felhasználónév vagy jelszó',
@@ -38,7 +38,6 @@ const hu = {
       illegalUsername: 'A felhasználónév illegális karaktereket tartalmaz',
       illegalPassword:
         'A jelszónak legalább 8 karakter hosszúnak kell lennie, és nem tartalmazhat idézőjelet vagy törtvonalat',
-      forgetPassword: 'Jelszó-emlékeztető',
       ok: 'Ok',
       cancel: 'Mégse',
       loginButtonText: 'Bejelentkezés',
@@ -49,7 +48,7 @@ const hu = {
       setupButtonText: 'Fiók létrehozása',
       tips: {
         noPasswordReset:
-          'Ez a image nem támogatja a jelszó visszaállítását a BOOT gombbal. Ha a jelszó elveszik, írja újra az SD-kártyát és hozzon létre új fiókot.',
+          'Ezen a rendszeren a jelszó nem állítható vissza, a BOOT gombbal sem. Ha elveszíti a jelszavát, írja újra az SD-kártyát, és hozzon létre új fiókot.',
         change: 'Ez módosítja a webes bejelentkezési jelszót és az SSH-bejelentkezéshez használt root jelszót'
       },
       placeholderCurrentPassword: 'Jelenlegi jelszó',
@@ -75,7 +74,7 @@ const hu = {
       success: 'Menjen az eszközhöz, és ellenőrizze annak hálózati állapotát',
       failed: 'A művelet sikertelen, próbálja újra',
       invalidMode:
-        'Az aktuális mód nem támogatja a hálózat beállítását. Kérjük, lépjen az eszközére, és engedélyezze a Wi-Fi konfigurációs módot.',
+        'Az aktuális mód nem támogatja a hálózat beállítását. Kérjük, lépjen az eszközhöz, és engedélyezze a Wi-Fi konfigurációs módot.',
       confirmBtn: 'Ok',
       finishBtn: 'Kész',
       ap: {
@@ -97,7 +96,7 @@ const hu = {
         'Ennek a módnak a használatához engedélyezze a HTTPS-t a „Beállítások > Hálózat > Szolgáltatások” menüpontban',
       videoWebrtcBlockedByFirewall:
         'A H.264 WebRTC le van tiltva Korlátozott és Paranoid tűzfal módban',
-      transferRunningTitle: 'Képfájl-átvitel folyamatban',
+      transferRunningTitle: 'Módosítja a videómódot?',
       transferRunningDesc:
         'A videómód módosítása újratölti az oldalt, ami megszakítja a folyamatban lévő képfájl-feltöltést vagy -letöltést.',
       transferRunningOk: 'Mód módosítása',
@@ -140,7 +139,7 @@ const hu = {
       virtual: 'Képernyő-billentyűzet',
       readClipboard: 'Olvasás a vágólapról',
       clipboardPermissionDenied:
-        'A vágólap engedélye megtagadva, engedélyezze a vágólaphoz való hozzáférést a böngészőjében',
+        'A vágólap engedélye megtagadva, engedélyezze a vágólaphoz való hozzáférést a böngészőben',
       clipboardReadError: 'Nem sikerült beolvasni a vágólapot',
       dropdownEnglish: 'Angol',
       dropdownGerman: 'Német',
@@ -160,11 +159,12 @@ const hu = {
         captureTips:
           'A rendszerszintű billentyűk, például a Windows billentyű rögzítéséhez teljes képernyős engedély szükséges',
         enterFullScreen: 'Teljes képernyős mód váltása',
-        removeConfirm: 'Biztosan eltávolítja ezt a gyorsbillentyűt?'
+        removeConfirm: 'Eltávolítja ezt a gyorsbillentyűt?'
       },
       leaderKey: {
         title: 'Leader billentyű',
-        desc: 'Kerülje ki a böngésző korlátozásait, és küldje el a rendszer parancsikonjait közvetlenül a távoli gazdagépnek',
+        desc:
+          'Kerülje ki a böngésző korlátozásait, és küldje el a rendszer parancsikonjait közvetlenül a távoli gazdagépnek.',
         simultaneous: {
           title: 'Egyidejű üzemmód',
           desc1: 'Tartsa lenyomva a Leader billentyűt, majd nyomja meg a gyorsbillentyűt.',
@@ -219,12 +219,13 @@ const hu = {
       resetHid: 'HID alaphelyzetbe állítása',
       hidOnly: {
         title: 'HID-Only mód',
-        desc: 'Ha az egér vagy a billentyűzet nem válaszol, és a HID alaphelyzetbe állítása nem segít, az eszköz és a gazdagép közötti kompatibilitási probléma állhat fenn.',
-        tip1: 'A HID-Only mód engedélyezése leválasztja a virtuális lemezt és a virtuális hálózatot',
-        tip2: 'HID-Only módban a képfájlok csatolása le van tiltva',
-        tip3: 'Az eszköz automatikusan újraindul az üzemmódváltás után',
+        enableDesc:
+          'A virtuális lemez és a virtuális hálózat kikapcsol, a képfájlok csatolása pedig le lesz tiltva. Az eszköz újraindul a mód alkalmazásához.',
+        disableDesc: 'Az eszköz újraindul a mód alkalmazásához.',
         enable: 'HID-Only mód engedélyezése',
-        disable: 'HID-Only mód letiltása'
+        enableConfirmTitle: 'Engedélyezi a HID-Only módot?',
+        disable: 'HID-Only mód letiltása',
+        disableConfirmTitle: 'Letiltja a HID-Only módot?'
       }
     },
     image: {
@@ -242,18 +243,20 @@ const hu = {
       mountDesc:
         'Egyes rendszerekben szükséges lehet a virtuális lemez eltávolítása a távoli gépen, mielőtt a képet csatlakoztatja',
       diskOnWarn:
-        'A képfájl csatlakoztatása kikapcsolja a virtuális lemezt, így a számítógép többé nem fér hozzá a /data könyvtárhoz. Folytatja?',
+        'A képfájl csatlakoztatása kikapcsolja a virtuális lemezt, így a számítógép többé nem fér hozzá a /data könyvtárhoz.',
       diskOffWarn:
-        'A virtuális lemez ki van kapcsolva, és a képfájl csatlakoztatásához engedélyezni kell. A számítógép USB-eszközei újra felismerésre kerülnek. Folytatja?',
+        'A virtuális lemez ki van kapcsolva, ezért a képfájl csatlakoztatása bekapcsolja. A számítógép újra felismeri az USB-eszközeit.',
       unmountFailed: 'A leválasztás nem sikerült',
       unmountDesc:
         'Egyes rendszereken manuálisan kell kiadnia a távoli gazdagépről a kép leválasztása előtt',
       forceEject: 'Kényszerített kiadás',
+      forceEjectConfirmTitle: 'Kényszeríti a kép kiadását?',
       forceEjectConfirm:
-        'A gazdagép zárolta az optikai meghajtót. A kényszerített kiadás rövid időre leválasztja a virtuális USB-eszközt, ezért a billentyűzet és az egér is átmenetileg lecsatlakozhat. Folytatja?',
+        'A gazdagép zárolta az optikai meghajtót. A kényszerített kiadás rövid időre leválasztja a virtuális USB-eszközt, ezért a billentyűzet és az egér is átmenetileg lecsatlakozhat.',
       usbReconnect: 'USB újracsatlakoztatás',
+      usbReconnectConfirmTitle: 'Újracsatlakoztatja az USB-t?',
       usbReconnectConfirm:
-        'Csak akkor csatlakoztassa újra az USB gadgetet, ha a távoli gép nem észlelte a médiaváltást. A billentyűzet és az egér röviden megszakadhat.',
+        'Csak akkor használja, ha a gazdagép nem vette észre a médiaváltást. A billentyűzet és az egér rövid időre lecsatlakozhat.',
       usbReconnectSuccess: 'USB újracsatlakoztatva',
       usbReconnectFailed: 'Az USB újracsatlakoztatás sikertelen',
       addImage: 'Kép hozzáadása',
@@ -265,10 +268,19 @@ const hu = {
       download: 'Letöltés',
       upload: 'Feltöltés',
       mountTitle: 'Kép csatlakoztatása',
+      mountConfirmTitle: 'Csatlakoztatja a képet?',
       deleteTitle: 'Kép törlése',
-      deleteConfirm: 'Biztosan törli ezt a képet?',
+      deleteConfirm: 'Törli ezt a képet?',
       tips: {
         title: 'Hogyan tölts fel képeket',
+        webNote:
+          'A virtuális lemeznek kikapcsolt állapotban kell lennie. Ha be van kapcsolva, a párbeszédablak felajánlja a kikapcsolását.',
+        web1:
+          'Válassza a Kép hozzáadása lehetőséget, majd dobjon egy fájlt a mezőbe, vagy kattintson a mezőre a kiválasztáshoz.',
+        web2:
+          'Vagy adjon meg egy hivatkozást a kép letöltéséhez. A távoli ISO-letöltésnek be kell lennie kapcsolva a Beállítások > Felhasználó > Preferenciák alatt. Az SHA-256 ellenőrzőösszeg nem kötelező, és ellenőrzi a letöltést.',
+        web3:
+          'Válassza a Feltöltés vagy a Letöltés lehetőséget. Az átvitel akkor is folytatódik, ha bezárja a párbeszédablakot.',
         usb1: 'Csatlakoztassa az eszközt a számítógépéhez USB-n keresztül.',
         usb2: 'Győződjön meg róla, hogy a virtuális lemez csatlakoztatva van itt: Beállítások > Eszköz > Virtuális lemez.',
         usb3: 'Nyissa meg a virtuális lemezt a számítógépén, és másolja a kép fájlt a virtuális lemez gyökérkönyvtárába.',
@@ -276,7 +288,7 @@ const hu = {
         scp2: 'Nyisson meg egy terminált a számítógépén, és használja az SCP parancsot a kép fájl feltöltésére a /data könyvtárba az eszközön.',
         scp3: 'Példa: scp your-image-path root@your-device-ip:/data',
         tfCard: 'SD kártya',
-        tf1: 'Ez a módszer támogatott Linux rendszeren',
+        tf1: 'Ez a módszer csak Linuxon működik.',
         tf2: 'Vegye ki a SD kártyát az eszközből. A FULL verziónál először szedje szét a házat.',
         tf3: 'Helyezze a SD kártyát egy kártyaolvasóba, és csatlakoztassa a számítógépéhez.',
         tf4: 'Másolja a képfájlt a SD kártya /data könyvtárába.',
@@ -289,14 +301,14 @@ const hu = {
       run: 'Futtatás',
       runBackground: 'Háttérben futtatás',
       runFailed: 'Futtatás sikertelen',
-      delDesc: 'Biztosan törli ezt a fájlt?',
+      delDesc: 'Törli ezt a fájlt?',
       delete: 'Törlés',
       close: 'Bezárás',
       unlockDesc:
         'A szkriptek rootként futnak az eszközön. Szkript cseréjéhez vagy futtatásához adja meg a webes fiók jelszavát.',
-      unreviewedTitle: 'Átnézetlen szkript',
+      unreviewedTitle: 'Futtatja az átnézetlen szkriptet?',
       unreviewedDesc:
-        'Ez a szkript új, vagy az utolsó futtatás óta le lett cserélve. Bárki feltölthette, akinek megvan a munkamenete, ezért rootként való futtatás előtt nézze meg a terminálban.',
+        'Ez a szkript új, vagy az utolsó futtatás óta le lett cserélve. Bárki feltölthette, akinek hozzáférése van ehhez a munkamenethez, ezért rootként való futtatás előtt nézze meg a terminálban.',
       terminalRequired:
         'A szkriptekhez webes terminálhozzáférés szükséges. Először engedélyezze a terminált a beállításokban.'
     },
@@ -335,7 +347,7 @@ const hu = {
       showAddress: 'Cím megjelenítése',
       showName: 'Név megjelenítése',
       rename: 'Átnevezés',
-      removeConfirm: 'Biztosan eltávolítja ezt a címet?'
+      removeConfirm: 'Eltávolítja ezt a címet?'
     },
     download: {
       input: 'Távoli képfájl URL-je',
@@ -345,7 +357,6 @@ const hu = {
       diskShared: 'Kapcsolja ki a virtuális lemezt a képfájl-letöltés használatához',
       mountedImage:
         'Ez a lemezkép fel van csatolva, csatolja le, mielőtt azonos nevű fájlt tölt fel',
-      diskOff: 'Virtuális lemez kikapcsolása',
       uploadbox: 'Dobja ide a fájlt, vagy kattintson a kiválasztáshoz',
       inputfile: 'Képfájl',
       NoISO: 'Nincs képfájl',
@@ -374,8 +385,8 @@ const hu = {
       reset: 'Újraindítás',
       powerShort: 'Bekapcsológomb: rövid kattintás',
       powerLong: 'Bekapcsológomb: hosszú kattintás',
-      resetConfirm: 'Végrehajtja a visszaállítási műveletet?',
-      powerConfirm: 'Végrehajtja a tápellátási műveletet?',
+      resetConfirm: 'Megnyomja a reset gombot?',
+      powerConfirm: 'Megnyomja a bekapcsológombot?',
       okBtn: 'Igen',
       cancelBtn: 'Nem'
     },
@@ -404,7 +415,7 @@ const hu = {
         languageDesc: 'A felület nyelve',
         webTitle: 'Webcím',
         webTitleDesc: 'A böngészőfülön megjelenő cím',
-        deviceWide: 'Az egész eszközre vonatkozik, nem csak az Ön fiókjára',
+        deviceWide: 'Az egész eszközre vonatkozik, nem csak erre a fiókra',
         layoutMode: 'Felület elrendezése',
         layoutModeDesc: 'Telefonos/érintéses elrendezés használata ebben a böngészőben',
         layoutAuto: 'Automatikus',
@@ -427,12 +438,12 @@ const hu = {
           icons: 'Almenü ikonok',
           terminalWarningTitle: 'Engedélyezi a webes terminált?',
           terminalWarningDesc:
-            'A terminál root shellt nyit a böngészőben. Csak megbízható hálózaton engedélyezze, és használat után kapcsolja ki.',
+            'A terminál teljes irányítást ad az eszköz felett a böngészőből. Csak megbízható hálózaton kapcsolja be, és használat után kapcsolja ki.',
           terminalWarningConfirm: 'Engedélyezés',
           remoteDownload: 'Távoli ISO letöltése',
           remoteDownloadWarningTitle: 'Engedélyezi a távoli ISO-letöltést?',
           remoteDownloadWarningDesc:
-            'Az eszköz ISO-t tölt le egy URL-ről és a /data alá írja. Csak megbízható URL-ekhez engedélyezze, majd kapcsolja ki.',
+            'Az eszköz letölt egy ISO-t egy hivatkozásról, és a /data könyvtárba menti. Csak megbízható hivatkozásokhoz kapcsolja be, és használat után kapcsolja ki.',
           remoteDownloadWarningConfirm: 'Engedélyezés'
         }
       },
@@ -521,17 +532,18 @@ const hu = {
         hidOnly: 'HID-Only mód',
         hidOnlyDesc:
           'Javítja a gazdagéppel való kompatibilitást, ha az egér vagy a billentyűzet nem válaszol',
-        hidOnlyTip: 'A virtuális eszközök leállnak, csak az alapvető HID-vezérlés marad',
+        hidOnlyTip: 'A virtuális eszközök leállnak, csak a billentyűzet és az egér marad',
         disk: 'Virtuális lemez',
         diskDesc: 'SD-kártya csatlakoztatása a távoli gazdagéphez',
         diskLocked:
           'Kikapcsolva, amíg egy képfájl csatlakoztatva van, és a bekapcsolása megszakítja a csatlakoztatást',
         diskEnable: 'Virtuális lemez engedélyezése',
+        diskEnableConfirmTitle: 'Engedélyezi a virtuális lemezt?',
         networkChange: 'Virtuális hálózat módosítása',
-        diskCancelMount:
-          'A virtuális lemez engedélyezése megszakítja a csatlakoztatott képfájlt. Folytatja?',
+        networkChangeConfirmTitle: 'Módosítja a virtuális hálózatot?',
+        diskCancelMount: 'A virtuális lemez engedélyezése megszakítja a csatlakoztatott képfájlt.',
         networkCancelMount:
-          'A virtuális hálózat módosítása újraindítja az USB-kapcsolatot. Ez megszakítja a csatlakoztatott képfájlt, és engedélyezi a virtuális lemezt. Folytatja?',
+          'A virtuális hálózat módosítása újraindítja az USB-kapcsolatot. Ez megszakítja a csatlakoztatott képfájlt, és engedélyezi a virtuális lemezt.',
         diskTransferRunning:
           'Képfájl-átvitel van folyamatban. Várja meg, amíg befejeződik, mielőtt engedélyezi a virtuális lemezt.',
         network: 'Virtuális hálózat',
@@ -550,9 +562,9 @@ const hu = {
           systemUpdate: 'Rendszerfrissítés'
         },
         reboot: 'Újraindítás',
-        rebootDesc: 'Biztos, hogy újra akarja indítani az eszközt?',
+        rebootDesc: 'Újraindítja az eszközt?',
         poweroff: 'Kikapcsolás',
-        poweroffDesc: 'Biztosan kikapcsolja az eszközt?'
+        poweroffDesc: 'Kikapcsolja az eszközt?'
       },
       network: {
         title: 'IP & DNS',
@@ -563,18 +575,18 @@ const hu = {
           description: 'Wi-Fi beállítása',
           apMode: 'Az AP mód engedélyezve van, csatlakozzon a Wi-Fihez a QR-kód beolvasásával',
           connect: 'Wi-Fi csatlakoztatása',
-          connectDesc1: 'Adja meg a hálózat SSID-jét és jelszavát',
-          disconnect: 'Biztosan bontja a hálózati kapcsolatot?',
+          connectDesc1: 'Adja meg a hálózat nevét és jelszavát.',
+          disconnect: 'Bontja a kapcsolatot ezzel a hálózattal?',
           disconnectBtn: 'Leválasztás',
           connected: 'Csatlakoztatva',
-          ssid: 'Név',
+          ssid: 'Hálózat neve',
           password: 'Jelszó',
           joinBtn: 'Csatlakozás'
         },
         tls: {
           description: 'A felület kiszolgálása HTTPS-en',
           tip: 'A HTTPS növelheti a késleltetést, különösen MJPEG videómódban',
-          restartTitle: 'A szerver újraindul',
+          restartTitle: 'Újraindítja a szervert?',
           restartDesc:
             'A protokoll módosítása újraindítja a szervert. A böngésző {{seconds}} másodperc után az új címre vált:',
           restartOk: 'Alkalmazás és újraindítás',
@@ -602,7 +614,7 @@ const hu = {
           editTitle: 'Megbízható proxyk szerkesztése',
           editDescription: 'Proxyk hozzáadása a listához vagy eltávolítása onnan',
           dialogDescription:
-            'Adja meg minden fordított proxy címét úgy, ahogy ez az eszköz látja, vagy egy tartományt, például 10.0.0.0/24. A listán szereplő proxy megmondja az eszköznek, melyik ügyfélcímet és protokollt használja. Mindent elhisz, amit továbbít, ezért csak saját proxykat adjon meg.'
+            'Adja meg az egyes fordított proxykat úgy, ahogy ez az eszköz látja őket, címmel vagy tartománnyal, például 10.0.0.0/24. Az eszköz megbízik abban, amit a listán szereplő proxy az ügyfélről jelent, ezért csak olyan proxyt vegyen fel, amelyet Ön ellenőriz.'
         },
         certificate: {
           title: 'Tanúsítvány',
@@ -636,9 +648,9 @@ const hu = {
             'Az eszköz tanúsítványt kap a Tailscale-től, ami akár egy percet is igénybe vehet. Ha a kérés sikertelen, a jelenlegi tanúsítvány marad használatban.',
           applySelfSigned:
             'Az eszköz visszatér a saját önaláírt tanúsítványához. A böngészők figyelmeztetnek rá.',
-          openTitle: 'Az új cím megnyitása',
+          openTitle: 'Megnyitja az új címet?',
           openDesc:
-            'A tanúsítvány kész. Nyissa meg az alábbi címet, és jelentkezzen be a megtartásához. Megerősítése nélkül 3 percen belül visszatér az előző tanúsítvány.',
+            'A tanúsítvány kész. Nyissa meg az alábbi címet, és jelentkezzen be a megtartásához. Megerősítés nélkül 3 percen belül visszatér az előző tanúsítvány.',
           openOk: 'Megnyitás',
           blockedClock: 'Tanúsítvány csak az eszköz órájának szinkronizálása után igényelhető',
           blockedParanoid: "A Paranoid tűzfalmód blokkolja a Tailscale és a Let's Encrypt tanúsítványait",
@@ -822,25 +834,28 @@ const hu = {
             httpsOnly: 'Csak HTTPS'
           },
           moderate: {
-            apply: 'Váltás Mérsékelt módra'
+            apply: 'Váltás Mérsékelt módra',
+            confirmTitle: 'Átvált a Mérsékelt módra?',
+            confirmDesc:
+              'Csak a helyi hálózat eszközei nyithatnak új kapcsolatot az eszközhöz. A kimenő forgalom nyitva marad.'
           },
           restricted: {
-            enable: 'Korlátozott engedélyezése',
-            confirmTitle: 'Engedélyezi a Korlátozott módot?',
+            enable: 'Váltás Korlátozott módra',
+            confirmTitle: 'Átvált a Korlátozott módra?',
             confirmDesc:
-              'A bejövő adminisztrációs hozzáférés HTTPS és SSH esetén private IPv4, IPv4 link-local/loopback, IPv6 link-local vagy IPv6 loopback forrástartományokra korlátozódik. Nyilvános forrástartományok nem engedélyezettek. A kimenő DNS, NTP, távoli syslog, online frissítések, DHCP, meglévő kapcsolatok és alapvető IPv6 vezérlőforgalom elérhető marad. A WebRTC/ICE UDP és minden más bejövő/kimenő forgalom blokkolva lesz.'
+              'A HTTPS-t és az SSH-t csak a helyi hálózat eszközei érhetik el. A kimenő DNS, az időszinkronizálás, a naplók és a frissítések továbbra is működnek. A WebRTC és minden más forgalom le van tiltva.'
           },
           paranoid: {
-            enable: 'Paranoid engedélyezése',
-            confirmTitle: 'Engedélyezi a Paranoid módot?',
+            enable: 'Váltás Paranoid módra',
+            confirmTitle: 'Átvált a Paranoid módra?',
             confirmDesc:
-              'Csak a HTTPS-hozzáférés marad elérhető private IPv4, IPv4 link-local/loopback, IPv6 link-local vagy IPv6 loopback forrástartományokból. Az SSH, HTTP, mDNS, NTP, GitHub-letöltések és más forgalom blokkolva lesz, kivéve a minimális DHCP/IPv6 vezérlést.'
+              'Csak a helyi hálózatról érkező HTTPS marad nyitva. Az SSH, az online frissítések és minden más forgalom le van tiltva.'
           },
           baseline: {
             apply: 'Váltás Alap módra',
-            confirmTitle: 'Átvált a nyitott Alap módra?',
+            confirmTitle: 'Átvált a Alap módra?',
             confirmDesc:
-              'A tűzfalszolgáltatás aktív marad, de megszűnik a csak helyi forrástartományokra vonatkozó korlátozás. A nyilvános forrástartományok elérhetik az eszköz nyilvános szolgáltatásait, ha a hálózat továbbítja őket.'
+              'A tűzfal bekapcsolva marad, de bárki, aki a hálózaton keresztül eléri az eszközt, csatlakozhat a szolgáltatásaihoz.'
           },
           publicHttps: {
             title: 'Nyilvános webes hozzáférés',
@@ -1013,7 +1028,7 @@ const hu = {
       },
       tailscale: {
         title: 'Tailscale',
-        enableDesc: 'Érje el ezt a KVM-et a Tailscale-hálózatán keresztül',
+        enableDesc: 'Érje el ezt a KVM-et a Tailscale-hálózaton keresztül',
         service: 'Szolgáltatás',
         performance: 'Teljesítmény',
         memory: {
@@ -1035,7 +1050,6 @@ const hu = {
         bootDesc: 'Elindítja a Tailscale-t most és az eszköz minden indításakor, kikapcsolva leállítja',
         stopConfirm: 'A szolgáltatás leáll, és nem indul el automatikusan. Ez a KVM többé nem lesz elérhető a Tailscale-hálózaton keresztül.',
         startTimeout: 'A Tailscale túl sokáig indul, ellenőrizze újra egy pillanat múlva',
-        loading: 'Betöltés...',
         notInstall: 'A Tailscale nincs telepítve',
         install: 'Telepítés',
         installing: 'Telepítés folyamatban',
@@ -1048,8 +1062,7 @@ const hu = {
         upTailscaled: 'Töltsön fel tailscaled-t az eszköz /usr/sbin/ könyvtárába',
         refresh: 'Frissítse az aktuális oldalt',
         notRunning: 'A Tailscale nem fut. Az indításhoz kapcsolja be ezt: "A szolgáltatás automatikus indítása".',
-        notLogin:
-          'Az eszköz még nincs kötve. Jelentkezzen be, hogy a fiókjához kösse.',
+        notLogin: 'Az eszköz még nincs kötve. Jelentkezzen be, hogy a Tailscale-fiókjához kösse.',
         urlPeriod: 'Ez az url 10 percig érvényes',
         loginAt: 'Jelentkezzen be itt',
         login: 'Bejelentkezés',
@@ -1058,9 +1071,9 @@ const hu = {
         deviceIP: 'Eszköz IP',
         account: 'Fiók',
         logout: 'Kijelentkezés',
-        logoutDesc: 'Biztos, hogy ki szeretne jelentkezni?',
+        logoutDesc: 'Kijelentkezik a Tailscale-ből?',
         uninstall: 'Eltávolítás',
-        uninstallDesc: 'Biztosan eltávolítja a Tailscale alkalmazást?',
+        uninstallDesc: 'Eltávolítja a Tailscale-t?',
         okBtn: 'Igen',
         cancelBtn: 'Nem'
       },
@@ -1107,11 +1120,11 @@ const hu = {
           installFailed: 'Telepítés sikertelen',
           installConfirmTitle: 'Telepíti a rendszerfrissítést?',
           installConfirmDesc:
-            'Ez lecseréli az alaprendszer fájljait az ellenőrzött csomagból. Újraindítás szükséges.',
+            'Az ellenőrzött csomag lecseréli a rendszerfájlokat. Újraindítás szükséges.',
           rawInstallConfirmDesc:
-            'Ez az ellenőrzött csomag raw boot/rootfs image-eket ír az SD-kártya partícióira, majd automatikusan újraindít. Az írás több percig tarthat; tartsa csatlakoztatva a tápot.',
+            'A rendszer az SD-kártyára íródik, majd az eszköz újraindul. Ez több percig tart, ezért hagyja csatlakoztatva a tápellátást.',
           rawInstallWarning:
-            'Raw partíciófrissítéseknél nincs automatikus rollback. Ha a boot sikertelen, állítsa helyre kézzel az SD-kártyát.',
+            'Nincs automatikus visszaállítás. Ha az indítás sikertelen, írja újra az SD-kártyát.',
           rawWaitTitle: 'Rendszerfrissítés telepítése',
           rawWaitWriting: 'Az új rendszer írása az SD-kártyára',
           rawWaitRestarting:
@@ -1127,7 +1140,7 @@ const hu = {
           rollbackFailed: 'Rollback sikertelen',
           rollbackConfirmTitle: 'Visszaállítja a rendszerfrissítést?',
           rollbackConfirmDesc:
-            'Ez visszaállítja a fájlokat a legutóbbi rendszerfrissítési mentésből. Újraindítás szükséges.',
+            'A rendszerfájlok az utolsó biztonsági mentésből állnak vissza. Újraindítás szükséges.',
           stagedDesc: 'A rendszerfrissítés letöltve és ellenőrizve, most telepíthető',
           refresh: 'Frissítés',
           releaseNotes: 'Kiadási megjegyzések',
@@ -1160,7 +1173,7 @@ const hu = {
           invalidFile: 'Válasszon .tar vagy .tar.gz végződésű csomagot.',
           diskTitle: 'Kikapcsolja a virtuális lemezt?',
           diskWarn:
-            'A csomag a /data könyvtárba kerül, amely csak olvasható, amíg a virtuális lemez be van kapcsolva. A kikapcsolás után a számítógép többé nem fér hozzá a /data könyvtárhoz. Folytatja?',
+            'A csomag a /data könyvtárba kerül, amely csak olvasható, amíg a virtuális lemez be van kapcsolva. A kikapcsolás után a számítógép többé nem fér hozzá a /data könyvtárhoz.',
           uploading: 'Feltöltés',
           verifying: 'A csomag ellenőrzése és előkészítése',
           keyTitle: 'Nyilvános kulcs',
@@ -1181,7 +1194,7 @@ const hu = {
         passwordDesc: 'A webes felületre való bejelentkezéshez használt jelszó módosítása',
         updateBtn: 'Módosítás',
         logoutBtn: 'Kijelentkezés',
-        logoutDesc: 'Biztos, hogy ki szeretne jelentkezni?',
+        logoutDesc: 'Kijelentkezik?',
         okBtn: 'Igen',
         cancelBtn: 'Nem',
         session: {
@@ -1203,7 +1216,7 @@ const hu = {
           continue: 'Tovább',
           disableTitle: 'Kikapcsolja a kétfaktoros hitelesítést?',
           disableDescription:
-            'A fiókját ezután csak a jelszó védi. A folytatáshoz erősítse meg a jelszavával.',
+            'Ezt a fiókot ezután csak a jelszó védi. A folytatáshoz erősítse meg a jelszavával.',
           disableFailed: 'A kétfaktoros hitelesítést nem sikerült kikapcsolni',
           passwordPlaceholder: 'Jelenlegi jelszó',
           enrollFailed: 'A beállítást nem sikerült elindítani',
@@ -1239,7 +1252,7 @@ const hu = {
           requireOff: 'Először kapcsolja be a hitelesítő alkalmazást',
           requiredTitle: 'Kétfaktoros hitelesítés szükséges',
           requiredDescription:
-            'Ez az eszköz második faktort követel meg, de a fiókjához még nincs beállítva. A folytatáshoz állítsa be most.'
+            'Ez az eszköz második faktort követel meg, de ehhez a fiókhoz még nincs beállítva. A folytatáshoz állítsa be most.'
         }
       }
     },
@@ -1357,8 +1370,8 @@ const hu = {
       },
       uninstall: {
         confirmTitle: 'PicoClaw eltávolítása',
-        confirmContent:
-          'Biztosan eltávolítja a következőt: PicoClaw? Ezzel törli a végrehajtható fájlt és az összes konfigurációs fájlt.',
+        confirmQuestion: 'Eltávolítja a PicoClaw-t?',
+        confirmContent: 'Ez törli a programot és az összes beállítását.',
         confirmOk: 'Eltávolítás'
       },
       history: {
@@ -1368,8 +1381,8 @@ const hu = {
         emptyDescription: 'A korábbi PicoClaw munkamenetek itt jelennek meg.',
         loadFailed: 'Nem sikerült betölteni a munkamenet-előzményeket',
         deleteFailed: 'Nem sikerült törölni a munkamenetet',
-        deleteConfirmTitle: 'Munkamenet törlése',
-        deleteConfirmContent: 'Biztos, hogy törölni szeretné a következőt: "{{title}}"?',
+        deleteConfirmTitle: 'Törli a munkamenetet?',
+        deleteConfirmContent: 'Törli a következőt: "{{title}}"?',
         deleteConfirmOk: 'Törlés',
         messageCount_one: '{{count}} üzenet',
         messageCount_other: '{{count}} üzenet'

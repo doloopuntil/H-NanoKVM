@@ -25,7 +25,7 @@ const cz = {
       login: 'Přihlášení',
       placeholderUsername: 'Zadejte prosím uživatelské jméno',
       placeholderPassword: 'Zadejte prosím heslo',
-      placeholderPassword2: 'Zadejte prosím heslo znovu',
+      placeholderPassword2: 'Zopakujte heslo',
       noEmptyUsername: 'Uživatelské jméno nesmí být prázdné',
       noEmptyPassword: 'Heslo nesmí být prázdné',
       invalidUser: 'Neplatné uživatelské jméno nebo heslo',
@@ -34,11 +34,10 @@ const cz = {
       error: 'Neočekávaná chyba',
       changePassword: 'Změnit heslo',
       changePasswordDesc:
-        'Pro bezpečnost vašeho zařízení prosím změňte heslo pro přihlášení na webu',
+        'Pro bezpečnost tohoto zařízení prosím změňte heslo pro přihlášení na webu',
       differentPassword: 'Hesla se neshodují',
       illegalUsername: 'Uživatelské jméno obsahuje nepovolené znaky',
       illegalPassword: 'Heslo musí mít alespoň 8 znaků a nesmí obsahovat uvozovky ani lomítka',
-      forgetPassword: 'Zapomenuté heslo',
       ok: 'OK',
       cancel: 'Zrušit',
       loginButtonText: 'Přihlášení',
@@ -49,7 +48,7 @@ const cz = {
       setupButtonText: 'Vytvořit účet',
       tips: {
         noPasswordReset:
-          'Tento image nepodporuje reset hesla tlačítkem BOOT. Pokud heslo ztratíte, přepište SD kartu a vytvořte nový účet.',
+          'Hesla nelze v tomto systému obnovit, ani tlačítkem BOOT. Pokud heslo ztratíte, přepište SD kartu a vytvořte nový účet.',
         change: 'Změní se heslo pro webové přihlášení a heslo uživatele root pro přihlášení přes SSH'
       },
       placeholderCurrentPassword: 'Aktuální heslo',
@@ -75,7 +74,7 @@ const cz = {
       success: 'Přejděte k zařízení a zkontrolujte jeho stav sítě',
       failed: 'Operace selhala, zkuste to znovu',
       invalidMode:
-        'Aktuální režim nepodporuje nastavení sítě. Přejděte do svého zařízení a povolte konfigurační režim Wi-Fi.',
+        'Aktuální režim nepodporuje nastavení sítě. Přejděte k zařízení a povolte konfigurační režim Wi-Fi.',
       confirmBtn: 'Ok',
       finishBtn: 'Dokončeno',
       ap: {
@@ -96,7 +95,7 @@ const cz = {
       videoDirectTips: 'Chcete-li používat tento režim, povolte HTTPS v "Nastavení > Síť > Služby"',
       videoWebrtcBlockedByFirewall:
         'H.264 WebRTC je v režimech firewallu Omezený a Paranoidní vypnuto',
-      transferRunningTitle: 'Probíhá přenos obrazu',
+      transferRunningTitle: 'Změnit režim videa?',
       transferRunningDesc:
         'Změna režimu videa znovu načte stránku, čímž se zruší probíhající nahrávání nebo stahování obrazu.',
       transferRunningOk: 'Změnit režim',
@@ -159,11 +158,11 @@ const cz = {
         captureTips:
           'Zachycení systémových kláves, například klávesy Windows, vyžaduje oprávnění pro celou obrazovku',
         enterFullScreen: 'Přepnout režim celé obrazovky',
-        removeConfirm: 'Opravdu chcete tuto zkratku odebrat?'
+        removeConfirm: 'Odebrat tuto zkratku?'
       },
       leaderKey: {
         title: 'Klávesa Leader',
-        desc: 'Obejít omezení prohlížeče a odeslat systémové zkratky přímo vzdálenému hostiteli',
+        desc: 'Obejít omezení prohlížeče a odeslat systémové zkratky přímo vzdálenému hostiteli.',
         simultaneous: {
           title: 'Simultánní režim',
           desc1: 'Stiskněte a podržte klávesu Leader a poté stiskněte zkratku.',
@@ -217,12 +216,13 @@ const cz = {
       resetHid: 'Resetovat HID',
       hidOnly: {
         title: 'Režim HID-Only',
-        desc: 'Pokud myš nebo klávesnice přestanou reagovat a reset HID nepomůže, může jít o problém s kompatibilitou mezi zařízením a hostitelem.',
-        tip1: 'Zapnutím režimu HID-Only se odpojí virtuální disk a virtuální síť',
-        tip2: 'V režimu HID-Only je připojování obrazů zakázáno',
-        tip3: 'Zařízení se po přepnutí režimů automaticky restartuje',
+        enableDesc:
+          'Virtuální disk a virtuální síť se vypnou a připojování obrazů bude zakázáno. Zařízení se restartuje, aby režim použilo.',
+        disableDesc: 'Zařízení se restartuje, aby režim použilo.',
         enable: 'Zapnout režim HID-Only',
-        disable: 'Vypnout režim HID-Only'
+        enableConfirmTitle: 'Zapnout režim HID-Only?',
+        disable: 'Vypnout režim HID-Only',
+        disableConfirmTitle: 'Vypnout režim HID-Only?'
       }
     },
     image: {
@@ -240,18 +240,20 @@ const cz = {
       mountDesc:
         'V některých systémech je nutné před připojením obrazu vysunout virtuální disk na vzdáleném hostiteli',
       diskOnWarn:
-        'Připojením obrazu se virtuální disk vypne, takže počítač už nebude mít přístup k /data. Pokračovat?',
+        'Připojením obrazu se virtuální disk vypne, takže počítač už nebude mít přístup k /data.',
       diskOffWarn:
-        'Virtuální disk je vypnutý a pro připojení obrazu je nutné ho zapnout. USB zařízení v počítači se znovu vyhledají. Pokračovat?',
+        'Virtuální disk je vypnutý, takže se připojením obrazu zapne. Počítač znovu rozpozná svá zařízení USB.',
       unmountFailed: 'Odpojení se nezdařilo',
       unmountDesc:
         'Na některých systémech se musíte před odpojením obrazu ručně vysunout ze vzdáleného hostitele',
       forceEject: 'Vynutit vysunutí',
+      forceEjectConfirmTitle: 'Vynutit vysunutí obrazu?',
       forceEjectConfirm:
-        'Hostitel zamkl optickou jednotku. Vynucené vysunutí na chvíli odpojí virtuální zařízení USB, takže se klávesnice a myš mohou krátce odpojit. Pokračovat?',
+        'Hostitel zamkl optickou jednotku. Vynucené vysunutí na chvíli odpojí virtuální zařízení USB, takže se klávesnice a myš mohou krátce odpojit.',
       usbReconnect: 'Znovu připojit USB',
+      usbReconnectConfirmTitle: 'Znovu připojit USB?',
       usbReconnectConfirm:
-        'USB gadget znovu připojte jen tehdy, pokud vzdálený host nezaznamenal změnu média. Klávesnice a myš se mohou krátce odpojit.',
+        'Použijte jen tehdy, když hostitel změnu média nezaznamenal. Klávesnice a myš se mohou krátce odpojit.',
       usbReconnectSuccess: 'USB znovu připojeno',
       usbReconnectFailed: 'Opětovné připojení USB selhalo',
       addImage: 'Přidat obraz',
@@ -263,10 +265,17 @@ const cz = {
       download: 'Stáhnout',
       upload: 'Nahrát',
       mountTitle: 'Připojit obraz',
+      mountConfirmTitle: 'Připojit obraz?',
       deleteTitle: 'Smazat obraz',
-      deleteConfirm: 'Opravdu chcete smazat tento obrázek?',
+      deleteConfirm: 'Smazat tento obrázek?',
       tips: {
         title: 'Jak nahrát',
+        webNote: 'Virtuální disk musí být vypnutý. Pokud je zapnutý, dialog nabídne jeho vypnutí.',
+        web1:
+          'Vyberte Přidat obraz a přetáhněte soubor do rámečku, nebo na rámeček kliknutím soubor vyberte.',
+        web2:
+          'Nebo zadejte odkaz ke stažení obrazu. Vzdálené stahování ISO musí být zapnuté v Nastavení > Uživatel > Předvolby. Kontrolní součet SHA-256 je volitelný a ověří stažený soubor.',
+        web3: 'Vyberte Nahrát nebo Stáhnout. Přenos pokračuje, i když dialog zavřete.',
         usb1: 'Připojte zařízení k vašemu počítači přes USB.',
         usb2: 'Ujistěte se, že je virtuální disk připojen v Nastavení > Zařízení > Virtuální disk.',
         usb3: 'Otevřete virtuální disk na vašem počítači a zkopírujte soubor s obrazem do kořenového adresáře virtuálního disku.',
@@ -274,7 +283,7 @@ const cz = {
         scp2: 'Otevřete terminál na vašem počítači a použijte příkaz SCP pro nahrání souboru s obrazem do adresáře /data na zařízení.',
         scp3: 'Příklad: scp cesta-k-vašemu-obrazu root@ip-zařízení:/data',
         tfCard: 'SD karta',
-        tf1: 'Tato metoda je podporována na systémech Linux',
+        tf1: 'Tato metoda funguje jen v Linuxu.',
         tf2: 'Vyjměte kartu SD ze zařízení. U verze FULL nejprve rozeberte pouzdro.',
         tf3: 'Vložte SD kartu do čtečky karet a připojte ji k vašemu počítači.',
         tf4: 'Zkopírujte soubor s obrazem do adresáře /data na SD kartě.',
@@ -287,14 +296,14 @@ const cz = {
       run: 'Spustit',
       runBackground: 'Spustit na pozadí',
       runFailed: 'Spuštění se nezdařilo',
-      delDesc: 'Opravdu chcete tento soubor smazat?',
+      delDesc: 'Smazat tento soubor?',
       delete: 'Smazat',
       close: 'Zavřít',
       unlockDesc:
         'Skripty běží na zařízení jako root. Zadejte heslo webového účtu, abyste mohli skript nahradit nebo spustit.',
-      unreviewedTitle: 'Neprověřený skript',
+      unreviewedTitle: 'Spustit neprověřený skript?',
       unreviewedDesc:
-        'Tento skript je nový nebo byl nahrazen od vašeho posledního spuštění. Mohl ho nahrát kdokoli s vaší relací, proto si ho před spuštěním jako root prohlédněte v terminálu.',
+        'Tento skript je nový nebo byl nahrazen od vašeho posledního spuštění. Mohl ho nahrát kdokoli s touto relací, proto si ho před spuštěním jako root prohlédněte v terminálu.',
       terminalRequired:
         'Skripty vyžadují přístup k webovému terminálu. Nejprve terminál zapněte v nastavení.'
     },
@@ -333,7 +342,7 @@ const cz = {
       showAddress: 'Zobrazit adresu',
       showName: 'Zobrazit název',
       rename: 'Přejmenovat',
-      removeConfirm: 'Opravdu chcete tuto adresu odebrat?'
+      removeConfirm: 'Odebrat tuto adresu?'
     },
     download: {
       input: 'URL vzdáleného obrazu',
@@ -342,7 +351,6 @@ const cz = {
         'Obrazy se teď nedají stáhnout ani nahrát, protože úložiště není zapisovatelné. Pokud je připojený obraz, odpojte ho a poté vypněte virtuální disk, aby bylo úložiště znovu zapisovatelné.',
       diskShared: 'Vypněte virtuální disk, abyste mohli používat stahování obrazů',
       mountedImage: 'Tento obraz je připojen, před nahráním souboru se stejným názvem jej odpojte',
-      diskOff: 'Vypnout virtuální disk',
       uploadbox: 'Přetáhněte soubor sem nebo kliknutím vyberte',
       inputfile: 'Soubor obrazu',
       NoISO: 'Žádný obraz',
@@ -370,8 +378,8 @@ const cz = {
       reset: 'Resetovat',
       powerShort: 'Tlačítko napájení: krátký stisk',
       powerLong: 'Tlačítko napájení: dlouhý stisk',
-      resetConfirm: 'Provést operaci resetování?',
-      powerConfirm: 'Provést operaci napájení?',
+      resetConfirm: 'Stisknout tlačítko reset?',
+      powerConfirm: 'Stisknout tlačítko napájení?',
       okBtn: 'Ano',
       cancelBtn: 'Ne'
     },
@@ -399,7 +407,7 @@ const cz = {
         languageDesc: 'Jazyk rozhraní',
         webTitle: 'Název webu',
         webTitleDesc: 'Název zobrazený na kartě prohlížeče',
-        deviceWide: 'Platí pro celé zařízení, ne jen pro váš účet',
+        deviceWide: 'Platí pro celé zařízení, ne jen pro tento účet',
         layoutMode: 'Rozvržení rozhraní',
         layoutModeDesc: 'Použít v tomto prohlížeči rozvržení pro telefon/dotykové ovládání',
         layoutAuto: 'Automaticky',
@@ -422,12 +430,12 @@ const cz = {
           icons: 'Ikony podnabídky',
           terminalWarningTitle: 'Povolit webový terminál?',
           terminalWarningDesc:
-            'Terminál otevře root shell v prohlížeči. Povolujte jen v důvěryhodné síti a po dokončení ho vypněte.',
+            'Terminál dává z prohlížeče plnou kontrolu nad zařízením. Zapněte ho jen v důvěryhodné síti a po skončení ho vypněte.',
           terminalWarningConfirm: 'Povolit',
           remoteDownload: 'Stáhnout vzdálené ISO',
           remoteDownloadWarningTitle: 'Povolit vzdálené stahování ISO?',
           remoteDownloadWarningDesc:
-            'Zařízení stáhne ISO z URL a zapíše ho do /data. Povolujte jen pro důvěryhodné URL a po dokončení vypněte.',
+            'Zařízení stáhne ISO z odkazu a uloží ho do /data. Zapněte to jen pro odkazy, kterým věříte, a po skončení to vypněte.',
           remoteDownloadWarningConfirm: 'Povolit'
         }
       },
@@ -490,7 +498,7 @@ const cz = {
           description: 'Používat odkládací soubor, když dochází paměť',
           size: 'Velikost swapu',
           sizeDescription: 'Velikost odkládacího souboru',
-          tip: 'Povolení této funkce může zkrátit životnost vaší SD karty'
+          tip: 'Povolení této funkce může zkrátit životnost SD karty'
         },
         mouseJiggler: {
           title: 'Mouse jiggler',
@@ -505,7 +513,8 @@ const cz = {
         },
         mdns: {
           description: 'Umožňuje připojit se k zařízení přes jeho název .local',
-          tip: 'Není potřeba, pokud se připojujete přes IP adresu nebo váš DNS už název hostitele překládá'
+          tip:
+            'Není potřeba, pokud se připojujete přes IP adresu nebo DNS v síti už název hostitele překládá'
         },
         hdmi: {
           description: 'Povolit výstup HDMI/monitor',
@@ -515,15 +524,17 @@ const cz = {
         hidOnly: 'Režim HID-Only',
         hidOnlyDesc:
           'Zlepšuje kompatibilitu s hostitelem, pokud myš nebo klávesnice přestanou reagovat',
-        hidOnlyTip: 'Virtuální zařízení se zastaví a zůstane jen základní ovládání HID',
+        hidOnlyTip: 'Virtuální zařízení se zastaví a zůstane jen klávesnice a myš',
         disk: 'Virtuální disk',
         diskDesc: 'Připojit SD kartu ke vzdálenému hostiteli',
         diskLocked: 'Vypnuto, dokud je připojen obraz, a zapnutím se připojení zruší',
         diskEnable: 'Zapnout virtuální disk',
+        diskEnableConfirmTitle: 'Zapnout virtuální disk?',
         networkChange: 'Změnit virtuální síť',
-        diskCancelMount: 'Zapnutím virtuálního disku se zruší připojený obraz. Pokračovat?',
+        networkChangeConfirmTitle: 'Změnit virtuální síť?',
+        diskCancelMount: 'Zapnutím virtuálního disku se zruší připojený obraz.',
         networkCancelMount:
-          'Změna virtuální sítě restartuje připojení USB. Tím se zruší připojený obraz a zapne virtuální disk. Pokračovat?',
+          'Změna virtuální sítě restartuje připojení USB. Tím se zruší připojený obraz a zapne virtuální disk.',
         diskTransferRunning:
           'Probíhá přenos obrazu. Před zapnutím virtuálního disku počkejte, až skončí.',
         network: 'Virtuální síť',
@@ -541,9 +552,9 @@ const cz = {
           systemUpdate: 'Aktualizace systému'
         },
         reboot: 'Restartujte',
-        rebootDesc: 'Opravdu chcete restartovat zařízení?',
+        rebootDesc: 'Restartovat zařízení?',
         poweroff: 'Vypnout',
-        poweroffDesc: 'Opravdu chcete vypnout zařízení?'
+        poweroffDesc: 'Vypnout zařízení?'
       },
       network: {
         title: 'IP & DNS',
@@ -554,18 +565,18 @@ const cz = {
           description: 'Nastavit Wi-Fi',
           apMode: 'Režim AP je povolen, připojte se k Wi-Fi naskenováním QR kódu',
           connect: 'Připojit Wi-Fi',
-          connectDesc1: 'Zadejte SSID sítě a heslo',
-          disconnect: 'Opravdu chcete síť odpojit?',
+          connectDesc1: 'Zadejte název sítě a heslo.',
+          disconnect: 'Odpojit od této sítě?',
           disconnectBtn: 'Odpojit',
           connected: 'Připojeno',
-          ssid: 'Název',
+          ssid: 'Název sítě',
           password: 'Heslo',
           joinBtn: 'Připojit'
         },
         tls: {
           description: 'Poskytovat rozhraní přes HTTPS',
           tip: 'HTTPS může zvýšit latenci, zejména v režimu videa MJPEG',
-          restartTitle: 'Server se restartuje',
+          restartTitle: 'Restartovat server?',
           restartDesc:
             'Změna protokolu restartuje server. Prohlížeč se po {{seconds}} sekundách přepne na novou adresu:',
           restartOk: 'Použít a restartovat',
@@ -593,7 +604,7 @@ const cz = {
           editTitle: 'Upravit důvěryhodné proxy servery',
           editDescription: 'Přidejte nebo odeberte proxy servery ze seznamu',
           dialogDescription:
-            'Zadejte adresu každého reverzního proxy serveru tak, jak ji vidí toto zařízení, nebo rozsah, například 10.0.0.0/24. Uvedený proxy server říká zařízení, jakou adresu a jaký protokol klienta má použít. Věří se všemu, co předá, proto uvádějte jen proxy servery, které řídíte.'
+            'Zadejte každý reverzní proxy tak, jak ho toto zařízení vidí, adresou nebo rozsahem, například 10.0.0.0/24. Zařízení věří tomu, co uvedený proxy hlásí o klientovi, proto uvádějte jen proxy, které ovládáte.'
         },
         certificate: {
           title: 'Certifikát',
@@ -626,9 +637,9 @@ const cz = {
             'Zařízení získá certifikát od služby Tailscale, což může trvat až minutu. Pokud žádost selže, zůstane v používání stávající certifikát.',
           applySelfSigned:
             'Zařízení se vrátí ke svému vlastnímu certifikátu podepsanému sám sebou. Prohlížeče na něj upozorňují.',
-          openTitle: 'Otevřít novou adresu',
+          openTitle: 'Otevřít novou adresu?',
           openDesc:
-            'Certifikát je připraven. Otevřete níže uvedenou adresu a přihlaste se, abyste ho ponechali. Bez vašeho potvrzení do 3 minut se vrátí předchozí certifikát.',
+            'Certifikát je připraven. Otevřete níže uvedenou adresu a přihlaste se, abyste ho ponechali. Bez potvrzení do 3 minut se vrátí předchozí certifikát.',
           openOk: 'Otevřít',
           blockedClock: 'Certifikáty nelze vyžádat, dokud nejsou synchronizovány hodiny zařízení',
           blockedParanoid: "Režim brány firewall Paranoid blokuje certifikáty Tailscale a Let's Encrypt",
@@ -811,25 +822,28 @@ const cz = {
             httpsOnly: 'Pouze HTTPS'
           },
           moderate: {
-            apply: 'Přepnout na Umírněný'
+            apply: 'Přepnout na Umírněný',
+            confirmTitle: 'Přepnout na režim Umírněný?',
+            confirmDesc:
+              'Nová připojení k zařízení mohou navázat jen zařízení z místní sítě. Odchozí provoz zůstává otevřený.'
           },
           restricted: {
-            enable: 'Povolit Omezený',
-            confirmTitle: 'Povolit režim Omezený?',
+            enable: 'Přepnout na Omezený',
+            confirmTitle: 'Přepnout na režim Omezený?',
             confirmDesc:
-              'Příchozí administrátorský přístup bude omezen na rozsahy private IPv4, IPv4 link-local/loopback, IPv6 link-local nebo IPv6 loopback pro HTTPS a SSH. Veřejné zdrojové rozsahy nejsou povoleny. Odchozí DNS, NTP, vzdálený syslog, online aktualizace, DHCP, navázaná spojení a nezbytný IPv6 řídicí provoz zůstanou dostupné. WebRTC/ICE UDP a ostatní příchozí/odchozí provoz budou blokovány.'
+              'Na HTTPS a SSH se mohou připojit jen zařízení z místní sítě. Odchozí DNS, synchronizace času, protokoly a aktualizace dál fungují. WebRTC a veškerý ostatní provoz je blokován.'
           },
           paranoid: {
-            enable: 'Povolit Paranoidní',
-            confirmTitle: 'Povolit režim Paranoidní?',
+            enable: 'Přepnout na Paranoidní',
+            confirmTitle: 'Přepnout na režim Paranoidní?',
             confirmDesc:
-              'Zůstane dostupný pouze HTTPS přístup ze zdrojů private IPv4, IPv4 link-local/loopback, IPv6 link-local nebo IPv6 loopback. SSH, HTTP, mDNS, NTP, stahování z GitHubu a další provoz budou blokovány kromě minimálního DHCP/IPv6 řízení.'
+              'Otevřené zůstane jen HTTPS z místní sítě. SSH, online aktualizace a veškerý ostatní provoz jsou blokovány.'
           },
           baseline: {
             apply: 'Přepnout na Základní',
-            confirmTitle: 'Přepnout na otevřený režim Základní?',
+            confirmTitle: 'Přepnout na režim Základní?',
             confirmDesc:
-              'Služba firewallu zůstane aktivní, ale odstraní se omezení pouze na lokální zdrojové rozsahy. Veřejné zdrojové rozsahy se mohou dostat k vystaveným službám zařízení, pokud je síť směruje.'
+              'Firewall zůstane zapnutý, ale ke službám zařízení se může připojit kdokoli, kdo se k němu dostane přes síť.'
           },
           publicHttps: {
             title: 'Veřejný webový přístup',
@@ -999,7 +1013,7 @@ const cz = {
       },
       tailscale: {
         title: 'Tailscale',
-        enableDesc: 'Přistupujte k tomuto KVM přes svou síť Tailscale',
+        enableDesc: 'Přistupujte k tomuto KVM přes síť Tailscale',
         service: 'Služba',
         performance: 'Výkon',
         memory: {
@@ -1019,9 +1033,9 @@ const cz = {
         bootTitle: 'Automatické spuštění služby',
         stop: 'Zastavit Tailscale?',
         bootDesc: 'Spustí Tailscale hned a při každém startu zařízení, po vypnutí se zastaví',
-        stopConfirm: 'Služba se zastaví a nebude se spouštět automaticky. Tento KVM už nebude dostupný přes vaši síť Tailscale.',
+        stopConfirm:
+          'Služba se zastaví a nebude se spouštět automaticky. Tento KVM už nebude dostupný přes síť Tailscale.',
         startTimeout: 'Tailscale se spouští příliš dlouho, za chvíli to zkontrolujte znovu',
-        loading: 'Načítání...',
         notInstall: 'Tailscale není nainstalován',
         install: 'Nainstalovat',
         installing: 'Instalace probíhá',
@@ -1035,7 +1049,7 @@ const cz = {
         refresh: 'Obnovit stránku',
         notRunning: 'Tailscale neběží. Zapněte "Automatické spuštění služby", aby se spustil.',
         notLogin:
-          'Zařízení nebylo dosud spárováno. Přihlaste se a spárujte ho se svým účtem.',
+          'Zařízení nebylo dosud spárováno. Přihlaste se a spárujte ho se svým účtem Tailscale.',
         urlPeriod: 'Tento odkaz je platný po dobu 10 minut',
         loginAt: 'Přihlaste se na adrese',
         login: 'Přihlášení',
@@ -1044,9 +1058,9 @@ const cz = {
         deviceIP: 'IP zařízení',
         account: 'Účet',
         logout: 'Odhlásit se',
-        logoutDesc: 'Opravdu se chcete odhlásit?',
+        logoutDesc: 'Odhlásit se z Tailscale?',
         uninstall: 'Odinstalovat',
-        uninstallDesc: 'Opravdu chcete odinstalovat Tailscale?',
+        uninstallDesc: 'Odinstalovat Tailscale?',
         okBtn: 'Ano',
         cancelBtn: 'Ne'
       },
@@ -1092,12 +1106,11 @@ const cz = {
           install: 'Instalovat',
           installFailed: 'Instalace selhala',
           installConfirmTitle: 'Instalovat aktualizaci systému?',
-          installConfirmDesc:
-            'Tím se nahradí soubory základního systému z ověřeného balíčku. Bude vyžadován restart.',
+          installConfirmDesc: 'Systémové soubory se nahradí ověřeným balíčkem. Je nutný restart.',
           rawInstallConfirmDesc:
-            'Tento ověřený balíček zapíše raw image boot/rootfs do oddílů SD karty a automaticky restartuje zařízení. Zápis může trvat několik minut; ponechte napájení připojené.',
+            'Systém se zapíše na SD kartu a zařízení se restartuje. Trvá to několik minut, proto nechte napájení připojené.',
           rawInstallWarning:
-            'Pro raw aktualizace oddílů není automatický rollback. Pokud boot selže, obnovte SD kartu ručně.',
+            'Automatické vrácení neexistuje. Pokud se systém nespustí, přepište SD kartu.',
           rawWaitTitle: 'Instalace aktualizace systému',
           rawWaitWriting: 'Nový systém se zapisuje na kartu SD',
           rawWaitRestarting:
@@ -1112,8 +1125,7 @@ const cz = {
           rollbackDone: 'Rollback připraven',
           rollbackFailed: 'Rollback selhal',
           rollbackConfirmTitle: 'Provést rollback aktualizace systému?',
-          rollbackConfirmDesc:
-            'Tím se obnoví soubory z poslední zálohy aktualizace systému. Bude vyžadován restart.',
+          rollbackConfirmDesc: 'Systémové soubory se obnoví z poslední zálohy. Je nutný restart.',
           stagedDesc: 'Aktualizace systému byla stažena a ověřena, můžete ji nainstalovat',
           refresh: 'Obnovit',
           releaseNotes: 'Poznámky k vydání',
@@ -1146,7 +1158,7 @@ const cz = {
           invalidFile: 'Vyberte balíček s příponou .tar nebo .tar.gz.',
           diskTitle: 'Vypnout virtuální disk?',
           diskWarn:
-            'Balíček se ukládá do /data, které je při zapnutém virtuálním disku jen pro čtení. Po vypnutí virtuálního disku už počítač nebude mít přístup k /data. Pokračovat?',
+            'Balíček se ukládá do /data, které je při zapnutém virtuálním disku jen pro čtení. Po vypnutí virtuálního disku už počítač nebude mít přístup k /data.',
           uploading: 'Nahrávání',
           verifying: 'Ověřování a příprava balíčku',
           keyTitle: 'Veřejný klíč',
@@ -1167,7 +1179,7 @@ const cz = {
         passwordDesc: 'Změnit heslo používané k přihlášení do webového rozhraní',
         updateBtn: 'Změnit',
         logoutBtn: 'Odhlásit',
-        logoutDesc: 'Opravdu se chcete odhlásit?',
+        logoutDesc: 'Odhlásit se?',
         okBtn: 'Ano',
         cancelBtn: 'Ne',
         session: {
@@ -1188,7 +1200,8 @@ const cz = {
             'Pro pokračování potvrďte své heslo. Vyžaduje se při každé změně druhého faktoru.',
           continue: 'Pokračovat',
           disableTitle: 'Vypnout dvoufázové ověření?',
-          disableDescription: 'Váš účet bude chráněn pouze heslem. Pro pokračování potvrďte heslo.',
+          disableDescription:
+            'Tento účet bude chráněn pouze heslem. Pro pokračování potvrďte heslo.',
           disableFailed: 'Dvoufázové ověření se nepodařilo vypnout',
           passwordPlaceholder: 'Aktuální heslo',
           enrollFailed: 'Nastavení se nepodařilo zahájit',
@@ -1223,7 +1236,7 @@ const cz = {
           requireOff: 'Nejprve zapněte ověřovací aplikaci',
           requiredTitle: 'Dvoufázové ověření je vyžadováno',
           requiredDescription:
-            'Toto zařízení vyžaduje druhý faktor, ale váš účet ho dosud nemá nastavený. Nastavte jej nyní a pokračujte.'
+            'Toto zařízení vyžaduje druhý faktor, ale tento účet ho dosud nemá nastavený. Nastavte jej nyní a pokračujte.'
         }
       }
     },
@@ -1340,8 +1353,8 @@ const cz = {
       },
       uninstall: {
         confirmTitle: 'Odinstalovat PicoClaw',
-        confirmContent:
-          'Opravdu chcete odinstalovat PicoClaw? Tím smažete spustitelný soubor a všechny konfigurační soubory.',
+        confirmQuestion: 'Odinstalovat PicoClaw?',
+        confirmContent: 'Tím se smaže program a všechna jeho nastavení.',
         confirmOk: 'Odinstalovat'
       },
       history: {
@@ -1351,8 +1364,8 @@ const cz = {
         emptyDescription: 'Zde se zobrazí předchozí relace PicoClaw.',
         loadFailed: 'Nepodařilo se načíst historii relace',
         deleteFailed: 'Smazání relace se nezdařilo',
-        deleteConfirmTitle: 'Smazat relaci',
-        deleteConfirmContent: 'Opravdu chcete smazat "{{title}}"?',
+        deleteConfirmTitle: 'Smazat relaci?',
+        deleteConfirmContent: 'Smazat "{{title}}"?',
         deleteConfirmOk: 'Smazat',
         messageCount_one: '{{count}} zpráva',
         messageCount_few: '{{count}} zprávy',

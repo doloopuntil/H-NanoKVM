@@ -25,7 +25,7 @@ const fi = {
       login: 'Kirjautuminen',
       placeholderUsername: 'Käyttäjätunnus',
       placeholderPassword: 'Salasana',
-      placeholderPassword2: 'Syötä salasana uudelleen',
+      placeholderPassword2: 'Toista salasana',
       noEmptyUsername: 'Käyttäjätunnus vaaditaan',
       noEmptyPassword: 'Salasana vaaditaan',
       invalidUser: 'Virheellinen käyttäjätunnus tai salasana',
@@ -38,7 +38,6 @@ const fi = {
       illegalUsername: 'Käyttäjätunnuksessa on kiellettyjä merkkejä',
       illegalPassword:
         'Salasanan on oltava vähintään 8 merkkiä eikä se saa sisältää lainausmerkkejä tai kauttaviivoja',
-      forgetPassword: 'Unohditko salasanan',
       ok: 'OK',
       cancel: 'Peruuta',
       loginButtonText: 'Kirjaudu',
@@ -49,7 +48,7 @@ const fi = {
       setupButtonText: 'Luo tili',
       tips: {
         noPasswordReset:
-          'Tämä image ei tue salasanan palautusta BOOT-painikkeella. Jos salasana katoaa, kirjoita SD-kortti uudelleen ja luo uusi tili.',
+          'Salasanoja ei voi nollata tässä järjestelmässä, ei edes BOOT-painikkeella. Jos hukkaat salasanasi, kirjoita SD-kortti uudelleen ja luo uusi tili.',
         change: 'Tämä muuttaa verkkokirjautumisen salasanan ja root-salasanan SSH-kirjautumiseen'
       },
       placeholderCurrentPassword: 'Nykyinen salasana',
@@ -97,7 +96,7 @@ const fi = {
         'Ota HTTPS käyttöön kohdassa "Asetukset > Verkko > Palvelut" käyttääksesi tätä tilaa',
       videoWebrtcBlockedByFirewall:
         'H.264 WebRTC on poistettu käytöstä palomuuritiloissa Rajoitettu ja Paranoidi',
-      transferRunningTitle: 'Levykuvan siirto käynnissä',
+      transferRunningTitle: 'Vaihdetaanko videotilaa?',
       transferRunningDesc:
         'Videotilan vaihtaminen lataa sivun uudelleen, mikä keskeyttää käynnissä olevan levykuvan lähetyksen tai latauksen.',
       transferRunningOk: 'Vaihda tila',
@@ -160,11 +159,12 @@ const fi = {
         captureTips:
           'Järjestelmätason näppäinten, kuten Windows-näppäimen, tallennus vaatii koko näytön luvan',
         enterFullScreen: 'Vaihda koko näytön tilaa',
-        removeConfirm: 'Haluatko varmasti poistaa tämän pikanäppäimen?'
+        removeConfirm: 'Poistetaanko tämä pikanäppäin?'
       },
       leaderKey: {
         title: 'Leader-näppäin',
-        desc: 'Ohita selaimen rajoitukset ja lähetä järjestelmän pikanäppäimet suoraan etäkoneelle',
+        desc:
+          'Ohita selaimen rajoitukset ja lähetä järjestelmän pikanäppäimet suoraan etäkoneelle.',
         simultaneous: {
           title: 'Samanaikainen tila',
           desc1: 'Pidä Leader-näppäintä painettuna ja paina sitten pikanäppäintä.',
@@ -220,12 +220,13 @@ const fi = {
       resetHid: 'Nollaa HID',
       hidOnly: {
         title: 'HID-Only-tila',
-        desc: 'Jos hiiri tai näppäimistö lakkaa reagoimasta eikä HID:n nollaus auta, kyseessä voi olla laitteen ja isäntälaitteen yhteensopivuusongelma.',
-        tip1: 'HID-Only-tilan käyttöönotto irrottaa virtuaalilevyn ja virtuaaliverkon',
-        tip2: 'HID-Only-tilassa levykuvien liittäminen on pois käytöstä',
-        tip3: 'Laite käynnistyy automaattisesti uudelleen tilan vaihdon jälkeen',
+        enableDesc:
+          'Virtuaalilevy ja virtuaaliverkko poistetaan käytöstä, ja levykuvien liittäminen estetään. Laite käynnistyy uudelleen tilan käyttöönottoa varten.',
+        disableDesc: 'Laite käynnistyy uudelleen tilan käyttöönottoa varten.',
         enable: 'Ota HID-Only-tila käyttöön',
-        disable: 'Poista HID-Only-tila käytöstä'
+        enableConfirmTitle: 'Otetaanko HID-Only-tila käyttöön?',
+        disable: 'Poista HID-Only-tila käytöstä',
+        disableConfirmTitle: 'Poistetaanko HID-Only-tila käytöstä?'
       }
     },
     image: {
@@ -243,18 +244,20 @@ const fi = {
       mountDesc:
         'Joissakin järjestelmissä virtuaalilevy on poistettava etäkoneesta ennen levykuvan liittämistä',
       diskOnWarn:
-        'Levykuvan liittäminen sammuttaa virtuaalilevyn, joten tietokone ei enää pääse hakemistoon /data. Jatketaanko?',
+        'Levykuvan liittäminen sammuttaa virtuaalilevyn, joten tietokone ei enää pääse hakemistoon /data.',
       diskOffWarn:
-        'Virtuaalilevy on pois päältä ja se on otettava käyttöön levykuvan liittämiseksi. Tietokoneen USB-laitteet tunnistetaan uudelleen. Jatketaanko?',
+        'Virtuaalilevy on pois päältä, joten levykuvan liittäminen kytkee sen päälle. Tietokone tunnistaa USB-laitteensa uudelleen.',
       unmountFailed: 'Irrottaminen epäonnistui',
       unmountDesc:
         'Joissakin järjestelmissä levykuva on poistettava etäkoneesta käsin ennen irrottamista',
       forceEject: 'Pakota poisto',
+      forceEjectConfirmTitle: 'Pakotetaanko levykuvan poisto?',
       forceEjectConfirm:
-        'Etäkone on lukinnut optisen aseman. Pakotettu poisto katkaisee virtuaalisen USB-laitteen yhteyden hetkeksi, joten näppäimistö ja hiiri voivat irrota lyhyesti. Jatketaanko?',
+        'Etäkone on lukinnut optisen aseman. Pakotettu poisto katkaisee virtuaalisen USB-laitteen yhteyden hetkeksi, joten näppäimistö ja hiiri voivat irrota lyhyesti.',
       usbReconnect: 'Yhdistä USB uudelleen',
+      usbReconnectConfirmTitle: 'Yhdistetäänkö USB uudelleen?',
       usbReconnectConfirm:
-        'Yhdistä USB-gadget uudelleen vain, jos etäisäntä ei huomannut median vaihtoa. Näppäimistö ja hiiri voivat katketa hetkeksi.',
+        'Käytä tätä vain, jos etäkone ei huomannut median vaihtumista. Näppäimistö ja hiiri voivat irrota hetkeksi.',
       usbReconnectSuccess: 'USB yhdistetty uudelleen',
       usbReconnectFailed: 'USB-uudelleenyhdistys epäonnistui',
       addImage: 'Lisää levykuva',
@@ -266,10 +269,18 @@ const fi = {
       download: 'Lataa',
       upload: 'Lataa',
       mountTitle: 'Liitä levykuva',
+      mountConfirmTitle: 'Liitetäänkö levykuva?',
       deleteTitle: 'Poista levykuva',
-      deleteConfirm: 'Haluatko varmasti poistaa tämän levykuvan?',
+      deleteConfirm: 'Poistetaanko tämä levykuva?',
       tips: {
         title: 'Latausohje',
+        webNote:
+          'Virtuaalilevyn on oltava pois päältä. Jos se on päällä, ikkuna tarjoaa sen sammuttamista.',
+        web1:
+          'Valitse Lisää levykuva ja pudota tiedosto ruutuun tai valitse tiedosto napsauttamalla ruutua.',
+        web2:
+          'Tai anna linkki, josta levykuva ladataan. ISO-etälatauksen on oltava päällä kohdassa Asetukset > Käyttäjä > Mieltymykset. SHA-256-tarkistussumma on valinnainen ja varmistaa latauksen.',
+        web3: 'Valitse Lataa. Siirto jatkuu, vaikka suljet ikkunan.',
         usb1: 'Yhdistä laite tietokoneeseen USB:llä.',
         usb2: 'Varmista, että virtuaalilevy on liitetty kohdassa Asetukset > Laite > Virtuaalilevy.',
         usb3: 'Avaa virtuaalilevy tietokoneella ja kopioi levykuvatiedosto virtuaalilevyn juurihakemistoon.',
@@ -277,7 +288,7 @@ const fi = {
         scp2: 'Avaa tietokoneella pääte ja lataa levykuvatiedosto laitteen /data-hakemistoon SCP-komennolla.',
         scp3: 'Esimerkki: scp levykuvan-polku root@laitteen-ip:/data',
         tfCard: 'SD-kortti',
-        tf1: 'Tätä menetelmää tuetaan Linux-järjestelmissä',
+        tf1: 'Tämä tapa toimii vain Linuxissa.',
         tf2: 'Ota SD-kortti laitteesta. FULL-versiossa pura ensin kotelo.',
         tf3: 'Aseta SD-kortti kortinlukijaan ja yhdistä se tietokoneeseen.',
         tf4: 'Kopioi levykuvatiedosto SD-kortin /data-hakemistoon.',
@@ -290,14 +301,14 @@ const fi = {
       run: 'Suorita',
       runBackground: 'Suorita taustalla',
       runFailed: 'Suoritus epäonnistui',
-      delDesc: 'Haluatko varmasti poistaa tämän tiedoston?',
+      delDesc: 'Poistetaanko tämä tiedosto?',
       delete: 'Poista',
       close: 'Sulje',
       unlockDesc:
         'Skriptit suoritetaan laitteessa root-oikeuksin. Anna verkkotilin salasana korvataksesi tai suorittaaksesi skriptin.',
-      unreviewedTitle: 'Tarkistamaton skripti',
+      unreviewedTitle: 'Suoritetaanko tarkistamaton skripti?',
       unreviewedDesc:
-        'Tämä skripti on uusi tai se korvattiin viimeisen suorituskerran jälkeen. Sen on voinut ladata kuka tahansa, jolla on istuntosi, joten katso se päätteessä ennen kuin suoritat sen root-oikeuksin.',
+        'Tämä skripti on uusi tai se korvattiin viimeisen suorituskerran jälkeen. Sen on voinut ladata kuka tahansa, jolla on tämä istunto, joten katso se päätteessä ennen kuin suoritat sen root-oikeuksin.',
       terminalRequired:
         'Skriptit tarvitsevat pääsyn verkkopäätteeseen. Ota pääte ensin käyttöön asetuksista.'
     },
@@ -336,7 +347,7 @@ const fi = {
       showAddress: 'Näytä osoite',
       showName: 'Näytä nimi',
       rename: 'Nimeä uudelleen',
-      removeConfirm: 'Haluatko varmasti poistaa tämän osoitteen?'
+      removeConfirm: 'Poistetaanko tämä osoite?'
     },
     download: {
       input: 'Etälevykuvan URL',
@@ -346,7 +357,6 @@ const fi = {
       diskShared: 'Sammuta virtuaalilevy käyttääksesi levykuvan latausta',
       mountedImage:
         'Tämä levykuva on liitettynä, irrota se ennen samannimisen tiedoston lähettämistä',
-      diskOff: 'Sammuta virtuaalilevy',
       uploadbox: 'Pudota tiedosto tähän tai valitse napsauttamalla',
       inputfile: 'Levykuvatiedosto',
       NoISO: 'Ei levykuvaa',
@@ -375,8 +385,8 @@ const fi = {
       reset: 'Nollaa',
       powerShort: 'Virtapainike: lyhyt painallus',
       powerLong: 'Virtapainike: pitkä painallus',
-      resetConfirm: 'Suoritetaanko nollaus?',
-      powerConfirm: 'Suoritetaanko virtatoiminto?',
+      resetConfirm: 'Painetaanko nollauspainiketta?',
+      powerConfirm: 'Painetaanko virtapainiketta?',
       okBtn: 'Kyllä',
       cancelBtn: 'Ei'
     },
@@ -405,7 +415,7 @@ const fi = {
         languageDesc: 'Käyttöliittymän kieli',
         webTitle: 'Verkkosivun otsikko',
         webTitleDesc: 'Selainvälilehdessä näkyvä otsikko',
-        deviceWide: 'Koskee koko laitetta, ei vain tiliäsi',
+        deviceWide: 'Koskee koko laitetta, ei vain tätä tiliä',
         layoutMode: 'Käyttöliittymän asettelu',
         layoutModeDesc: 'Käytä tässä selaimessa puhelin-/kosketusasettelua',
         layoutAuto: 'Automaattinen',
@@ -427,12 +437,12 @@ const fi = {
           icons: 'Alavalikon kuvakkeet',
           terminalWarningTitle: 'Otetaanko webterminaali käyttöön?',
           terminalWarningDesc:
-            'Terminaali avaa root-shellin selaimessa. Ota käyttöön vain luotetussa verkossa ja poista käytöstä lopuksi.',
+            'Pääte antaa selaimesta täyden hallinnan laitteeseen. Ota se käyttöön vain luotetussa verkossa ja poista käytöstä, kun olet valmis.',
           terminalWarningConfirm: 'Ota käyttöön',
           remoteDownload: 'Lataa ISO etänä',
           remoteDownloadWarningTitle: 'Otetaanko ISO-etälataus käyttöön?',
           remoteDownloadWarningDesc:
-            'Laite lataa ISO:n URL-osoitteesta ja kirjoittaa sen hakemistoon /data. Ota käyttöön vain luotetuille URL-osoitteille ja poista käytöstä lopuksi.',
+            'Laite lataa ISO-levykuvan linkistä ja tallentaa sen hakemistoon /data. Ota käyttöön vain luotettaville linkeille ja poista käytöstä, kun olet valmis.',
           remoteDownloadWarningConfirm: 'Ota käyttöön'
         }
       },
@@ -520,15 +530,17 @@ const fi = {
         hidOnly: 'HID-Only-tila',
         hidOnlyDesc:
           'Parantaa yhteensopivuutta isäntälaitteen kanssa, jos hiiri tai näppäimistö lakkaa reagoimasta',
-        hidOnlyTip: 'Virtuaalilaitteet pysähtyvät ja jäljelle jää vain perus-HID-ohjaus',
+        hidOnlyTip: 'Virtuaalilaitteet pysähtyvät ja jäljelle jäävät vain näppäimistö ja hiiri',
         disk: 'Virtuaalilevy',
         diskDesc: 'Liitä SD-kortti etäkoneeseen',
         diskLocked: 'Pois päältä, kun levykuva on liitettynä, ja käyttöönotto peruu liitoksen',
         diskEnable: 'Ota virtuaalilevy käyttöön',
+        diskEnableConfirmTitle: 'Otetaanko virtuaalilevy käyttöön?',
         networkChange: 'Muuta virtuaaliverkkoa',
-        diskCancelMount: 'Virtuaalilevyn käyttöönotto peruu liitetyn levykuvan. Jatketaanko?',
+        networkChangeConfirmTitle: 'Muutetaanko virtuaaliverkkoa?',
+        diskCancelMount: 'Virtuaalilevyn käyttöönotto peruu liitetyn levykuvan.',
         networkCancelMount:
-          'Virtuaaliverkon muuttaminen käynnistää USB-yhteyden uudelleen. Tämä peruu liitetyn levykuvan ja ottaa virtuaalilevyn käyttöön. Jatketaanko?',
+          'Virtuaaliverkon muuttaminen käynnistää USB-yhteyden uudelleen. Tämä peruu liitetyn levykuvan ja ottaa virtuaalilevyn käyttöön.',
         diskTransferRunning:
           'Levykuvan siirto on käynnissä. Odota sen päättymistä, ennen kuin otat virtuaalilevyn käyttöön.',
         network: 'Virtuaaliverkko',
@@ -546,9 +558,9 @@ const fi = {
           systemUpdate: 'Järjestelmäpäivitys'
         },
         reboot: 'Käynnistä uudelleen',
-        rebootDesc: 'Haluatko varmasti käynnistää laitteen uudelleen?',
+        rebootDesc: 'Käynnistetäänkö laite uudelleen?',
         poweroff: 'Sammuta',
-        poweroffDesc: 'Haluatko varmasti sammuttaa laitteen?'
+        poweroffDesc: 'Sammutetaanko laite?'
       },
       network: {
         title: 'IP & DNS',
@@ -559,18 +571,18 @@ const fi = {
           description: 'Määritä Wi-Fi',
           apMode: 'AP-tila on käytössä, yhdistä Wi-Fiin skannaamalla QR-koodi',
           connect: 'Liity Wi-Fiin',
-          connectDesc1: 'Syötä verkon SSID ja salasana',
-          disconnect: 'Haluatko varmasti katkaista verkkoyhteyden?',
+          connectDesc1: 'Anna verkon nimi ja salasana.',
+          disconnect: 'Katkaistaanko yhteys tähän verkkoon?',
           disconnectBtn: 'Katkaise yhteys',
           connected: 'Yhdistetty',
-          ssid: 'Nimi',
+          ssid: 'Verkon nimi',
           password: 'Salasana',
           joinBtn: 'Liity'
         },
         tls: {
           description: 'Tarjoa käyttöliittymä HTTPS:n kautta',
           tip: 'HTTPS voi lisätä viivettä, erityisesti MJPEG-videotilassa',
-          restartTitle: 'Palvelin käynnistyy uudelleen',
+          restartTitle: 'Käynnistetäänkö palvelin uudelleen?',
           restartDesc:
             'Protokollan muutos käynnistää palvelimen uudelleen. Selain siirtyy uuteen osoitteeseen {{seconds}} sekunnin kuluttua:',
           restartOk: 'Käytä ja käynnistä uudelleen',
@@ -598,7 +610,7 @@ const fi = {
           editTitle: 'Muokkaa luotettuja välityspalvelimia',
           editDescription: 'Lisää välityspalvelimia luetteloon tai poista niitä',
           dialogDescription:
-            'Anna jokaisen käänteisen välityspalvelimen osoite sellaisena kuin tämä laite sen näkee tai alue, kuten 10.0.0.0/24. Luettelossa oleva välityspalvelin kertoo laitteelle, mitä asiakkaan osoitetta ja protokollaa käytetään. Kaikki, minkä se välittää, uskotaan, joten luettele vain omia välityspalvelimia.'
+            'Anna jokainen käänteinen välityspalvelin sellaisena kuin tämä laite sen näkee, osoitteena tai alueena, kuten 10.0.0.0/24. Laite luottaa siihen, mitä luettelon välityspalvelin kertoo asiakkaasta, joten lisää vain palvelimia, joita hallitset.'
         },
         certificate: {
           title: 'Varmenne',
@@ -632,9 +644,9 @@ const fi = {
             'Laite hakee varmenteen Tailscalelta, mikä voi kestää jopa minuutin. Jos pyyntö epäonnistuu, nykyinen varmenne pysyy käytössä.',
           applySelfSigned:
             'Laite palaa omaan itse allekirjoitettuun varmenteeseensa. Selaimet varoittavat siitä.',
-          openTitle: 'Avaa uusi osoite',
+          openTitle: 'Avataanko uusi osoite?',
           openDesc:
-            'Varmenne on valmis. Avaa alla oleva osoite ja kirjaudu sisään säilyttääksesi sen. Ilman vahvistustasi 3 minuutin kuluessa edellinen varmenne palaa.',
+            'Varmenne on valmis. Avaa alla oleva osoite ja kirjaudu sisään säilyttääksesi sen. Ilman vahvistusta 3 minuutin kuluessa edellinen varmenne palaa.',
           openOk: 'Avaa',
           blockedClock: 'Varmenteita ei voi pyytää ennen kuin laitteen kello on synkronoitu',
           blockedParanoid: "Paranoid-palomuuritila estää Tailscalen ja Let's Encryptin varmenteet",
@@ -819,25 +831,28 @@ const fi = {
             httpsOnly: 'Vain HTTPS'
           },
           moderate: {
-            apply: 'Siirry tilaan Kohtuullinen'
+            apply: 'Siirry tilaan Kohtuullinen',
+            confirmTitle: 'Siirrytäänkö tilaan Kohtuullinen?',
+            confirmDesc:
+              'Vain paikallisverkon laitteet voivat avata uusia yhteyksiä laitteeseen. Lähtevä liikenne pysyy avoinna.'
           },
           restricted: {
-            enable: 'Ota Rajoitettu käyttöön',
-            confirmTitle: 'Otetaanko palomuuritila Rajoitettu käyttöön?',
+            enable: 'Siirry tilaan Rajoitettu',
+            confirmTitle: 'Siirrytäänkö tilaan Rajoitettu?',
             confirmDesc:
-              'Saapuva ylläpitokäyttö rajataan HTTPS:lle ja SSH:lle private IPv4-, IPv4 link-local/loopback-, IPv6 link-local- tai IPv6 loopback-lähdealueisiin. Julkisia lähdealueita ei sallita. Lähtevä DNS, NTP, etä-syslog, verkkopäivitykset, DHCP, muodostetut yhteydet ja välttämätön IPv6-ohjausliikenne pysyvät käytettävissä. WebRTC/ICE UDP ja muu sisään-/ulospäin kulkeva liikenne estetään.'
+              'HTTPS ja SSH ovat käytettävissä vain paikallisen verkon laitteista. Lähtevä DNS, ajan synkronointi, lokit ja päivitykset toimivat edelleen. WebRTC ja kaikki muu liikenne estetään.'
           },
           paranoid: {
-            enable: 'Ota Paranoidi käyttöön',
-            confirmTitle: 'Otetaanko palomuuritila Paranoidi käyttöön?',
+            enable: 'Siirry tilaan Paranoidi',
+            confirmTitle: 'Siirrytäänkö tilaan Paranoidi?',
             confirmDesc:
-              'Vain HTTPS-käyttö private IPv4-, IPv4 link-local/loopback-, IPv6 link-local- tai IPv6 loopback-lähdealueilta jää käyttöön. SSH, HTTP, mDNS, NTP, GitHub-lataukset ja muu liikenne estetään lukuun ottamatta vähäistä DHCP/IPv6-ohjausliikennettä.'
+              'Vain HTTPS paikallisesta verkosta pysyy auki. SSH, verkkopäivitykset ja kaikki muu liikenne estetään.'
           },
           baseline: {
             apply: 'Siirry tilaan Perus',
-            confirmTitle: 'Siirrytäänkö avoimeen tilaan Perus?',
+            confirmTitle: 'Siirrytäänkö tilaan Perus?',
             confirmDesc:
-              'Palomuuripalvelu pysyy käytössä, mutta vain paikallisiin lähdealueisiin rajoittava sääntö poistuu. Julkiset lähdealueet voivat tavoittaa laitteen julkaistut palvelut, jos verkko reitittää ne.'
+              'Palomuuri pysyy päällä, mutta jokainen, joka tavoittaa laitteen verkon kautta, voi yhdistää sen palveluihin.'
           },
           publicHttps: {
             title: 'Julkinen verkkokäyttö',
@@ -1008,7 +1023,7 @@ const fi = {
       },
       tailscale: {
         title: 'Tailscale',
-        enableDesc: 'Ota yhteys tähän KVM-laitteeseen Tailscale-verkkosi kautta',
+        enableDesc: 'Ota yhteys tähän KVM-laitteeseen Tailscale-verkon kautta',
         service: 'Palvelu',
         performance: 'Suorituskyky',
         memory: {
@@ -1028,9 +1043,9 @@ const fi = {
         bootTitle: 'Palvelun automaattinen käynnistys',
         stop: 'Pysäytetäänkö Tailscale?',
         bootDesc: 'Käynnistää Tailscalen nyt ja aina laitteen käynnistyessä, pois kytkeminen pysäyttää sen',
-        stopConfirm: 'Palvelu pysäytetään, eikä se käynnisty automaattisesti. Tähän KVM-laitteeseen ei enää pääse Tailscale-verkkosi kautta.',
+        stopConfirm:
+          'Palvelu pysäytetään, eikä se käynnisty automaattisesti. Tähän KVM-laitteeseen ei enää pääse Tailscale-verkon kautta.',
         startTimeout: 'Tailscalen käynnistyminen kestää liian kauan, tarkista hetken kuluttua uudelleen',
-        loading: 'Ladataan...',
         notInstall: 'Tailscalea ei ole asennettu',
         install: 'Asenna',
         installing: 'Asennetaan',
@@ -1043,7 +1058,8 @@ const fi = {
         upTailscaled: 'Lataa tailscaled laitteen hakemistoon /usr/sbin/',
         refresh: 'Päivitä nykyinen sivu',
         notRunning: 'Tailscale ei ole käynnissä. Käynnistä se kytkemällä päälle "Palvelun automaattinen käynnistys".',
-        notLogin: 'Laitetta ei ole vielä sidottu. Kirjaudu sisään sitoaksesi sen tiliisi.',
+        notLogin:
+          'Laitetta ei ole vielä sidottu. Kirjaudu sisään sitoaksesi sen Tailscale-tiliisi.',
         urlPeriod: 'Tämä URL on voimassa 10 minuuttia',
         loginAt: 'Kirjaudu osoitteessa',
         login: 'Kirjaudu',
@@ -1052,9 +1068,9 @@ const fi = {
         deviceIP: 'Laitteen IP',
         account: 'Tili',
         logout: 'Kirjaudu ulos',
-        logoutDesc: 'Haluatko varmasti kirjautua ulos?',
+        logoutDesc: 'Kirjaudutaanko ulos Tailscalesta?',
         uninstall: 'Poista',
-        uninstallDesc: 'Haluatko varmasti poistaa Tailscalen?',
+        uninstallDesc: 'Poistetaanko Tailscale?',
         okBtn: 'Kyllä',
         cancelBtn: 'Ei'
       },
@@ -1101,11 +1117,11 @@ const fi = {
           installFailed: 'Asennus epäonnistui',
           installConfirmTitle: 'Asennetaanko järjestelmäpäivitys?',
           installConfirmDesc:
-            'Tämä korvaa perusjärjestelmän tiedostoja varmistetusta paketista. Uudelleenkäynnistys vaaditaan.',
+            'Järjestelmätiedostot korvataan vahvistetulla paketilla. Uudelleenkäynnistys vaaditaan.',
           rawInstallConfirmDesc:
-            'Tämä varmistettu paketti kirjoittaa raw boot/rootfs -imaget SD-kortin osioihin ja käynnistää laitteen automaattisesti uudelleen. Kirjoitus voi kestää useita minuutteja; pidä virta kytkettynä.',
+            'Järjestelmä kirjoitetaan SD-kortille ja laite käynnistyy uudelleen. Se kestää useita minuutteja, joten pidä virta kytkettynä.',
           rawInstallWarning:
-            'Raw-osiopäivityksille ei ole automaattista palautusta. Jos käynnistys epäonnistuu, palauta SD-kortti käsin.',
+            'Automaattista palautusta ei ole. Jos käynnistys epäonnistuu, kirjoita SD-kortti uudelleen.',
           rawWaitTitle: 'Asennetaan järjestelmäpäivitystä',
           rawWaitWriting: 'Uutta järjestelmää kirjoitetaan SD-kortille',
           rawWaitRestarting:
@@ -1121,7 +1137,7 @@ const fi = {
           rollbackFailed: 'Palautus epäonnistui',
           rollbackConfirmTitle: 'Palautetaanko järjestelmäpäivitys?',
           rollbackConfirmDesc:
-            'Tämä palauttaa tiedostot viimeisimmästä järjestelmäpäivityksen varmuuskopiosta. Uudelleenkäynnistys vaaditaan.',
+            'Järjestelmätiedostot palautetaan viimeisimmästä varmuuskopiosta. Uudelleenkäynnistys vaaditaan.',
           stagedDesc: 'Järjestelmäpäivitys on ladattu ja varmennettu, voit asentaa sen nyt',
           refresh: 'Päivitä',
           releaseNotes: 'Julkaisutiedot',
@@ -1154,7 +1170,7 @@ const fi = {
           invalidFile: 'Valitse paketti, jonka pääte on .tar tai .tar.gz.',
           diskTitle: 'Sammutetaanko virtuaalilevy?',
           diskWarn:
-            'Paketti tallennetaan hakemistoon /data, joka on vain luettavissa, kun virtuaalilevy on päällä. Kun virtuaalilevy sammutetaan, tietokone ei enää pääse hakemistoon /data. Jatketaanko?',
+            'Paketti tallennetaan hakemistoon /data, joka on vain luettavissa, kun virtuaalilevy on päällä. Kun virtuaalilevy sammutetaan, tietokone ei enää pääse hakemistoon /data.',
           uploading: 'Lähetetään',
           verifying: 'Tarkistetaan ja valmistellaan pakettia',
           keyTitle: 'Julkinen avain',
@@ -1174,7 +1190,7 @@ const fi = {
         passwordDesc: 'Vaihda salasana, jolla kirjaudutaan verkkokäyttöliittymään',
         updateBtn: 'Vaihda',
         logoutBtn: 'Kirjaudu ulos',
-        logoutDesc: 'Haluatko varmasti kirjautua ulos?',
+        logoutDesc: 'Kirjaudutaanko ulos?',
         okBtn: 'Kyllä',
         cancelBtn: 'Ei',
         session: {
@@ -1196,7 +1212,7 @@ const fi = {
           continue: 'Jatka',
           disableTitle: 'Poistetaanko kaksivaiheinen tunnistautuminen käytöstä?',
           disableDescription:
-            'Tiliäsi suojaa jatkossa vain salasana. Jatka vahvistamalla salasanallasi.',
+            'Tätä tiliä suojaa jatkossa vain salasana. Jatka vahvistamalla salasanallasi.',
           disableFailed: 'Kaksivaiheisen tunnistautumisen poistaminen käytöstä epäonnistui',
           passwordPlaceholder: 'Nykyinen salasana',
           enrollFailed: 'Käyttöönoton aloittaminen epäonnistui',
@@ -1231,7 +1247,7 @@ const fi = {
           requireOff: 'Kytke todennussovellus ensin päälle',
           requiredTitle: 'Kaksivaiheinen tunnistautuminen vaaditaan',
           requiredDescription:
-            'Tämä laite vaatii toisen vaiheen, mutta tililläsi sitä ei ole vielä otettu käyttöön. Ota se käyttöön nyt jatkaaksesi.'
+            'Tämä laite vaatii toisen vaiheen, mutta tällä tilillä sitä ei ole vielä otettu käyttöön. Ota se käyttöön nyt jatkaaksesi.'
         }
       }
     },
@@ -1348,8 +1364,8 @@ const fi = {
       },
       uninstall: {
         confirmTitle: 'Poista PicoClaw',
-        confirmContent:
-          "Haluatko varmasti poistaa PicoClaw'n? Tämä poistaa suoritettavan tiedoston ja kaikki määritystiedostot.",
+        confirmQuestion: 'Poistetaanko PicoClaw?',
+        confirmContent: 'Tämä poistaa ohjelman ja kaikki sen asetukset.',
         confirmOk: 'Poista'
       },
       history: {
@@ -1359,8 +1375,8 @@ const fi = {
         emptyDescription: 'Aiemmat PicoClaw-istunnot näkyvät täällä.',
         loadFailed: 'Istuntohistorian lataus epäonnistui',
         deleteFailed: 'Istunnon poisto epäonnistui',
-        deleteConfirmTitle: 'Poista istunto',
-        deleteConfirmContent: 'Haluatko varmasti poistaa "{{title}}"?',
+        deleteConfirmTitle: 'Poistetaanko istunto?',
+        deleteConfirmContent: 'Poistetaanko "{{title}}"?',
         deleteConfirmOk: 'Poista',
         messageCount_one: '{{count}} viesti',
         messageCount_other: '{{count}} viestiä'

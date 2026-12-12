@@ -11,8 +11,6 @@ import { existToken, setCsrfToken } from '@/lib/cookie.ts';
 import { HNANOKVM_LOGO_SRC, HNANOKVM_NAME } from '@/lib/hnanokvm.ts';
 import { Head } from '@/components/head.tsx';
 
-import { Tips } from './tips.tsx';
-
 export const Login = (): ReactElement => {
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -370,9 +368,7 @@ export const Login = (): ReactElement => {
           )}
 
           {!isSetup && !totpRequired && (
-            <div className="flex justify-end pb-4 text-sm">
-              <Tips />
-            </div>
+            <p className="pb-4 text-sm text-neutral-400">{t('auth.tips.noPasswordReset')}</p>
           )}
         </Form>
       </div>

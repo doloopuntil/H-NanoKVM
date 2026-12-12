@@ -25,7 +25,7 @@ const et = {
       login: 'Sisselogimine',
       placeholderUsername: 'Kasutajanimi',
       placeholderPassword: 'Parool',
-      placeholderPassword2: 'Sisesta parool uuesti',
+      placeholderPassword2: 'Korda parooli',
       noEmptyUsername: 'Kasutajanimi on nõutav',
       noEmptyPassword: 'Parool on nõutav',
       invalidUser: 'Vale kasutajanimi või parool',
@@ -38,7 +38,6 @@ const et = {
       illegalUsername: 'Kasutajanimi sisaldab lubamatuid märke',
       illegalPassword:
         'Parool peab olema vähemalt 8 märki ja ei tohi sisaldada jutumärke ega kaldkriipse',
-      forgetPassword: 'Unustasid parooli',
       ok: 'OK',
       cancel: 'Tühista',
       loginButtonText: 'Logi sisse',
@@ -49,7 +48,7 @@ const et = {
       setupButtonText: 'Loo konto',
       tips: {
         noPasswordReset:
-          'See image ei toeta parooli lähtestamist BOOT-nupuga. Kui parool kaob, kirjuta SD-kaart uuesti ja loo uus konto.',
+          'Selles süsteemis ei saa paroole lähtestada, isegi mitte BOOT-nupuga. Kui kaotad oma parooli, kirjuta SD-kaart uuesti ja loo uus konto.',
         change: 'See muudab veebi sisselogimise parooli ja root-parooli SSH-sisselogimiseks'
       },
       placeholderCurrentPassword: 'Praegune parool',
@@ -96,7 +95,7 @@ const et = {
       videoDirectTips: 'Selle režiimi kasutamiseks luba HTTPS menüüs "Seaded > Võrk > Teenused"',
       videoWebrtcBlockedByFirewall:
         'H.264 WebRTC on tulemüürirežiimides Piiratud ja Paranoiline keelatud',
-      transferRunningTitle: "Image'i edastus käib",
+      transferRunningTitle: 'Kas muuta videorežiimi?',
       transferRunningDesc:
         "Videorežiimi muutmine laadib lehe uuesti, mis katkestab käimasoleva image'i üles- või allalaadimise.",
       transferRunningOk: 'Muuda režiimi',
@@ -157,11 +156,11 @@ const et = {
         captureTips:
           'Süsteemitaseme klahvide, näiteks Windowsi klahvi, salvestamiseks on vaja täisekraani luba',
         enterFullScreen: 'Lülita täisekraanirežiim',
-        removeConfirm: 'Kas oled kindel, et soovid selle kiirklahvi eemaldada?'
+        removeConfirm: 'Eemaldada see kiirklahv?'
       },
       leaderKey: {
         title: 'Juhtklahv',
-        desc: 'Möödu brauseri piirangutest ja saada süsteemi kiirklahvid otse kaugmasinale',
+        desc: 'Möödu brauseri piirangutest ja saada süsteemi kiirklahvid otse kaugmasinale.',
         simultaneous: {
           title: 'Samaaegne režiim',
           desc1: 'Hoia juhtklahvi all ja vajuta seejärel kiirklahvi.',
@@ -214,12 +213,13 @@ const et = {
       resetHid: 'Lähtesta HID',
       hidOnly: {
         title: 'HID-Only režiim',
-        desc: 'Kui hiir või klaviatuur lakkab reageerimast ning HID lähtestamine ei aita, võib tegu olla seadme ja hosti ühilduvusprobleemiga.',
-        tip1: 'HID-Only režiimi lubamine haagib lahti virtuaalse ketta ja virtuaalvõrgu',
-        tip2: 'HID-Only režiimis on kujutiste haakimine keelatud',
-        tip3: 'Seade taaskäivitub pärast režiimi vahetust automaatselt',
+        enableDesc:
+          'Virtuaalne ketas ja virtuaalvõrk lülitatakse välja ning image-failide haakimine keelatakse. Seade taaskäivitub režiimi rakendamiseks.',
+        disableDesc: 'Seade taaskäivitub režiimi rakendamiseks.',
         enable: 'Luba HID-Only režiim',
-        disable: 'Keela HID-Only režiim'
+        enableConfirmTitle: 'Kas lubada HID-Only režiim?',
+        disable: 'Keela HID-Only režiim',
+        disableConfirmTitle: 'Kas keelata HID-Only režiim?'
       }
     },
     image: {
@@ -237,17 +237,19 @@ const et = {
       mountDesc:
         'Mõnes süsteemis tuleb enne image ühendamist kaugmasinas virtuaalne ketas eemaldada',
       diskOnWarn:
-        "Image'i ühendamine lülitab virtuaalse ketta välja, nii et arvuti ei pääse enam ligi kataloogile /data. Kas jätkata?",
+        "Image'i ühendamine lülitab virtuaalse ketta välja, nii et arvuti ei pääse enam ligi kataloogile /data.",
       diskOffWarn:
-        "Virtuaalne ketas on välja lülitatud ja see tuleb image'i ühendamiseks lubada. Arvuti USB-seadmed loendatakse uuesti. Kas jätkata?",
+        "Virtuaalne ketas on välja lülitatud, seega image'i ühendamine lülitab selle sisse. Arvuti tuvastab oma USB-seadmed uuesti.",
       unmountFailed: 'Eemaldamine nurjus',
       unmountDesc: 'Mõnes süsteemis tuleb enne image eemaldamist see kaugmasinas käsitsi väljutada',
       forceEject: 'Sunni väljutamine',
+      forceEjectConfirmTitle: 'Kas sundida image-faili väljutamist?',
       forceEjectConfirm:
-        'Kaugmasin on optilise draivi lukustanud. Sunnitud väljutamine katkestab virtuaalse USB-seadme ühenduse korraks, mistõttu klaviatuur ja hiir võivad ajutiselt lahti ühenduda. Kas jätkata?',
+        'Kaugmasin on optilise draivi lukustanud. Sunnitud väljutamine katkestab virtuaalse USB-seadme ühenduse korraks, mistõttu klaviatuur ja hiir võivad ajutiselt lahti ühenduda.',
       usbReconnect: 'Ühenda USB uuesti',
+      usbReconnectConfirmTitle: 'Kas ühendada USB uuesti?',
       usbReconnectConfirm:
-        'Ühenda USB-gadget uuesti ainult siis, kui kaughost ei märganud meedia muutust. Klaviatuur ja hiir võivad hetkeks katkeda.',
+        'Kasuta seda ainult siis, kui kaugmasin ei märganud andmekandja vahetust. Klaviatuur ja hiir võivad korraks lahti ühenduda.',
       usbReconnectSuccess: 'USB ühendati uuesti',
       usbReconnectFailed: 'USB taasühendamine nurjus',
       addImage: 'Lisa image-fail',
@@ -259,10 +261,17 @@ const et = {
       download: 'Laadi alla',
       upload: 'Laadi üles',
       mountTitle: 'Ühenda image-fail',
+      mountConfirmTitle: 'Kas ühendada image-fail?',
       deleteTitle: 'Kustuta image-fail',
-      deleteConfirm: 'Kas oled kindel, et soovid selle image kustutada?',
+      deleteConfirm: 'Kustutada see image?',
       tips: {
         title: 'Kuidas üles laadida',
+        webNote:
+          'Virtuaalne ketas peab olema välja lülitatud. Kui see on sees, pakub dialoog selle välja lülitamist.',
+        web1: 'Vali Lisa image-fail ning lohista fail kasti või klõpsa kastil, et fail valida.',
+        web2:
+          'Või sisesta link, millelt image alla laadida. ISO kaugallalaadimine peab olema sisse lülitatud menüüs Seaded > Kasutaja > Eelistused. SHA-256 kontrollsumma on valikuline ja kontrollib allalaadimist.',
+        web3: 'Vali Laadi üles või Laadi alla. Edastus jätkub ka siis, kui dialoogi sulged.',
         usb1: 'Ühenda seade arvutiga USB kaudu.',
         usb2: 'Veendu, et virtuaalne ketas on ühendatud kohas Seaded > Seade > Virtuaalne ketas.',
         usb3: 'Ava arvutis virtuaalne ketas ja kopeeri image fail virtuaalse ketta juurkausta.',
@@ -270,7 +279,7 @@ const et = {
         scp2: 'Ava arvutis terminal ja kasuta SCP käsku image faili üleslaadimiseks seadme /data kausta.',
         scp3: 'Näide: scp sinu-image-tee root@seadme-ip:/data',
         tfCard: 'SD-kaart',
-        tf1: 'See meetod on toetatud Linuxi süsteemis',
+        tf1: 'See meetod töötab ainult Linuxis.',
         tf2: 'Võta SD-kaart seadmest välja. FULL versiooni puhul võta enne korpus lahti.',
         tf3: 'Sisesta SD-kaart kaardilugejasse ja ühenda see arvutiga.',
         tf4: 'Kopeeri image fail SD-kaardi /data kausta.',
@@ -283,14 +292,14 @@ const et = {
       run: 'Käivita',
       runBackground: 'Käivita taustal',
       runFailed: 'Käivitamine nurjus',
-      delDesc: 'Kas oled kindel, et soovid selle faili kustutada?',
+      delDesc: 'Kustutada see fail?',
       delete: 'Kustuta',
       close: 'Sulge',
       unlockDesc:
         'Skriptid töötavad seadmes root-õigustes. Skripti asendamiseks või käivitamiseks sisestage veebikonto parool.',
-      unreviewedTitle: 'Kontrollimata skript',
+      unreviewedTitle: 'Kas käivitada kontrollimata skript?',
       unreviewedDesc:
-        'See skript on uus või asendati pärast viimast käivitamist. Selle võis üles laadida igaüks, kellel on teie seanss, nii et vaadake see enne root-õigustes käivitamist terminalis üle.',
+        'See skript on uus või asendati pärast viimast käivitamist. Selle võis üles laadida igaüks, kellel on see seanss, nii et vaadake see enne root-õigustes käivitamist terminalis üle.',
       terminalRequired:
         'Skriptid vajavad juurdepääsu veebiterminalile. Lubage esmalt terminal seadetes.'
     },
@@ -329,7 +338,7 @@ const et = {
       showAddress: 'Näita aadressi',
       showName: 'Näita nime',
       rename: 'Nimeta ümber',
-      removeConfirm: 'Kas oled kindel, et soovid selle aadressi eemaldada?'
+      removeConfirm: 'Eemaldada see aadress?'
     },
     download: {
       input: 'Kaug-image URL',
@@ -338,7 +347,6 @@ const et = {
         "Image'e ei saa praegu alla laadida ega üles laadida, sest salvestusruum pole kirjutatav. Kui image on ühendatud, ühenda see lahti ja lülita seejärel virtuaalne ketas välja, et salvestusruum oleks taas kirjutatav.",
       diskShared: "Lülita virtuaalne ketas välja, et kasutada image'i allalaadimist",
       mountedImage: 'See image on ühendatud, enne sama nimega faili üleslaadimist eemalda see',
-      diskOff: 'Lülita virtuaalne ketas välja',
       uploadbox: 'Lohista fail siia või klõpsa valimiseks',
       inputfile: 'Image-fail',
       NoISO: 'Image puudub',
@@ -366,8 +374,8 @@ const et = {
       reset: 'Lähtesta',
       powerShort: 'Toitenupp: lühike vajutus',
       powerLong: 'Toitenupp: pikk vajutus',
-      resetConfirm: 'Kas teha lähtestus?',
-      powerConfirm: 'Kas teha toitetoiming?',
+      resetConfirm: 'Vajutada lähtestusnuppu?',
+      powerConfirm: 'Vajutada toitenuppu?',
       okBtn: 'Jah',
       cancelBtn: 'Ei'
     },
@@ -395,7 +403,7 @@ const et = {
         languageDesc: 'Kasutajaliidese keel',
         webTitle: 'Veebi pealkiri',
         webTitleDesc: 'Brauseri kaardil kuvatav pealkiri',
-        deviceWide: 'Kehtib kogu seadmele, mitte ainult sinu kontole',
+        deviceWide: 'Kehtib kogu seadmele, mitte ainult sellele kontole',
         layoutMode: 'Liidese paigutus',
         layoutModeDesc: 'Kasuta selles brauseris telefoni-/puutepaigutust',
         layoutAuto: 'Automaatne',
@@ -417,12 +425,12 @@ const et = {
           icons: 'Alammenüü ikoonid',
           terminalWarningTitle: 'Kas lubada veebiterminal?',
           terminalWarningDesc:
-            'Terminal avab brauseris root-shelli. Luba see ainult usaldusväärses võrgus ja keela pärast kasutamist.',
+            'Terminal annab brauserist seadme üle täieliku kontrolli. Luba see ainult usaldusväärses võrgus ja lülita pärast kasutamist välja.',
           terminalWarningConfirm: 'Luba',
           remoteDownload: 'Laadi kaug-ISO alla',
           remoteDownloadWarningTitle: 'Kas lubada ISO kaugallalaadimine?',
           remoteDownloadWarningDesc:
-            'Seade laadib ISO URL-ilt alla ja kirjutab selle asukohta /data. Luba ainult usaldusväärsete URL-ide jaoks ja keela pärast kasutamist.',
+            'Seade laadib lingilt alla ISO ja salvestab selle kausta /data. Luba see ainult usaldusväärsete linkide jaoks ja lülita pärast kasutamist välja.',
           remoteDownloadWarningConfirm: 'Luba'
         }
       },
@@ -500,7 +508,7 @@ const et = {
         },
         mdns: {
           description: 'Võimaldab seadmega ühenduda selle .local-nime kaudu',
-          tip: 'Pole vaja, kui ühendud IP-aadressi kaudu või su DNS lahendab hostinime juba'
+          tip: 'Pole vaja, kui ühendud IP-aadressi kaudu või võrgu DNS lahendab hostinime juba'
         },
         hdmi: {
           description: 'Luba HDMI/monitori väljund',
@@ -509,15 +517,17 @@ const et = {
         },
         hidOnly: 'HID-Only režiim',
         hidOnlyDesc: 'Parandab ühilduvust hostiga, kui hiir või klaviatuur lakkab reageerimast',
-        hidOnlyTip: 'Virtuaalseadmed peatuvad ja alles jääb vaid põhiline HID-juhtimine',
+        hidOnlyTip: 'Virtuaalseadmed peatuvad ja alles jäävad vaid klaviatuur ja hiir',
         disk: 'Virtuaalne ketas',
         diskDesc: 'Ühenda SD-kaart kaugmasinasse',
         diskLocked: 'Väljas, kui image on ühendatud, ja lubamine tühistab ühenduse',
         diskEnable: 'Luba virtuaalne ketas',
+        diskEnableConfirmTitle: 'Kas lubada virtuaalne ketas?',
         networkChange: 'Muuda virtuaalset võrku',
-        diskCancelMount: "Virtuaalse ketta lubamine tühistab ühendatud image'i. Kas jätkata?",
+        networkChangeConfirmTitle: 'Kas muuta virtuaalset võrku?',
+        diskCancelMount: "Virtuaalse ketta lubamine tühistab ühendatud image'i.",
         networkCancelMount:
-          "Virtuaalse võrgu muutmine taaskäivitab USB-ühenduse. See tühistab ühendatud image'i ja lubab virtuaalse ketta. Kas jätkata?",
+          "Virtuaalse võrgu muutmine taaskäivitab USB-ühenduse. See tühistab ühendatud image'i ja lubab virtuaalse ketta.",
         diskTransferRunning:
           "Käimas on image'i edastus. Oota selle lõppu, enne kui lubad virtuaalse ketta.",
         network: 'Virtuaalne võrk',
@@ -535,9 +545,9 @@ const et = {
           systemUpdate: 'Süsteemiuuendus'
         },
         reboot: 'Taaskäivita',
-        rebootDesc: 'Kas oled kindel, et soovid seadme taaskäivitada?',
+        rebootDesc: 'Taaskäivitada seade?',
         poweroff: 'Lülita välja',
-        poweroffDesc: 'Kas oled kindel, et soovid seadme välja lülitada?'
+        poweroffDesc: 'Lülitada seade välja?'
       },
       network: {
         title: 'IP & DNS',
@@ -548,18 +558,18 @@ const et = {
           description: 'Seadista Wi-Fi',
           apMode: 'AP režiim on lubatud, ühenda Wi-Fi-ga QR-koodi skannides',
           connect: 'Liitu Wi-Fi-ga',
-          connectDesc1: 'Sisesta võrgu SSID ja parool',
-          disconnect: 'Kas oled kindel, et soovid võrguühenduse katkestada?',
+          connectDesc1: 'Sisesta võrgu nimi ja parool.',
+          disconnect: 'Katkesta ühendus selle võrguga?',
           disconnectBtn: 'Katkesta ühendus',
           connected: 'Ühendatud',
-          ssid: 'Nimi',
+          ssid: 'Võrgu nimi',
           password: 'Parool',
           joinBtn: 'Liitu'
         },
         tls: {
           description: 'Edasta liides HTTPS-i kaudu',
           tip: 'HTTPS võib latentsust suurendada, eriti MJPEG-videorežiimis',
-          restartTitle: 'Server taaskäivitub',
+          restartTitle: 'Kas taaskäivitada server?',
           restartDesc:
             'Protokolli muutmine taaskäivitab serveri. Brauser liigub uuele aadressile {{seconds}} sekundi pärast:',
           restartOk: 'Rakenda ja taaskäivita',
@@ -587,7 +597,7 @@ const et = {
           editTitle: 'Muuda usaldusväärseid puhverservereid',
           editDescription: 'Lisa loendisse puhverservereid või eemalda neid',
           dialogDescription:
-            'Sisesta iga pöördpuhverserveri aadress sellisena, nagu see seade seda näeb, või vahemik, näiteks 10.0.0.0/24. Loendis olev puhverserver ütleb seadmele, millist kliendi aadressi ja protokolli kasutada. Kõike, mida see edastab, usutakse, seega lisa ainult enda hallatavaid puhverservereid.'
+            'Sisesta iga pöördpuhverserver nii, nagu see seade seda näeb, aadressi või vahemikuna, näiteks 10.0.0.0/24. Seade usaldab seda, mida loendis olev server kliendi kohta teatab, seega lisa ainult servereid, mida sa kontrollid.'
         },
         certificate: {
           title: 'Sertifikaat',
@@ -621,9 +631,9 @@ const et = {
             "Seade hangib sertifikaadi Tailscale'ilt, mis võib võtta kuni minuti. Kui taotlus ebaõnnestub, jääb praegune sertifikaat kasutusse.",
           applySelfSigned:
             'Seade naaseb oma iseallkirjastatud sertifikaadi juurde. Brauserid hoiatavad selle eest.',
-          openTitle: 'Ava uus aadress',
+          openTitle: 'Kas avada uus aadress?',
           openDesc:
-            'Sertifikaat on valmis. Avage allolev aadress ja logige sisse, et see säilitada. Ilma teie kinnituseta 3 minuti jooksul naaseb eelmine sertifikaat.',
+            'Sertifikaat on valmis. Avage allolev aadress ja logige sisse, et see säilitada. Ilma kinnituseta 3 minuti jooksul naaseb eelmine sertifikaat.',
           openOk: 'Ava',
           blockedClock: 'Sertifikaate ei saa taotleda enne, kui seadme kell on sünkroonitud',
           blockedParanoid: "Tulemüüri režiim Paranoid blokeerib Tailscale'i ja Let's Encrypti sertifikaadid",
@@ -806,25 +816,28 @@ const et = {
             httpsOnly: 'Ainult HTTPS'
           },
           moderate: {
-            apply: 'Lülitu režiimile Mõõdukas'
+            apply: 'Lülitu režiimile Mõõdukas',
+            confirmTitle: 'Kas lülituda režiimile Mõõdukas?',
+            confirmDesc:
+              'Seadmega saavad uusi ühendusi luua ainult kohtvõrgu seadmed. Väljuv liiklus jääb avatuks.'
           },
           restricted: {
-            enable: 'Luba Piiratud',
-            confirmTitle: 'Kas lubada tulemüüri režiim Piiratud?',
+            enable: 'Lülitu režiimile Piiratud',
+            confirmTitle: 'Kas lülituda režiimile Piiratud?',
             confirmDesc:
-              'Sissetulev haldusligipääs piiratakse HTTPS-i ja SSH jaoks private IPv4, IPv4 link-local/loopback, IPv6 link-local või IPv6 loopback lähtevahemikega. Avalikud lähtevahemikud pole lubatud. Väljaminev DNS, NTP, kaug-syslog, online-uuendused, DHCP, olemasolevad ühendused ja hädavajalik IPv6 juhtliiklus jäävad kättesaadavaks. WebRTC/ICE UDP ja muu sisse-/väljaminev liiklus blokeeritakse.'
+              'HTTPS-i ja SSH-d pääsevad kasutama ainult kohaliku võrgu seadmed. Väljuv DNS, kellaaja sünkroonimine, logid ja värskendused töötavad edasi. WebRTC ja kogu muu liiklus blokeeritakse.'
           },
           paranoid: {
-            enable: 'Luba Paranoiline',
-            confirmTitle: 'Kas lubada tulemüüri režiim Paranoiline?',
+            enable: 'Lülitu režiimile Paranoiline',
+            confirmTitle: 'Kas lülituda režiimile Paranoiline?',
             confirmDesc:
-              'Alles jääb ainult HTTPS ligipääs private IPv4, IPv4 link-local/loopback, IPv6 link-local või IPv6 loopback lähtevahemikest. SSH, HTTP, mDNS, NTP, GitHubi allalaadimised ja muu liiklus blokeeritakse, välja arvatud minimaalne DHCP/IPv6 juhtliiklus.'
+              'Lahti jääb ainult HTTPS kohalikust võrgust. SSH, veebivärskendused ja kogu muu liiklus blokeeritakse.'
           },
           baseline: {
             apply: 'Lülitu režiimile Baas',
-            confirmTitle: 'Lülituda avatud režiimile Baas?',
+            confirmTitle: 'Kas lülituda režiimile Baas?',
             confirmDesc:
-              'Tulemüüri teenus jääb aktiivseks, kuid kohalike lähtevahemike piirang eemaldatakse. Avalikud lähtevahemikud võivad jõuda seadme avatud teenusteni, kui võrk neid marsruudib.'
+              'Tulemüür jääb sisse lülitatuks, kuid igaüks, kes seadmeni võrgu kaudu jõuab, saab selle teenustega ühenduse luua.'
           },
           publicHttps: {
             title: 'Avalik veebipääs',
@@ -994,7 +1007,7 @@ const et = {
       },
       tailscale: {
         title: 'Tailscale',
-        enableDesc: "Pääse sellele KVM-ile ligi oma Tailscale'i võrgu kaudu",
+        enableDesc: "Pääse sellele KVM-ile ligi Tailscale'i võrgu kaudu",
         service: 'Teenus',
         performance: 'Jõudlus',
         memory: {
@@ -1014,9 +1027,9 @@ const et = {
         bootTitle: 'Teenuse automaatne käivitus',
         stop: 'Kas peatada Tailscale?',
         bootDesc: "Käivitab Tailscale'i kohe ja iga kord, kui seade käivitub, väljalülitamine peatab selle",
-        stopConfirm: "Teenus peatatakse ega käivitu automaatselt. Seda KVM-i ei saa enam sinu Tailscale'i võrgu kaudu kätte.",
+        stopConfirm:
+          "Teenus peatatakse ega käivitu automaatselt. Seda KVM-i ei saa enam Tailscale'i võrgu kaudu kätte.",
         startTimeout: 'Tailscale käivitub liiga kaua, kontrolli hetke pärast uuesti',
-        loading: 'Laadimine...',
         notInstall: 'Tailscale pole paigaldatud',
         install: 'Paigalda',
         installing: 'Paigaldamine',
@@ -1029,7 +1042,7 @@ const et = {
         upTailscaled: 'Laadi tailscaled seadme kausta /usr/sbin/',
         refresh: 'Värskenda praegust lehte',
         notRunning: 'Tailscale ei tööta. Käivitamiseks lülita sisse "Teenuse automaatne käivitus".',
-        notLogin: 'Seade pole veel seotud. Logi sisse, et see oma kontoga siduda.',
+        notLogin: "Seade pole veel seotud. Logi sisse, et see oma Tailscale'i kontoga siduda.",
         urlPeriod: 'See URL kehtib 10 minutit',
         loginAt: 'Logi sisse aadressil',
         login: 'Logi sisse',
@@ -1038,9 +1051,9 @@ const et = {
         deviceIP: 'Seadme IP',
         account: 'Konto',
         logout: 'Logi välja',
-        logoutDesc: 'Kas oled kindel, et soovid välja logida?',
+        logoutDesc: "Logida Tailscale'ist välja?",
         uninstall: 'Eemalda',
-        uninstallDesc: 'Kas oled kindel, et soovid Tailscale-i eemaldada?',
+        uninstallDesc: 'Eemaldada Tailscale?',
         okBtn: 'Jah',
         cancelBtn: 'Ei'
       },
@@ -1087,11 +1100,11 @@ const et = {
           installFailed: 'Paigaldamine nurjus',
           installConfirmTitle: 'Kas paigaldada süsteemiuuendus?',
           installConfirmDesc:
-            'See asendab baassüsteemi failid verifitseeritud paketist. Vajalik on taaskäivitus.',
+            'Süsteemifailid asendatakse kontrollitud paketiga. Vajalik on taaskäivitus.',
           rawInstallConfirmDesc:
-            'See verifitseeritud pakett kirjutab raw boot/rootfs image failid SD-kaardi partitsioonidele ja taaskäivitab automaatselt. Kirjutamine võib võtta mitu minutit; hoia toide ühendatud.',
+            'Süsteem kirjutatakse SD-kaardile ja seade käivitub uuesti. See võtab mitu minutit, seega hoia toide ühendatud.',
           rawInstallWarning:
-            'Raw partitsiooniuuendustel pole automaatset rollbacki. Kui boot ebaõnnestub, taasta SD-kaart käsitsi.',
+            'Automaatset tagasivõtmist pole. Kui käivitus ebaõnnestub, kirjuta SD-kaart uuesti.',
           rawWaitTitle: 'Süsteemivärskenduse paigaldamine',
           rawWaitWriting: 'Uut süsteemi kirjutatakse SD-kaardile',
           rawWaitRestarting: 'Seade taaskäivitub. See leht laaditakse uuesti, kui seade on tagasi.',
@@ -1106,7 +1119,7 @@ const et = {
           rollbackFailed: 'Rollback nurjus',
           rollbackConfirmTitle: 'Kas pöörata süsteemiuuendus tagasi?',
           rollbackConfirmDesc:
-            'See taastab failid viimatisest süsteemiuuenduse varukoopiast. Vajalik on taaskäivitus.',
+            'Süsteemifailid taastatakse viimasest varukoopiast. Vajalik on taaskäivitus.',
           stagedDesc:
             'Süsteemiuuendus on alla laaditud ja kontrollitud, nüüd saab selle paigaldada',
           refresh: 'Värskenda',
@@ -1139,7 +1152,7 @@ const et = {
           invalidFile: 'Vali pakett, mille laiend on .tar või .tar.gz.',
           diskTitle: 'Kas lülitada virtuaalne ketas välja?',
           diskWarn:
-            'Pakett salvestatakse kataloogi /data, mis on kirjutuskaitstud, kui virtuaalne ketas on sees. Väljalülitamisel ei pääse arvuti enam kataloogile /data ligi. Kas jätkata?',
+            'Pakett salvestatakse kataloogi /data, mis on kirjutuskaitstud, kui virtuaalne ketas on sees. Väljalülitamisel ei pääse arvuti enam kataloogile /data ligi.',
           uploading: 'Üleslaadimine',
           verifying: 'Paketi kontrollimine ja ettevalmistamine',
           keyTitle: 'Avalik võti',
@@ -1159,7 +1172,7 @@ const et = {
         passwordDesc: 'Muuda parooli, millega veebiliidesesse sisse logitakse',
         updateBtn: 'Muuda',
         logoutBtn: 'Logi välja',
-        logoutDesc: 'Kas oled kindel, et soovid välja logida?',
+        logoutDesc: 'Logida välja?',
         okBtn: 'Jah',
         cancelBtn: 'Ei',
         session: {
@@ -1181,7 +1194,7 @@ const et = {
           continue: 'Jätka',
           disableTitle: 'Kas lülitada kaheastmeline autentimine välja?',
           disableDescription:
-            'Sinu kontot kaitseb edaspidi ainult parool. Jätkamiseks kinnita oma parooliga.',
+            'Seda kontot kaitseb edaspidi ainult parool. Jätkamiseks kinnita oma parooliga.',
           disableFailed: 'Kaheastmelist autentimist ei õnnestunud välja lülitada',
           passwordPlaceholder: 'Praegune parool',
           enrollFailed: 'Seadistamist ei õnnestunud alustada',
@@ -1216,7 +1229,7 @@ const et = {
           requireOff: 'Lülita esmalt sisse autentimisrakendus',
           requiredTitle: 'Kaheastmeline autentimine on nõutav',
           requiredDescription:
-            'See seade nõuab teist autentimisastet, aga sinu kontol see veel puudub. Seadista see nüüd, et jätkata.'
+            'See seade nõuab teist autentimisastet, aga sellel kontol see veel puudub. Seadista see nüüd, et jätkata.'
         }
       }
     },
@@ -1333,8 +1346,8 @@ const et = {
       },
       uninstall: {
         confirmTitle: 'Eemalda PicoClaw',
-        confirmContent:
-          'Kas oled kindel, et soovid PicoClaw eemaldada? See kustutab käivitatava faili ja kõik konfiguratsioonifailid.',
+        confirmQuestion: 'Kas eemaldada PicoClaw?',
+        confirmContent: 'See kustutab programmi ja kõik selle sätted.',
         confirmOk: 'Eemalda'
       },
       history: {
@@ -1344,8 +1357,8 @@ const et = {
         emptyDescription: 'Varasemad PicoClaw seansid ilmuvad siia.',
         loadFailed: 'Seansiajaloo laadimine nurjus',
         deleteFailed: 'Seansi kustutamine nurjus',
-        deleteConfirmTitle: 'Kustuta seanss',
-        deleteConfirmContent: 'Kas oled kindel, et soovid kustutada "{{title}}"?',
+        deleteConfirmTitle: 'Kas kustutada seanss?',
+        deleteConfirmContent: 'Kustutada "{{title}}"?',
         deleteConfirmOk: 'Kustuta',
         messageCount_one: '{{count}} sõnum',
         messageCount_other: '{{count}} sõnumit'

@@ -25,7 +25,7 @@ const nl = {
       login: 'Inloggen',
       placeholderUsername: 'Voer gebruikersnaam in',
       placeholderPassword: 'Voer wachtwoord in',
-      placeholderPassword2: 'Voer wachtwoord nogmaals in',
+      placeholderPassword2: 'Herhaal het wachtwoord',
       noEmptyUsername: 'Gebruikersnaam mag niet leeg zijn',
       noEmptyPassword: 'Wachtwoord mag niet leeg zijn',
       invalidUser: 'Ongeldige gebruikersnaam of wachtwoord',
@@ -34,12 +34,11 @@ const nl = {
       error: 'Onverwachte fout',
       changePassword: 'Wachtwoord wijzigen',
       changePasswordDesc:
-        'Voor de veiligheid van uw apparaat, wijzig alstublieft het webaanmeldingswachtwoord',
+        'Voor de veiligheid van dit apparaat, wijzig alstublieft het webaanmeldingswachtwoord',
       differentPassword: 'Wachtwoorden komen niet overeen',
       illegalUsername: 'Gebruikersnaam bevat ongeldige tekens',
       illegalPassword:
         'Het wachtwoord moet minstens 8 tekens bevatten en mag geen aanhalingstekens of schuine strepen bevatten',
-      forgetPassword: 'Wachtwoord vergeten',
       ok: 'Ok',
       cancel: 'Annuleren',
       loginButtonText: 'Inloggen',
@@ -51,7 +50,7 @@ const nl = {
       setupButtonText: 'Account maken',
       tips: {
         noPasswordReset:
-          'Deze image ondersteunt geen wachtwoordreset via de BOOT-knop. Als het wachtwoord verloren gaat, schrijf de SD-kaart opnieuw en maak een nieuw account.',
+          'Wachtwoorden kunnen op dit systeem niet worden gereset, ook niet met de BOOT-knop. Als je het kwijtraakt, schrijf je de SD-kaart opnieuw en maak je een nieuw account.',
         change: 'Dit wijzigt het wachtwoord voor webinloggen en het root-wachtwoord voor SSH-inloggen'
       },
       placeholderCurrentPassword: 'Huidig wachtwoord',
@@ -77,7 +76,7 @@ const nl = {
       success: 'Controleer de netwerkstatus van het apparaat en bezoek het nieuwe IP-adres',
       failed: 'De bewerking is mislukt, probeer het opnieuw',
       invalidMode:
-        'De huidige modus ondersteunt geen netwerkconfiguratie. Ga naar uw apparaat en schakel de configuratiemodus Wi-Fi in.',
+        'De huidige modus ondersteunt geen netwerkconfiguratie. Ga naar het apparaat en schakel de configuratiemodus Wi-Fi in.',
       confirmBtn: 'Ok',
       finishBtn: 'Gereed',
       ap: {
@@ -99,7 +98,7 @@ const nl = {
         'Schakel HTTPS in bij "Instellingen > Netwerk > Diensten" om deze modus te gebruiken',
       videoWebrtcBlockedByFirewall:
         'H.264 WebRTC is uitgeschakeld in de firewallmodi Beperkt en Paranoïde',
-      transferRunningTitle: 'Image-overdracht bezig',
+      transferRunningTitle: 'Videomodus wijzigen?',
       transferRunningDesc:
         'Het wijzigen van de videomodus laadt de pagina opnieuw, waardoor de lopende image-upload of -download wordt geannuleerd.',
       transferRunningOk: 'Modus wijzigen',
@@ -142,7 +141,7 @@ const nl = {
       virtual: 'Schermtoetsenbord',
       readClipboard: 'Lezen vanaf het klembord',
       clipboardPermissionDenied:
-        'Klembordtoestemming geweigerd, sta klembordtoegang toe in uw browser',
+        'Klembordtoestemming geweigerd, sta klembordtoegang toe in de browser',
       clipboardReadError: 'Kan het klembord niet lezen',
       dropdownEnglish: 'Engels',
       dropdownGerman: 'Duits',
@@ -162,11 +161,12 @@ const nl = {
         captureTips:
           'Voor het vastleggen van systeemtoetsen, zoals de Windows-toets, is toestemming voor volledig scherm vereist',
         enterFullScreen: 'Schakelen naar volledig scherm',
-        removeConfirm: 'Weet u zeker dat u deze sneltoets wilt verwijderen?'
+        removeConfirm: 'Deze sneltoets verwijderen?'
       },
       leaderKey: {
         title: 'Leader-toets',
-        desc: 'Omzeil browserbeperkingen en stuur systeemsnelkoppelingen rechtstreeks naar de externe host',
+        desc:
+          'Omzeil browserbeperkingen en stuur systeemsnelkoppelingen rechtstreeks naar de externe host.',
         simultaneous: {
           title: 'Gelijktijdige modus',
           desc1: 'Houd de Leader-toets ingedrukt en druk daarna op de sneltoets.',
@@ -221,12 +221,13 @@ const nl = {
       resetHid: 'HID resetten',
       hidOnly: {
         title: 'HID-Only-modus',
-        desc: 'Als muis of toetsenbord niet meer reageren en het resetten van HID niet helpt, kan het gaan om een compatibiliteitsprobleem tussen het apparaat en de host.',
-        tip1: 'Als u de HID-Only-modus inschakelt, worden de virtuele schijf en het virtuele netwerk ontkoppeld',
-        tip2: 'In de HID-Only-modus is het koppelen van images uitgeschakeld',
-        tip3: 'Het apparaat wordt automatisch opnieuw opgestart na het wisselen van modus',
+        enableDesc:
+          'De virtuele schijf en het virtuele netwerk worden uitgeschakeld en het koppelen van afbeeldingen wordt uitgeschakeld. Het apparaat start opnieuw op om de modus toe te passen.',
+        disableDesc: 'Het apparaat start opnieuw op om de modus toe te passen.',
         enable: 'HID-Only-modus inschakelen',
-        disable: 'HID-Only-modus uitschakelen'
+        enableConfirmTitle: 'HID-Only-modus inschakelen?',
+        disable: 'HID-Only-modus uitschakelen',
+        disableConfirmTitle: 'HID-Only-modus uitschakelen?'
       }
     },
     image: {
@@ -244,18 +245,20 @@ const nl = {
       mountDesc:
         'In sommige systemen is het noodzakelijk om de virtuele schijf op de externe host uit te werpen voordat het image wordt gekoppeld',
       diskOnWarn:
-        'Het koppelen van de image schakelt de virtuele schijf uit, zodat de computer geen toegang meer heeft tot /data. Doorgaan?',
+        'Het koppelen van de image schakelt de virtuele schijf uit, zodat de computer geen toegang meer heeft tot /data.',
       diskOffWarn:
-        'De virtuele schijf staat uit en moet aan staan om de image te koppelen. De USB-apparaten op de computer worden opnieuw herkend. Doorgaan?',
+        'De virtuele schijf staat uit, dus het koppelen van de image zet hem aan. De computer detecteert zijn USB-apparaten opnieuw.',
       unmountFailed: 'Ontkoppelen mislukt',
       unmountDesc:
         'Op sommige systemen moet u de image handmatig uitwerpen van de externe host voordat u de image ontkoppelt',
       forceEject: 'Uitwerpen forceren',
+      forceEjectConfirmTitle: 'Uitwerpen van de afbeelding forceren?',
       forceEjectConfirm:
-        'De host heeft het optische station vergrendeld. Bij geforceerd uitwerpen wordt het virtuele USB-apparaat even losgekoppeld, waardoor het toetsenbord en de muis kort kunnen worden losgekoppeld. Doorgaan?',
+        'De host heeft het optische station vergrendeld. Bij geforceerd uitwerpen wordt het virtuele USB-apparaat even losgekoppeld, waardoor het toetsenbord en de muis kort kunnen worden losgekoppeld.',
       usbReconnect: 'USB opnieuw verbinden',
+      usbReconnectConfirmTitle: 'USB opnieuw verbinden?',
       usbReconnectConfirm:
-        'Verbind het USB-gadget alleen opnieuw als de externe host de mediawijziging niet heeft opgemerkt. Toetsenbord en muis kunnen kort worden losgekoppeld.',
+        'Gebruik dit alleen als de host de mediawijziging niet heeft opgemerkt. Het toetsenbord en de muis kunnen kort worden losgekoppeld.',
       usbReconnectSuccess: 'USB opnieuw verbonden',
       usbReconnectFailed: 'USB opnieuw verbinden mislukt',
       addImage: 'Afbeelding toevoegen',
@@ -268,10 +271,19 @@ const nl = {
       download: 'Downloaden',
       upload: 'Uploaden',
       mountTitle: 'Afbeelding koppelen',
+      mountConfirmTitle: 'Afbeelding koppelen?',
       deleteTitle: 'Afbeelding verwijderen',
-      deleteConfirm: 'Weet u zeker dat u deze afbeelding wilt verwijderen?',
+      deleteConfirm: 'Deze afbeelding verwijderen?',
       tips: {
         title: 'Hoe te uploaden',
+        webNote:
+          'De virtuele schijf moet uitstaan. Het dialoogvenster biedt aan om hem uit te zetten als hij aanstaat.',
+        web1:
+          'Kies Afbeelding toevoegen en zet een bestand neer in het vak of klik op het vak om er een te kiezen.',
+        web2:
+          'Of voer een link in om de image te downloaden. ISO-download op afstand moet aanstaan in Instellingen > Gebruiker > Voorkeuren. Een SHA-256-controlesom is optioneel en controleert de download.',
+        web3:
+          'Kies Uploaden of Downloaden. De overdracht loopt door als je het dialoogvenster sluit.',
         usb1: 'Verbind het apparaat met uw computer via USB.',
         usb2: 'Zorg ervoor dat de virtuele schijf is gekoppeld in Instellingen > Apparaat > Virtuele schijf.',
         usb3: 'Open de virtuele schijf op uw computer en kopieer het imagebestand naar de hoofdmap van de virtuele schijf.',
@@ -279,7 +291,7 @@ const nl = {
         scp2: 'Open een terminal op uw computer en gebruik het SCP-commando om het imagebestand te uploaden naar de /data directory op het apparaat.',
         scp3: 'Voorbeeld: scp uw-image-pad root@uw-apparaat-ip:/data',
         tfCard: 'SD-kaart',
-        tf1: 'Deze methode wordt ondersteund op Linux-systemen',
+        tf1: 'Deze methode werkt alleen op Linux.',
         tf2: 'Haal de SD-kaart uit het apparaat. Demonteer bij de FULL-versie eerst de behuizing.',
         tf3: 'Plaats de SD-kaart in een kaartlezer en verbind deze met uw computer.',
         tf4: 'Kopieer het imagebestand naar de /data directory op de SD-kaart.',
@@ -292,14 +304,14 @@ const nl = {
       run: 'Uitvoeren',
       runBackground: 'Op achtergrond uitvoeren',
       runFailed: 'Uitvoeren mislukt',
-      delDesc: 'Weet u zeker dat u dit bestand wilt verwijderen?',
+      delDesc: 'Dit bestand verwijderen?',
       delete: 'Verwijderen',
       close: 'Sluiten',
       unlockDesc:
         'Scripts draaien als root op het apparaat. Voer het wachtwoord van het webaccount in om een script te vervangen of uit te voeren.',
-      unreviewedTitle: 'Niet gecontroleerd script',
+      unreviewedTitle: 'Niet gecontroleerd script uitvoeren?',
       unreviewedDesc:
-        'Dit script is nieuw of is vervangen sinds je het voor het laatst uitvoerde. Iedereen met jouw sessie kan het hebben geüpload, dus bekijk het in de terminal voordat je het als root uitvoert.',
+        'Dit script is nieuw of is vervangen sinds je het voor het laatst uitvoerde. Iedereen met deze sessie kan het hebben geüpload, dus bekijk het in de terminal voordat je het als root uitvoert.',
       terminalRequired:
         'Scripts hebben toegang tot de webterminal nodig. Schakel eerst de terminal in bij de instellingen.'
     },
@@ -338,7 +350,7 @@ const nl = {
       showAddress: 'Adres tonen',
       showName: 'Naam tonen',
       rename: 'Hernoemen',
-      removeConfirm: 'Weet u zeker dat u dit adres wilt verwijderen?'
+      removeConfirm: 'Dit adres verwijderen?'
     },
     download: {
       input: 'URL van externe image',
@@ -348,7 +360,6 @@ const nl = {
       diskShared: 'Schakel de virtuele schijf uit om de image-download te gebruiken',
       mountedImage:
         'Dit image is gekoppeld, ontkoppel het voordat u een bestand met dezelfde naam uploadt',
-      diskOff: 'Virtuele schijf uitschakelen',
       uploadbox: 'Zet het bestand hier neer of klik om te selecteren',
       inputfile: 'Afbeeldingsbestand',
       NoISO: 'Geen image',
@@ -377,8 +388,8 @@ const nl = {
       reset: 'Resetten',
       powerShort: 'Aan/uit-knop: kort indrukken',
       powerLong: 'Aan/uit-knop: lang indrukken',
-      resetConfirm: 'Reset uitvoeren?',
-      powerConfirm: 'Stroomactie uitvoeren?',
+      resetConfirm: 'Op de resetknop drukken?',
+      powerConfirm: 'Op de aan/uit-knop drukken?',
       okBtn: 'Ja',
       cancelBtn: 'Nee'
     },
@@ -406,7 +417,7 @@ const nl = {
         languageDesc: 'Taal van de interface',
         webTitle: 'Webtitel',
         webTitleDesc: 'Titel die in het browsertabblad wordt getoond',
-        deviceWide: 'Geldt voor het hele apparaat, niet alleen voor uw account',
+        deviceWide: 'Geldt voor het hele apparaat, niet alleen voor dit account',
         layoutMode: 'Interface-indeling',
         layoutModeDesc: 'Gebruik de telefoon-/touch-indeling in deze browser',
         layoutAuto: 'Automatisch',
@@ -429,12 +440,12 @@ const nl = {
           icons: 'Submenupictogrammen',
           terminalWarningTitle: 'Webterminal inschakelen?',
           terminalWarningDesc:
-            'De terminal opent een root-shell in de browser. Schakel alleen in op een vertrouwd netwerk en schakel daarna weer uit.',
+            'De terminal geeft volledige controle over het apparaat vanuit de browser. Schakel hem alleen in op een vertrouwd netwerk en schakel hem uit als je klaar bent.',
           terminalWarningConfirm: 'Inschakelen',
           remoteDownload: 'ISO op afstand downloaden',
           remoteDownloadWarningTitle: 'ISO-download op afstand inschakelen?',
           remoteDownloadWarningDesc:
-            "Het apparaat haalt een ISO op van een URL en schrijft die naar /data. Schakel alleen in voor vertrouwde URL's en schakel daarna weer uit.",
+            'Het apparaat downloadt een ISO van een link en slaat die op in /data. Schakel dit alleen in voor links die je vertrouwt en schakel het uit als je klaar bent.',
           remoteDownloadWarningConfirm: 'Inschakelen'
         }
       },
@@ -497,7 +508,8 @@ const nl = {
           description: 'Een wisselbestand gebruiken als het geheugen opraakt',
           size: 'Swap-grootte',
           sizeDescription: 'Grootte van het wisselbestand',
-          tip: 'Het inschakelen van deze functie kan de bruikbare levensduur van uw SD-kaart verkorten'
+          tip:
+            'Het inschakelen van deze functie kan de bruikbare levensduur van de SD-kaart verkorten'
         },
         mouseJiggler: {
           title: 'Muisschommel',
@@ -512,7 +524,8 @@ const nl = {
         },
         mdns: {
           description: 'Maakt het apparaat bereikbaar via zijn .local-naam',
-          tip: 'Niet nodig als u verbinding maakt via IP-adres of uw DNS de hostnaam al omzet'
+          tip:
+            'Niet nodig als u verbinding maakt via IP-adres of het DNS van het netwerk de hostnaam al omzet'
         },
         hdmi: {
           description: 'Schakel HDMI/monitoruitgang in',
@@ -523,16 +536,17 @@ const nl = {
         hidOnly: 'HID-Only-modus',
         hidOnlyDesc:
           'Verbetert de compatibiliteit met de host als muis of toetsenbord niet meer reageren',
-        hidOnlyTip: 'Virtuele apparaten stoppen, alleen basale HID-besturing blijft over',
+        hidOnlyTip: 'Virtuele apparaten stoppen, alleen toetsenbord en muis blijven over',
         disk: 'Virtuele schijf',
         diskDesc: 'SD-kaart koppelen aan de externe host',
         diskLocked: 'Uit zolang een image is gekoppeld, en aanzetten breekt het koppelen af',
         diskEnable: 'Virtuele schijf inschakelen',
+        diskEnableConfirmTitle: 'Virtuele schijf inschakelen?',
         networkChange: 'Virtueel netwerk wijzigen',
-        diskCancelMount:
-          'Het inschakelen van de virtuele schijf annuleert de gekoppelde image. Doorgaan?',
+        networkChangeConfirmTitle: 'Virtueel netwerk wijzigen?',
+        diskCancelMount: 'Het inschakelen van de virtuele schijf annuleert de gekoppelde image.',
         networkCancelMount:
-          'Het wijzigen van het virtuele netwerk start de USB-verbinding opnieuw. Hierdoor wordt de gekoppelde image geannuleerd en de virtuele schijf ingeschakeld. Doorgaan?',
+          'Het wijzigen van het virtuele netwerk start de USB-verbinding opnieuw. Hierdoor wordt de gekoppelde image geannuleerd en de virtuele schijf ingeschakeld.',
         diskTransferRunning:
           'Er loopt een image-overdracht. Wacht tot die klaar is voordat u de virtuele schijf inschakelt.',
         network: 'Virtueel netwerk',
@@ -550,9 +564,9 @@ const nl = {
           systemUpdate: 'Systeemupdate'
         },
         reboot: 'Opnieuw opstarten',
-        rebootDesc: 'Weet u zeker dat u het apparaat opnieuw wilt opstarten?',
+        rebootDesc: 'Apparaat opnieuw opstarten?',
         poweroff: 'Uitschakelen',
-        poweroffDesc: 'Weet je zeker dat je het apparaat wilt uitschakelen?'
+        poweroffDesc: 'Apparaat uitschakelen?'
       },
       network: {
         title: 'IP & DNS',
@@ -563,18 +577,18 @@ const nl = {
           description: 'Wi-Fi configureren',
           apMode: 'AP-modus is ingeschakeld, maak verbinding met Wi-Fi door de QR-code te scannen',
           connect: 'Wi-Fi verbinden',
-          connectDesc1: 'Voer de netwerk-SSID en het wachtwoord in',
-          disconnect: 'Weet u zeker dat u de netwerkverbinding wilt verbreken?',
+          connectDesc1: 'Voer de netwerknaam en het wachtwoord in.',
+          disconnect: 'Verbinding met dit netwerk verbreken?',
           disconnectBtn: 'Verbinding verbreken',
           connected: 'Verbonden',
-          ssid: 'Naam',
+          ssid: 'Netwerknaam',
           password: 'Wachtwoord',
           joinBtn: 'Verbinden'
         },
         tls: {
           description: 'De interface aanbieden via HTTPS',
           tip: 'HTTPS kan de latentie verhogen, vooral in de MJPEG-videomodus',
-          restartTitle: 'De server wordt opnieuw opgestart',
+          restartTitle: 'De server opnieuw opstarten?',
           restartDesc:
             'De protocolwijziging start de server opnieuw op. De browser schakelt na {{seconds}} seconden over naar het nieuwe adres:',
           restartOk: 'Toepassen en opnieuw opstarten',
@@ -602,7 +616,7 @@ const nl = {
           editTitle: "Vertrouwde proxy's bewerken",
           editDescription: "Voeg proxy's toe aan de lijst of verwijder ze",
           dialogDescription:
-            "Voer het adres van elke reverse proxy in zoals dit apparaat het ziet, of een bereik zoals 10.0.0.0/24. Een proxy in de lijst vertelt het apparaat welk clientadres en welk protocol moet worden gebruikt. Alles wat hij doorstuurt wordt geloofd, dus neem alleen proxy's op die u zelf beheert."
+            "Voer elke reverse proxy in zoals dit apparaat hem ziet, als adres of als bereik zoals 10.0.0.0/24. Het apparaat vertrouwt wat een proxy op de lijst over de client meldt, dus vermeld alleen proxy's die je zelf beheert."
         },
         certificate: {
           title: 'Certificaat',
@@ -635,9 +649,9 @@ const nl = {
             'Het apparaat haalt een certificaat op bij Tailscale, wat tot een minuut kan duren. Als de aanvraag mislukt, blijft het huidige certificaat in gebruik.',
           applySelfSigned:
             'Het apparaat keert terug naar zijn eigen zelfondertekende certificaat. Browsers waarschuwen daarvoor.',
-          openTitle: 'Nieuw adres openen',
+          openTitle: 'Het nieuwe adres openen?',
           openDesc:
-            'Het certificaat is klaar. Open het adres hieronder en meld u aan om het te behouden. Zonder uw bevestiging binnen 3 minuten komt het vorige certificaat terug.',
+            'Het certificaat is klaar. Open het adres hieronder en meld u aan om het te behouden. Zonder bevestiging binnen 3 minuten komt het vorige certificaat terug.',
           openOk: 'Openen',
           blockedClock:
             'Certificaten kunnen pas worden aangevraagd wanneer de klok van het apparaat is gesynchroniseerd',
@@ -785,7 +799,7 @@ const nl = {
           servers: {
             title: 'NTP-servers',
             description:
-              'Gebruik de standaard openbare servers, uw lokale router of eigen NTP-servers',
+              'Gebruik de standaard openbare servers, een lokale router of eigen NTP-servers',
             useRouter: 'Router gebruiken',
             useDefaults: 'Standaarden gebruiken',
             presets: 'Servervoorinstellingen',
@@ -823,25 +837,28 @@ const nl = {
             httpsOnly: 'Alleen HTTPS'
           },
           moderate: {
-            apply: 'Overschakelen naar Gematigd'
+            apply: 'Overschakelen naar Gematigd',
+            confirmTitle: 'Overschakelen naar modus Gematigd?',
+            confirmDesc:
+              'Alleen apparaten op het lokale netwerk kunnen nieuwe verbindingen met het apparaat openen. Uitgaand verkeer blijft open.'
           },
           restricted: {
-            enable: 'Beperkt inschakelen',
-            confirmTitle: 'Firewallmodus Beperkt inschakelen?',
+            enable: 'Overschakelen naar Beperkt',
+            confirmTitle: 'Overschakelen naar modus Beperkt?',
             confirmDesc:
-              'Inkomende beheerstoegang wordt voor HTTPS en SSH beperkt tot private IPv4-, IPv4 link-local/loopback-, IPv6 link-local- of IPv6 loopback-bronbereiken. Openbare bronbereiken zijn niet toegestaan. Uitgaande DNS, NTP, externe syslog, online-updates, DHCP, bestaande verbindingen en essentieel IPv6-besturingsverkeer blijven beschikbaar. WebRTC/ICE UDP en ander inkomend/uitgaand verkeer worden geblokkeerd.'
+              'Alleen apparaten op het lokale netwerk bereiken HTTPS en SSH. Uitgaande DNS, tijdsynchronisatie, logboeken en updates blijven werken. WebRTC en al het andere verkeer wordt geblokkeerd.'
           },
           paranoid: {
-            enable: 'Paranoïde inschakelen',
-            confirmTitle: 'Firewallmodus Paranoïde inschakelen?',
+            enable: 'Overschakelen naar Paranoïde',
+            confirmTitle: 'Overschakelen naar modus Paranoïde?',
             confirmDesc:
-              'Alleen HTTPS-toegang vanuit private IPv4, IPv4 link-local/loopback, IPv6 link-local of IPv6 loopback-bronbereiken blijft beschikbaar. SSH, HTTP, mDNS, NTP, GitHub-downloads en ander verkeer worden geblokkeerd behalve minimaal DHCP/IPv6-controleverkeer.'
+              'Alleen HTTPS vanaf het lokale netwerk blijft open. SSH, online updates en al het andere verkeer wordt geblokkeerd.'
           },
           baseline: {
             apply: 'Overschakelen naar Basis',
-            confirmTitle: 'Overschakelen naar de open modus Basis?',
+            confirmTitle: 'Overschakelen naar modus Basis?',
             confirmDesc:
-              'De firewalldienst blijft actief, maar de beperking tot lokale bronbereiken vervalt. Openbare bronbereiken kunnen blootgestelde diensten van het apparaat bereiken als het netwerk ze routeert.'
+              'De firewall blijft aan, maar iedereen die het apparaat via het netwerk kan bereiken, kan verbinding maken met de diensten ervan.'
           },
           publicHttps: {
             title: 'Openbare webtoegang',
@@ -1013,7 +1030,7 @@ const nl = {
       },
       tailscale: {
         title: 'Tailscale',
-        enableDesc: 'Open deze KVM via uw Tailscale-netwerk',
+        enableDesc: 'Open deze KVM via het Tailscale-netwerk',
         service: 'Service',
         performance: 'Prestaties',
         memory: {
@@ -1033,9 +1050,9 @@ const nl = {
         bootTitle: 'Automatische start van de service',
         stop: 'Weet u zeker dat u Tailscale wilt stoppen?',
         bootDesc: 'Start Tailscale nu en bij elke keer dat het apparaat opstart, uitschakelen stopt het',
-        stopConfirm: 'De service wordt gestopt en start niet meer automatisch. Deze KVM is dan niet meer bereikbaar via uw Tailscale-netwerk.',
+        stopConfirm:
+          'De service wordt gestopt en start niet meer automatisch. Deze KVM is dan niet meer bereikbaar via het Tailscale-netwerk.',
         startTimeout: 'Tailscale doet er te lang over om te starten, controleer het zo opnieuw',
-        loading: 'Laden...',
         notInstall: 'Tailscale is niet geïnstalleerd',
         install: 'Installeren',
         installing: 'Installeren bezig',
@@ -1049,7 +1066,7 @@ const nl = {
         refresh: 'Vernieuw huidige pagina',
         notRunning: 'Tailscale draait niet. Schakel "Automatische start van de service" in om het te starten.',
         notLogin:
-          'Het apparaat is nog niet gekoppeld. Log in om het aan uw account te koppelen.',
+          'Het apparaat is nog niet gekoppeld. Log in om het aan uw Tailscale-account te koppelen.',
         urlPeriod: 'Deze url is 10 minuten geldig',
         loginAt: 'Log in via',
         login: 'Inloggen',
@@ -1058,9 +1075,9 @@ const nl = {
         deviceIP: 'Apparaat IP',
         account: 'Account',
         logout: 'Uitloggen',
-        logoutDesc: 'Weet u zeker dat u wilt uitloggen?',
+        logoutDesc: 'Uitloggen bij Tailscale?',
         uninstall: 'Verwijderen',
-        uninstallDesc: 'Weet u zeker dat u Tailscale wilt verwijderen?',
+        uninstallDesc: 'Tailscale verwijderen?',
         okBtn: 'Ja',
         cancelBtn: 'Nee'
       },
@@ -1108,11 +1125,11 @@ const nl = {
           installFailed: 'Installatie mislukt',
           installConfirmTitle: 'Systeemupdate installeren?',
           installConfirmDesc:
-            'Dit vervangt basissysteembestanden uit de geverifieerde bundel. Herstart is vereist.',
+            'De systeembestanden worden vervangen door het geverifieerde pakket. Opnieuw opstarten is nodig.',
           rawInstallConfirmDesc:
-            'Deze geverifieerde bundel schrijft raw boot/rootfs-images naar de SD-kaartpartities en herstart automatisch. Schrijven kan enkele minuten duren; houd de voeding aangesloten.',
+            'Het systeem wordt naar de SD-kaart geschreven en het apparaat start opnieuw op. Dit duurt enkele minuten, dus laat de stroom aangesloten.',
           rawInstallWarning:
-            'Er is geen automatische rollback voor raw partitie-updates. Als booten mislukt, herstel de SD-kaart handmatig.',
+            'Er is geen automatische terugdraaiing. Als het opstarten mislukt, schrijf dan de SD-kaart opnieuw.',
           rawWaitTitle: 'Systeemupdate installeren',
           rawWaitWriting: 'Het nieuwe systeem wordt naar de SD-kaart geschreven',
           rawWaitRestarting:
@@ -1128,7 +1145,7 @@ const nl = {
           rollbackFailed: 'Rollback mislukt',
           rollbackConfirmTitle: 'Systeemupdate terugrollen?',
           rollbackConfirmDesc:
-            'Dit herstelt bestanden uit de laatste systeemupdate-backup. Herstart is vereist.',
+            'De systeembestanden worden hersteld vanuit de laatste back-up. Opnieuw opstarten is nodig.',
           stagedDesc: 'De systeemupdate is gedownload en geverifieerd, u kunt hem nu installeren',
           refresh: 'Vernieuwen',
           releaseNotes: 'Release-opmerkingen',
@@ -1161,7 +1178,7 @@ const nl = {
           invalidFile: 'Selecteer een pakket dat eindigt op .tar of .tar.gz.',
           diskTitle: 'Virtuele schijf uitschakelen?',
           diskWarn:
-            'Het pakket wordt opgeslagen op /data, dat alleen-lezen is zolang de virtuele schijf aanstaat. Na het uitschakelen heeft de computer geen toegang meer tot /data. Doorgaan?',
+            'Het pakket wordt opgeslagen op /data, dat alleen-lezen is zolang de virtuele schijf aanstaat. Na het uitschakelen heeft de computer geen toegang meer tot /data.',
           uploading: 'Uploaden',
           verifying: 'Pakket controleren en klaarzetten',
           keyTitle: 'Openbare sleutel',
@@ -1181,7 +1198,7 @@ const nl = {
         passwordDesc: 'Wijzig het wachtwoord waarmee u zich aanmeldt bij de webinterface',
         updateBtn: 'Wijzigen',
         logoutBtn: 'Afmelden',
-        logoutDesc: 'Weet u zeker dat u wilt uitloggen?',
+        logoutDesc: 'Uitloggen?',
         okBtn: 'Ja',
         cancelBtn: 'Nee',
         session: {
@@ -1204,7 +1221,7 @@ const nl = {
           continue: 'Doorgaan',
           disableTitle: 'Tweefactorauthenticatie uitschakelen?',
           disableDescription:
-            'Uw account wordt dan alleen nog door het wachtwoord beschermd. Bevestig met uw wachtwoord om door te gaan.',
+            'Dit account wordt dan alleen nog door het wachtwoord beschermd. Bevestig met uw wachtwoord om door te gaan.',
           disableFailed: 'Tweefactorauthenticatie kon niet worden uitgeschakeld',
           passwordPlaceholder: 'Huidig wachtwoord',
           enrollFailed: 'Instellen kon niet worden gestart',
@@ -1240,7 +1257,7 @@ const nl = {
           requireOff: 'Zet eerst de Authenticator-app aan',
           requiredTitle: 'Tweefactorauthenticatie is vereist',
           requiredDescription:
-            'Dit apparaat is ingesteld om een tweede factor te vereisen, maar uw account heeft er nog geen ingesteld. Stel die nu in om door te gaan.'
+            'Dit apparaat is ingesteld om een tweede factor te vereisen, maar dit account heeft er nog geen ingesteld. Stel die nu in om door te gaan.'
         }
       }
     },
@@ -1357,8 +1374,8 @@ const nl = {
       },
       uninstall: {
         confirmTitle: 'PicoClaw verwijderen',
-        confirmContent:
-          'Weet u zeker dat u PicoClaw wilt verwijderen? Hiermee worden het uitvoerbare bestand en alle configuratiebestanden verwijderd.',
+        confirmQuestion: 'PicoClaw verwijderen?',
+        confirmContent: 'Hiermee worden het programma en alle instellingen ervan verwijderd.',
         confirmOk: 'Verwijderen'
       },
       history: {
@@ -1368,8 +1385,8 @@ const nl = {
         emptyDescription: 'Eerdere PicoClaw sessies verschijnen hier.',
         loadFailed: 'Kan de sessiegeschiedenis niet laden',
         deleteFailed: 'Kan sessie niet verwijderen',
-        deleteConfirmTitle: 'Sessie verwijderen',
-        deleteConfirmContent: 'Weet u zeker dat u "{{title}}" wilt verwijderen?',
+        deleteConfirmTitle: 'Sessie verwijderen?',
+        deleteConfirmContent: '"{{title}}" verwijderen?',
         deleteConfirmOk: 'Verwijderen',
         messageCount_one: '{{count}} bericht',
         messageCount_other: '{{count}} berichten'

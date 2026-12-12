@@ -25,7 +25,7 @@ const id = {
       login: 'Masuk',
       placeholderUsername: 'Silakan masukkan nama pengguna',
       placeholderPassword: 'Silakan masukkan kata sandi',
-      placeholderPassword2: 'Silakan masukkan kata sandi lagi',
+      placeholderPassword2: 'Ulangi kata sandi',
       noEmptyUsername: 'Nama pengguna tidak boleh kosong',
       noEmptyPassword: 'Kata sandi tidak boleh kosong',
       invalidUser: 'Nama pengguna atau kata sandi tidak valid',
@@ -33,12 +33,11 @@ const id = {
       globalLocked: 'Sistem dalam perlindungan, silakan coba lagi nanti',
       error: 'Terjadi kesalahan tak terduga',
       changePassword: 'Ganti sandi',
-      changePasswordDesc: 'Untuk keamanan perangkat Anda, silakan ubah kata sandi masuk web',
+      changePasswordDesc: 'Untuk keamanan perangkat ini, silakan ubah kata sandi masuk web',
       differentPassword: 'Kata sandi tidak sesuai',
       illegalUsername: 'Nama pengguna mengandung karakter ilegal',
       illegalPassword:
         'Kata sandi harus minimal 8 karakter dan tidak boleh berisi tanda kutip atau garis miring',
-      forgetPassword: 'Lupa sandi',
       ok: 'Ok',
       cancel: 'Batalkan',
       loginButtonText: 'Masuk',
@@ -49,7 +48,7 @@ const id = {
       setupButtonText: 'Buat akun',
       tips: {
         noPasswordReset:
-          'Image ini tidak mendukung reset kata sandi dari tombol BOOT. Jika kata sandi hilang, tulis ulang kartu SD dan buat akun baru.',
+          'Kata sandi tidak dapat diatur ulang di sistem ini, bahkan dengan tombol BOOT. Jika Anda kehilangannya, tulis ulang kartu SD dan buat akun baru.',
         change: 'Ini akan mengubah kata sandi login web dan kata sandi root untuk login SSH'
       },
       placeholderCurrentPassword: 'Kata sandi saat ini',
@@ -75,7 +74,7 @@ const id = {
       success: 'Silakan periksa status jaringan langsung pada perangkat',
       failed: 'Operasi gagal, silakan coba lagi',
       invalidMode:
-        'Mode saat ini tidak mendukung pengaturan jaringan. Silakan buka perangkat Anda dan aktifkan mode konfigurasi Wi-Fi.',
+        'Mode saat ini tidak mendukung pengaturan jaringan. Silakan buka perangkat dan aktifkan mode konfigurasi Wi-Fi.',
       confirmBtn: 'Ok',
       finishBtn: 'Selesai',
       ap: {
@@ -97,7 +96,7 @@ const id = {
         'Aktifkan HTTPS di "Pengaturan > Jaringan > Layanan" untuk menggunakan mode ini',
       videoWebrtcBlockedByFirewall:
         'H.264 WebRTC dinonaktifkan dalam mode firewall Terbatas dan Paranoid',
-      transferRunningTitle: 'Transfer image sedang berlangsung',
+      transferRunningTitle: 'Ubah mode video?',
       transferRunningDesc:
         'Mengubah mode video akan memuat ulang halaman sehingga unggahan atau unduhan image yang sedang berjalan dibatalkan.',
       transferRunningOk: 'Ubah mode',
@@ -139,8 +138,7 @@ const id = {
       local: 'Keyboard seluler',
       virtual: 'Keyboard layar',
       readClipboard: 'Membaca dari papan klip',
-      clipboardPermissionDenied:
-        'Izin papan klip ditolak, izinkan akses papan klip di browser Anda',
+      clipboardPermissionDenied: 'Izin papan klip ditolak, izinkan akses papan klip di browser',
       clipboardReadError: 'Gagal membaca papan klip',
       dropdownEnglish: 'Bahasa Inggris',
       dropdownGerman: 'Bahasa Jerman',
@@ -160,11 +158,11 @@ const id = {
         captureTips:
           'Menangkap tombol tingkat sistem, seperti tombol Windows, memerlukan izin layar penuh',
         enterFullScreen: 'Beralih ke mode layar penuh',
-        removeConfirm: 'Apakah Anda yakin ingin menghapus pintasan ini?'
+        removeConfirm: 'Hapus pintasan ini?'
       },
       leaderKey: {
         title: 'Tombol Leader',
-        desc: 'Lewati batasan browser dan kirim pintasan sistem langsung ke host jarak jauh',
+        desc: 'Lewati batasan browser dan kirim pintasan sistem langsung ke host jarak jauh.',
         simultaneous: {
           title: 'Mode simultan',
           desc1: 'Tekan dan tahan tombol Leader, lalu tekan pintasan.',
@@ -218,12 +216,13 @@ const id = {
       resetHid: 'Setel ulang HID',
       hidOnly: {
         title: 'Mode HID-Only',
-        desc: 'Jika mouse atau keyboard berhenti merespons dan mereset HID tidak membantu, mungkin ada masalah kompatibilitas antara perangkat dan host.',
-        tip1: 'Mengaktifkan mode HID-Only akan melepas disk virtual dan jaringan virtual',
-        tip2: 'Dalam mode HID-Only, pemasangan image dinonaktifkan',
-        tip3: 'Perangkat akan otomatis reboot setelah berpindah mode',
+        enableDesc:
+          'Disk virtual dan jaringan virtual dimatikan, dan pemasangan gambar dinonaktifkan. Perangkat akan reboot untuk menerapkan mode.',
+        disableDesc: 'Perangkat akan reboot untuk menerapkan mode.',
         enable: 'Aktifkan mode HID-Only',
-        disable: 'Nonaktifkan mode HID-Only'
+        enableConfirmTitle: 'Aktifkan mode HID-Only?',
+        disable: 'Nonaktifkan mode HID-Only',
+        disableConfirmTitle: 'Nonaktifkan mode HID-Only?'
       }
     },
     image: {
@@ -241,18 +240,20 @@ const id = {
       mountDesc:
         'Di beberapa sistem, perlu mengeluarkan disk virtual pada host jarak jauh sebelum memasang gambar',
       diskOnWarn:
-        'Memasang image akan mematikan disk virtual, sehingga komputer tidak lagi dapat mengakses /data. Lanjutkan?',
+        'Memasang image akan mematikan disk virtual, sehingga komputer tidak lagi dapat mengakses /data.',
       diskOffWarn:
-        'Disk virtual sedang mati dan harus diaktifkan untuk memasang image. Perangkat USB pada komputer akan dienumerasi ulang. Lanjutkan?',
+        'Disk virtual mati, jadi memasang image akan menyalakannya. Komputer mendeteksi perangkat USB-nya lagi.',
       unmountFailed: 'Pelepasan gagal',
       unmountDesc:
         'Pada beberapa sistem, Anda perlu mengeluarkan secara manual dari host jarak jauh sebelum melepas gambar',
       forceEject: 'Paksa keluarkan',
+      forceEjectConfirmTitle: 'Paksa keluarkan gambar?',
       forceEjectConfirm:
-        'Host telah mengunci drive optik. Memaksa pengeluaran akan memutuskan perangkat USB virtual sesaat, sehingga keyboard dan mouse dapat terputus sebentar. Lanjutkan?',
+        'Host telah mengunci drive optik. Memaksa pengeluaran akan memutuskan perangkat USB virtual sesaat, sehingga keyboard dan mouse dapat terputus sebentar.',
       usbReconnect: 'Sambung ulang USB',
+      usbReconnectConfirmTitle: 'Sambung ulang USB?',
       usbReconnectConfirm:
-        'Sambungkan ulang gadget USB hanya jika host jarak jauh tidak mendeteksi perubahan media. Keyboard dan mouse mungkin terputus sebentar.',
+        'Gunakan hanya jika host tidak menyadari perubahan media. Keyboard dan mouse dapat terputus sebentar.',
       usbReconnectSuccess: 'USB tersambung ulang',
       usbReconnectFailed: 'Sambung ulang USB gagal',
       addImage: 'Tambah gambar',
@@ -264,10 +265,18 @@ const id = {
       download: 'Unduh',
       upload: 'Mengunggah',
       mountTitle: 'Pasang gambar',
+      mountConfirmTitle: 'Pasang gambar?',
       deleteTitle: 'Hapus gambar',
-      deleteConfirm: 'Apakah Anda yakin ingin menghapus gambar ini?',
+      deleteConfirm: 'Hapus gambar ini?',
       tips: {
         title: 'Cara mengunggah',
+        webNote:
+          'Disk virtual harus dimatikan. Dialog menawarkan untuk mematikannya jika sedang menyala.',
+        web1:
+          'Pilih Tambah gambar, lalu letakkan file di kotak atau klik kotak untuk memilih file.',
+        web2:
+          'Atau masukkan tautan untuk mengunduh image. Unduhan ISO jarak jauh harus aktif di Pengaturan > Pengguna > Preferensi. Checksum SHA-256 bersifat opsional dan memverifikasi unduhan.',
+        web3: 'Pilih Mengunggah atau Unduh. Transfer tetap berjalan jika Anda menutup dialog.',
         usb1: 'Hubungkan perangkat ke komputer Anda melalui USB.',
         usb2: 'Pastikan disk virtual telah terpasang di Pengaturan > Perangkat > Disk virtual.',
         usb3: 'Buka disk virtual di komputer Anda dan salin file gambar ke direktori root disk virtual.',
@@ -275,7 +284,7 @@ const id = {
         scp2: 'Buka terminal di komputer Anda dan gunakan perintah SCP untuk mengunggah file gambar ke direktori /data di perangkat.',
         scp3: 'Contoh: scp jalur-gambar-anda root@ip-perangkat-anda:/data',
         tfCard: 'Kartu SD',
-        tf1: 'Metode ini didukung di sistem linux',
+        tf1: 'Metode ini hanya berfungsi di Linux.',
         tf2: 'Ambil kartu SD dari perangkat. Pada versi FULL, bongkar casingnya terlebih dahulu.',
         tf3: 'Masukkan Kartu SD ke pembaca kartu dan hubungkan ke komputer Anda.',
         tf4: 'Salin berkas gambar ke direktori /data pada Kartu SD.',
@@ -288,14 +297,14 @@ const id = {
       run: 'Jalankan',
       runBackground: 'Jalankan di belakang',
       runFailed: 'Gagal menjalankan',
-      delDesc: 'Apakah Anda yakin ingin menghapus data ini?',
+      delDesc: 'Hapus file ini?',
       delete: 'Hapus',
       close: 'Tutup',
       unlockDesc:
         'Skrip berjalan sebagai root di perangkat. Masukkan kata sandi akun web untuk mengganti atau menjalankan skrip.',
-      unreviewedTitle: 'Skrip belum ditinjau',
+      unreviewedTitle: 'Jalankan skrip yang belum ditinjau?',
       unreviewedDesc:
-        'Skrip ini baru atau telah diganti sejak terakhir kali Anda menjalankannya. Siapa pun dengan sesi Anda bisa mengunggahnya, jadi lihat dulu di terminal sebelum menjalankannya sebagai root.',
+        'Skrip ini baru atau telah diganti sejak terakhir kali Anda menjalankannya. Siapa pun dengan sesi ini bisa mengunggahnya, jadi lihat dulu di terminal sebelum menjalankannya sebagai root.',
       terminalRequired:
         'Skrip memerlukan akses terminal web. Aktifkan terminal di pengaturan terlebih dahulu.'
     },
@@ -334,7 +343,7 @@ const id = {
       showAddress: 'Tampilkan alamat',
       showName: 'Tampilkan nama',
       rename: 'Ganti nama',
-      removeConfirm: 'Apakah Anda yakin ingin menghapus alamat ini?'
+      removeConfirm: 'Hapus alamat ini?'
     },
     download: {
       input: 'URL image jarak jauh',
@@ -344,7 +353,6 @@ const id = {
       diskShared: 'Matikan disk virtual untuk menggunakan unduhan image',
       mountedImage:
         'Image ini sedang di-mount, lepaskan mount-nya sebelum mengunggah berkas dengan nama yang sama',
-      diskOff: 'Matikan disk virtual',
       uploadbox: 'Letakkan file di sini atau klik untuk memilih',
       inputfile: 'File gambar',
       NoISO: 'Tidak ada image',
@@ -372,8 +380,8 @@ const id = {
       reset: 'Atur ulang',
       powerShort: 'Tombol daya: tekan sebentar',
       powerLong: 'Tombol daya: tekan lama',
-      resetConfirm: 'Jalankan operasi penyetelan ulang?',
-      powerConfirm: 'Jalankan operasi daya?',
+      resetConfirm: 'Tekan tombol reset?',
+      powerConfirm: 'Tekan tombol daya?',
       okBtn: 'Ya',
       cancelBtn: 'Tidak'
     },
@@ -402,7 +410,7 @@ const id = {
         languageDesc: 'Bahasa antarmuka',
         webTitle: 'Judul web',
         webTitleDesc: 'Judul yang ditampilkan di tab browser',
-        deviceWide: 'Berlaku untuk seluruh perangkat, bukan hanya akun Anda',
+        deviceWide: 'Berlaku untuk seluruh perangkat, bukan hanya akun ini',
         layoutMode: 'Tata letak antarmuka',
         layoutModeDesc: 'Gunakan tata letak ponsel/sentuh di browser ini',
         layoutAuto: 'Otomatis',
@@ -425,12 +433,12 @@ const id = {
           icons: 'Ikon submenu',
           terminalWarningTitle: 'Aktifkan terminal web?',
           terminalWarningDesc:
-            'Terminal membuka shell root melalui browser. Aktifkan hanya di jaringan tepercaya dan matikan setelah selesai.',
+            'Terminal memberi kendali penuh atas perangkat dari browser. Aktifkan hanya di jaringan tepercaya dan matikan setelah selesai.',
           terminalWarningConfirm: 'Aktifkan',
           remoteDownload: 'Unduh ISO jarak jauh',
           remoteDownloadWarningTitle: 'Aktifkan unduhan ISO jarak jauh?',
           remoteDownloadWarningDesc:
-            'Perangkat akan mengambil ISO dari URL dan menulisnya ke /data. Aktifkan hanya untuk URL tepercaya dan matikan setelah selesai.',
+            'Perangkat akan mengunduh ISO dari tautan dan menyimpannya ke /data. Aktifkan hanya untuk tautan tepercaya dan matikan setelah selesai.',
           remoteDownloadWarningConfirm: 'Aktifkan'
         }
       },
@@ -493,7 +501,7 @@ const id = {
           description: 'Gunakan file swap saat memori hampir habis',
           size: 'Ukuran swap',
           sizeDescription: 'Ukuran file swap',
-          tip: 'Mengaktifkan fitur ini dapat mempersingkat masa pakai kartu SD Anda'
+          tip: 'Mengaktifkan fitur ini dapat mempersingkat masa pakai kartu SD'
         },
         mouseJiggler: {
           title: 'Tikus jiggler',
@@ -508,7 +516,8 @@ const id = {
         },
         mdns: {
           description: 'Memungkinkan perangkat ini dijangkau lewat nama .local',
-          tip: 'Tidak diperlukan jika Anda terhubung lewat alamat IP atau DNS Anda sudah meresolusi nama host'
+          tip:
+            'Tidak diperlukan jika Anda terhubung lewat alamat IP atau DNS jaringan sudah meresolusi nama host'
         },
         hdmi: {
           description: 'Aktifkan keluaran HDMI/monitor',
@@ -518,16 +527,17 @@ const id = {
         hidOnly: 'Mode HID-Only',
         hidOnlyDesc:
           'Meningkatkan kompatibilitas dengan host jika mouse atau keyboard berhenti merespons',
-        hidOnlyTip: 'Perangkat virtual berhenti, hanya kontrol HID dasar yang tersisa',
+        hidOnlyTip: 'Perangkat virtual berhenti, hanya keyboard dan mouse yang tersisa',
         disk: 'Disk virtual',
         diskDesc: 'Pasang kartu SD pada host jarak jauh',
         diskLocked: 'Mati saat image terpasang, dan mengaktifkannya membatalkan pemasangan',
         diskEnable: 'Aktifkan disk virtual',
+        diskEnableConfirmTitle: 'Aktifkan disk virtual?',
         networkChange: 'Ubah jaringan virtual',
-        diskCancelMount:
-          'Mengaktifkan disk virtual akan membatalkan image yang terpasang. Lanjutkan?',
+        networkChangeConfirmTitle: 'Ubah jaringan virtual?',
+        diskCancelMount: 'Mengaktifkan disk virtual akan membatalkan image yang terpasang.',
         networkCancelMount:
-          'Mengubah jaringan virtual akan memulai ulang koneksi USB. Ini membatalkan image yang terpasang dan mengaktifkan disk virtual. Lanjutkan?',
+          'Mengubah jaringan virtual akan memulai ulang koneksi USB. Ini membatalkan image yang terpasang dan mengaktifkan disk virtual.',
         diskTransferRunning:
           'Transfer image sedang berjalan. Tunggu sampai selesai sebelum mengaktifkan disk virtual.',
         network: 'Jaringan virtual',
@@ -545,9 +555,9 @@ const id = {
           systemUpdate: 'Pembaruan sistem'
         },
         reboot: 'Mulai ulang',
-        rebootDesc: 'Apakah Anda yakin ingin me-reboot perangkat?',
+        rebootDesc: 'Reboot perangkat?',
         poweroff: 'Matikan',
-        poweroffDesc: 'Yakin ingin mematikan perangkat?'
+        poweroffDesc: 'Matikan perangkat?'
       },
       network: {
         title: 'IP & DNS',
@@ -558,18 +568,18 @@ const id = {
           description: 'Konfigurasi Wi-Fi',
           apMode: 'Mode AP aktif, sambungkan ke Wi-Fi dengan memindai kode QR',
           connect: 'Hubungkan Wi-Fi',
-          connectDesc1: 'Masukkan SSID jaringan dan kata sandi',
-          disconnect: 'Yakin ingin memutuskan jaringan?',
+          connectDesc1: 'Masukkan nama jaringan dan kata sandi.',
+          disconnect: 'Putuskan dari jaringan ini?',
           disconnectBtn: 'Putuskan',
           connected: 'Terhubung',
-          ssid: 'Nama',
+          ssid: 'Nama jaringan',
           password: 'Kata sandi',
           joinBtn: 'Gabung'
         },
         tls: {
           description: 'Sajikan antarmuka lewat HTTPS',
           tip: 'HTTPS dapat menambah latensi, terutama pada mode video MJPEG',
-          restartTitle: 'Server akan dimulai ulang',
+          restartTitle: 'Mulai ulang server?',
           restartDesc:
             'Perubahan protokol memulai ulang server. Browser akan beralih ke alamat baru setelah {{seconds}} detik:',
           restartOk: 'Terapkan dan mulai ulang',
@@ -597,7 +607,7 @@ const id = {
           editTitle: 'Ubah proxy tepercaya',
           editDescription: 'Tambahkan atau hapus proxy dari daftar',
           dialogDescription:
-            'Masukkan alamat setiap proxy terbalik seperti yang dilihat perangkat ini, atau rentang seperti 10.0.0.0/24. Proxy dalam daftar memberi tahu perangkat alamat dan protokol klien mana yang dipakai. Semua yang diteruskannya dipercaya, jadi cantumkan hanya proxy yang Anda kendalikan.'
+            'Masukkan setiap proxy terbalik seperti yang dilihat perangkat ini, berupa alamat atau rentang seperti 10.0.0.0/24. Perangkat memercayai apa yang dilaporkan proxy dalam daftar tentang klien, jadi daftarkan hanya proxy yang Anda kendalikan.'
         },
         certificate: {
           title: 'Sertifikat',
@@ -631,9 +641,9 @@ const id = {
             'Perangkat mengambil sertifikat dari Tailscale, yang dapat memakan waktu hingga satu menit. Jika permintaan gagal, sertifikat saat ini tetap dipakai.',
           applySelfSigned:
             'Perangkat kembali ke sertifikat tanda tangan sendiri miliknya. Peramban menampilkan peringatan.',
-          openTitle: 'Buka alamat baru',
+          openTitle: 'Buka alamat baru?',
           openDesc:
-            'Sertifikat sudah siap. Buka alamat di bawah dan masuk untuk mempertahankannya. Tanpa konfirmasi Anda dalam 3 menit, sertifikat sebelumnya kembali.',
+            'Sertifikat sudah siap. Buka alamat di bawah dan masuk untuk mempertahankannya. Tanpa konfirmasi dalam 3 menit, sertifikat sebelumnya kembali.',
           openOk: 'Buka',
           blockedClock: 'Sertifikat tidak dapat diminta sampai jam perangkat disinkronkan',
           blockedParanoid: "Mode firewall Paranoid memblokir sertifikat Tailscale dan Let's Encrypt",
@@ -779,7 +789,7 @@ const id = {
           },
           servers: {
             title: 'Server NTP',
-            description: 'Gunakan server publik bawaan, router lokal Anda, atau server NTP kustom',
+            description: 'Gunakan server publik bawaan, router lokal, atau server NTP kustom',
             useRouter: 'Gunakan router',
             useDefaults: 'Gunakan default',
             presets: 'Preset server',
@@ -817,25 +827,28 @@ const id = {
             httpsOnly: 'Hanya HTTPS'
           },
           moderate: {
-            apply: 'Beralih ke Sedang'
+            apply: 'Beralih ke Sedang',
+            confirmTitle: 'Beralih ke mode Sedang?',
+            confirmDesc:
+              'Hanya perangkat di jaringan lokal yang dapat membuka koneksi baru ke perangkat. Lalu lintas keluar tetap terbuka.'
           },
           restricted: {
-            enable: 'Aktifkan Terbatas',
-            confirmTitle: 'Aktifkan mode Terbatas?',
+            enable: 'Beralih ke Terbatas',
+            confirmTitle: 'Beralih ke mode Terbatas?',
             confirmDesc:
-              'Akses admin masuk akan dibatasi ke rentang private IPv4, IPv4 link-local/loopback, IPv6 link-local, atau IPv6 loopback untuk HTTPS dan SSH. Rentang sumber publik tidak diizinkan. DNS, NTP, syslog jarak jauh, pembaruan online, DHCP, koneksi yang sudah terbentuk, dan lalu lintas kontrol IPv6 penting keluar tetap tersedia. WebRTC/ICE UDP dan lalu lintas masuk/keluar lainnya akan diblokir.'
+              'Hanya perangkat di jaringan lokal yang dapat mengakses HTTPS dan SSH. DNS keluar, sinkronisasi waktu, log, dan pembaruan tetap berfungsi. WebRTC dan semua lalu lintas lain diblokir.'
           },
           paranoid: {
-            enable: 'Aktifkan Paranoid',
-            confirmTitle: 'Aktifkan mode Paranoid?',
+            enable: 'Beralih ke Paranoid',
+            confirmTitle: 'Beralih ke mode Paranoid?',
             confirmDesc:
-              'Hanya akses HTTPS dari rentang private IPv4, IPv4 link-local/loopback, IPv6 link-local, atau IPv6 loopback yang tetap tersedia. SSH, HTTP, mDNS, NTP, unduhan GitHub, dan lalu lintas lain diblokir kecuali DHCP/kontrol IPv6 minimal.'
+              'Hanya HTTPS dari jaringan lokal yang tetap terbuka. SSH, pembaruan online, dan semua lalu lintas lain diblokir.'
           },
           baseline: {
             apply: 'Beralih ke Dasar',
-            confirmTitle: 'Beralih ke mode Dasar terbuka?',
+            confirmTitle: 'Beralih ke mode Dasar?',
             confirmDesc:
-              'Layanan firewall tetap aktif, tetapi pembatasan rentang sumber khusus lokal dihapus. Rentang sumber publik dapat menjangkau layanan perangkat yang terbuka jika jaringan merutekannya.'
+              'Firewall tetap aktif, tetapi siapa pun yang dapat menjangkau perangkat melalui jaringan dapat terhubung ke layanannya.'
           },
           publicHttps: {
             title: 'Akses web publik',
@@ -1007,7 +1020,7 @@ const id = {
       },
       tailscale: {
         title: 'Tailscale',
-        enableDesc: 'Akses KVM ini melalui jaringan Tailscale Anda',
+        enableDesc: 'Akses KVM ini melalui jaringan Tailscale',
         service: 'Layanan',
         performance: 'Kinerja',
         memory: {
@@ -1026,9 +1039,9 @@ const id = {
         bootTitle: 'Mulai otomatis layanan',
         stop: 'Hentikan Tailscale?',
         bootDesc: 'Memulai Tailscale sekarang dan setiap kali perangkat boot, mematikan ini menghentikannya',
-        stopConfirm: 'Layanan akan dihentikan dan tidak dimulai otomatis. KVM ini tidak lagi dapat dijangkau melalui jaringan Tailscale Anda.',
+        stopConfirm:
+          'Layanan akan dihentikan dan tidak dimulai otomatis. KVM ini tidak lagi dapat dijangkau melalui jaringan Tailscale.',
         startTimeout: 'Tailscale terlalu lama dimulai, periksa lagi sebentar lagi',
-        loading: 'Memuat...',
         notInstall: 'Tailscale belum dipasang',
         install: 'Memasang',
         installing: 'Memasangkan',
@@ -1041,8 +1054,7 @@ const id = {
         upTailscaled: 'Unggah tailscaled ke direktori /usr/sbin/ di perangkat',
         refresh: 'Segarkan halaman ini',
         notRunning: 'Tailscale tidak berjalan. Aktifkan "Mulai otomatis layanan" untuk memulainya.',
-        notLogin:
-          'Perangkat belum ditautkan. Masuk untuk menautkannya ke akun Anda.',
+        notLogin: 'Perangkat belum ditautkan. Masuk untuk menautkannya ke akun Tailscale Anda.',
         urlPeriod: 'Url ini berlaku selama 10 menit',
         loginAt: 'Login di',
         login: 'Masuk',
@@ -1051,9 +1063,9 @@ const id = {
         deviceIP: 'IP perangkat',
         account: 'Akun',
         logout: 'Keluar',
-        logoutDesc: 'Apakah Anda yakin ingin logout?',
+        logoutDesc: 'Logout dari Tailscale?',
         uninstall: 'Copot pemasangan',
-        uninstallDesc: 'Apakah Anda yakin ingin menghapus instalan Tailscale?',
+        uninstallDesc: 'Hapus instalan Tailscale?',
         okBtn: 'Ya',
         cancelBtn: 'Tidak'
       },
@@ -1100,11 +1112,10 @@ const id = {
           installFailed: 'Instalasi gagal',
           installConfirmTitle: 'Instal pembaruan sistem?',
           installConfirmDesc:
-            'Ini akan mengganti file sistem dasar dari bundel terverifikasi. Reboot akan diperlukan.',
+            'File sistem akan diganti dengan paket yang sudah diverifikasi. Perlu memulai ulang.',
           rawInstallConfirmDesc:
-            'Bundel terverifikasi ini akan menulis image raw boot/rootfs ke partisi kartu SD dan reboot otomatis. Penulisan dapat memakan beberapa menit; pastikan daya tetap tersambung.',
-          rawInstallWarning:
-            'Tidak ada rollback otomatis untuk pembaruan partisi raw. Jika boot gagal, pulihkan kartu SD secara manual.',
+            'Sistem akan ditulis ke kartu SD lalu perangkat dimulai ulang. Prosesnya butuh beberapa menit, jadi biarkan daya tetap terhubung.',
+          rawInstallWarning: 'Tidak ada pemulihan otomatis. Jika boot gagal, tulis ulang kartu SD.',
           rawWaitTitle: 'Menginstal pembaruan sistem',
           rawWaitWriting: 'Menulis sistem baru ke kartu SD',
           rawWaitRestarting:
@@ -1120,7 +1131,7 @@ const id = {
           rollbackFailed: 'Rollback gagal',
           rollbackConfirmTitle: 'Rollback pembaruan sistem?',
           rollbackConfirmDesc:
-            'Ini akan memulihkan file dari cadangan pembaruan sistem terbaru. Reboot akan diperlukan.',
+            'File sistem akan dipulihkan dari cadangan terbaru. Perlu memulai ulang.',
           stagedDesc:
             'Pembaruan sistem sudah diunduh dan diverifikasi, Anda dapat memasangnya sekarang',
           refresh: 'Segarkan',
@@ -1153,7 +1164,7 @@ const id = {
           invalidFile: 'Pilih paket berakhiran .tar atau .tar.gz.',
           diskTitle: 'Matikan disk virtual?',
           diskWarn:
-            'Paket disimpan di /data, yang bersifat hanya-baca selama disk virtual menyala. Setelah dimatikan, komputer tidak lagi dapat mengakses /data. Lanjutkan?',
+            'Paket disimpan di /data, yang bersifat hanya-baca selama disk virtual menyala. Setelah dimatikan, komputer tidak lagi dapat mengakses /data.',
           uploading: 'Mengunggah',
           verifying: 'Memverifikasi dan menyiapkan paket',
           keyTitle: 'Kunci publik',
@@ -1174,7 +1185,7 @@ const id = {
         passwordDesc: 'Ubah kata sandi yang digunakan untuk masuk ke antarmuka web',
         updateBtn: 'Ubah',
         logoutBtn: 'Keluar',
-        logoutDesc: 'Apakah Anda yakin ingin logout?',
+        logoutDesc: 'Logout?',
         okBtn: 'Ya',
         cancelBtn: 'Tidak',
         session: {
@@ -1196,7 +1207,7 @@ const id = {
           continue: 'Lanjutkan',
           disableTitle: 'Nonaktifkan autentikasi dua faktor?',
           disableDescription:
-            'Akun Anda hanya akan dilindungi oleh kata sandi. Konfirmasi dengan kata sandi Anda untuk melanjutkan.',
+            'Akun ini hanya akan dilindungi oleh kata sandi. Konfirmasi dengan kata sandi Anda untuk melanjutkan.',
           disableFailed: 'Tidak dapat menonaktifkan autentikasi dua faktor',
           passwordPlaceholder: 'Kata sandi saat ini',
           enrollFailed: 'Tidak dapat memulai penyiapan',
@@ -1231,7 +1242,7 @@ const id = {
           requireOff: 'Aktifkan aplikasi autentikator terlebih dahulu',
           requiredTitle: 'Autentikasi dua faktor diwajibkan',
           requiredDescription:
-            'Perangkat ini dikonfigurasi untuk mewajibkan faktor kedua, tetapi akun Anda belum menyiapkannya. Siapkan sekarang untuk melanjutkan.'
+            'Perangkat ini dikonfigurasi untuk mewajibkan faktor kedua, tetapi akun ini belum menyiapkannya. Siapkan sekarang untuk melanjutkan.'
         }
       }
     },
@@ -1348,8 +1359,8 @@ const id = {
       },
       uninstall: {
         confirmTitle: 'Copot pemasangan PicoClaw',
-        confirmContent:
-          'Apakah Anda yakin ingin menghapus instalan PicoClaw? Ini akan menghapus semua file yang dapat dieksekusi dan konfigurasi.',
+        confirmQuestion: 'Copot pemasangan PicoClaw?',
+        confirmContent: 'Ini menghapus program dan semua pengaturannya.',
         confirmOk: 'Copot pemasangan'
       },
       history: {
@@ -1359,8 +1370,8 @@ const id = {
         emptyDescription: 'Sesi PicoClaw sebelumnya akan muncul di sini.',
         loadFailed: 'Gagal memuat riwayat sesi',
         deleteFailed: 'Gagal menghapus sesi',
-        deleteConfirmTitle: 'Hapus sesi',
-        deleteConfirmContent: 'Apakah Anda yakin ingin menghapus "{{title}}"?',
+        deleteConfirmTitle: 'Hapus sesi?',
+        deleteConfirmContent: 'Hapus "{{title}}"?',
         deleteConfirmOk: 'Hapus',
         messageCount_other: '{{count}} pesan'
       },

@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Alert } from 'antd';
-import { LoaderCircleIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import * as api from '@/api/extensions/tailscale.ts';
@@ -28,13 +27,10 @@ export const Tailscale = ({ setIsLocked }: TailscaleProps) => {
   const { t } = useTranslation();
 
   const [status, setStatus] = useState<Status>();
-  const { status: loadStatus, reload } = useSettingsLoadState(api.getStatus, (rsp) =>
-    setStatus(rsp.data)
-  );
-  const isLoading = loadStatus === 'loading';
+  const { reload } = useSettingsLoadState(api.getStatus, (rsp) => setStatus(rsp.data));
   const isInstalled = !!status && status.state !== 'notInstall';
 
-  // After the tunnel is switched, read the status without the page spinner. The daemon reports
+  // After the tunnel is switched, read the status without reloading the page state. The daemon reports
   // an in-between state for a moment, so wait for the expected one.
   async function refreshStatus(expected: State) {
     for (let i = 0; i < POLL_ATTEMPTS; i++) {
@@ -52,49 +48,40 @@ export const Tailscale = ({ setIsLocked }: TailscaleProps) => {
     <>
       <PageHeader title={t('settings.tailscale.title')} />
 
-      {isLoading ? (
-        <div className="flex w-full items-center justify-center gap-2 pt-5 text-neutral-500">
-          <LoaderCircleIcon className="animate-spin" size={16} />
-          <span>{t('settings.tailscale.loading')}</span>
-        </div>
-      ) : (
-        <div className="flex min-w-0 flex-col gap-6">
-          {status?.state === 'notInstall' && (
-            <Install setIsLocked={setIsLocked} onSuccess={reload} />
-          )}
+      <div className="flex min-w-0 flex-col gap-6">
+        {status?.state === 'notInstall' && <Install setIsLocked={setIsLocked} onSuccess={reload} />}
 
-          {status?.state === 'notRunning' && (
-            <Alert type="info" showIcon title={t('settings.tailscale.notRunning')} />
-          )}
+        {status?.state === 'notRunning' && (
+          <Alert type="info" showIcon title={t('settings.tailscale.notRunning')} />
+        )}
 
-          {status?.state === 'notLogin' && (
-            <Alert type="info" showIcon title={t('settings.tailscale.notLogin')} />
-          )}
+        {status?.state === 'notLogin' && (
+          <Alert type="info" showIcon title={t('settings.tailscale.notLogin')} />
+        )}
 
-          {isInstalled && <Device status={status} onSuccess={reload} onSwitched={refreshStatus} />}
+        {isInstalled && <Device status={status} onSuccess={reload} onSwitched={refreshStatus} />}
 
-          {isInstalled && (
-            <>
-              <SectionDivider />
+        {isInstalled && (
+          <>
+            <SectionDivider />
 
-              <Service enabled={status.state !== 'notRunning'} onSuccess={reload} />
+            <Service enabled={status.state !== 'notRunning'} onSuccess={reload} />
 
-              <SectionDivider />
+            <SectionDivider />
 
-              <SettingSection title={t('settings.tailscale.performance')}>
-                <Memory />
-                <Swap />
-              </SettingSection>
+            <SettingSection title={t('settings.tailscale.performance')}>
+              <Memory />
+              <Swap />
+            </SettingSection>
 
-              <SectionDivider />
+            <SectionDivider />
 
-              <div className="flex flex-wrap justify-end gap-2">
-                <Uninstall onSuccess={reload} />
-              </div>
-            </>
-          )}
-        </div>
-      )}
+            <div className="flex flex-wrap justify-end gap-2">
+              <Uninstall onSuccess={reload} />
+            </div>
+          </>
+        )}
+      </div>
     </>
   );
 };

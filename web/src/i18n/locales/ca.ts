@@ -25,7 +25,7 @@ const ca = {
       login: 'Inici de sessió',
       placeholderUsername: "Nom d'usuari",
       placeholderPassword: 'Contrasenya',
-      placeholderPassword2: 'Torna a introduir la contrasenya',
+      placeholderPassword2: 'Repeteix la contrasenya',
       noEmptyUsername: "Cal introduir el nom d'usuari",
       noEmptyPassword: 'Cal introduir la contrasenya',
       invalidUser: "Nom d'usuari o contrasenya invàlids",
@@ -38,7 +38,6 @@ const ca = {
       illegalUsername: "El nom d'usuari conté caràcters no permesos",
       illegalPassword:
         'La contrasenya ha de tenir almenys 8 caràcters i no pot contenir cometes ni barres',
-      forgetPassword: 'Has oblidat la contrasenya',
       ok: "D'acord",
       cancel: 'Cancel·la',
       loginButtonText: 'Inicia sessió',
@@ -50,7 +49,7 @@ const ca = {
       setupButtonText: 'Crea el compte',
       tips: {
         noPasswordReset:
-          'Aquesta imatge no admet restablir la contrasenya amb el botó BOOT. Si es perd la contrasenya, torna a gravar la targeta SD i crea un compte nou.',
+          'Les contrasenyes no es poden restablir en aquest sistema, ni tan sols amb el botó BOOT. Si perds la teva, torna a gravar la targeta SD i crea un compte nou.',
         change: "Això canviarà la contrasenya d'inici de sessió web i la contrasenya root per a l'inici de sessió SSH"
       },
       placeholderCurrentPassword: 'Contrasenya actual',
@@ -76,7 +75,7 @@ const ca = {
       success: "Comprova l'estat de la xarxa del dispositiu i visita la nova adreça IP",
       failed: "L'operació ha fallat, torna-ho a intentar",
       invalidMode:
-        'El mode actual no admet la configuració de xarxa. Ves al teu dispositiu i activa el mode de configuració Wi-Fi.',
+        'El mode actual no admet la configuració de xarxa. Ves al dispositiu i activa el mode de configuració Wi-Fi.',
       confirmBtn: "D'acord",
       finishBtn: 'Fet',
       ap: {
@@ -97,7 +96,7 @@ const ca = {
       videoDirectTips: 'Activa HTTPS a "Configuració > Xarxa > Serveis" per utilitzar aquest mode',
       videoWebrtcBlockedByFirewall:
         'H.264 WebRTC està desactivat en els modes de tallafoc Restringit i Paranoic',
-      transferRunningTitle: "Transferència d'imatge en curs",
+      transferRunningTitle: 'Vols canviar el mode de vídeo?',
       transferRunningDesc:
         "En canviar el mode de vídeo es recarrega la pàgina, cosa que cancel·la la pujada o descàrrega d'imatge en curs.",
       transferRunningOk: 'Canvia el mode',
@@ -160,11 +159,12 @@ const ca = {
         captureTips:
           'Capturar tecles del sistema, com la tecla Windows, requereix permís de pantalla completa',
         enterFullScreen: 'Canvia el mode de pantalla completa',
-        removeConfirm: 'Estàs segur que vols treure aquesta drecera?'
+        removeConfirm: 'Vols treure aquesta drecera?'
       },
       leaderKey: {
         title: 'Tecla líder',
-        desc: "Evita les restriccions del navegador i envia dreceres del sistema directament a l'amfitrió remot",
+        desc:
+          "Evita les restriccions del navegador i envia dreceres del sistema directament a l'amfitrió remot.",
         simultaneous: {
           title: 'Mode simultani',
           desc1: 'Mantén premuda la tecla líder i prem la drecera.',
@@ -218,12 +218,13 @@ const ca = {
       resetHid: 'Restablir HID',
       hidOnly: {
         title: 'Mode HID-Only',
-        desc: "Si el ratolí o el teclat deixen de respondre i restablir el HID no ajuda, pot ser un problema de compatibilitat entre el dispositiu i l'amfitrió.",
-        tip1: 'En activar el mode HID-Only es desmuntaran el disc virtual i la xarxa virtual',
-        tip2: "En el mode HID-Only, el muntatge d'imatges està desactivat",
-        tip3: 'El dispositiu es reiniciarà automàticament en canviar de mode',
+        enableDesc:
+          "El disc virtual i la xarxa virtual s'apaguen i el muntatge d'imatges queda desactivat. El dispositiu es reinicia per aplicar el mode.",
+        disableDesc: 'El dispositiu es reinicia per aplicar el mode.',
         enable: 'Activa el mode HID-Only',
-        disable: 'Desactiva el mode HID-Only'
+        enableConfirmTitle: 'Vols activar el mode HID-Only?',
+        disable: 'Desactiva el mode HID-Only',
+        disableConfirmTitle: 'Vols desactivar el mode HID-Only?'
       }
     },
     image: {
@@ -240,18 +241,20 @@ const ca = {
       mountFailed: 'Error en muntar',
       mountDesc: 'En alguns sistemes cal expulsar el disc virtual abans de muntar la imatge',
       diskOnWarn:
-        "Muntar la imatge desactiva el disc virtual, de manera que l'ordinador ja no pot accedir a /data. Vols continuar?",
+        "Muntar la imatge desactiva el disc virtual, de manera que l'ordinador ja no pot accedir a /data.",
       diskOffWarn:
-        "El disc virtual està desactivat i cal activar-lo per muntar la imatge. Els dispositius USB de l'ordinador es tornaran a enumerar. Vols continuar?",
+        "El disc virtual està apagat, així que muntar la imatge l'activa. L'ordinador torna a detectar els seus dispositius USB.",
       unmountFailed: "No s'ha pogut desmuntar",
       unmountDesc:
         "En alguns sistemes, cal expulsar manualment de l'amfitrió remot abans de desmuntar la imatge",
       forceEject: "Força l'expulsió",
+      forceEjectConfirmTitle: "Vols forçar l'expulsió de la imatge?",
       forceEjectConfirm:
-        "L'amfitrió ha bloquejat la unitat òptica. Forçar l'expulsió desconnecta el dispositiu USB virtual durant un moment, de manera que el teclat i el ratolí poden desconnectar-se breument. Vols continuar?",
+        "L'amfitrió ha bloquejat la unitat òptica. Forçar l'expulsió desconnecta el dispositiu USB virtual durant un moment, de manera que el teclat i el ratolí poden desconnectar-se breument.",
       usbReconnect: 'Reconnecta USB',
+      usbReconnectConfirmTitle: "Vols reconnectar l'USB?",
       usbReconnectConfirm:
-        'Reconnecta el gadget USB només si el host remot no ha detectat el canvi de mitjà. El teclat i el ratolí es poden desconnectar breument.',
+        "Fes-ho servir només si l'amfitrió no ha detectat el canvi de suport. El teclat i el ratolí poden desconnectar-se breument.",
       usbReconnectSuccess: 'USB reconnectat',
       usbReconnectFailed: "No s'ha pogut reconnectar USB",
       addImage: 'Afegeix una imatge',
@@ -263,10 +266,17 @@ const ca = {
       download: 'Baixa',
       upload: 'Puja',
       mountTitle: 'Munta la imatge',
+      mountConfirmTitle: 'Vols muntar la imatge?',
       deleteTitle: 'Esborra la imatge',
-      deleteConfirm: 'Estàs segur que vols suprimir aquesta imatge?',
+      deleteConfirm: 'Vols suprimir aquesta imatge?',
       tips: {
         title: 'Com pujar imatges',
+        webNote: "El disc virtual ha d'estar apagat. El diàleg ofereix apagar-lo si està activat.",
+        web1:
+          'Selecciona Afegeix una imatge i deixa anar un fitxer a la caixa o fes-hi clic per triar-ne un.',
+        web2:
+          "O introdueix un enllaç per baixar la imatge. La descàrrega remota d'ISO ha d'estar activada a Configuració > Usuari > Preferències. La suma de verificació SHA-256 és opcional i comprova la descàrrega.",
+        web3: 'Selecciona Puja o Baixa. La transferència continua si tanques el diàleg.',
         usb1: 'Connecta el dispositiu al teu ordinador via USB.',
         usb2: "Assegura't que el disc virtual està muntat a Configuració > Dispositiu > Disc virtual.",
         usb3: "Obre el disc virtual i copia la imatge a l'arrel.",
@@ -274,7 +284,7 @@ const ca = {
         scp2: 'Obre un terminal i usa SCP per pujar la imatge al directori /data del dispositiu.',
         scp3: 'Exemple: scp ruta-de-la-imatge root@ip-del-dispositiu:/data',
         tfCard: 'Targeta SD',
-        tf1: 'Mètode disponible a sistemes GNU/Linux',
+        tf1: 'Aquest mètode només funciona a Linux.',
         tf2: 'Extreu la targeta SD del dispositiu. A la versió FULL, obre primer la carcassa.',
         tf3: "Introdueix la targeta en un lector i connecta'l a l'ordinador.",
         tf4: 'Copia la imatge al directori /data de la targeta.',
@@ -287,14 +297,14 @@ const ca = {
       run: 'Executa',
       runBackground: 'Executa en segon pla',
       runFailed: "Error en l'execució",
-      delDesc: 'Estàs segur que vols eliminar aquest fitxer?',
+      delDesc: 'Vols eliminar aquest fitxer?',
       delete: 'Esborra',
       close: 'Tanca',
       unlockDesc:
         "Els scripts s'executen com a root al dispositiu. Introduïu la contrasenya del compte web per substituir-ne o executar-ne un.",
-      unreviewedTitle: 'Script sense revisar',
+      unreviewedTitle: "Vols executar l'script sense revisar?",
       unreviewedDesc:
-        "Aquest script és nou o s'ha substituït des de l'última vegada que el vau executar. Qualsevol persona amb la vostra sessió podria haver-lo pujat, així que reviseu-lo al terminal abans d'executar-lo com a root.",
+        "Aquest script és nou o s'ha substituït des de l'última vegada que el vau executar. Qualsevol persona amb aquesta sessió podria haver-lo pujat, així que reviseu-lo al terminal abans d'executar-lo com a root.",
       terminalRequired:
         'Els scripts necessiten accés al terminal web. Activeu primer el terminal a la configuració.'
     },
@@ -333,7 +343,7 @@ const ca = {
       showAddress: "Mostra l'adreça",
       showName: 'Mostra el nom',
       rename: 'Canvia el nom',
-      removeConfirm: 'Estàs segur que vols treure aquesta adreça?'
+      removeConfirm: 'Vols treure aquesta adreça?'
     },
     download: {
       input: 'URL de la imatge remota',
@@ -343,7 +353,6 @@ const ca = {
       diskShared: "Apaga el disc virtual per fer servir la descàrrega d'imatges",
       mountedImage:
         'Aquesta imatge està muntada, desmunta-la abans de pujar un fitxer amb el mateix nom',
-      diskOff: 'Apaga el disc virtual',
       uploadbox: 'Deixa anar el fitxer aquí o fes clic per seleccionar-lo',
       inputfile: "Fitxer d'imatge",
       NoISO: 'Cap imatge',
@@ -372,8 +381,8 @@ const ca = {
       reset: 'Reinicia',
       powerShort: "Botó d'engegada: clic curt",
       powerLong: "Botó d'engegada: clic llarg",
-      resetConfirm: 'Vols realment reiniciar?',
-      powerConfirm: 'Vols realment encendre/apagar?',
+      resetConfirm: 'Vols prémer el botó de reinici?',
+      powerConfirm: "Vols prémer el botó d'engegada?",
       okBtn: 'Sí',
       cancelBtn: 'No'
     },
@@ -401,7 +410,7 @@ const ca = {
         languageDesc: 'Idioma de la interfície',
         webTitle: 'Títol web',
         webTitleDesc: 'Títol que es mostra a la pestanya del navegador',
-        deviceWide: 'S\'aplica a tot el dispositiu, no només al teu compte',
+        deviceWide: "S'aplica a tot el dispositiu, no només a aquest compte",
         layoutMode: 'Disseny de la interfície',
         layoutModeDesc: 'Utilitza el disseny de mòbil/tàctil en aquest navegador',
         layoutAuto: 'Automàtic',
@@ -424,12 +433,12 @@ const ca = {
           icons: 'Icones del submenú',
           terminalWarningTitle: 'Vols activar el terminal web?',
           terminalWarningDesc:
-            "El terminal obre una shell root al navegador. Activa'l només en una xarxa de confiança i desactiva'l en acabar.",
+            "El terminal dona control total del dispositiu des del navegador. Activa'l només en una xarxa de confiança i desactiva'l quan acabis.",
           terminalWarningConfirm: 'Activa',
           remoteDownload: 'Descarrega ISO remota',
           remoteDownloadWarningTitle: "Vols activar la descàrrega remota d'ISO?",
           remoteDownloadWarningDesc:
-            "El dispositiu baixarà una ISO des d'un URL i l'escriurà a /data. Activa'l només per a URL de confiança i desactiva'l en acabar.",
+            "El dispositiu baixarà una ISO d'un enllaç i la desarà a /data. Activa-ho només per a enllaços de confiança i desactiva-ho quan acabis.",
           remoteDownloadWarningConfirm: 'Activa'
         }
       },
@@ -507,7 +516,8 @@ const ca = {
         },
         mdns: {
           description: 'Permet accedir a aquest dispositiu pel seu nom .local',
-          tip: "No cal si et connectes per adreça IP o si el teu DNS ja resol el nom d'amfitrió"
+          tip:
+            "No cal si et connectes per adreça IP o si el DNS de la xarxa ja resol el nom d'amfitrió"
         },
         hdmi: {
           description: 'Activa la sortida HDMI',
@@ -518,16 +528,18 @@ const ca = {
         hidOnly: 'Mode HID-Only',
         hidOnlyDesc:
           "Millora la compatibilitat amb l'amfitrió si el ratolí o el teclat deixen de respondre",
-        hidOnlyTip: "Els dispositius virtuals s'aturen i només queda el control HID bàsic",
+        hidOnlyTip: "Els dispositius virtuals s'aturen i només queden el teclat i el ratolí",
         disk: 'Disc virtual',
         diskDesc: 'Munta la targeta SD al dispositiu remot',
         diskLocked:
           'Desactivat mentre hi ha una imatge muntada, i activar-lo cancel·la el muntatge',
         diskEnable: 'Activa el disc virtual',
+        diskEnableConfirmTitle: 'Vols activar el disc virtual?',
         networkChange: 'Canvia la xarxa virtual',
-        diskCancelMount: 'Activar el disc virtual cancel·la la imatge muntada. Vols continuar?',
+        networkChangeConfirmTitle: 'Vols canviar la xarxa virtual?',
+        diskCancelMount: 'Activar el disc virtual cancel·la la imatge muntada.',
         networkCancelMount:
-          'Canviar la xarxa virtual reinicia la connexió USB. Això cancel·la la imatge muntada i activa el disc virtual. Vols continuar?',
+          'Canviar la xarxa virtual reinicia la connexió USB. Això cancel·la la imatge muntada i activa el disc virtual.',
         diskTransferRunning:
           "Hi ha una transferència d'imatge en curs. Espera que acabi abans d'activar el disc virtual.",
         network: 'Xarxa virtual',
@@ -545,9 +557,9 @@ const ca = {
           systemUpdate: 'Actualització del sistema'
         },
         reboot: 'Reinicia',
-        rebootDesc: 'Segur que vols reiniciar el dispositiu?',
+        rebootDesc: 'Vols reiniciar el dispositiu?',
         poweroff: 'Apaga',
-        poweroffDesc: 'Segur que vols apagar el dispositiu?'
+        poweroffDesc: 'Vols apagar el dispositiu?'
       },
       network: {
         title: 'IP & DNS',
@@ -558,18 +570,18 @@ const ca = {
           description: 'Configura la xarxa Wi-Fi',
           apMode: "El mode AP està activat; connecta't al Wi-Fi escanejant el codi QR",
           connect: "Connecta't a Wi-Fi",
-          connectDesc1: 'Introdueix el SSID i la contrasenya de la xarxa',
-          disconnect: 'Segur que vols desconnectar la xarxa?',
+          connectDesc1: 'Introdueix el nom i la contrasenya de la xarxa.',
+          disconnect: "Vols desconnectar-te d'aquesta xarxa?",
           disconnectBtn: 'Desconnecta',
           connected: 'Connectat',
-          ssid: 'Nom',
+          ssid: 'Nom de la xarxa',
           password: 'Contrasenya',
           joinBtn: 'Connecta'
         },
         tls: {
           description: 'Serveix la interfície per HTTPS',
           tip: 'HTTPS pot afegir latència, sobretot en el mode de vídeo MJPEG',
-          restartTitle: 'El servidor es reiniciarà',
+          restartTitle: 'Vols reiniciar el servidor?',
           restartDesc:
             'El canvi de protocol reinicia el servidor. El navegador canviarà a la nova adreça al cap de {{seconds}} segons:',
           restartOk: 'Aplica i reinicia',
@@ -597,7 +609,7 @@ const ca = {
           editTitle: 'Edita els servidors intermediaris de confiança',
           editDescription: 'Afegeix o elimina servidors intermediaris de la llista',
           dialogDescription:
-            "Introdueix l'adreça de cada servidor intermediari invers tal com la veu aquest dispositiu, o un interval com 10.0.0.0/24. Un servidor de la llista diu al dispositiu quina adreça i quin protocol de client ha d'usar. Es creu tot el que reenvia, així que llista només servidors intermediaris que controles."
+            'Introdueix cada servidor intermediari invers tal com el veu aquest dispositiu, per adreça o per interval, com ara 10.0.0.0/24. El dispositiu es refia del que un servidor de la llista informa sobre el client, així que indica només els que controles.'
         },
         certificate: {
           title: 'Certificat',
@@ -630,9 +642,9 @@ const ca = {
             'El dispositiu obté un certificat de Tailscale, cosa que pot trigar fins a un minut. Si la sol·licitud falla, el certificat actual continua en ús.',
           applySelfSigned:
             'El dispositiu torna al seu propi certificat autosignat. Els navegadors mostren un avís.',
-          openTitle: "Obre l'adreça nova",
+          openTitle: "Vols obrir l'adreça nova?",
           openDesc:
-            "El certificat està a punt. Obriu l'adreça de sota i inicieu la sessió per mantenir-lo. Sense la vostra confirmació en 3 minuts, torna el certificat anterior.",
+            "El certificat està a punt. Obriu l'adreça de sota i inicieu la sessió per mantenir-lo. Sense confirmació en 3 minuts, torna el certificat anterior.",
           openOk: 'Obre',
           blockedClock:
             'Els certificats no es poden sol·licitar fins que el rellotge del dispositiu estigui sincronitzat',
@@ -781,7 +793,7 @@ const ca = {
           servers: {
             title: 'Servidors NTP',
             description:
-              'Fes servir els servidors públics per defecte, el teu encaminador local o servidors NTP personalitzats',
+              'Fes servir els servidors públics per defecte, un encaminador local o servidors NTP personalitzats',
             useRouter: 'Fes servir encaminador',
             useDefaults: 'Fes servir valors per defecte',
             presets: 'Predefinits de servidors',
@@ -819,25 +831,28 @@ const ca = {
             httpsOnly: 'Només HTTPS'
           },
           moderate: {
-            apply: 'Canvia a Moderat'
+            apply: 'Canvia a Moderat',
+            confirmTitle: 'Vols canviar al mode Moderat?',
+            confirmDesc:
+              'Només els dispositius de la xarxa local poden obrir connexions noves amb el dispositiu. El trànsit de sortida continua obert.'
           },
           restricted: {
-            enable: 'Activa Restringit',
-            confirmTitle: 'Vols activar el mode Restringit?',
+            enable: 'Canvia a Restringit',
+            confirmTitle: 'Vols canviar al mode Restringit?',
             confirmDesc:
-              "L'accés administratiu entrant quedarà limitat als rangs private IPv4, IPv4 link-local/loopback, IPv6 link-local o IPv6 loopback per a HTTPS i SSH. Els rangs públics no estan permesos. DNS, NTP, syslog remot, actualitzacions online, DHCP, connexions establertes i trànsit essencial IPv6 de sortida romandran disponibles. WebRTC/ICE UDP i la resta de trànsit entrant/sortint quedaran bloquejats."
+              "Només els dispositius de la xarxa local poden accedir a HTTPS i SSH. El DNS, la sincronització de l'hora, els registres i les actualitzacions de sortida continuen funcionant. WebRTC i la resta del trànsit queden bloquejats."
           },
           paranoid: {
-            enable: 'Activa Paranoic',
-            confirmTitle: 'Vols activar el mode Paranoic?',
+            enable: 'Canvia a Paranoic',
+            confirmTitle: 'Vols canviar al mode Paranoic?',
             confirmDesc:
-              "Només quedarà disponible l'accés HTTPS des de rangs private IPv4, IPv4 link-local/loopback, IPv6 link-local o IPv6 loopback. SSH, HTTP, mDNS, NTP, descàrregues de GitHub i la resta de trànsit quedaran bloquejats excepte el mínim DHCP/control IPv6."
+              'Només queda obert HTTPS des de la xarxa local. SSH, les actualitzacions en línia i la resta del trànsit queden bloquejats.'
           },
           baseline: {
             apply: 'Canvia a Base',
-            confirmTitle: 'Canviar al mode Base obert?',
+            confirmTitle: 'Vols canviar al mode Base?',
             confirmDesc:
-              "El servei de tallafoc continua actiu, però se suprimeix la restricció d'intervals d'origen només locals. Els intervals d'origen públics poden arribar als serveis exposats del dispositiu si la xarxa els encamina."
+              'El tallafoc continua actiu, però qualsevol persona que pugui arribar al dispositiu per la xarxa pot connectar-se als seus serveis.'
           },
           publicHttps: {
             title: 'Accés web públic',
@@ -1010,7 +1025,7 @@ const ca = {
       },
       tailscale: {
         title: 'Tailscale',
-        enableDesc: 'Accedeix a aquest KVM mitjançant la teva xarxa Tailscale',
+        enableDesc: 'Accedeix a aquest KVM mitjançant la xarxa Tailscale',
         service: 'Servei',
         performance: 'Rendiment',
         memory: {
@@ -1030,9 +1045,9 @@ const ca = {
         bootTitle: 'Inici automàtic del servei',
         stop: 'Aturar Tailscale?',
         bootDesc: "Inicia Tailscale ara i cada vegada que s'engega el dispositiu; si el desactives, s'atura",
-        stopConfirm: "El servei s'aturarà i no s'iniciarà automàticament. Aquest KVM deixarà de ser accessible a través de la teva xarxa Tailscale.",
+        stopConfirm:
+          "El servei s'aturarà i no s'iniciarà automàticament. Aquest KVM deixarà de ser accessible a través de la xarxa Tailscale.",
         startTimeout: "Tailscale triga massa a iniciar-se, torna-ho a comprovar d'aquí un moment",
-        loading: 'Carregant...',
         notInstall: 'Tailscale no està instal·lat',
         install: 'Instal·la',
         installing: 'Instal·lant',
@@ -1045,7 +1060,8 @@ const ca = {
         upTailscaled: 'Puja tailscaled al directori /usr/sbin/ del dispositiu',
         refresh: 'Actualitza la pàgina',
         notRunning: 'Tailscale no s\'està executant. Activa "Inici automàtic del servei" per iniciar-lo.',
-        notLogin: 'El dispositiu encara no està vinculat. Inicia la sessió per vincular-lo al teu compte.',
+        notLogin:
+          'El dispositiu encara no està vinculat. Inicia la sessió per vincular-lo al teu compte de Tailscale.',
         urlPeriod: 'Aquesta URL és vàlida durant 10 minuts',
         loginAt: 'Inicia la sessió a',
         login: 'Inicia sessió',
@@ -1054,9 +1070,9 @@ const ca = {
         deviceIP: 'IP del dispositiu',
         account: 'Compte',
         logout: 'Tanca sessió',
-        logoutDesc: 'Segur que vols tancar sessió?',
+        logoutDesc: 'Vols tancar la sessió de Tailscale?',
         uninstall: 'Desinstal·la',
-        uninstallDesc: 'Estàs segur que vols desinstal·lar Tailscale?',
+        uninstallDesc: 'Vols desinstal·lar Tailscale?',
         okBtn: 'Sí',
         cancelBtn: 'No'
       },
@@ -1105,11 +1121,11 @@ const ca = {
           installFailed: 'La instal·lació ha fallat',
           installConfirmTitle: "Instal·lar l'actualització del sistema?",
           installConfirmDesc:
-            'Això substituirà fitxers del sistema base des del paquet verificat. Caldrà reiniciar.',
+            'Això substitueix els fitxers del sistema pel paquet verificat. Cal reiniciar.',
           rawInstallConfirmDesc:
-            "Aquest paquet verificat escriurà imatges raw boot/rootfs a les particions de la targeta SD i reiniciarà automàticament. L'escriptura pot trigar uns minuts; mantén l'alimentació connectada.",
+            "Això escriu el sistema a la targeta SD i reinicia el dispositiu. Triga uns quants minuts, així que mantén l'alimentació connectada.",
           rawInstallWarning:
-            "No hi ha rollback automàtic per a actualitzacions de particions raw. Si l'arrencada falla, recupera la targeta SD manualment.",
+            "No hi ha cap reversió automàtica. Si l'arrencada falla, torna a gravar la targeta SD.",
           rawWaitTitle: "Instal·lant l'actualització del sistema",
           rawWaitWriting: "S'està escrivint el sistema nou a la targeta SD",
           rawWaitRestarting: 'El dispositiu es reinicia. Aquesta pàgina es recarrega quan torni.',
@@ -1124,7 +1140,7 @@ const ca = {
           rollbackFailed: 'Rollback fallat',
           rollbackConfirmTitle: "Fer rollback de l'actualització del sistema?",
           rollbackConfirmDesc:
-            "Això restaurarà fitxers des de l'última còpia del sistema. Caldrà reiniciar.",
+            "Això restaura els fitxers del sistema des de l'última còpia de seguretat. Cal reiniciar.",
           stagedDesc:
             "L'actualització del sistema s'ha descarregat i verificat, ja es pot instal·lar",
           refresh: 'Actualitza',
@@ -1158,7 +1174,7 @@ const ca = {
           invalidFile: 'Selecciona un paquet que acabi en .tar o .tar.gz.',
           diskTitle: 'Apagar el disc virtual?',
           diskWarn:
-            "El paquet es desa a /data, que és de només lectura mentre el disc virtual està activat. Si l'apagues, l'ordinador ja no pot accedir a /data. Vols continuar?",
+            "El paquet es desa a /data, que és de només lectura mentre el disc virtual està activat. Si l'apagues, l'ordinador ja no pot accedir a /data.",
           uploading: 'Pujant',
           verifying: 'Verificant i preparant el paquet',
           keyTitle: 'Clau pública',
@@ -1178,7 +1194,7 @@ const ca = {
         passwordDesc: "Canvia la contrasenya que s'usa per iniciar sessió a la interfície web",
         updateBtn: 'Canvia',
         logoutBtn: 'Tanca sessió',
-        logoutDesc: 'Segur que vols tancar sessió?',
+        logoutDesc: 'Vols tancar la sessió?',
         okBtn: 'Sí',
         cancelBtn: 'No',
         session: {
@@ -1202,7 +1218,7 @@ const ca = {
           continue: 'Continua',
           disableTitle: "Vols desactivar l'autenticació de dos factors?",
           disableDescription:
-            'El teu compte només quedarà protegit per la contrasenya. Confirma amb la contrasenya per continuar.',
+            'Aquest compte només quedarà protegit per la contrasenya. Confirma amb la contrasenya per continuar.',
           disableFailed: "No s'ha pogut desactivar l'autenticació de dos factors",
           passwordPlaceholder: 'Contrasenya actual',
           enrollFailed: "No s'ha pogut iniciar la configuració",
@@ -1238,7 +1254,7 @@ const ca = {
           requireOff: "Activa primer l'aplicació d'autenticació",
           requiredTitle: "Cal l'autenticació de dos factors",
           requiredDescription:
-            "Aquest dispositiu està configurat per exigir un segon factor, però el teu compte encara no en té cap. Configura'l ara per continuar."
+            "Aquest dispositiu està configurat per exigir un segon factor, però aquest compte encara no en té cap. Configura'l ara per continuar."
         }
       }
     },
@@ -1355,8 +1371,8 @@ const ca = {
       },
       uninstall: {
         confirmTitle: 'Desinstal·la PicoClaw',
-        confirmContent:
-          "Estàs segur que vols desinstal·lar PicoClaw? Això suprimirà l'executable i tots els fitxers de configuració.",
+        confirmQuestion: 'Vols desinstal·lar PicoClaw?',
+        confirmContent: 'Això suprimeix el programa i tota la seva configuració.',
         confirmOk: 'Desinstal·la'
       },
       history: {
@@ -1366,8 +1382,8 @@ const ca = {
         emptyDescription: 'Les sessions anteriors de PicoClaw apareixeran aquí.',
         loadFailed: "No s'ha pogut carregar l'historial de sessions",
         deleteFailed: "No s'ha pogut suprimir la sessió",
-        deleteConfirmTitle: 'Suprimeix la sessió',
-        deleteConfirmContent: 'Estàs segur que vols suprimir "{{title}}"?',
+        deleteConfirmTitle: 'Vols suprimir la sessió?',
+        deleteConfirmContent: 'Vols suprimir "{{title}}"?',
         deleteConfirmOk: 'Esborra',
         messageCount_one: '{{count}} missatge',
         messageCount_many: '{{count}} de missatges',

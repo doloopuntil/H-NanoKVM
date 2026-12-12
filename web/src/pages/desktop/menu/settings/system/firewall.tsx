@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { useMemo, useState } from 'react';
 import { Spin, Switch, Tag } from 'antd';
-import type { TFunction } from 'i18next';
 import { LockKeyholeIcon, ShieldCheckIcon, ShieldIcon, ShieldOffIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -128,6 +127,7 @@ export const FirewallSettings = () => {
 
     if (mode === 'baseline') {
       confirm({
+        danger: true,
         title: t('settings.system.firewall.baseline.confirmTitle'),
         content: t('settings.system.firewall.baseline.confirmDesc'),
         okText: t('settings.system.firewall.baseline.apply'),
@@ -138,9 +138,9 @@ export const FirewallSettings = () => {
     }
 
     confirm({
-      title: modeApplyLabel(t, mode),
-      content: option.description,
-      okText: modeApplyLabel(t, mode),
+      title: t('settings.system.firewall.moderate.confirmTitle'),
+      content: t('settings.system.firewall.moderate.confirmDesc'),
+      okText: t('settings.system.firewall.moderate.apply'),
       cancelText: t('common.cancel'),
       onOk: () => applyMode(mode)
     });
@@ -364,19 +364,6 @@ function tagColor(mode: FirewallMode, danger?: boolean) {
   if (mode === 'restricted') return 'orange';
   if (danger) return 'red';
   return 'blue';
-}
-
-function modeApplyLabel(t: TFunction, mode: FirewallMode) {
-  switch (mode) {
-    case 'baseline':
-      return t('settings.system.firewall.baseline.apply');
-    case 'moderate':
-      return t('settings.system.firewall.moderate.apply');
-    case 'restricted':
-      return t('settings.system.firewall.restricted.enable');
-    case 'paranoid':
-      return t('settings.system.firewall.paranoid.enable');
-  }
 }
 
 function modeColor(mode: FirewallMode) {

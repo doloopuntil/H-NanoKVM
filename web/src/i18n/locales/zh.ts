@@ -25,7 +25,7 @@ const zh = {
       login: '登录',
       placeholderUsername: '请输入用户名',
       placeholderPassword: '请输入密码',
-      placeholderPassword2: '请再次输入密码',
+      placeholderPassword2: '再次输入密码',
       noEmptyUsername: '用户名不能为空',
       noEmptyPassword: '密码不能为空',
       invalidUser: '用户名或密码错误',
@@ -33,11 +33,10 @@ const zh = {
       globalLocked: '系统防爆破保护中，请稍后再试',
       error: '未知错误',
       changePassword: '修改密码',
-      changePasswordDesc: '为了您的设备安全，请修改密码',
+      changePasswordDesc: '为了设备安全，请修改密码',
       differentPassword: '两次密码不一致',
       illegalUsername: '用户名中包含非法字符',
       illegalPassword: '密码至少 8 个字符，且不能包含引号或斜杠',
-      forgetPassword: '忘记密码',
       ok: '确定',
       cancel: '取消',
       loginButtonText: '登录',
@@ -47,7 +46,7 @@ const zh = {
       setupButtonText: '创建账户',
       tips: {
         noPasswordReset:
-          '此镜像不支持通过 BOOT 按钮重置密码。如果密码丢失，请重新写入 SD 卡并创建新账户。',
+          '此系统无法重置密码，使用 BOOT 按钮也不行。如果忘记密码，请重新刷写 SD 卡并创建新账户。',
         change: '这将更改网页登录密码和用于 SSH 登录的 root 密码'
       },
       placeholderCurrentPassword: '当前密码',
@@ -92,7 +91,7 @@ const zh = {
       video: '视频模式',
       videoDirectTips: '该模式需启用 HTTPS，请前往「设置 > 网络 > 服务」中开启',
       videoWebrtcBlockedByFirewall: 'H.264 WebRTC 在受限和偏执防火墙模式下已禁用',
-      transferRunningTitle: '镜像传输进行中',
+      transferRunningTitle: '更改视频模式？',
       transferRunningDesc: '切换视频模式会重新加载页面，并取消正在进行的镜像上传或下载。',
       transferRunningOk: '切换模式',
       resolution: '分辨率',
@@ -131,7 +130,7 @@ const zh = {
       local: '移动键盘',
       virtual: '屏幕键盘',
       readClipboard: '从剪贴板读取',
-      clipboardPermissionDenied: '剪贴板权限被拒绝，请允许您的浏览器访问剪贴板',
+      clipboardPermissionDenied: '剪贴板权限被拒绝，请允许浏览器访问剪贴板',
       clipboardReadError: '无法读取剪贴板',
       dropdownEnglish: '英语',
       dropdownGerman: '德语',
@@ -150,11 +149,11 @@ const zh = {
         save: '保存',
         captureTips: '捕获系统级按键，如 Windows 键，需要全屏权限',
         enterFullScreen: '切换全屏模式',
-        removeConfirm: '确定要移除该快捷键吗？'
+        removeConfirm: '移除该快捷键？'
       },
       leaderKey: {
         title: '引导键',
-        desc: '绕过浏览器限制，向远程主机发送被系统拦截的快捷键',
+        desc: '绕过浏览器限制，向远程主机发送被系统拦截的快捷键。',
         simultaneous: {
           title: '组合按键模式',
           desc1: '按住引导键不放，同时按下目标快捷键。',
@@ -206,12 +205,12 @@ const zh = {
       resetHid: '重置 HID',
       hidOnly: {
         title: 'HID-Only 模式',
-        desc: '如果鼠标或键盘停止响应，且重置 HID 无效，可能是 设备与主机之间存在兼容性问题。',
-        tip1: '启用 HID-Only 模式将卸载虚拟磁盘和虚拟网络',
-        tip2: '在 HID-Only 模式下，镜像挂载被禁用',
-        tip3: '切换模式后将自动重启设备',
+        enableDesc: '虚拟磁盘和虚拟网络将关闭，镜像挂载将被禁用。设备将重启以应用该模式。',
+        disableDesc: '设备将重启以应用该模式。',
         enable: '启用 HID-Only 模式',
-        disable: '停用 HID-Only 模式'
+        enableConfirmTitle: '启用 HID-Only 模式？',
+        disable: '停用 HID-Only 模式',
+        disableConfirmTitle: '停用 HID-Only 模式？'
       }
     },
     image: {
@@ -226,17 +225,17 @@ const zh = {
       cdRom: 'CD-ROM',
       mountFailed: '挂载失败',
       mountDesc: '在某些系统中，需要在远程主机中弹出虚拟硬盘后再挂载镜像',
-      diskOnWarn: '挂载镜像会关闭虚拟磁盘，电脑将无法再访问 /data 目录。是否继续？',
-      diskOffWarn:
-        '虚拟磁盘当前已关闭，需要先开启才能挂载镜像，电脑上的 USB 设备会短暂断开重连。是否继续？',
+      diskOnWarn: '挂载镜像会关闭虚拟磁盘，电脑将无法再访问 /data 目录。',
+      diskOffWarn: '虚拟磁盘已关闭，挂载镜像会将其开启。电脑会重新识别其 USB 设备。',
       unmountFailed: '卸载失败',
       unmountDesc: '在某些系统中，需要在远程主机中手动弹出后再卸载镜像',
       forceEject: '强制弹出',
+      forceEjectConfirmTitle: '强制弹出镜像？',
       forceEjectConfirm:
-        '主机已锁定光驱。强制弹出会使虚拟 USB 设备短暂断开，键盘和鼠标可能会暂时断开连接。是否继续？',
+        '主机已锁定光驱。强制弹出会使虚拟 USB 设备短暂断开，键盘和鼠标可能会暂时断开连接。',
       usbReconnect: '重新连接 USB',
-      usbReconnectConfirm:
-        '仅当远程主机没有识别到介质变化时才重新连接 USB gadget。键盘和鼠标可能会短暂断开。',
+      usbReconnectConfirmTitle: '重新连接 USB？',
+      usbReconnectConfirm: '仅当主机没有察觉介质变化时才使用。键盘和鼠标可能会短暂断开。',
       usbReconnectSuccess: 'USB 已重新连接',
       usbReconnectFailed: 'USB 重新连接失败',
       addImage: '添加镜像',
@@ -248,10 +247,16 @@ const zh = {
       download: '下载',
       upload: '上传',
       mountTitle: '挂载镜像',
+      mountConfirmTitle: '挂载镜像？',
       deleteTitle: '删除镜像',
-      deleteConfirm: '确定要删除该镜像吗？',
+      deleteConfirm: '删除该镜像？',
       tips: {
         title: '如何上传',
+        webNote: '虚拟磁盘必须处于关闭状态。如果已开启，对话框会提供关闭选项。',
+        web1: '选择“添加镜像”，然后将文件拖放到框中，或单击框来选择文件。',
+        web2:
+          '也可以输入链接来下载镜像。需要在 设置 > 用户 > 偏好设置 中开启远程 ISO 下载。SHA-256 校验值为可选项，用于校验下载内容。',
+        web3: '选择“上传”或“下载”。关闭对话框后传输仍会继续。',
         usb1: '将设备通过 USB 连接到您的电脑。',
         usb2: '确保已在 设置 > 设备 > 虚拟磁盘 中挂载虚拟磁盘。',
         usb3: '在电脑上打开虚拟硬盘，将镜像文件拷贝到虚拟硬盘的根目录下。',
@@ -259,7 +264,7 @@ const zh = {
         scp2: '在电脑上打开终端软件，使用 SCP 命令将镜像文件上传到 设备的 /data 目录。',
         scp3: '示例：scp your-image-path root@your-device-ip:/data',
         tfCard: 'SD 卡',
-        tf1: '该方式适用于 Linux 系统',
+        tf1: '此方法仅适用于 Linux。',
         tf2: '将 SD 卡从设备中取出。FULL 版本需要先拆开外壳。',
         tf3: '将 SD 卡插入读卡器并连接到您的电脑。',
         tf4: '从电脑上拷贝镜像文件到 SD 卡的 /data 目录下。',
@@ -272,13 +277,13 @@ const zh = {
       run: '运行',
       runBackground: '后台运行',
       runFailed: '运行失败',
-      delDesc: '确定要删除该文件吗？',
+      delDesc: '删除该文件？',
       delete: '删除',
       close: '关闭',
       unlockDesc: '脚本在设备上以 root 身份运行。请输入 Web 账户密码以替换或运行脚本。',
-      unreviewedTitle: '未检查的脚本',
+      unreviewedTitle: '运行未检查的脚本？',
       unreviewedDesc:
-        '此脚本是新增的，或自你上次运行后被替换。任何拥有你会话的人都可能上传了它，因此请先在终端中查看，再以 root 身份运行。',
+        '此脚本是新增的，或自你上次运行后被替换。任何拥有该会话的人都可能上传了它，因此请先在终端中查看，再以 root 身份运行。',
       terminalRequired: '脚本需要 Web 终端访问权限。请先在设置中启用终端。'
     },
     terminal: {
@@ -316,7 +321,7 @@ const zh = {
       showAddress: '显示地址',
       showName: '显示名称',
       rename: '重命名',
-      removeConfirm: '确定要移除该地址吗？'
+      removeConfirm: '移除该地址？'
     },
     download: {
       input: '远程镜像 URL',
@@ -325,7 +330,6 @@ const zh = {
         '当前无法下载或上传镜像，因为存储不可写。如果镜像已挂载，请先卸载，然后关闭虚拟磁盘，使存储恢复可写。',
       diskShared: '关闭虚拟磁盘功能以使用镜像下载功能',
       mountedImage: '此镜像已挂载，上传同名文件前请先卸载',
-      diskOff: '关闭虚拟磁盘功能',
       uploadbox: '将文件拖放到此处或单击选择',
       inputfile: '镜像文件',
       NoISO: '无镜像',
@@ -353,8 +357,8 @@ const zh = {
       reset: '重启',
       powerShort: '电源按钮：短按',
       powerLong: '电源按钮：长按',
-      resetConfirm: '确认执行重启操作吗？',
-      powerConfirm: '确认执行电源操作吗？',
+      resetConfirm: '按下重置按钮？',
+      powerConfirm: '按下电源按钮？',
       okBtn: '确认',
       cancelBtn: '取消'
     },
@@ -382,7 +386,7 @@ const zh = {
         languageDesc: '界面语言',
         webTitle: '网页标题',
         webTitleDesc: '浏览器标签页显示的标题',
-        deviceWide: '适用于整个设备，而不只是你的账户',
+        deviceWide: '适用于整个设备，而不只是这个账户',
         layoutMode: '界面布局',
         layoutModeDesc: '在此浏览器中使用手机/触控布局',
         layoutAuto: '自动',
@@ -404,12 +408,12 @@ const zh = {
           icons: '菜单图标',
           terminalWarningTitle: '启用网页终端？',
           terminalWarningDesc:
-            '终端会在浏览器中打开 root shell。仅在可信网络中启用，用完后请关闭。',
+            '终端可让你在浏览器中完全控制设备。请仅在可信网络中启用，用完后关闭。',
           terminalWarningConfirm: '启用',
           remoteDownload: '远程 ISO 下载',
           remoteDownloadWarningTitle: '启用远程 ISO 下载？',
           remoteDownloadWarningDesc:
-            '设备将从 URL 获取 ISO 并写入 /data。仅对可信 URL 启用，用完后请关闭。',
+            '设备将从链接下载 ISO 并保存到 /data。请仅对可信链接启用，用完后关闭。',
           remoteDownloadWarningConfirm: '启用'
         }
       },
@@ -493,15 +497,16 @@ const zh = {
         },
         hidOnly: 'HID-Only 模式',
         hidOnlyDesc: '当鼠标或键盘停止响应时，改善与主机的兼容性',
-        hidOnlyTip: '虚拟设备将停止，仅保留基本的 HID 控制',
+        hidOnlyTip: '虚拟设备将停止，仅保留键盘和鼠标',
         disk: '虚拟磁盘',
         diskDesc: '在远程主机上挂载 SD 卡',
         diskLocked: '挂载镜像期间已关闭，开启会取消镜像挂载',
         diskEnable: '启用虚拟磁盘',
+        diskEnableConfirmTitle: '启用虚拟磁盘？',
         networkChange: '更改虚拟网卡',
-        diskCancelMount: '开启虚拟磁盘会取消当前挂载的镜像，是否继续？',
-        networkCancelMount:
-          '更改虚拟网卡会重启 USB 连接。这会取消当前挂载的镜像并开启虚拟磁盘。是否继续？',
+        networkChangeConfirmTitle: '更改虚拟网卡？',
+        diskCancelMount: '开启虚拟磁盘会取消当前挂载的镜像。',
+        networkCancelMount: '更改虚拟网卡会重启 USB 连接。这会取消当前挂载的镜像并开启虚拟磁盘。',
         diskTransferRunning: '镜像传输正在进行。请等待其完成后再启用虚拟磁盘。',
         network: '虚拟网卡',
         networkDesc: '在远程主机中挂载虚拟网卡',
@@ -518,9 +523,9 @@ const zh = {
           systemUpdate: '系统更新'
         },
         reboot: '重新启动',
-        rebootDesc: '您确定要重新启动设备吗？',
+        rebootDesc: '重启设备？',
         poweroff: '关机',
-        poweroffDesc: '确定要关闭设备吗？'
+        poweroffDesc: '关闭设备？'
       },
       network: {
         title: 'IP & DNS',
@@ -531,18 +536,18 @@ const zh = {
           description: '配置 Wi-Fi 信息',
           apMode: 'AP 模式已启用，请扫描二维码连接 Wi-Fi',
           connect: '连接 Wi-Fi',
-          connectDesc1: '请输入网络名称和密码',
-          disconnect: '是否要断开该网络连接？',
+          connectDesc1: '请输入网络名称和密码。',
+          disconnect: '断开此网络连接？',
           disconnectBtn: '断开连接',
           connected: '已连接',
-          ssid: '名称',
+          ssid: '网络名称',
           password: '密码',
           joinBtn: '加入'
         },
         tls: {
           description: '通过 HTTPS 提供界面',
           tip: 'HTTPS 可能增加延迟，尤其是在 MJPEG 视频模式下',
-          restartTitle: '服务器将重启',
+          restartTitle: '重启服务器？',
           restartDesc: '协议更改会重启服务器。浏览器将在 {{seconds}} 秒后切换到新地址：',
           restartOk: '应用并重启',
           confirmTitle: '保留新协议？',
@@ -566,7 +571,7 @@ const zh = {
           editTitle: '编辑受信任的代理',
           editDescription: '从列表中添加或移除代理',
           dialogDescription:
-            '输入每个反向代理在此设备上看到的地址，或像 10.0.0.0/24 这样的范围。列表中的代理会告诉设备使用哪个客户端地址和协议。它转发的内容都会被采信，因此只添加由你自己控制的代理。'
+            '按此设备看到的样子输入每个反向代理，可以是地址，也可以是 10.0.0.0/24 这样的范围。设备会信任列表中的代理报告的客户端信息，因此只添加你自己控制的代理。'
         },
         certificate: {
           title: '证书',
@@ -598,7 +603,7 @@ const zh = {
           applyTailscale:
             '设备从 Tailscale 获取证书，这最多可能需要一分钟。如果申请失败，将继续使用当前证书。',
           applySelfSigned: '设备将恢复使用自己的自签名证书。浏览器会显示警告。',
-          openTitle: '打开新地址',
+          openTitle: '打开新地址？',
           openDesc:
             '证书已就绪。请打开下面的地址并登录以保留它。如果 3 分钟内未确认，将恢复为之前的证书。',
           openOk: '打开',
@@ -777,25 +782,25 @@ const zh = {
             httpsOnly: '仅 HTTPS'
           },
           moderate: {
-            apply: '切换到适中'
+            apply: '切换到适中',
+            confirmTitle: '切换到适中模式？',
+            confirmDesc: '只有本地网络中的设备才能向设备发起新连接。出站流量保持开放。'
           },
           restricted: {
-            enable: '启用受限',
-            confirmTitle: '启用受限防火墙模式？',
+            enable: '切换到受限',
+            confirmTitle: '切换到受限模式？',
             confirmDesc:
-              '入站管理访问将仅限于来自 private IPv4、IPv4 link-local/loopback、IPv6 link-local 或 IPv6 loopback 源范围的 HTTPS 和 SSH。不允许公共源地址范围。出站 DNS、NTP、远程 syslog、在线更新、DHCP、已建立连接和必要的 IPv6 控制流量仍可用。WebRTC/ICE UDP 以及其他入站/出站流量将被阻止。'
+              '只有局域网中的设备可以访问 HTTPS 和 SSH。出站 DNS、时间同步、日志和更新仍可使用。WebRTC 和其他所有流量都会被阻止。'
           },
           paranoid: {
-            enable: '启用偏执',
-            confirmTitle: '启用偏执防火墙模式？',
-            confirmDesc:
-              '仅保留来自 private IPv4、IPv4 link-local/loopback、IPv6 link-local 或 IPv6 loopback 源范围的 HTTPS 访问。SSH、HTTP、mDNS、NTP、GitHub 下载和其他流量将被阻止，仅保留最小 DHCP/IPv6 控制流量。'
+            enable: '切换到偏执',
+            confirmTitle: '切换到偏执模式？',
+            confirmDesc: '只有来自局域网的 HTTPS 保持开放。SSH、在线更新和其他所有流量都会被阻止。'
           },
           baseline: {
             apply: '切换到基线',
-            confirmTitle: '切换到开放的基线模式？',
-            confirmDesc:
-              '防火墙服务保持启用，但会取消仅限本地来源范围的限制。如果网络会路由，公共来源范围可能访问暴露的设备服务。'
+            confirmTitle: '切换到基线模式？',
+            confirmDesc: '防火墙仍保持开启，但任何能通过网络访问设备的人都可以连接设备上的服务。'
           },
           publicHttps: {
             title: '公共网页访问',
@@ -963,7 +968,7 @@ const zh = {
       },
       tailscale: {
         title: 'Tailscale',
-        enableDesc: '通过你的 Tailscale 网络访问此 KVM',
+        enableDesc: '通过Tailscale 网络访问此 KVM',
         service: '服务',
         performance: '性能',
         memory: {
@@ -982,9 +987,8 @@ const zh = {
         bootTitle: '服务自动启动',
         stop: '确定要停止 Tailscale 吗？',
         bootDesc: '立即启动 Tailscale，并在每次设备开机时启动，关闭后会停止',
-        stopConfirm: '服务将停止，且不会自动启动。此 KVM 将无法再通过你的 Tailscale 网络访问。',
+        stopConfirm: '服务将停止，且不会自动启动。此 KVM 将无法再通过Tailscale 网络访问。',
         startTimeout: 'Tailscale 启动时间过长，请稍后再检查',
-        loading: '加载中...',
         notInstall: '未安装 Tailscale',
         install: '安装',
         installing: '安装中',
@@ -997,7 +1001,7 @@ const zh = {
         upTailscaled: '将 tailscaled 上传到设备的 /usr/sbin/ 目录',
         refresh: '刷新页面',
         notRunning: 'Tailscale 未运行。请开启“服务自动启动”以启动。',
-        notLogin: '该设备尚未绑定。请登录以将其绑定到您的账号。',
+        notLogin: '该设备尚未绑定。请登录以将其绑定到您的 Tailscale 账号。',
         urlPeriod: '该链接10分钟内有效',
         loginAt: '请在此登录',
         login: '登录',
@@ -1006,9 +1010,9 @@ const zh = {
         deviceIP: '设备地址',
         account: '账号',
         logout: '退出',
-        logoutDesc: '确定要退出吗？',
+        logoutDesc: '退出 Tailscale？',
         uninstall: '卸载',
-        uninstallDesc: '确定要卸载 Tailscale 吗？',
+        uninstallDesc: '卸载 Tailscale？',
         okBtn: '确认',
         cancelBtn: '取消'
       },
@@ -1051,10 +1055,9 @@ const zh = {
           install: '安装',
           installFailed: '安装失败',
           installConfirmTitle: '安装系统更新？',
-          installConfirmDesc: '这将用已验证包中的文件替换基础系统文件。需要重启。',
-          rawInstallConfirmDesc:
-            '此已验证包会将 raw boot/rootfs 镜像写入 SD 卡分区并自动重启。写入可能需要数分钟；请保持供电。',
-          rawInstallWarning: 'Raw 分区更新没有自动 rollback。如果启动失败，请手动恢复 SD 卡。',
+          installConfirmDesc: '系统文件将被已验证的包替换。需要重启。',
+          rawInstallConfirmDesc: '系统将写入 SD 卡，然后设备会重启。这需要几分钟，请保持电源连接。',
+          rawInstallWarning: '没有自动回滚。如果启动失败，请重新刷写 SD 卡。',
           rawWaitTitle: '正在安装系统更新',
           rawWaitWriting: '正在将新系统写入 SD 卡',
           rawWaitRestarting: '设备正在重启。设备恢复后，此页面将自动重新加载。',
@@ -1066,7 +1069,7 @@ const zh = {
           rollbackDone: 'Rollback 已准备',
           rollbackFailed: 'Rollback 失败',
           rollbackConfirmTitle: 'Rollback 系统更新？',
-          rollbackConfirmDesc: '这将从最新系统更新备份恢复文件。需要重启。',
+          rollbackConfirmDesc: '系统文件将从最新备份恢复。需要重启。',
           stagedDesc: '系统更新已下载并验证，现在可以安装',
           refresh: '刷新',
           releaseNotes: '发行说明',
@@ -1098,7 +1101,7 @@ const zh = {
           invalidFile: '请选择以 .tar 或 .tar.gz 结尾的包。',
           diskTitle: '是否关闭虚拟磁盘功能？',
           diskWarn:
-            '包会保存到 /data 目录，而虚拟磁盘开启时该目录为只读。关闭虚拟磁盘后，电脑将无法再访问 /data 目录。是否继续？',
+            '包会保存到 /data 目录，而虚拟磁盘开启时该目录为只读。关闭虚拟磁盘后，电脑将无法再访问 /data 目录。',
           uploading: '正在上传',
           verifying: '正在验证并准备系统包',
           keyTitle: '公钥',
@@ -1118,7 +1121,7 @@ const zh = {
         passwordDesc: '更改登录网页界面所用的密码',
         updateBtn: '修改',
         logoutBtn: '退出',
-        logoutDesc: '确定要退出吗？',
+        logoutDesc: '退出登录？',
         okBtn: '确定',
         cancelBtn: '取消',
         session: {
@@ -1138,7 +1141,7 @@ const zh = {
           enableDescription: '请确认密码以继续。每次更改第二重验证都需要密码。',
           continue: '继续',
           disableTitle: '停用两步验证？',
-          disableDescription: '您的账号将仅由密码保护。请用密码确认以继续。',
+          disableDescription: '此账号将仅由密码保护。请用密码确认以继续。',
           disableFailed: '无法停用两步验证',
           passwordPlaceholder: '当前密码',
           enrollFailed: '无法开始设置',
@@ -1169,7 +1172,7 @@ const zh = {
           requireFailed: '无法更改该要求',
           requireOff: '请先开启验证器应用',
           requiredTitle: '需要两步验证',
-          requiredDescription: '此设备要求第二重验证，但您的账号尚未设置。请立即设置以继续。'
+          requiredDescription: '此设备要求第二重验证，但此账号尚未设置。请立即设置以继续。'
         }
       }
     },
@@ -1286,7 +1289,8 @@ const zh = {
       },
       uninstall: {
         confirmTitle: '卸载 PicoClaw',
-        confirmContent: '确定要卸载 PicoClaw 吗？这会删除可执行文件和所有配置文件。',
+        confirmQuestion: '卸载 PicoClaw？',
+        confirmContent: '这会删除程序及其所有设置。',
         confirmOk: '卸载'
       },
       history: {
@@ -1296,8 +1300,8 @@ const zh = {
         emptyDescription: '之前的 PicoClaw 会话会显示在这里。',
         loadFailed: '加载会话历史失败',
         deleteFailed: '删除会话失败',
-        deleteConfirmTitle: '删除会话',
-        deleteConfirmContent: '确定要删除“{{title}}”吗？',
+        deleteConfirmTitle: '删除会话？',
+        deleteConfirmContent: '删除“{{title}}”？',
         deleteConfirmOk: '删除',
         messageCount_other: '{{count}} 条消息'
       },

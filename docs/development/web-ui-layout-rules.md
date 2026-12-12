@@ -124,10 +124,16 @@ and the dialog and toast helpers in `web/src/lib/feedback.ts`.
       explanation of what changes, a file name, an alert or a consequence (changing the
       firewall mode, applying a change that reboots the device or drops the
       connection in use, installing an update).
-    A dialog names the action in its title and its OK button (Delete, Apply; the common Confirm
-    only when no single word fits), asks the question as its content, and has the common Cancel.
-    `danger: true` is only for destructive or irreversible actions, so the OK button is red; a
-    consequential action that can be undone stays plain. No confirmation is a hand-built `Modal`.
+    A dialog's title is the question ("Delete session?", "Switch to Restricted mode?"), always
+    ending in a question mark, and its OK button is the same action as a command (Delete,
+    Switch to Restricted; the common Confirm only when no single word fits). The content says
+    what changes, in plain sentences with no bullet list, and the dialog has the common Cancel.
+    A title that is a statement or a bare command ("Unreviewed script", "Force eject") is wrong.
+    A key shared with a menu label or the OK button gets its own `confirmTitle` key.
+    `danger: true` is for destructive or irreversible actions and for changes that cut off
+    access or lower protection (firewall Restricted, Paranoid and Baseline), so the OK button is
+    red; a consequential action that can be undone stays plain. The four firewall modes read
+    alike: "Switch to X mode?" with "Switch to X". No confirmation is a hand-built `Modal`.
 19. A dialog with a form is a `Modal`, not a `confirm()`: it is not a
     confirmation. Its OK button names what it does: Save for a key or a setting
     (the common Save), Join for the Wi-Fi password. Its title names the task,
@@ -190,7 +196,8 @@ and the dialog and toast helpers in `web/src/lib/feedback.ts`.
     setting does; a tooltip says what it costs or how it is sized. An explanation with several
     parts, such as the two modes of the leader key, is too long for a tooltip, and a tooltip needs
     hover: it goes behind the same icon through `LabelHelp` (`components/label-help.tsx`), which
-    opens a dialog with a Close button. The caption stays one line.
+    opens a dialog. A help dialog, this one and the upload steps of the Images menu, has only the
+    close icon at its top right, no button under the text. The caption stays one line.
 26. A control stays disabled until its own load has succeeded
     (`useSettingsLoad`), and every failed action is visible (`attempt()` and
     `toast`).
@@ -207,6 +214,12 @@ and the dialog and toast helpers in `web/src/lib/feedback.ts`.
     final full stop. Dialogs, banners and step lists stay multi-sentence with
     full stops.
     The role explanation on the Accounts page is a three-sentence tooltip, the one exception.
+28a. A dialog says what happens in one or two short sentences, in plain words, and stays under
+    about 25 words: no lists of protocols or address ranges (the option's own description has
+    them), no "Continue?" and no "Are you sure": the OK button already names the action. A
+    Popconfirm is the question in its shortest form ("Reboot the device?"), and a mode keeps its
+    capital name ("Switch to Restricted mode?"). A fact that must be seen before signing in, such as the lack of a
+    password reset, is text on the login page, not behind a link or a dialog.
 29. Menu paths read "Main menu > Submenu > Row title", as in "Network > Firewall" or
     "System > Performance". Inside the Settings window they leave out "Settings"; outside it (the
     image and screen menus, for example) they start with it: "Settings > Device > Virtual disk".
@@ -336,7 +349,8 @@ The dialogs that the entries open follow the same idea (`components/dialog-parts
   it is a short column of labels and small controls.
 - A dialog has one main button, a `DialogAction`: `min-w-24`, centred under the
   content, and named after what it does (Paste, Save, Open terminal), not Submit
-  or Ok. A close button is the same button.
+  or Ok. A close button is the same button. A dialog that only explains (a help dialog) has no
+  button, only the close icon.
 - Dialogs are centred. The one exception is a dialog with a text box, which is
   not centred on a phone, so that the phone's keyboard does not cover the box.
 - A dialog whose fields are all text inputs (unlocking with a password and a code, changing a
@@ -350,8 +364,8 @@ The dialogs that the entries open follow the same idea (`components/dialog-parts
 The Images menu (`menu/image/`) is a popover like Scripts, with one dialog, and departs from the
 rules above on purpose:
 
-- The popover has the header (title, help icon, Add image), the running transfer, the mount mode
-  switch and the list. Its buttons and the switch are `size="small"` (24px), like the Scripts menu's,
+- The popover has the header (the title with its help icon beside it, Add image at the right),
+  the running transfer, the mount mode switch and the list. Its buttons and the switch are `size="small"` (24px), like the Scripts menu's,
   with their icons. USB reconnect is at the right end.
 - A row opens at a click and shows Mount (or Eject, red) and Delete; nothing mounts at the first
   click. The mount mode is above the list and off while an image is mounted. The list shows
@@ -368,7 +382,8 @@ rules above on purpose:
   transfer going. A storage that is read-only is an `Alert` (rule 24) with Turn off in its action
   slot, at the same height as the other buttons, and a failure is an `Alert` in the dialog and a
   `toast` (rule 26).
-- The help icon opens a modal with the upload steps, so it is not a `LabelTip`.
+- The help icon opens a modal with the ways to add an image: the Add image dialog first, then USB,
+  SCP and the SD card. It is not a `LabelTip`. A change to the Add image dialog changes its steps too.
 - On a phone the dialog is not centred, so that the keyboard does not cover the link box, and the
   popover never closes at a tap on a row (`data-menu-keep-open`).
 

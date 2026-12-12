@@ -25,7 +25,7 @@ const zh_tw = {
       login: '登入',
       placeholderUsername: '使用者名稱',
       placeholderPassword: '密碼',
-      placeholderPassword2: '請再次輸入密碼',
+      placeholderPassword2: '再次輸入密碼',
       noEmptyUsername: '使用者名稱不能為空',
       noEmptyPassword: '密碼不能為空',
       invalidUser: '使用者名稱或密碼錯誤',
@@ -33,11 +33,10 @@ const zh_tw = {
       globalLocked: '系統受保護，請稍後重試',
       error: '非預期性錯誤',
       changePassword: '更改密碼',
-      changePasswordDesc: '為了您的裝置安全，請修改登入密碼',
+      changePasswordDesc: '為了裝置安全，請修改登入密碼',
       differentPassword: '密碼不一致',
       illegalUsername: '使用者名稱包含非法字元',
       illegalPassword: '密碼至少 8 個字元，且不能包含引號或斜線',
-      forgetPassword: '忘記密碼',
       ok: '確定',
       cancel: '取消',
       loginButtonText: '登入',
@@ -47,7 +46,7 @@ const zh_tw = {
       setupButtonText: '建立帳戶',
       tips: {
         noPasswordReset:
-          '此映像檔不支援透過 BOOT 按鈕重設密碼。如果密碼遺失，請重新寫入 SD 卡並建立新帳戶。',
+          '此系統無法重設密碼，使用 BOOT 按鈕也不行。如果忘記密碼，請重新燒錄 SD 卡並建立新帳號。',
         change: '這將變更網頁登入密碼和用於 SSH 登入的 root 密碼'
       },
       placeholderCurrentPassword: '目前密碼',
@@ -92,7 +91,7 @@ const zh_tw = {
       video: '影片模式',
       videoDirectTips: '本模式需先啟用 HTTPS，請前往「設定 > 網路 > 服務」中開啟',
       videoWebrtcBlockedByFirewall: 'H.264 WebRTC 在受限和偏執防火牆模式下已停用',
-      transferRunningTitle: '映像檔傳輸進行中',
+      transferRunningTitle: '變更視訊模式？',
       transferRunningDesc: '切換影片模式會重新載入頁面，並取消正在進行的映像檔上傳或下載。',
       transferRunningOk: '切換模式',
       resolution: '解析度',
@@ -132,7 +131,7 @@ const zh_tw = {
       local: '行動鍵盤',
       virtual: '螢幕鍵盤',
       readClipboard: '從剪貼簿讀取',
-      clipboardPermissionDenied: '剪貼簿權限被拒絕，請允許您的瀏覽器存取剪貼簿',
+      clipboardPermissionDenied: '剪貼簿權限被拒絕，請允許瀏覽器存取剪貼簿',
       clipboardReadError: '無法讀取剪貼簿',
       dropdownEnglish: '英語',
       dropdownGerman: '德語',
@@ -151,11 +150,11 @@ const zh_tw = {
         save: '儲存',
         captureTips: '擷取系統級按鍵，如 Windows 鍵，需要全螢幕權限',
         enterFullScreen: '切換全螢幕模式',
-        removeConfirm: '確定要移除該快捷鍵嗎？'
+        removeConfirm: '要移除該快捷鍵嗎？'
       },
       leaderKey: {
         title: '引導鍵',
-        desc: '繞過瀏覽器限制並將系統捷徑直接傳送到遠端主機',
+        desc: '繞過瀏覽器限制並將系統捷徑直接傳送到遠端主機。',
         simultaneous: {
           title: '同步模式',
           desc1: '按住引導鍵不放，同時按下目標快捷鍵。',
@@ -207,12 +206,12 @@ const zh_tw = {
       resetHid: '重設 HID',
       hidOnly: {
         title: 'HID-Only 模式',
-        desc: '如果滑鼠或鍵盤停止回應，且重設 HID 無效，可能是 裝置與主機之間存在相容性問題。',
-        tip1: '啟用 HID-Only 模式將卸載虛擬磁碟和虛擬網路',
-        tip2: '在 HID-Only 模式下，映像檔掛載會被停用',
-        tip3: '裝置將在切換模式後自動重新啟動',
+        enableDesc: '虛擬磁碟和虛擬網路將關閉，映像檔掛載將被停用。裝置將重新啟動以套用該模式。',
+        disableDesc: '裝置將重新啟動以套用該模式。',
         enable: '啟用 HID-Only 模式',
-        disable: '停用 HID-Only 模式'
+        enableConfirmTitle: '啟用 HID-Only 模式？',
+        disable: '停用 HID-Only 模式',
+        disableConfirmTitle: '停用 HID-Only 模式？'
       }
     },
     image: {
@@ -227,17 +226,17 @@ const zh_tw = {
       cdRom: 'CD-ROM',
       mountFailed: '掛載失敗',
       mountDesc: '在某些系統中，需要在遠端主機中彈出虛擬硬碟後再掛載映像檔',
-      diskOnWarn: '掛載映像檔會關閉虛擬磁碟，電腦將無法再存取 /data 目錄。是否繼續？',
-      diskOffWarn:
-        '虛擬磁碟目前已關閉，需要先開啟才能掛載映像檔，電腦上的 USB 裝置會短暫斷開重連。是否繼續？',
+      diskOnWarn: '掛載映像檔會關閉虛擬磁碟，電腦將無法再存取 /data 目錄。',
+      diskOffWarn: '虛擬磁碟已關閉，掛載映像檔會將其開啟。電腦會重新偵測其 USB 裝置。',
       unmountFailed: '解除安裝失敗',
       unmountDesc: '在某些系統中，需要在遠端主機中手動彈出後再解除安裝映像',
       forceEject: '強制彈出',
+      forceEjectConfirmTitle: '強制彈出映像檔？',
       forceEjectConfirm:
-        '主機已鎖定光碟機。強制彈出會使虛擬 USB 裝置短暫中斷連線，鍵盤和滑鼠可能會暫時中斷連線。是否繼續？',
+        '主機已鎖定光碟機。強制彈出會使虛擬 USB 裝置短暫中斷連線，鍵盤和滑鼠可能會暫時中斷連線。',
       usbReconnect: '重新連接 USB',
-      usbReconnectConfirm:
-        '僅在遠端主機未偵測到媒體變更時才重新連接 USB gadget。鍵盤和滑鼠可能會短暫中斷。',
+      usbReconnectConfirmTitle: '重新連接 USB？',
+      usbReconnectConfirm: '僅在主機沒有察覺媒體變更時使用。鍵盤和滑鼠可能會短暫中斷連線。',
       usbReconnectSuccess: 'USB 已重新連接',
       usbReconnectFailed: 'USB 重新連接失敗',
       addImage: '新增映像檔',
@@ -249,10 +248,16 @@ const zh_tw = {
       download: '下載',
       upload: '上傳',
       mountTitle: '掛載映像檔',
+      mountConfirmTitle: '掛載映像檔？',
       deleteTitle: '刪除映像檔',
-      deleteConfirm: '確定要刪除該映像檔嗎？',
+      deleteConfirm: '要刪除該映像檔嗎？',
       tips: {
         title: '如何上傳',
+        webNote: '虛擬磁碟必須處於關閉狀態。如果已開啟，對話方塊會提供關閉選項。',
+        web1: '選擇「新增映像檔」，然後將檔案拖曳到方框中，或按一下方框來選擇檔案。',
+        web2:
+          '也可以輸入連結來下載映像檔。需要在 設定 > 使用者 > 偏好設定 中開啟遠端 ISO 下載。SHA-256 檢查碼為可選項，用於驗證下載內容。',
+        web3: '選擇「上傳」或「下載」。關閉對話方塊後傳輸仍會繼續。',
         usb1: '透過 USB 將裝置連接到您的電腦。',
         usb2: '確保已在 設定 > 設備 > 虛擬磁碟 中掛載虛擬磁碟。',
         usb3: '開啟電腦上的虛擬磁碟，將映象檔案複製到虛擬磁碟的根目錄下。',
@@ -260,7 +265,7 @@ const zh_tw = {
         scp2: '開啟電腦上的終端機，使用 SCP 指令將映像檔案上傳到 裝置的 /data 目錄下。',
         scp3: '範例：scp your-image-path root@your-device-ip:/data',
         tfCard: 'microSD 卡',
-        tf1: '此方法適用於 Linux 系統',
+        tf1: '此方法僅適用於 Linux。',
         tf2: '從裝置取出 SD 卡。FULL 版本請先拆開外殼。',
         tf3: '使用 USB 讀卡機將 microSD 卡連接至電腦。',
         tf4: '將映像檔複製到 microSD 卡的 /data 目錄下。',
@@ -273,13 +278,13 @@ const zh_tw = {
       run: '執行',
       runBackground: '背景執行',
       runFailed: '執行失敗',
-      delDesc: '確定要刪除該檔案嗎？',
+      delDesc: '要刪除該檔案嗎？',
       delete: '刪除',
       close: '關閉',
       unlockDesc: '腳本在裝置上以 root 身分執行。請輸入 Web 帳戶密碼以取代或執行腳本。',
-      unreviewedTitle: '未檢查的腳本',
+      unreviewedTitle: '執行未檢查的腳本？',
       unreviewedDesc:
-        '此腳本是新增的，或自你上次執行後被取代。任何擁有你工作階段的人都可能上傳了它，因此請先在終端機中查看，再以 root 身分執行。',
+        '此腳本是新增的，或自你上次執行後被取代。任何擁有此工作階段的人都可能上傳了它，因此請先在終端機中查看，再以 root 身分執行。',
       terminalRequired: '腳本需要 Web 終端機存取權限。請先在設定中啟用終端機。'
     },
     terminal: {
@@ -317,7 +322,7 @@ const zh_tw = {
       showAddress: '顯示位址',
       showName: '顯示名稱',
       rename: '重新命名',
-      removeConfirm: '確定要移除該位址嗎？'
+      removeConfirm: '要移除該位址嗎？'
     },
     download: {
       input: '映像檔的下載 URL',
@@ -326,7 +331,6 @@ const zh_tw = {
         '目前無法下載或上傳映像檔，因為儲存空間不可寫入。若映像檔已掛載，請先卸載，然後關閉虛擬磁碟，讓儲存空間恢復可寫入。',
       diskShared: '關閉虛擬磁碟功能以使用映像檔下載功能',
       mountedImage: '此映像檔已掛載，上傳同名檔案前請先卸載',
-      diskOff: '關閉虛擬磁碟功能',
       uploadbox: '將檔案拖曳到此處或按一下選擇',
       inputfile: '映像檔',
       NoISO: '無映像檔',
@@ -354,8 +358,8 @@ const zh_tw = {
       reset: '重新啟動',
       powerShort: '電源按鈕：短按',
       powerLong: '電源按鈕：長按',
-      resetConfirm: '確認執行重新啟動的按鍵操作嗎？',
-      powerConfirm: '確認執行電源的按鍵操作嗎？',
+      resetConfirm: '要按下重設按鈕嗎？',
+      powerConfirm: '要按下電源按鈕嗎？',
       okBtn: '確認',
       cancelBtn: '取消'
     },
@@ -383,7 +387,7 @@ const zh_tw = {
         languageDesc: '介面語言',
         webTitle: '網頁標題',
         webTitleDesc: '瀏覽器分頁顯示的標題',
-        deviceWide: '適用於整個裝置，而不只是你的帳號',
+        deviceWide: '適用於整個裝置，而不只是這個帳號',
         layoutMode: '介面佈局',
         layoutModeDesc: '在此瀏覽器中使用手機/觸控佈局',
         layoutAuto: '自動',
@@ -405,12 +409,12 @@ const zh_tw = {
           icons: '選單圖示',
           terminalWarningTitle: '啟用網頁終端機？',
           terminalWarningDesc:
-            '終端機會在瀏覽器中開啟 root shell。僅在可信網路中啟用，完成後請關閉。',
+            '終端機可讓你在瀏覽器中完全控制裝置。請僅在可信任的網路中啟用，用完後關閉。',
           terminalWarningConfirm: '啟用',
           remoteDownload: '遠端 ISO 下載',
           remoteDownloadWarningTitle: '啟用遠端 ISO 下載？',
           remoteDownloadWarningDesc:
-            '裝置將從 URL 取得 ISO 並寫入 /data。僅對可信 URL 啟用，完成後請關閉。',
+            '裝置將從連結下載 ISO 並儲存到 /data。請僅對可信任的連結啟用，用完後關閉。',
           remoteDownloadWarningConfirm: '啟用'
         }
       },
@@ -494,15 +498,17 @@ const zh_tw = {
         },
         hidOnly: 'HID-Only 模式',
         hidOnlyDesc: '當滑鼠或鍵盤停止回應時，改善與主機的相容性',
-        hidOnlyTip: '虛擬裝置會停止，僅保留基本的 HID 控制',
+        hidOnlyTip: '虛擬裝置會停止，僅保留鍵盤和滑鼠',
         disk: '虛擬磁碟',
         diskDesc: '在遠端主機上掛載 SD 卡',
         diskLocked: '掛載映像檔期間已關閉，開啟會取消映像檔掛載',
         diskEnable: '啟用虛擬磁碟',
+        diskEnableConfirmTitle: '啟用虛擬磁碟？',
         networkChange: '變更虛擬網卡',
-        diskCancelMount: '開啟虛擬磁碟會取消目前掛載的映像檔，是否繼續？',
+        networkChangeConfirmTitle: '變更虛擬網卡？',
+        diskCancelMount: '開啟虛擬磁碟會取消目前掛載的映像檔。',
         networkCancelMount:
-          '更改虛擬網卡會重新啟動 USB 連線。這會取消目前掛載的映像檔並開啟虛擬磁碟。是否繼續？',
+          '更改虛擬網卡會重新啟動 USB 連線。這會取消目前掛載的映像檔並開啟虛擬磁碟。',
         diskTransferRunning: '映像檔傳輸正在進行。請等待其完成後再啟用虛擬磁碟。',
         network: '虛擬網卡',
         networkDesc: '在遠端主機上新增虛擬網卡',
@@ -519,9 +525,9 @@ const zh_tw = {
           systemUpdate: '系統更新'
         },
         reboot: '重新啟動',
-        rebootDesc: '您確定要重新啟動裝置?',
+        rebootDesc: '要重新啟動裝置嗎？',
         poweroff: '關機',
-        poweroffDesc: '確定要關閉裝置嗎？'
+        poweroffDesc: '要關閉裝置嗎？'
       },
       network: {
         title: 'IP & DNS',
@@ -532,18 +538,18 @@ const zh_tw = {
           description: '設定 Wi-Fi',
           apMode: 'AP 模式已啟用，請掃描 QRCode 連接 Wi-Fi',
           connect: '連線 Wi-Fi',
-          connectDesc1: '請輸入網路名稱和密碼',
-          disconnect: '是否要中斷該網路連線？',
+          connectDesc1: '請輸入網路名稱和密碼。',
+          disconnect: '要中斷此網路連線嗎？',
           disconnectBtn: '中斷連線',
           connected: '已連線',
-          ssid: 'SSID 名稱',
+          ssid: '網路名稱',
           password: '密碼',
           joinBtn: '加入'
         },
         tls: {
           description: '透過 HTTPS 提供介面',
           tip: 'HTTPS 可能增加延遲，尤其是在 MJPEG 影片模式下',
-          restartTitle: '伺服器將重新啟動',
+          restartTitle: '重新啟動伺服器？',
           restartDesc: '通訊協定變更會重新啟動伺服器。瀏覽器將在 {{seconds}} 秒後切換到新位址：',
           restartOk: '套用並重新啟動',
           confirmTitle: '保留新通訊協定？',
@@ -567,7 +573,7 @@ const zh_tw = {
           editTitle: '編輯信任的代理',
           editDescription: '從清單中新增或移除代理',
           dialogDescription:
-            '輸入每個反向代理在此裝置上看到的位址，或像 10.0.0.0/24 這樣的範圍。清單中的代理會告訴裝置要使用哪個用戶端位址與通訊協定。它轉送的內容都會被採信，因此只新增由你自己控制的代理。'
+            '依此裝置看到的樣子輸入每個反向代理，可以是位址，也可以是 10.0.0.0/24 這樣的範圍。裝置會信任清單中的代理所回報的用戶端資訊，因此只加入你自己控制的代理。'
         },
         certificate: {
           title: '憑證',
@@ -599,7 +605,7 @@ const zh_tw = {
           applyTailscale:
             '裝置從 Tailscale 取得憑證，這最多可能需要一分鐘。如果申請失敗，將繼續使用目前的憑證。',
           applySelfSigned: '裝置將恢復使用自己的自簽憑證。瀏覽器會顯示警告。',
-          openTitle: '開啟新位址',
+          openTitle: '開啟新位址？',
           openDesc:
             '憑證已就緒。請開啟下方的位址並登入以保留它。如果 3 分鐘內未確認，將恢復為先前的憑證。',
           openOk: '開啟',
@@ -779,25 +785,26 @@ const zh_tw = {
             httpsOnly: '僅 HTTPS'
           },
           moderate: {
-            apply: '切換到適中'
+            apply: '切換到適中',
+            confirmTitle: '切換到適中模式？',
+            confirmDesc: '只有本機網路中的裝置才能對裝置建立新連線。出站流量保持開放。'
           },
           restricted: {
-            enable: '啟用受限',
-            confirmTitle: '啟用受限防火牆模式？',
+            enable: '切換到受限',
+            confirmTitle: '切換到受限模式？',
             confirmDesc:
-              '輸入管理存取會限制為 HTTPS 和 SSH 使用 private IPv4、IPv4 link-local/loopback、IPv6 link-local 或 IPv6 loopback 來源範圍。不允許公開來源範圍。輸出 DNS、NTP、遠端 syslog、線上更新、DHCP、已建立連線和必要的 IPv6 控制流量仍可使用。WebRTC/ICE UDP 以及其他輸入/輸出流量會被阻擋。'
+              '只有區域網路中的裝置可以存取 HTTPS 和 SSH。對外的 DNS、時間同步、日誌和更新仍可使用。WebRTC 和其他所有流量都會被封鎖。'
           },
           paranoid: {
-            enable: '啟用偏執',
-            confirmTitle: '啟用偏執防火牆模式？',
+            enable: '切換到偏執',
+            confirmTitle: '切換到偏執模式？',
             confirmDesc:
-              '僅保留來自 private IPv4、IPv4 link-local/loopback、IPv6 link-local 或 IPv6 loopback 來源範圍的 HTTPS 存取。SSH、HTTP、mDNS、NTP、GitHub 下載和其他流量將被阻擋，只保留最小 DHCP/IPv6 控制流量。'
+              '只有來自區域網路的 HTTPS 保持開放。SSH、線上更新和其他所有流量都會被封鎖。'
           },
           baseline: {
             apply: '切換到基準',
-            confirmTitle: '切換到開放的基準模式？',
-            confirmDesc:
-              '防火牆服務維持啟用，但會取消僅限本機來源範圍的限制。若網路會路由，公開來源範圍可能存取暴露的裝置服務。'
+            confirmTitle: '切換到基準模式？',
+            confirmDesc: '防火牆仍保持開啟，但任何能透過網路存取裝置的人都可以連線到裝置上的服務。'
           },
           publicHttps: {
             title: '公開網頁存取',
@@ -965,7 +972,7 @@ const zh_tw = {
       },
       tailscale: {
         title: 'Tailscale',
-        enableDesc: '透過你的 Tailscale 網路存取此 KVM',
+        enableDesc: '透過Tailscale 網路存取此 KVM',
         service: '服務',
         performance: '效能',
         memory: {
@@ -984,9 +991,8 @@ const zh_tw = {
         bootTitle: '服務自動啟動',
         stop: '確定要停止 Tailscale 嗎？',
         bootDesc: '立即啟動 Tailscale，並在每次裝置開機時啟動，關閉後會停止',
-        stopConfirm: '服務將停止，且不會自動啟動。此 KVM 將無法再透過你的 Tailscale 網路存取。',
+        stopConfirm: '服務將停止，且不會自動啟動。此 KVM 將無法再透過Tailscale 網路存取。',
         startTimeout: 'Tailscale 啟動時間過長，請稍後再檢查',
-        loading: '載入中...',
         notInstall: '未安裝 Tailscale',
         install: '安裝',
         installing: '安裝中',
@@ -999,7 +1005,7 @@ const zh_tw = {
         upTailscaled: '將 tailscaled 上傳到裝置的 /usr/sbin/ 資料夾',
         refresh: '重新整理頁面',
         notRunning: 'Tailscale 未執行。請開啟「服務自動啟動」以啟動。',
-        notLogin: '此裝置尚未綁定。請登入以將其綁定到您的帳戶。',
+        notLogin: '此裝置尚未綁定。請登入以將其綁定到您的 Tailscale 帳戶。',
         urlPeriod: '此網址有效期限為 10 分鐘',
         loginAt: '請在此登入',
         login: '登入',
@@ -1008,9 +1014,9 @@ const zh_tw = {
         deviceIP: '裝置 IP',
         account: '帳號',
         logout: '登出',
-        logoutDesc: '確認要登出嗎？',
+        logoutDesc: '要登出 Tailscale 嗎？',
         uninstall: '移除',
-        uninstallDesc: '確定要解除安裝 Tailscale 嗎？',
+        uninstallDesc: '要解除安裝 Tailscale 嗎？',
         okBtn: '確認',
         cancelBtn: '取消'
       },
@@ -1053,10 +1059,10 @@ const zh_tw = {
           install: '安裝',
           installFailed: '安裝失敗',
           installConfirmTitle: '安裝系統更新？',
-          installConfirmDesc: '這會用已驗證套件中的檔案取代基礎系統檔案。需要重新啟動。',
+          installConfirmDesc: '系統檔案將被已驗證的套件取代。需要重新啟動。',
           rawInstallConfirmDesc:
-            '此已驗證套件會將 raw boot/rootfs 映像檔寫入 SD 卡分割區並自動重新啟動。寫入可能需要數分鐘；請保持供電。',
-          rawInstallWarning: 'Raw 分割區更新沒有自動 rollback。如果開機失敗，請手動復原 SD 卡。',
+            '系統將寫入 SD 卡，然後裝置會重新啟動。這需要幾分鐘，請保持電源連接。',
+          rawInstallWarning: '沒有自動還原。如果開機失敗，請重新燒錄 SD 卡。',
           rawWaitTitle: '正在安裝系統更新',
           rawWaitWriting: '正在將新系統寫入 SD 卡',
           rawWaitRestarting: '裝置正在重新啟動。裝置恢復後，此頁面將自動重新載入。',
@@ -1068,7 +1074,7 @@ const zh_tw = {
           rollbackDone: 'Rollback 已準備',
           rollbackFailed: 'Rollback 失敗',
           rollbackConfirmTitle: 'Rollback 系統更新？',
-          rollbackConfirmDesc: '這會從最新系統更新備份還原檔案。需要重新啟動。',
+          rollbackConfirmDesc: '系統檔案將從最新備份還原。需要重新啟動。',
           stagedDesc: '系統更新已下載並驗證，現在可以安裝',
           refresh: '重新整理',
           releaseNotes: '版本資訊',
@@ -1100,7 +1106,7 @@ const zh_tw = {
           invalidFile: '請選擇以 .tar 或 .tar.gz 結尾的套件。',
           diskTitle: '是否關閉虛擬磁碟功能？',
           diskWarn:
-            '套件會儲存到 /data 目錄，而虛擬磁碟開啟時該目錄為唯讀。關閉虛擬磁碟後，電腦將無法再存取 /data 目錄。是否繼續？',
+            '套件會儲存到 /data 目錄，而虛擬磁碟開啟時該目錄為唯讀。關閉虛擬磁碟後，電腦將無法再存取 /data 目錄。',
           uploading: '正在上傳',
           verifying: '正在驗證並準備系統套件',
           keyTitle: '公開金鑰',
@@ -1120,7 +1126,7 @@ const zh_tw = {
         passwordDesc: '變更登入網頁介面所用的密碼',
         updateBtn: '修改',
         logoutBtn: '登出',
-        logoutDesc: '您確定要登出嗎?',
+        logoutDesc: '要登出嗎？',
         okBtn: '確定',
         cancelBtn: '取消',
         session: {
@@ -1140,7 +1146,7 @@ const zh_tw = {
           enableDescription: '請確認密碼以繼續。每次變更第二重驗證都需要密碼。',
           continue: '繼續',
           disableTitle: '停用兩步驟驗證？',
-          disableDescription: '您的帳號將僅由密碼保護。請以密碼確認以繼續。',
+          disableDescription: '此帳號將僅由密碼保護。請以密碼確認以繼續。',
           disableFailed: '無法停用兩步驟驗證',
           passwordPlaceholder: '目前密碼',
           enrollFailed: '無法開始設定',
@@ -1171,7 +1177,7 @@ const zh_tw = {
           requireFailed: '無法變更該要求',
           requireOff: '請先開啟驗證器 App',
           requiredTitle: '需要兩步驟驗證',
-          requiredDescription: '此裝置要求第二重驗證，但您的帳號尚未設定。請立即設定以繼續。'
+          requiredDescription: '此裝置要求第二重驗證，但此帳號尚未設定。請立即設定以繼續。'
         }
       }
     },
@@ -1288,7 +1294,8 @@ const zh_tw = {
       },
       uninstall: {
         confirmTitle: '解除安裝 PicoClaw',
-        confirmContent: '您確定要解除安裝 PicoClaw 嗎？這將刪除可執行檔和所有設定檔。',
+        confirmQuestion: '解除安裝 PicoClaw？',
+        confirmContent: '這會刪除程式及其所有設定。',
         confirmOk: '解除安裝'
       },
       history: {
@@ -1298,8 +1305,8 @@ const zh_tw = {
         emptyDescription: '之前的 PicoClaw 會話將會出現在此。',
         loadFailed: '無法載入會話歷史記錄',
         deleteFailed: '刪除會話失敗',
-        deleteConfirmTitle: '刪除會話',
-        deleteConfirmContent: '您確定要刪除「{{title}}」嗎？',
+        deleteConfirmTitle: '刪除會話？',
+        deleteConfirmContent: '要刪除「{{title}}」嗎？',
         deleteConfirmOk: '刪除',
         messageCount_other: '{{count}} 則訊息'
       },

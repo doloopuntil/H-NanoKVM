@@ -25,7 +25,7 @@ const pt_br = {
       login: 'Login',
       placeholderUsername: 'Nome de usuário',
       placeholderPassword: 'Senha',
-      placeholderPassword2: 'Por favor, digite a senha novamente',
+      placeholderPassword2: 'Repita a senha',
       noEmptyUsername: 'Nome de usuário é obrigatório',
       noEmptyPassword: 'Senha é obrigatória',
       invalidUser: 'Nome de usuário ou senha inválidos',
@@ -33,12 +33,11 @@ const pt_br = {
       globalLocked: 'Sistema sob proteção, tente novamente mais tarde',
       error: 'Erro inesperado',
       changePassword: 'Mudar senha',
-      changePasswordDesc: 'Para a segurança do seu dispositivo, por favor, mude a senha',
+      changePasswordDesc: 'Para a segurança deste dispositivo, por favor, mude a senha',
       differentPassword: 'Senhas não conferem',
       illegalUsername: 'Nome de usuário contém caracteres inválidos',
       illegalPassword:
         'A senha deve ter pelo menos 8 caracteres e não pode conter aspas nem barras',
-      forgetPassword: 'Esqueci a senha',
       ok: 'Ok',
       cancel: 'Cancelar',
       loginButtonText: 'Login',
@@ -49,7 +48,7 @@ const pt_br = {
       setupButtonText: 'Criar conta',
       tips: {
         noPasswordReset:
-          'Esta imagem não permite redefinir a senha pelo botão BOOT. Se a senha for perdida, regrave o cartão SD e crie uma nova conta.',
+          'As senhas não podem ser redefinidas neste sistema, nem com o botão BOOT. Se você perder a sua, grave o cartão SD novamente e crie uma nova conta.',
         change: 'Isso alterará a senha de login da Web e a senha root para login SSH'
       },
       placeholderCurrentPassword: 'Senha atual',
@@ -75,7 +74,7 @@ const pt_br = {
       success: 'Por favor, verifique o status da rede do dispositivo e visite o novo endereço IP',
       failed: 'Operação falhou, por favor, tente novamente',
       invalidMode:
-        'O modo atual não suporta configuração de rede. Vá para o seu dispositivo e ative o modo de configuração Wi-Fi.',
+        'O modo atual não suporta configuração de rede. Vá para o dispositivo e ative o modo de configuração Wi-Fi.',
       confirmBtn: 'Ok',
       finishBtn: 'Finalizado',
       ap: {
@@ -96,7 +95,7 @@ const pt_br = {
       videoDirectTips: 'Ative o HTTPS em "Configurações > Rede > Serviços" para usar este modo',
       videoWebrtcBlockedByFirewall:
         'H.264 WebRTC está desativado nos modos de firewall Restrito e Paranoico',
-      transferRunningTitle: 'Transferência de imagem em andamento',
+      transferRunningTitle: 'Alterar modo de vídeo?',
       transferRunningDesc:
         'Alterar o modo de vídeo recarrega a página e cancela o upload ou download de imagem em andamento.',
       transferRunningOk: 'Alterar modo',
@@ -139,7 +138,7 @@ const pt_br = {
       virtual: 'Teclado na tela',
       readClipboard: 'Ler da área de transferência',
       clipboardPermissionDenied:
-        'Permissão da área de transferência negada, permita o acesso no seu navegador',
+        'Permissão da área de transferência negada, permita o acesso no navegador',
       clipboardReadError: 'Falha ao ler a área de transferência',
       dropdownEnglish: 'Inglês',
       dropdownGerman: 'Alemão',
@@ -159,11 +158,12 @@ const pt_br = {
         captureTips:
           'Capturar teclas do sistema, como a tecla Windows, requer permissão de tela cheia',
         enterFullScreen: 'Alternar modo de tela cheia',
-        removeConfirm: 'Tem certeza de que deseja remover este atalho?'
+        removeConfirm: 'Remover este atalho?'
       },
       leaderKey: {
         title: 'Tecla Leader',
-        desc: 'Ignore as restrições do navegador e envie atalhos do sistema diretamente para o host remoto',
+        desc:
+          'Ignore as restrições do navegador e envie atalhos do sistema diretamente para o host remoto.',
         simultaneous: {
           title: 'Modo simultâneo',
           desc1: 'Pressione e segure a tecla Leader e depois pressione o atalho.',
@@ -218,12 +218,13 @@ const pt_br = {
       resetHid: 'Redefinir HID',
       hidOnly: {
         title: 'Modo HID-Only',
-        desc: 'Se o mouse ou o teclado pararem de responder e redefinir o HID não ajudar, pode haver um problema de compatibilidade entre o dispositivo e o host.',
-        tip1: 'Ativar o modo HID-Only desmontará o disco virtual e a rede virtual',
-        tip2: 'No modo HID-Only, a montagem de imagens fica desativada',
-        tip3: 'O dispositivo será reiniciado automaticamente após a troca de modos',
+        enableDesc:
+          'O disco virtual e a rede virtual são desligados e a montagem de imagens fica desativada. O dispositivo será reiniciado para aplicar o modo.',
+        disableDesc: 'O dispositivo será reiniciado para aplicar o modo.',
         enable: 'Ativar modo HID-Only',
-        disable: 'Desativar modo HID-Only'
+        enableConfirmTitle: 'Ativar modo HID-Only?',
+        disable: 'Desativar modo HID-Only',
+        disableConfirmTitle: 'Desativar modo HID-Only?'
       }
     },
     image: {
@@ -241,18 +242,20 @@ const pt_br = {
       mountDesc:
         'Em alguns sistemas, é necessário ejetar o disco virtual no host remoto antes de montar a imagem',
       diskOnWarn:
-        'Montar a imagem desliga o disco virtual, então o computador não pode mais acessar /data. Continuar?',
+        'Montar a imagem desliga o disco virtual, então o computador não pode mais acessar /data.',
       diskOffWarn:
-        'O disco virtual está desligado e precisa ser ativado para montar a imagem. Os dispositivos USB do computador são reconectados. Continuar?',
+        'O disco virtual está desligado, então montar a imagem o liga. O computador detecta os dispositivos USB novamente.',
       unmountFailed: 'Falha na desmontagem',
       unmountDesc:
         'Em alguns sistemas, é necessário ejetar manualmente do host remoto antes de desmontar a imagem',
       forceEject: 'Forçar ejeção',
+      forceEjectConfirmTitle: 'Forçar a ejeção da imagem?',
       forceEjectConfirm:
-        'O host bloqueou a unidade óptica. Forçar a ejeção desconecta o dispositivo USB virtual por um momento, então o teclado e o mouse podem se desconectar brevemente. Continuar?',
+        'O host bloqueou a unidade óptica. Forçar a ejeção desconecta o dispositivo USB virtual por um momento, então o teclado e o mouse podem se desconectar brevemente.',
       usbReconnect: 'Reconectar USB',
+      usbReconnectConfirmTitle: 'Reconectar USB?',
       usbReconnectConfirm:
-        'Reconecte o gadget USB apenas se o host remoto não percebeu a troca de mídia. Teclado e mouse podem desconectar por instantes.',
+        'Use só se o host não percebeu a troca de mídia. O teclado e o mouse podem se desconectar brevemente.',
       usbReconnectSuccess: 'USB reconectado',
       usbReconnectFailed: 'Falha ao reconectar USB',
       addImage: 'Adicionar imagem',
@@ -264,10 +267,18 @@ const pt_br = {
       download: 'Baixar',
       upload: 'Upload',
       mountTitle: 'Montar imagem',
+      mountConfirmTitle: 'Montar imagem?',
       deleteTitle: 'Excluir imagem',
-      deleteConfirm: 'Tem certeza que deseja excluir esta imagem?',
+      deleteConfirm: 'Excluir esta imagem?',
       tips: {
         title: 'Como fazer upload',
+        webNote:
+          'O disco virtual precisa estar desligado. A janela oferece desligá-lo se estiver ligado.',
+        web1:
+          'Selecione Adicionar imagem e solte um arquivo na caixa ou clique nela para escolher um.',
+        web2:
+          'Ou informe um link para baixar a imagem. O download remoto de ISO precisa estar ativado em Configurações > Usuário > Preferências. O checksum SHA-256 é opcional e verifica o download.',
+        web3: 'Selecione Upload ou Baixar. A transferência continua se você fechar a janela.',
         usb1: 'Conecte o dispositivo ao seu computador via USB.',
         usb2: 'Certifique-se de que o disco virtual está montado em Configurações > Dispositivo > Disco Virtual.',
         usb3: 'Abra o disco virtual no seu computador e copie o arquivo de imagem para o diretório raiz do disco virtual.',
@@ -275,7 +286,7 @@ const pt_br = {
         scp2: 'Abra um terminal no seu computador e use o comando SCP para fazer upload do arquivo de imagem para o diretório /data no dispositivo.',
         scp3: 'Exemplo: scp seu-caminho-da-imagem root@seu-ip-do-dispositivo:/data',
         tfCard: 'Cartão SD',
-        tf1: 'Este método é suportado em sistemas Linux',
+        tf1: 'Este método só funciona no Linux.',
         tf2: 'Remova o cartão SD do dispositivo. Na versão FULL, desmonte a caixa primeiro.',
         tf3: 'Insira o cartão SD em um leitor de cartão e conecte-o ao seu computador.',
         tf4: 'Copie o arquivo de imagem para o diretório /data no cartão SD.',
@@ -288,14 +299,14 @@ const pt_br = {
       run: 'Executar',
       runBackground: 'Executar em segundo plano',
       runFailed: 'Falha na execução',
-      delDesc: 'Tem certeza de que deseja excluir este arquivo?',
+      delDesc: 'Excluir este arquivo?',
       delete: 'Excluir',
       close: 'Fechar',
       unlockDesc:
         'Os scripts são executados como root no dispositivo. Digite a senha da conta web para substituir ou executar um script.',
-      unreviewedTitle: 'Script não revisado',
+      unreviewedTitle: 'Executar script não revisado?',
       unreviewedDesc:
-        'Este script é novo ou foi substituído desde a última vez que você o executou. Qualquer pessoa com a sua sessão pode tê-lo enviado, então veja-o no terminal antes de executá-lo como root.',
+        'Este script é novo ou foi substituído desde a última vez que você o executou. Qualquer pessoa com esta sessão pode tê-lo enviado, então veja-o no terminal antes de executá-lo como root.',
       terminalRequired:
         'Os scripts exigem acesso ao terminal web. Ative primeiro o terminal nas configurações.'
     },
@@ -334,7 +345,7 @@ const pt_br = {
       showAddress: 'Mostrar endereço',
       showName: 'Mostrar nome',
       rename: 'Renomear',
-      removeConfirm: 'Tem certeza de que deseja remover este endereço?'
+      removeConfirm: 'Remover este endereço?'
     },
     download: {
       input: 'URL da imagem remota',
@@ -344,7 +355,6 @@ const pt_br = {
       diskShared: 'Desligue o disco virtual para usar o download de imagens',
       mountedImage:
         'Esta imagem está montada, desmonte-a antes de enviar um arquivo com o mesmo nome',
-      diskOff: 'Desligar o disco virtual',
       uploadbox: 'Solte o arquivo aqui ou clique para selecionar',
       inputfile: 'Arquivo de imagem',
       NoISO: 'Sem imagem',
@@ -373,8 +383,8 @@ const pt_br = {
       reset: 'Redefinir',
       powerShort: 'Botão de energia: clique curto',
       powerLong: 'Botão de energia: clique longo',
-      resetConfirm: 'Executar a operação de redefinição?',
-      powerConfirm: 'Executar a operação de energia?',
+      resetConfirm: 'Pressionar o botão de reinício?',
+      powerConfirm: 'Pressionar o botão de energia?',
       okBtn: 'Sim',
       cancelBtn: 'Não'
     },
@@ -402,7 +412,7 @@ const pt_br = {
         languageDesc: 'Idioma da interface',
         webTitle: 'Título da web',
         webTitleDesc: 'Título exibido na aba do navegador',
-        deviceWide: 'Vale para todo o dispositivo, não só para a sua conta',
+        deviceWide: 'Vale para todo o dispositivo, não só para esta conta',
         layoutMode: 'Layout da interface',
         layoutModeDesc: 'Usar o layout de celular/toque neste navegador',
         layoutAuto: 'Automático',
@@ -425,12 +435,12 @@ const pt_br = {
           icons: 'Ícones do submenu',
           terminalWarningTitle: 'Ativar terminal web?',
           terminalWarningDesc:
-            'O terminal abre um shell root no navegador. Ative apenas em uma rede confiável e desative ao terminar.',
+            'O terminal dá controle total do dispositivo pelo navegador. Ative-o só em uma rede confiável e desative-o quando terminar.',
           terminalWarningConfirm: 'Ativar',
           remoteDownload: 'Baixar ISO remota',
           remoteDownloadWarningTitle: 'Ativar download remoto de ISO?',
           remoteDownloadWarningDesc:
-            'O dispositivo baixará uma ISO de uma URL e gravará em /data. Ative apenas para URLs confiáveis e desative ao terminar.',
+            'O dispositivo baixa uma ISO de um link e a salva em /data. Ative só para links confiáveis e desative quando terminar.',
           remoteDownloadWarningConfirm: 'Ativar'
         }
       },
@@ -493,7 +503,7 @@ const pt_br = {
           description: 'Use um arquivo de swap quando a memória estiver acabando',
           size: 'Tamanho do swap',
           sizeDescription: 'Tamanho do arquivo de swap',
-          tip: 'Habilitar esta função pode encurtar a vida útil do seu cartão SD'
+          tip: 'Habilitar esta função pode encurtar a vida útil do cartão SD'
         },
         mouseJiggler: {
           title: 'Movimentador de mouse',
@@ -508,7 +518,8 @@ const pt_br = {
         },
         mdns: {
           description: 'Permite acessar este dispositivo pelo nome .local',
-          tip: 'Desnecessário se você se conecta por endereço IP ou se o seu DNS já resolve o nome do host'
+          tip:
+            'Desnecessário se você se conecta por endereço IP ou se o DNS da rede já resolve o nome do host'
         },
         hdmi: {
           description: 'Habilitar saída HDMI/monitor',
@@ -518,15 +529,17 @@ const pt_br = {
         hidOnly: 'Modo HID-Only',
         hidOnlyDesc:
           'Melhora a compatibilidade com o host se o mouse ou o teclado pararem de responder',
-        hidOnlyTip: 'Os dispositivos virtuais param e só resta o controle HID básico',
+        hidOnlyTip: 'Os dispositivos virtuais param e só restam o teclado e o mouse',
         disk: 'Disco virtual',
         diskDesc: 'Montar o cartão SD no host remoto',
         diskLocked: 'Desligado enquanto uma imagem estiver montada, e ligá-lo cancela a montagem',
         diskEnable: 'Ativar disco virtual',
+        diskEnableConfirmTitle: 'Ativar disco virtual?',
         networkChange: 'Alterar rede virtual',
-        diskCancelMount: 'Ativar o disco virtual cancela a imagem montada. Continuar?',
+        networkChangeConfirmTitle: 'Alterar rede virtual?',
+        diskCancelMount: 'Ativar o disco virtual cancela a imagem montada.',
         networkCancelMount:
-          'Alterar a rede virtual reinicia a conexão USB. Isso cancela a imagem montada e ativa o disco virtual. Continuar?',
+          'Alterar a rede virtual reinicia a conexão USB. Isso cancela a imagem montada e ativa o disco virtual.',
         diskTransferRunning:
           'Há uma transferência de imagem em andamento. Aguarde o término antes de ativar o disco virtual.',
         network: 'Rede virtual',
@@ -544,9 +557,9 @@ const pt_br = {
           systemUpdate: 'Atualização do sistema'
         },
         reboot: 'Reiniciar',
-        rebootDesc: 'Tem certeza de que deseja reiniciar o dispositivo?',
+        rebootDesc: 'Reiniciar o dispositivo?',
         poweroff: 'Desligar',
-        poweroffDesc: 'Tem certeza de que deseja desligar o dispositivo?'
+        poweroffDesc: 'Desligar o dispositivo?'
       },
       network: {
         title: 'IP & DNS',
@@ -557,18 +570,18 @@ const pt_br = {
           description: 'Configurar Wi-Fi',
           apMode: 'O modo AP está ativado, conecte-se ao Wi-Fi escaneando o QR code',
           connect: 'Conectar Wi-Fi',
-          connectDesc1: 'Digite o SSID da rede e a senha',
-          disconnect: 'Tem certeza de que deseja desconectar a rede?',
+          connectDesc1: 'Digite o nome e a senha da rede.',
+          disconnect: 'Desconectar desta rede?',
           disconnectBtn: 'Desconectar',
           connected: 'Conectado',
-          ssid: 'Nome',
+          ssid: 'Nome da rede',
           password: 'Senha',
           joinBtn: 'Entrar'
         },
         tls: {
           description: 'Servir a interface por HTTPS',
           tip: 'O HTTPS pode aumentar a latência, principalmente no modo de vídeo MJPEG',
-          restartTitle: 'O servidor será reiniciado',
+          restartTitle: 'Reiniciar o servidor?',
           restartDesc:
             'A alteração do protocolo reinicia o servidor. O navegador mudará para o novo endereço após {{seconds}} segundos:',
           restartOk: 'Aplicar e reiniciar',
@@ -596,7 +609,7 @@ const pt_br = {
           editTitle: 'Editar proxies confiáveis',
           editDescription: 'Adicione ou remova proxies da lista',
           dialogDescription:
-            'Informe o endereço de cada proxy reverso como este dispositivo o vê, ou um intervalo como 10.0.0.0/24. Um proxy da lista diz ao dispositivo qual endereço e qual protocolo de cliente usar. Tudo o que ele encaminha é aceito como verdadeiro, então liste apenas proxies que você controla.'
+            'Informe cada proxy reverso como este dispositivo o vê, por endereço ou por intervalo, como 10.0.0.0/24. O dispositivo confia no que um proxy da lista informa sobre o cliente, então liste só proxies que você controla.'
         },
         certificate: {
           title: 'Certificado',
@@ -629,9 +642,9 @@ const pt_br = {
             'O dispositivo obtém um certificado do Tailscale, o que pode levar até um minuto. Se a solicitação falhar, o certificado atual continua em uso.',
           applySelfSigned:
             'O dispositivo volta ao seu próprio certificado autoassinado. Os navegadores mostram um aviso.',
-          openTitle: 'Abrir o novo endereço',
+          openTitle: 'Abrir o novo endereço?',
           openDesc:
-            'O certificado está pronto. Abra o endereço abaixo e entre para mantê-lo. Sem a sua confirmação em 3 minutos, o certificado anterior volta.',
+            'O certificado está pronto. Abra o endereço abaixo e entre para mantê-lo. Sem confirmação em 3 minutos, o certificado anterior volta.',
           openOk: 'Abrir',
           blockedClock:
             'Os certificados só podem ser solicitados depois que o relógio do dispositivo for sincronizado',
@@ -779,7 +792,7 @@ const pt_br = {
           servers: {
             title: 'Servidores NTP',
             description:
-              'Use os servidores públicos padrão, seu roteador local ou servidores NTP personalizados',
+              'Use os servidores públicos padrão, um roteador local ou servidores NTP personalizados',
             useRouter: 'Usar roteador',
             useDefaults: 'Usar padrões',
             presets: 'Servidores predefinidos',
@@ -817,25 +830,28 @@ const pt_br = {
             httpsOnly: 'Somente HTTPS'
           },
           moderate: {
-            apply: 'Mudar para Moderado'
+            apply: 'Mudar para Moderado',
+            confirmTitle: 'Mudar para o modo Moderado?',
+            confirmDesc:
+              'Somente dispositivos da rede local podem abrir novas conexões com o dispositivo. O tráfego de saída continua aberto.'
           },
           restricted: {
-            enable: 'Ativar Restrito',
-            confirmTitle: 'Ativar o modo Restrito?',
+            enable: 'Mudar para Restrito',
+            confirmTitle: 'Mudar para o modo Restrito?',
             confirmDesc:
-              'O acesso administrativo de entrada será limitado a faixas private IPv4, IPv4 link-local/loopback, IPv6 link-local ou IPv6 loopback para HTTPS e SSH. Faixas públicas de origem não são permitidas. DNS, NTP, syslog remoto, atualizações online, DHCP, conexões estabelecidas e tráfego essencial IPv6 de saída permanecerão disponíveis. WebRTC/ICE UDP e demais tráfegos de entrada/saída serão bloqueados.'
+              'Só dispositivos da rede local acessam HTTPS e SSH. DNS, sincronização de horário, logs e atualizações de saída continuam funcionando. WebRTC e todo o resto do tráfego são bloqueados.'
           },
           paranoid: {
-            enable: 'Ativar Paranoico',
-            confirmTitle: 'Ativar o modo Paranoico?',
+            enable: 'Mudar para Paranoico',
+            confirmTitle: 'Mudar para o modo Paranoico?',
             confirmDesc:
-              'Apenas acesso HTTPS de faixas private IPv4, IPv4 link-local/loopback, IPv6 link-local ou IPv6 loopback permanecerá disponível. SSH, HTTP, mDNS, NTP, downloads do GitHub e outro tráfego serão bloqueados exceto DHCP/controle IPv6 mínimo.'
+              'Só o HTTPS da rede local continua aberto. SSH, atualizações online e todo o resto do tráfego são bloqueados.'
           },
           baseline: {
             apply: 'Mudar para Base',
-            confirmTitle: 'Mudar para o modo Base aberto?',
+            confirmTitle: 'Mudar para o modo Base?',
             confirmDesc:
-              'O serviço de firewall continua ativo, mas a restrição a faixas de origem somente locais é removida. Faixas de origem públicas podem alcançar os serviços expostos do dispositivo se a rede as rotear.'
+              'O firewall continua ligado, mas qualquer pessoa que alcance o dispositivo pela rede pode se conectar aos serviços dele.'
           },
           publicHttps: {
             title: 'Acesso web público',
@@ -1006,7 +1022,7 @@ const pt_br = {
       },
       tailscale: {
         title: 'Tailscale',
-        enableDesc: 'Acesse este KVM pela sua rede Tailscale',
+        enableDesc: 'Acesse este KVM pela rede Tailscale',
         service: 'Serviço',
         performance: 'Desempenho',
         memory: {
@@ -1026,9 +1042,9 @@ const pt_br = {
         bootTitle: 'Início automático do serviço',
         stop: 'Parar Tailscale?',
         bootDesc: 'Inicia o Tailscale agora e a cada inicialização do dispositivo, desativar o interrompe',
-        stopConfirm: 'O serviço será interrompido e não iniciará automaticamente. Este KVM deixará de ser acessível pela sua rede Tailscale.',
+        stopConfirm:
+          'O serviço será interrompido e não iniciará automaticamente. Este KVM deixará de ser acessível pela rede Tailscale.',
         startTimeout: 'O Tailscale está demorando para iniciar, verifique novamente em instantes',
-        loading: 'Carregando...',
         notInstall: 'O Tailscale não está instalado',
         install: 'Instalar',
         installing: 'Instalando',
@@ -1042,7 +1058,7 @@ const pt_br = {
         refresh: 'Atualizar página atual',
         notRunning: 'O Tailscale não está em execução. Ative "Início automático do serviço" para iniciá-lo.',
         notLogin:
-          'O dispositivo ainda não foi vinculado. Faça login para vinculá-lo à sua conta.',
+          'O dispositivo ainda não foi vinculado. Faça login para vinculá-lo à sua conta do Tailscale.',
         urlPeriod: 'Esta URL é válida por 10 minutos',
         loginAt: 'Faça login em',
         login: 'Login',
@@ -1051,9 +1067,9 @@ const pt_br = {
         deviceIP: 'IP do dispositivo',
         account: 'Conta',
         logout: 'Sair',
-        logoutDesc: 'Tem certeza de que deseja sair?',
+        logoutDesc: 'Sair do Tailscale?',
         uninstall: 'Desinstalar',
-        uninstallDesc: 'Tem certeza de que deseja desinstalar Tailscale?',
+        uninstallDesc: 'Desinstalar o Tailscale?',
         okBtn: 'Sim',
         cancelBtn: 'Não'
       },
@@ -1100,11 +1116,11 @@ const pt_br = {
           installFailed: 'Instalação falhou',
           installConfirmTitle: 'Instalar atualização do sistema?',
           installConfirmDesc:
-            'Isso substituirá arquivos do sistema base a partir do pacote verificado. Será necessário reiniciar.',
+            'Os arquivos do sistema são substituídos pelo pacote verificado. É necessário reiniciar.',
           rawInstallConfirmDesc:
-            'Este pacote verificado gravará imagens raw boot/rootfs nas partições do cartão SD e reiniciará automaticamente. A gravação pode levar vários minutos; mantenha a energia conectada.',
+            'O sistema é gravado no cartão SD e o dispositivo reinicia. Leva vários minutos, então mantenha a alimentação conectada.',
           rawInstallWarning:
-            'Não há rollback automático para atualizações de partições raw. Se o boot falhar, recupere o cartão SD manualmente.',
+            'Não há reversão automática. Se a inicialização falhar, grave o cartão SD novamente.',
           rawWaitTitle: 'Instalando a atualização do sistema',
           rawWaitWriting: 'Gravando o novo sistema no cartão SD',
           rawWaitRestarting:
@@ -1120,7 +1136,7 @@ const pt_br = {
           rollbackFailed: 'Rollback falhou',
           rollbackConfirmTitle: 'Fazer rollback da atualização do sistema?',
           rollbackConfirmDesc:
-            'Isso restaurará arquivos do backup mais recente da atualização do sistema. Será necessário reiniciar.',
+            'Os arquivos do sistema são restaurados do backup mais recente. É necessário reiniciar.',
           stagedDesc: 'A atualização do sistema foi baixada e verificada, você já pode instalá-la',
           refresh: 'Atualizar',
           releaseNotes: 'Notas da versão',
@@ -1153,7 +1169,7 @@ const pt_br = {
           invalidFile: 'Selecione um pacote terminado em .tar ou .tar.gz.',
           diskTitle: 'Desligar o disco virtual?',
           diskWarn:
-            'O pacote é salvo em /data, que fica somente leitura enquanto o disco virtual está ligado. Ao desligá-lo, o computador não pode mais acessar /data. Continuar?',
+            'O pacote é salvo em /data, que fica somente leitura enquanto o disco virtual está ligado. Ao desligá-lo, o computador não pode mais acessar /data.',
           uploading: 'Enviando',
           verifying: 'Verificando e preparando o pacote',
           keyTitle: 'Chave pública',
@@ -1173,7 +1189,7 @@ const pt_br = {
         passwordDesc: 'Altere a senha usada para entrar na interface web',
         updateBtn: 'Alterar',
         logoutBtn: 'Sair',
-        logoutDesc: 'Tem certeza de que deseja sair?',
+        logoutDesc: 'Sair?',
         okBtn: 'Sim',
         cancelBtn: 'Não',
         session: {
@@ -1195,7 +1211,7 @@ const pt_br = {
           continue: 'Continuar',
           disableTitle: 'Desativar a autenticação em duas etapas?',
           disableDescription:
-            'Sua conta ficará protegida apenas pela senha. Confirme com sua senha para continuar.',
+            'Esta conta ficará protegida apenas pela senha. Confirme com sua senha para continuar.',
           disableFailed: 'Não foi possível desativar a autenticação em duas etapas',
           passwordPlaceholder: 'Senha atual',
           enrollFailed: 'Não foi possível iniciar a configuração',
@@ -1231,7 +1247,7 @@ const pt_br = {
           requireOff: 'Ative primeiro o app autenticador',
           requiredTitle: 'A autenticação em duas etapas é obrigatória',
           requiredDescription:
-            'Este dispositivo está configurado para exigir uma segunda etapa, mas a sua conta ainda não configurou nenhuma. Configure agora para continuar.'
+            'Este dispositivo está configurado para exigir uma segunda etapa, mas esta conta ainda não configurou nenhuma. Configure agora para continuar.'
         }
       }
     },
@@ -1348,8 +1364,8 @@ const pt_br = {
       },
       uninstall: {
         confirmTitle: 'Desinstalar PicoClaw',
-        confirmContent:
-          'Tem certeza de que deseja desinstalar PicoClaw? Isso excluirá o executável e todos os arquivos de configuração.',
+        confirmQuestion: 'Desinstalar PicoClaw?',
+        confirmContent: 'Isso exclui o programa e todas as suas configurações.',
         confirmOk: 'Desinstalar'
       },
       history: {
@@ -1359,8 +1375,8 @@ const pt_br = {
         emptyDescription: 'As sessões anteriores de PicoClaw aparecerão aqui.',
         loadFailed: 'Falha ao carregar o histórico da sessão',
         deleteFailed: 'Falha ao excluir sessão',
-        deleteConfirmTitle: 'Excluir sessão',
-        deleteConfirmContent: 'Tem certeza de que deseja excluir "{{title}}"?',
+        deleteConfirmTitle: 'Excluir sessão?',
+        deleteConfirmContent: 'Excluir "{{title}}"?',
         deleteConfirmOk: 'Excluir',
         messageCount_one: '{{count}} mensagem',
         messageCount_many: '{{count}} de mensagens',

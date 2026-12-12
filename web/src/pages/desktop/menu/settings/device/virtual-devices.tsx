@@ -80,7 +80,7 @@ export const VirtualDevices = () => {
 
     if (isImageMounted) {
       confirm({
-        title: t('settings.device.diskEnable'),
+        title: t('settings.device.diskEnableConfirmTitle'),
         okText: t('settings.device.diskEnable'),
         content: t('settings.device.diskCancelMount'),
         onOk: () => update('disk')
@@ -99,7 +99,7 @@ export const VirtualDevices = () => {
     }
 
     confirm({
-      title: t('settings.device.networkChange'),
+      title: t('settings.device.networkChangeConfirmTitle'),
       okText: t('settings.device.networkChange'),
       content: t('settings.device.networkCancelMount'),
       onOk: () => update('network')
@@ -181,17 +181,8 @@ export const VirtualDevices = () => {
           onChange={() => {
             if (!isHidOnlyMode) {
               confirm({
-                title: t('mouse.hidOnly.enable'),
-                content: (
-                  <div className="space-y-2">
-                    <p>{t('mouse.hidOnly.desc')}</p>
-                    <ul className="list-disc space-y-1 pl-5 text-neutral-400">
-                      <li>{t('mouse.hidOnly.tip1')}</li>
-                      <li>{t('mouse.hidOnly.tip2')}</li>
-                      <li>{t('mouse.hidOnly.tip3')}</li>
-                    </ul>
-                  </div>
-                ),
+                title: t('mouse.hidOnly.enableConfirmTitle'),
+                content: t('mouse.hidOnly.enableDesc'),
                 okText: t('mouse.hidOnly.enable'),
                 onOk: updateHidMode
               });
@@ -199,8 +190,8 @@ export const VirtualDevices = () => {
             }
 
             confirm({
-              title: t('mouse.hidOnly.disable'),
-              content: t('mouse.hidOnly.tip3'),
+              title: t('mouse.hidOnly.disableConfirmTitle'),
+              content: t('mouse.hidOnly.disableDesc'),
               okText: t('mouse.hidOnly.disable'),
               onOk: updateHidMode
             });
