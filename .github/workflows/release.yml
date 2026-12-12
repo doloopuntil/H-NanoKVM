@@ -2,7 +2,8 @@ name: H-NanoKVM release
 
 # Manual only. Signs the update archive of a finished build with the release key (the
 # UPDATE_SIGNING_KEY secret) and publishes it as the GitHub releases the devices read:
-#   system       hnanokvm-system-<version>, and optionally the stable channel;
+#   system       hnanokvm-system-<version>, with the SD image of the same run, and optionally
+#                the stable channel;
 #   application  hnanokvm-app-<version>, the latest release, which is where latest.json is read.
 on:
   workflow_dispatch:
@@ -60,6 +61,17 @@ jobs:
           run-id: ${{ inputs.image_run }}
           github-token: ${{ github.token }}
           path: build/archive
+
+      # The SD image of the same run is attached to the system release, unsigned: it is
+      # checked against the run's SHA256SUMS here, and listed with its own after renaming.
+      - name: Download the SD image of the image run
+        if: inputs.kind == 'system'
+        uses: actions/download-artifact@v8
+        with:
+          name: hnanokvm-system-image
+          run-id: ${{ inputs.image_run }}
+          github-token: ${{ github.token }}
+          path: build/image
 
       # The key exists only for this step, and is checked against the public key in the repo.
       # The guards read the latest published application release.
@@ -155,6 +167,22 @@ jobs:
           fi
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
 
+      - name: Check the SD image
+        if: inputs.kind == 'system'
+        run: |
+          set -eu
+          SRC=build/image/sd-image
+          [ -f "$SRC/hnanokvm-system.img.xz" ] || { echo "the image run has no SD image" >&2; exit 1; }
+          (cd "$SRC" && sha256sum -c SHA256SUMS)
+          xz -t "$SRC/hnanokvm-system.img.xz"
+          SIZE=$(wc -c < "$SRC/hnanokvm-system.img.xz")
+          # A release asset is limited to 2 GiB.
+          [ "$SIZE" -lt 2147483648 ] || { echo "the SD image is $SIZE bytes, over the 2 GiB asset limit" >&2; exit 1; }
+          mkdir -p build/release-image
+          cp "$SRC/hnanokvm-system.img.xz" "build/release-image/hnanokvm-system-$VERSION.img.xz"
+          (cd build/release-image && sha256sum "hnanokvm-system-$VERSION.img.xz" > SHA256SUMS)
+          cat build/release-image/SHA256SUMS
+
       - name: Keep the signed files
         uses: actions/upload-artifact@v7
         with:
@@ -175,8 +203,10 @@ jobs:
             build/release/hnanokvm-system-"$VERSION".tar.gz \
             build/release/system-latest.json build/release/system-latest.json.sig \
             build/release/native-abi.env \
+            build/release-image/hnanokvm-system-"$VERSION".img.xz \
+            build/release-image/SHA256SUMS \
             --title "H-NanoKVM system $VERSION" \
-            --notes "Signed system update $VERSION, built by image run $IMAGE_RUN." \
+            --notes "Signed system update $VERSION, built by image run $IMAGE_RUN. The SD image hnanokvm-system-$VERSION.img.xz is the same build, unsigned: check it against SHA256SUMS and flash it as the install guide describes." \
             --latest=false
 
       - name: Point the stable channel at this version

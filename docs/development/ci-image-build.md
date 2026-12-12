@@ -28,6 +28,12 @@ The run takes about 30 minutes with warm caches and about an hour from cold. Whe
 
 Flash the `.img.xz` as described in [Install](../guide/install.md).
 
+`release.yml` with kind `system` attaches this image to the release
+`hnanokvm-system-<version>` as `hnanokvm-system-<version>.img.xz`, with a `SHA256SUMS` made after
+the rename. It first checks the image against the run's own `SHA256SUMS`, tests the archive
+with `xz -t` and refuses one over the 2 GiB asset limit, also with *publish* off. The image is
+not signed: only the update archive and its metadata are.
+
 The application version is `kvmapp/version`: the kvmapp package and the workflow read it, and
 the build checks the staged package and the installed `/kvmapp/version` against it. The system
 version of a build is `SYSTEM_VERSION_BASE` (`build-system.yml`, `1.0`) with the run number as its

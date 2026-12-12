@@ -23,11 +23,13 @@ SD-card images. Install those through the web GUI updater instead.
 - Check your board. The image supports the NanoKVM Lite, the Full (Cube) and the PCIe
   version; only the Lite has been tested on hardware so far. The early-access Full
   ("alpha", OLED at I2C address `0x3d`) is not supported from system 1.0.0 on.
-- Get an image. For system `1.0.0`, the image is the `hnanokvm-system-image`
-  artifact of the **H-NanoKVM system build** workflow (see
+- Get an image. A system release, `hnanokvm-system-<version>`, carries
+  `hnanokvm-system-<version>.img.xz` and `SHA256SUMS` next to its signed update archive. The
+  image is not signed, so the checksum only guards against a damaged download. Releases made
+  before the image was added have none: for those, and for a build of your own, the image is the
+  `hnanokvm-system-image` artifact of the **H-NanoKVM system build** workflow (see
   [CI image build](../development/ci-image-build.md)): `sd-image/hnanokvm-system.img.xz`,
-  with its checksum in `sd-image/SHA256SUMS`. Published release downloads
-  for 1.0.0 are not set up yet (the releases carry signed system updates, not SD images).
+  with its checksum in `sd-image/SHA256SUMS`, kept for 14 days.
 - Check the image against its SHA-256 before writing it.
 - If both `.img` and `.img.xz` are available, prefer `.img.xz`; the tools below
   can write it directly or stream-decompress it.
