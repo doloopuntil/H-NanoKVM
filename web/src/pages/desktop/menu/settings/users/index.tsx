@@ -96,11 +96,7 @@ export const Users = () => {
   }
 
   const ready = status === 'ready';
-  const profilePath = [
-    t('settings.title'),
-    t('settings.user.title'),
-    t('settings.account.title')
-  ].join(' > ');
+  const profilePath = [t('settings.user.title'), t('settings.account.title')].join(' > ');
 
   return (
     <>

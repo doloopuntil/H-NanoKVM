@@ -42,7 +42,7 @@ export const Information = () => {
   useSettingsLoad(api.getMdnsState, (rsp) => setIsMdnsOn(!!rsp.data?.enabled));
 
   // where the setting behind a row lives, as a menu path
-  const path = (...pages: string[]) => [t('settings.title'), ...pages].join(' > ');
+  const path = (...pages: string[]) => pages.join(' > ');
   // the tips point to pages only an administrator has, so the other roles get none
   const tip = (key: string, ...pages: string[]) =>
     isAdmin ? t(key, { path: path(...pages) }) : undefined;
