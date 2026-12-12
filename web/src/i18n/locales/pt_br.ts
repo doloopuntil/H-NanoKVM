@@ -607,6 +607,7 @@ const pt_br = {
           domain: 'Domínio do certificado',
           domainDesc: 'Deve apontar para este dispositivo, com a porta 443 acessível pela internet',
           domainTailscale: 'Definido pelo Tailscale para este dispositivo',
+          domainTip: 'Ative Acesso web público em Configurações > Rede > Firewall para acessar este dispositivo pela internet',
           domainInvalid: 'Use um nome de domínio completo, por exemplo kvm.example.org',
           email: 'E-mail do certificado',
           emailDesc: "Opcional, para avisos do Let's Encrypt",
@@ -839,7 +840,7 @@ const pt_br = {
           },
           publicHttps: {
             title: 'Acesso web público',
-            desc: 'Permite que a internet acesse a interface web por HTTPS',
+            desc: 'Permite acessar este dispositivo pela internet por HTTPS',
             tip: 'Abre apenas a porta HTTPS para todos os endereços, então mantenha a verificação em duas etapas ativada',
             confirmTitle: 'Abrir a interface web para a internet?',
             confirmDesc: 'Qualquer pessoa na internet poderá acessar a página de login. Mantenha a verificação em duas etapas ativada.',

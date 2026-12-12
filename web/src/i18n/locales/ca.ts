@@ -608,6 +608,7 @@ const ca = {
           domain: 'Domini del certificat',
           domainDesc: "Ha d'apuntar a aquest dispositiu, amb el port 443 accessible des d'Internet",
           domainTailscale: 'Definit per Tailscale per a aquest dispositiu',
+          domainTip: "Activeu Accés web públic a Configuració > Xarxa > Tallafoc per accedir a aquest dispositiu des d'Internet",
           domainInvalid: 'Feu servir un nom de domini complet, per exemple kvm.example.org',
           email: 'Correu electrònic del certificat',
           emailDesc: "Opcional, per als avisos de Let's Encrypt",
@@ -841,7 +842,7 @@ const ca = {
           },
           publicHttps: {
             title: 'Accés web públic',
-            desc: 'Permet que Internet arribi a la interfície web per HTTPS',
+            desc: "Permet accedir a aquest dispositiu des d'Internet per HTTPS",
             tip: 'Només obre el port HTTPS a totes les adreces, per això convé mantenir activada la verificació en dos passos',
             confirmTitle: 'Obrir la interfície web a Internet?',
             confirmDesc: "Qualsevol persona a Internet podrà arribar a la pàgina d'inici de sessió. Mantingueu activada la verificació en dos passos.",

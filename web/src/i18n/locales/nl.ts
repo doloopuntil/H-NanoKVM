@@ -613,6 +613,7 @@ const nl = {
           domain: 'Certificaatdomein',
           domainDesc: 'Moet naar dit apparaat wijzen, met poort 443 bereikbaar vanaf internet',
           domainTailscale: 'Ingesteld door Tailscale voor dit apparaat',
+          domainTip: 'Schakel Openbare webtoegang in bij Instellingen > Netwerk > Firewall om dit apparaat vanaf internet te bereiken',
           domainInvalid: 'Gebruik een volledige domeinnaam, zoals kvm.example.org',
           email: 'Certificaat-e-mail',
           emailDesc: "Optioneel, voor berichten van Let's Encrypt",
@@ -845,7 +846,7 @@ const nl = {
           },
           publicHttps: {
             title: 'Openbare webtoegang',
-            desc: 'Laat internet de webinterface bereiken via HTTPS',
+            desc: 'Staat toe dat dit apparaat vanaf internet via HTTPS wordt bereikt',
             tip: 'Opent alleen de HTTPS-poort voor alle adressen, dus laat tweestapsverificatie ingeschakeld',
             confirmTitle: 'De webinterface openen naar internet?',
             confirmDesc: 'Iedereen op internet kan dan de aanmeldpagina bereiken. Laat tweestapsverificatie ingeschakeld.',

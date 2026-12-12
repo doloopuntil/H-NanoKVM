@@ -577,6 +577,7 @@ const zh_tw = {
           domain: '憑證網域',
           domainDesc: '必須指向此裝置，且連接埠 443 能從網際網路存取',
           domainTailscale: '由 Tailscale 為此裝置設定',
+          domainTip: '在「設定 > 網路 > 防火牆」中開啟公開網頁存取，即可從網際網路存取此裝置',
           domainInvalid: '請使用完整網域名稱，例如 kvm.example.org',
           email: '憑證電子郵件',
           emailDesc: "選填，用於接收 Let's Encrypt 的通知",
@@ -800,7 +801,7 @@ const zh_tw = {
           },
           publicHttps: {
             title: '公開網頁存取',
-            desc: '允許網際網路透過 HTTPS 存取網頁介面',
+            desc: '允許透過 HTTPS 從網際網路存取此裝置',
             tip: '僅向所有位址開放 HTTPS 連接埠，請保持雙重驗證開啟',
             confirmTitle: '向網際網路開放網頁介面？',
             confirmDesc: '網際網路上的任何人都能存取登入頁面。請保持雙重驗證開啟。',

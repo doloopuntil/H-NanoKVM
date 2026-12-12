@@ -596,6 +596,7 @@ const ko = {
           domain: '인증서 도메인',
           domainDesc: '이 장치를 가리켜야 하며 포트 443에 인터넷에서 접근할 수 있어야 합니다',
           domainTailscale: '이 장치에 대해 Tailscale이 설정함',
+          domainTip: '인터넷에서 이 장치에 접속하려면 설정 > 네트워크 > 방화벽에서 공개 웹 접속 설정을 켜세요',
           domainInvalid: '전체 도메인 이름을 사용하세요, 예: kvm.example.org',
           email: '인증서 이메일',
           emailDesc: "선택 사항, Let's Encrypt 알림용",
@@ -824,7 +825,7 @@ const ko = {
           },
           publicHttps: {
             title: '공개 웹 접속',
-            desc: '인터넷에서 HTTPS로 웹 인터페이스에 접속할 수 있게 합니다',
+            desc: '인터넷에서 HTTPS로 이 장치에 접속할 수 있게 합니다',
             tip: '모든 주소에 HTTPS 포트만 열리므로 2단계 인증을 켜 두세요',
             confirmTitle: '웹 인터페이스를 인터넷에 여시겠습니까?',
             confirmDesc: '그러면 인터넷의 누구나 로그인 페이지에 접속할 수 있습니다. 2단계 인증을 켜 두세요.',

@@ -309,7 +309,12 @@ export const Certificate = forwardRef<SystemActionHandle, CertificateProps>(
 
         {isManaged ? (
           <SettingRow
-            label={t('settings.network.certificate.domain')}
+            label={
+              <LabelTip
+                text={t('settings.network.certificate.domain')}
+                tip={t('settings.network.certificate.domainTip')}
+              />
+            }
             description={t('settings.network.certificate.domainDesc')}
             error={domainInvalid ? t('settings.network.certificate.domainInvalid') : undefined}
             inline

@@ -610,6 +610,7 @@ const fi = {
           domainDesc:
             'Pitää osoittaa tähän laitteeseen, ja portin 443 pitää olla tavoitettavissa internetistä',
           domainTailscale: 'Tailscalen tälle laitteelle määrittämä',
+          domainTip: 'Ota Julkinen verkkokäyttö käyttöön kohdassa Asetukset > Verkko > Palomuuri, jotta tähän laitteeseen pääsee internetistä',
           domainInvalid: 'Käytä koko verkkotunnusta, esimerkiksi kvm.example.org',
           email: 'Varmenteen sähköposti',
           emailDesc: "Valinnainen, Let's Encryptin ilmoituksia varten",
@@ -841,7 +842,7 @@ const fi = {
           },
           publicHttps: {
             title: 'Julkinen verkkokäyttö',
-            desc: 'Sallii verkkokäyttöliittymän avaamisen internetistä HTTPS-yhteydellä',
+            desc: 'Sallii tähän laitteeseen pääsyn internetistä HTTPS-yhteydellä',
             tip: 'Avaa vain HTTPS-portin kaikille osoitteille, joten pidä kaksivaiheinen kirjautuminen päällä',
             confirmTitle: 'Avataanko verkkokäyttöliittymä internetiin?',
             confirmDesc: 'Kuka tahansa internetissä voi silloin avata kirjautumissivun. Pidä kaksivaiheinen kirjautuminen päällä.',

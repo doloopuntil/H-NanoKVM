@@ -612,6 +612,7 @@ const it = {
           domainDesc:
             'Deve puntare a questo dispositivo, con la porta 443 raggiungibile da Internet',
           domainTailscale: 'Impostato da Tailscale per questo dispositivo',
+          domainTip: 'Attivare Accesso web pubblico in Impostazioni > Rete > Firewall per raggiungere questo dispositivo da Internet',
           domainInvalid: 'Usa un nome di dominio completo, ad esempio kvm.example.org',
           email: 'Email del certificato',
           emailDesc: "Facoltativa, per gli avvisi di Let's Encrypt",
@@ -845,7 +846,7 @@ const it = {
           },
           publicHttps: {
             title: 'Accesso web pubblico',
-            desc: "Consente a Internet di raggiungere l'interfaccia web via HTTPS",
+            desc: 'Consente di raggiungere questo dispositivo da Internet via HTTPS',
             tip: "Apre solo la porta HTTPS a tutti gli indirizzi, quindi mantenere attiva l'autenticazione a due fattori",
             confirmTitle: "Aprire l'interfaccia web a Internet?",
             confirmDesc: "Chiunque su Internet potrà raggiungere la pagina di accesso. Mantenere attiva l'autenticazione a due fattori.",

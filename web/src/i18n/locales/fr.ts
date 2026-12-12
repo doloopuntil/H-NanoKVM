@@ -612,6 +612,7 @@ const fr = {
           domain: 'Domaine du certificat',
           domainDesc: 'Doit pointer vers cet appareil, avec le port 443 joignable depuis Internet',
           domainTailscale: 'Défini par Tailscale pour cet appareil',
+          domainTip: 'Activez Accès web public dans Paramètres > Réseau > Pare-feu pour accéder à cet appareil depuis Internet',
           domainInvalid: 'Utilisez un nom de domaine complet, par exemple kvm.example.org',
           email: 'E-mail du certificat',
           emailDesc: "Facultatif, pour les avis de Let's Encrypt",
@@ -845,7 +846,7 @@ const fr = {
           },
           publicHttps: {
             title: 'Accès web public',
-            desc: "Laisse Internet atteindre l'interface web en HTTPS",
+            desc: "Permet d'accéder à cet appareil depuis Internet en HTTPS",
             tip: 'Ouvre uniquement le port HTTPS à toutes les adresses, gardez donc la connexion en deux étapes activée',
             confirmTitle: "Ouvrir l'interface web à Internet?",
             confirmDesc: "N'importe qui sur Internet pourra alors atteindre la page de connexion. Gardez la connexion en deux étapes activée.",

@@ -604,6 +604,7 @@ const cz = {
           domain: 'Doména certifikátu',
           domainDesc: 'Musí odkazovat na toto zařízení a port 443 musí být dostupný z internetu',
           domainTailscale: 'Nastaveno službou Tailscale pro toto zařízení',
+          domainTip: 'Zapněte Veřejný webový přístup v Nastavení > Síť > Firewall, abyste se k tomuto zařízení dostali z internetu',
           domainInvalid: 'Použijte úplný název domény, například kvm.example.org',
           email: 'E-mail certifikátu',
           emailDesc: "Volitelné, pro oznámení od Let's Encrypt",
@@ -833,7 +834,7 @@ const cz = {
           },
           publicHttps: {
             title: 'Veřejný webový přístup',
-            desc: 'Umožní internetu přístup k webovému rozhraní přes HTTPS',
+            desc: 'Umožňuje přístup k tomuto zařízení z internetu přes HTTPS',
             tip: 'Otevře pro všechny adresy jen port HTTPS, proto nechte zapnuté dvoufázové přihlášení',
             confirmTitle: 'Otevřít webové rozhraní do internetu?',
             confirmDesc: 'Každý na internetu pak uvidí přihlašovací stránku. Ponechte zapnuté dvoufázové přihlášení.',

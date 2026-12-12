@@ -605,6 +605,7 @@ const tr = {
           domainDesc:
             'Bu cihazı göstermeli ve 443 numaralı bağlantı noktasına internetten erişilebilmeli',
           domainTailscale: 'Bu cihaz için Tailscale tarafından belirlendi',
+          domainTip: 'Bu cihaza internetten ulaşmak için Ayarlar > Ağ > Güvenlik duvarı içinde Herkese açık web erişimi seçeneğini açın',
           domainInvalid: 'Tam bir alan adı kullanın, örneğin kvm.example.org',
           email: 'Sertifika e-postası',
           emailDesc: "İsteğe bağlı, Let's Encrypt bildirimleri için",
@@ -836,7 +837,7 @@ const tr = {
           },
           publicHttps: {
             title: 'Herkese açık web erişimi',
-            desc: 'İnternetin web arayüzüne HTTPS üzerinden ulaşmasına izin verir',
+            desc: 'Bu cihaza internetten HTTPS üzerinden ulaşılmasına izin verir',
             tip: 'Tüm adresler için yalnızca HTTPS bağlantı noktasını açar, bu yüzden iki adımlı oturum açmayı açık tutun',
             confirmTitle: 'Web arayüzü internete açılsın mı?',
             confirmDesc: 'Bu durumda internetteki herkes oturum açma sayfasına ulaşabilir. İki adımlı oturum açmayı açık tutun.',

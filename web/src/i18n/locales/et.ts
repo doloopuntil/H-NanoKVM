@@ -599,6 +599,7 @@ const et = {
           domainDesc:
             'Peab osutama sellele seadmele ja port 443 peab olema internetist ligipääsetav',
           domainTailscale: 'Määranud Tailscale sellele seadmele',
+          domainTip: 'Lülitage Avalik veebipääs sisse asukohas Seaded > Võrk > Tulemüür, et see seade oleks internetist kättesaadav',
           domainInvalid: 'Kasutage täielikku domeeninime, näiteks kvm.example.org',
           email: 'Sertifikaadi e-post',
           emailDesc: "Valikuline, Let's Encrypti teadete jaoks",
@@ -828,7 +829,7 @@ const et = {
           },
           publicHttps: {
             title: 'Avalik veebipääs',
-            desc: 'Lubab internetil jõuda veebiliideseni HTTPS kaudu',
+            desc: 'Lubab sellele seadmele juurde pääseda internetist HTTPS kaudu',
             tip: 'Avab kõigile aadressidele ainult HTTPS-pordi, seega hoidke kaheastmeline sisselogimine sisse lülitatud',
             confirmTitle: 'Kas avada veebiliides internetti?',
             confirmDesc: 'Siis pääseb igaüks internetis sisselogimislehele. Hoidke kaheastmeline sisselogimine sisse lülitatud.',

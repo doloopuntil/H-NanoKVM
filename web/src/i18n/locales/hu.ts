@@ -614,6 +614,7 @@ const hu = {
           domainDesc:
             'Erre az eszközre kell mutatnia, és a 443-as portnak elérhetőnek kell lennie az internetről',
           domainTailscale: 'A Tailscale állítja be ehhez az eszközhöz',
+          domainTip: 'Kapcsolja be itt: Beállítások > Hálózat > Tűzfal, a következőt: Nyilvános webes hozzáférés, hogy az eszköz elérhető legyen az internetről',
           domainInvalid: 'Teljes tartománynevet használjon, például kvm.example.org',
           email: 'Tanúsítvány e-mail-címe',
           emailDesc: "Nem kötelező, a Let's Encrypt értesítéseihez",
@@ -844,7 +845,7 @@ const hu = {
           },
           publicHttps: {
             title: 'Nyilvános webes hozzáférés',
-            desc: 'Az internetről is elérhetővé teszi a webes felületet HTTPS-en',
+            desc: 'Lehetővé teszi, hogy az eszköz elérhető legyen az internetről HTTPS-en',
             tip: 'Csak a HTTPS-portot nyitja meg minden cím előtt, ezért tartsa bekapcsolva a kétlépcsős bejelentkezést',
             confirmTitle: 'Megnyitja a webes felületet az internet felé?',
             confirmDesc: 'Ekkor bárki elérheti a bejelentkezési oldalt az interneten. Tartsa bekapcsolva a kétlépcsős bejelentkezést.',

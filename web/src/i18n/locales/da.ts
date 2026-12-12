@@ -606,6 +606,7 @@ const da = {
           domain: 'Certifikatdomæne',
           domainDesc: 'Skal pege på denne enhed, og port 443 skal kunne nås fra internettet',
           domainTailscale: 'Angivet af Tailscale til denne enhed',
+          domainTip: 'Slå Offentlig webadgang til under Indstillinger > Netværk > Firewall for at nå denne enhed fra internettet',
           domainInvalid: 'Brug et fuldt domænenavn, for eksempel kvm.example.org',
           email: 'Certifikat-e-mail',
           emailDesc: "Valgfri, til meddelelser fra Let's Encrypt",
@@ -837,7 +838,7 @@ const da = {
           },
           publicHttps: {
             title: 'Offentlig webadgang',
-            desc: 'Lader internettet nå webgrænsefladen via HTTPS',
+            desc: 'Tillader, at denne enhed kan nås fra internettet via HTTPS',
             tip: 'Åbner kun HTTPS-porten for alle adresser, så behold tofaktorlogin slået til',
             confirmTitle: 'Åbn webgrænsefladen mod internettet?',
             confirmDesc: 'Alle på internettet kan så nå login-siden. Behold tofaktorlogin slået til.',

@@ -600,6 +600,7 @@ const vi = {
           domain: 'Tên miền chứng chỉ',
           domainDesc: 'Phải trỏ đến thiết bị này, với cổng 443 truy cập được từ internet',
           domainTailscale: 'Do Tailscale đặt cho thiết bị này',
+          domainTip: 'Bật Truy cập web công khai trong Cài đặt > Mạng > Tường lửa để truy cập thiết bị này từ internet',
           domainInvalid: 'Dùng tên miền đầy đủ, ví dụ kvm.example.org',
           email: 'Email chứng chỉ',
           emailDesc: "Tùy chọn, để nhận thông báo từ Let's Encrypt",
@@ -830,7 +831,7 @@ const vi = {
           },
           publicHttps: {
             title: 'Truy cập web công khai',
-            desc: 'Cho phép internet truy cập giao diện web qua HTTPS',
+            desc: 'Cho phép truy cập thiết bị này từ internet qua HTTPS',
             tip: 'Chỉ mở cổng HTTPS cho mọi địa chỉ, vì vậy hãy giữ bật đăng nhập hai bước',
             confirmTitle: 'Mở giao diện web ra internet?',
             confirmDesc: 'Khi đó bất kỳ ai trên internet cũng có thể vào trang đăng nhập. Hãy giữ bật đăng nhập hai bước.',

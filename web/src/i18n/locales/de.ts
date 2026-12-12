@@ -615,6 +615,7 @@ const de = {
           domainDesc:
             'Muss auf dieses Gerät zeigen, und Port 443 muss aus dem Internet erreichbar sein',
           domainTailscale: 'Von Tailscale für dieses Gerät festgelegt',
+          domainTip: 'Schalten Sie Öffentlicher Webzugriff unter Einstellungen > Netzwerk > Firewall ein, um dieses Gerät aus dem Internet zu erreichen',
           domainInvalid: 'Vollständigen Domainnamen verwenden, zum Beispiel kvm.example.org',
           email: 'Zertifikat-E-Mail',
           emailDesc: "Optional, für Hinweise von Let's Encrypt",
@@ -847,7 +848,7 @@ const de = {
           },
           publicHttps: {
             title: 'Öffentlicher Webzugriff',
-            desc: 'Lässt das Internet die Weboberfläche über HTTPS erreichen',
+            desc: 'Erlaubt den Zugriff auf dieses Gerät aus dem Internet über HTTPS',
             tip: 'Öffnet nur den HTTPS-Port für alle Adressen, lassen Sie daher die Zwei-Faktor-Anmeldung eingeschaltet',
             confirmTitle: 'Weboberfläche zum Internet öffnen?',
             confirmDesc: 'Dann kann jeder im Internet die Anmeldeseite erreichen. Lassen Sie die Zwei-Faktor-Anmeldung eingeschaltet.',

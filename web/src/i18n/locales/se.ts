@@ -608,6 +608,7 @@ const se = {
           domain: 'Certifikatdomän',
           domainDesc: 'Måste peka på den här enheten, och port 443 måste vara nåbar från internet',
           domainTailscale: 'Anges av Tailscale för den här enheten',
+          domainTip: 'Slå på Offentlig webbåtkomst under Inställningar > Nätverk > Brandvägg för att nå den här enheten från internet',
           domainInvalid: 'Använd ett fullständigt domännamn, till exempel kvm.example.org',
           email: 'Certifikat-e-post',
           emailDesc: "Valfritt, för meddelanden från Let's Encrypt",
@@ -838,7 +839,7 @@ const se = {
           },
           publicHttps: {
             title: 'Offentlig webbåtkomst',
-            desc: 'Låter internet nå webbgränssnittet via HTTPS',
+            desc: 'Låter den här enheten nås från internet via HTTPS',
             tip: 'Öppnar bara HTTPS-porten för alla adresser, så behåll tvåfaktorsinloggning påslagen',
             confirmTitle: 'Öppna webbgränssnittet mot internet?',
             confirmDesc: 'Vem som helst på internet kan då nå inloggningssidan. Behåll tvåfaktorsinloggning påslagen.',

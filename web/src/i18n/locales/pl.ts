@@ -608,6 +608,7 @@ const pl = {
           domain: 'Domena certyfikatu',
           domainDesc: 'Musi wskazywać na to urządzenie, a port 443 musi być osiągalny z internetu',
           domainTailscale: 'Ustawione przez Tailscale dla tego urządzenia',
+          domainTip: 'Włącz Publiczny dostęp do sieci w Ustawienia > Sieć > Zapora, aby połączyć się z tym urządzeniem z internetu',
           domainInvalid: 'Użyj pełnej nazwy domeny, na przykład kvm.example.org',
           email: 'E-mail certyfikatu',
           emailDesc: "Opcjonalnie, dla powiadomień od Let's Encrypt",
@@ -838,7 +839,7 @@ const pl = {
           },
           publicHttps: {
             title: 'Publiczny dostęp do sieci',
-            desc: 'Pozwala internetowi połączyć się z interfejsem WWW przez HTTPS',
+            desc: 'Pozwala łączyć się z tym urządzeniem z internetu przez HTTPS',
             tip: 'Otwiera tylko port HTTPS dla wszystkich adresów, więc pozostaw włączone logowanie dwuskładnikowe',
             confirmTitle: 'Otworzyć interfejs WWW na internet?',
             confirmDesc: 'Każdy w internecie będzie mógł wtedy wejść na stronę logowania. Pozostaw włączone logowanie dwuskładnikowe.',

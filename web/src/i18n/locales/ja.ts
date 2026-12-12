@@ -608,6 +608,7 @@ const ja = {
           domain: '証明書のドメイン',
           domainDesc: 'このデバイスを指し、ポート443にインターネットから到達できる必要があります',
           domainTailscale: 'このデバイス用にTailscaleが設定',
+          domainTip: 'このデバイスにインターネットから接続するには、「設定 > ネット > ファイアウォール」で公開Webアクセスをオンにしてください',
           domainInvalid: 'ドメイン名は kvm.example.org のように完全な形で入力してください',
           email: '証明書のメール',
           emailDesc: "任意。Let's Encryptからの通知用",
@@ -838,7 +839,7 @@ const ja = {
           },
           publicHttps: {
             title: '公開Webアクセス',
-            desc: 'インターネットからHTTPSでWebインターフェースに接続できるようにします',
+            desc: 'このデバイスにインターネットからHTTPSで接続できるようにします',
             tip: 'すべてのアドレスに対してHTTPSポートだけを開くので、二要素認証はオンのままにしてください',
             confirmTitle: 'Webインターフェースをインターネットに公開しますか?',
             confirmDesc: 'インターネット上の誰でもサインインページにアクセスできるようになります。二要素認証はオンのままにしてください。',

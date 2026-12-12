@@ -600,6 +600,7 @@ const en = {
           domain: 'Certificate domain',
           domainDesc: 'Must point to this device, with port 443 reachable from the internet',
           domainTailscale: 'Set by Tailscale for this device',
+          domainTip: 'Turn on Public web access in Settings > Network > Firewall to reach this device from the internet',
           domainInvalid: 'Use a full domain name such as kvm.example.org',
           email: 'Certificate email',
           emailDesc: "Optional, for notices from Let's Encrypt",
@@ -829,7 +830,7 @@ const en = {
           },
           publicHttps: {
             title: 'Public web access',
-            desc: 'Lets the internet reach the web interface over HTTPS',
+            desc: 'Allows this device to be reached from the internet over HTTPS',
             tip: 'Opens only the HTTPS port to every address, so keep two-factor sign-in on',
             confirmTitle: 'Open the web interface to the internet?',
             confirmDesc: 'Anyone on the internet can then reach the sign-in page. Keep two-factor sign-in on.',

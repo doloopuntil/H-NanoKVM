@@ -609,6 +609,7 @@ const id = {
           domainDesc:
             'Harus mengarah ke perangkat ini, dengan port 443 dapat dijangkau dari internet',
           domainTailscale: 'Ditetapkan oleh Tailscale untuk perangkat ini',
+          domainTip: 'Aktifkan Akses web publik di Pengaturan > Jaringan > Firewall untuk menjangkau perangkat ini dari internet',
           domainInvalid: 'Gunakan nama domain lengkap, misalnya kvm.example.org',
           email: 'Email sertifikat',
           emailDesc: "Opsional, untuk pemberitahuan dari Let's Encrypt",
@@ -839,7 +840,7 @@ const id = {
           },
           publicHttps: {
             title: 'Akses web publik',
-            desc: 'Memungkinkan internet mengakses antarmuka web lewat HTTPS',
+            desc: 'Mengizinkan perangkat ini dijangkau dari internet lewat HTTPS',
             tip: 'Hanya membuka port HTTPS untuk semua alamat, jadi biarkan masuk dua langkah tetap aktif',
             confirmTitle: 'Buka antarmuka web ke internet?',
             confirmDesc: 'Siapa pun di internet kemudian dapat membuka halaman masuk. Biarkan masuk dua langkah tetap aktif.',

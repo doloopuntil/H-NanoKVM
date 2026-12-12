@@ -576,6 +576,7 @@ const zh = {
           domain: '证书域名',
           domainDesc: '必须指向此设备，且端口 443 能从互联网访问',
           domainTailscale: '由 Tailscale 为此设备设置',
+          domainTip: '在“设置 > 网络 > 防火墙”中开启公共网页访问，即可从互联网访问此设备',
           domainInvalid: '请使用完整域名，例如 kvm.example.org',
           email: '证书电子邮件',
           emailDesc: "可选，用于接收 Let's Encrypt 的通知",
@@ -798,7 +799,7 @@ const zh = {
           },
           publicHttps: {
             title: '公共网页访问',
-            desc: '允许互联网通过 HTTPS 访问网页界面',
+            desc: '允许通过 HTTPS 从互联网访问此设备',
             tip: '仅向所有地址开放 HTTPS 端口，请保持两步验证开启',
             confirmTitle: '向互联网开放网页界面？',
             confirmDesc: '互联网上的任何人都可以访问登录页面。请保持两步验证开启。',

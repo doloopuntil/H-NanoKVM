@@ -608,6 +608,7 @@ const nb = {
           domain: 'Sertifikatdomene',
           domainDesc: 'Må peke til denne enheten, og port 443 må kunne nås fra internett',
           domainTailscale: 'Satt av Tailscale for denne enheten',
+          domainTip: 'Slå på Offentlig nettilgang under Innstillinger > Nettverk > Brannmur for å nå denne enheten fra internett',
           domainInvalid: 'Bruk et fullt domenenavn, for eksempel kvm.example.org',
           email: 'Sertifikat-e-post',
           emailDesc: "Valgfritt, for varsler fra Let's Encrypt",
@@ -839,7 +840,7 @@ const nb = {
           },
           publicHttps: {
             title: 'Offentlig nettilgang',
-            desc: 'Lar internett nå nettgrensesnittet over HTTPS',
+            desc: 'Lar denne enheten nås fra internett over HTTPS',
             tip: 'Åpner bare HTTPS-porten for alle adresser, så la tofaktorpålogging stå på',
             confirmTitle: 'Åpne nettgrensesnittet mot internett?',
             confirmDesc: 'Hvem som helst på internett kan da nå innloggingssiden. La tofaktorpålogging stå på.',
