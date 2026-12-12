@@ -604,7 +604,7 @@ const cz = {
           domain: 'Doména certifikátu',
           domainDesc: 'Musí odkazovat na toto zařízení a port 443 musí být dostupný z internetu',
           domainTailscale: 'Nastaveno službou Tailscale pro toto zařízení',
-          domainTip: 'Zapněte Veřejný webový přístup v Nastavení > Síť > Firewall, abyste se k tomuto zařízení dostali z internetu',
+          domainTip: 'Zapněte Veřejný webový přístup v Síť > Firewall, abyste se k tomuto zařízení dostali z internetu',
           domainInvalid: 'Použijte úplný název domény, například kvm.example.org',
           email: 'E-mail certifikátu',
           emailDesc: "Volitelné, pro oznámení od Let's Encrypt",
@@ -787,7 +787,7 @@ const cz = {
           saved: 'Nastavení firewallu použito',
           enableHttpsFirst: 'Před zapnutím režimu firewallu Omezený nebo Paranoidní zapněte HTTPS',
           httpsRequired:
-            'Režimy Omezený a Paranoidní jsou vypnuté, dokud není HTTPS zapnuto v Nastavení > Síť > Služby',
+            'Režimy Omezený a Paranoidní jsou vypnuté, dokud není HTTPS zapnuto v Síť > Služby',
           mode: {
             title: 'Režim firewallu',
             baseline: 'Základní',
@@ -835,7 +835,7 @@ const cz = {
           publicHttps: {
             title: 'Veřejný webový přístup',
             desc: 'Umožňuje přístup k tomuto zařízení z internetu přes HTTPS',
-            tip: 'Pro silnější ochranu zapněte dvoufázové ověření v Nastavení > Uživatel > Profil',
+            tip: 'Pro silnější ochranu zapněte dvoufázové ověření v Uživatel > Profil',
             confirmTitle: 'Otevřít webové rozhraní do internetu?',
             confirmDesc: 'Každý na internetu pak uvidí přihlašovací stránku. Ponechte zapnuté dvoufázové přihlášení.',
             confirmOk: 'Povolit veřejný přístup',
@@ -1011,7 +1011,7 @@ const cz = {
           title: 'Odkládací soubor',
           tip: 'Pokud problémy přetrvávají i po zapnutí optimalizace paměti, zkuste zapnout odkládací soubor',
           sizeTip:
-            'Tím se velikost souboru nastaví na 128MB; upravit ji můžete v Nastavení > Systém > Výkon'
+            'Tím se velikost souboru nastaví na 128MB; upravit ji můžete v Systém > Výkon'
         },
         restartTitle: 'Restart služby',
         restartDesc: 'Použije změněná nastavení, nebo znovu připojí, pokud Tailscale zamrzne',
@@ -1206,7 +1206,7 @@ const cz = {
           savedThem: 'Mám je uložené',
           remaining: 'Zbývá záložních kódů: {{remaining}}',
           clockUnsynced:
-            'Hodiny zařízení ještě nejsou synchronizované. Před nastavením synchronizujte čas v Nastavení > Systém > Čas.',
+            'Hodiny zařízení ještě nejsou synchronizované. Před nastavením synchronizujte čas v Systém > Čas.',
           noBackupCodes: 'Nezbývají žádné záložní kódy. Novou sadu vydáte tlačítkem Vygenerovat.',
           regenerate: 'Nové záložní kódy',
           regenerateOff: 'Dostupné po zapnutí ověřovací aplikace',

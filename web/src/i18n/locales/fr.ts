@@ -612,7 +612,7 @@ const fr = {
           domain: 'Domaine du certificat',
           domainDesc: 'Doit pointer vers cet appareil, avec le port 443 joignable depuis Internet',
           domainTailscale: 'Défini par Tailscale pour cet appareil',
-          domainTip: 'Activez Accès web public dans Paramètres > Réseau > Pare-feu pour accéder à cet appareil depuis Internet',
+          domainTip: 'Activez Accès web public dans Réseau > Pare-feu pour accéder à cet appareil depuis Internet',
           domainInvalid: 'Utilisez un nom de domaine complet, par exemple kvm.example.org',
           email: 'E-mail du certificat',
           emailDesc: "Facultatif, pour les avis de Let's Encrypt",
@@ -799,7 +799,7 @@ const fr = {
           enableHttpsFirst:
             "Activez HTTPS avant d'activer le mode pare-feu Restreint ou Paranoïaque",
           httpsRequired:
-            "Les modes Restreint et Paranoïaque sont désactivés tant que HTTPS n'est pas activé dans Paramètres > Réseau > Services",
+            "Les modes Restreint et Paranoïaque sont désactivés tant que HTTPS n'est pas activé dans Réseau > Services",
           mode: {
             title: 'Mode du pare-feu',
             baseline: 'Base',
@@ -847,7 +847,7 @@ const fr = {
           publicHttps: {
             title: 'Accès web public',
             desc: "Permet d'accéder à cet appareil depuis Internet en HTTPS",
-            tip: "Activez l'authentification à deux facteurs dans Paramètres > Utilisateur > Profil pour une meilleure protection",
+            tip: "Activez l'authentification à deux facteurs dans Utilisateur > Profil pour une meilleure protection",
             confirmTitle: "Ouvrir l'interface web à Internet?",
             confirmDesc: "N'importe qui sur Internet pourra alors atteindre la page de connexion. Gardez la connexion en deux étapes activée.",
             confirmOk: "Autoriser l'accès public",
@@ -1027,7 +1027,7 @@ const fr = {
           title: "Fichier d'échange",
           tip: "Si les problèmes persistent après l'activation de l'optimisation de la mémoire, essayez d'activer le fichier d'échange",
           sizeTip:
-            'Cela définit sa taille sur 128MB ; ajustez-la dans Paramètres > Système > Performances'
+            'Cela définit sa taille sur 128MB ; ajustez-la dans Système > Performances'
         },
         restartTitle: 'Redémarrage du service',
         restartDesc: 'Applique les réglages modifiés ou reconnecte si Tailscale est bloqué',
@@ -1227,7 +1227,7 @@ const fr = {
           savedThem: 'Je les ai enregistrés',
           remaining: '{{remaining}} codes de secours restants',
           clockUnsynced:
-            "L'horloge de l'appareil n'est pas encore synchronisée. Synchronisez l'heure dans Paramètres > Système > Heure avant la configuration.",
+            "L'horloge de l'appareil n'est pas encore synchronisée. Synchronisez l'heure dans Système > Heure avant la configuration.",
           noBackupCodes:
             'Il ne reste aucun code de secours. Sélectionnez Générer pour en émettre un nouveau jeu.',
           regenerate: 'Nouveaux codes de secours',

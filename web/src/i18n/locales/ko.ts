@@ -596,7 +596,7 @@ const ko = {
           domain: '인증서 도메인',
           domainDesc: '이 장치를 가리켜야 하며 포트 443에 인터넷에서 접근할 수 있어야 합니다',
           domainTailscale: '이 장치에 대해 Tailscale이 설정함',
-          domainTip: '인터넷에서 이 장치에 접속하려면 설정 > 네트워크 > 방화벽에서 공개 웹 접속 설정을 켜세요',
+          domainTip: '인터넷에서 이 장치에 접속하려면 네트워크 > 방화벽에서 공개 웹 접속 설정을 켜세요',
           domainInvalid: '전체 도메인 이름을 사용하세요, 예: kvm.example.org',
           email: '인증서 이메일',
           emailDesc: "선택 사항, Let's Encrypt 알림용",
@@ -778,7 +778,7 @@ const ko = {
           enableHttpsFirst:
             '제한 또는 파라노이드 방화벽 모드를 활성화하기 전에 HTTPS를 활성화하세요',
           httpsRequired:
-            '설정 > 네트워크 > 서비스에서 HTTPS를 활성화하기 전까지 제한 및 파라노이드 모드는 비활성화됩니다',
+            '네트워크 > 서비스에서 HTTPS를 활성화하기 전까지 제한 및 파라노이드 모드는 비활성화됩니다',
           mode: {
             title: '방화벽 모드',
             baseline: '베이스라인',
@@ -826,7 +826,7 @@ const ko = {
           publicHttps: {
             title: '공개 웹 접속',
             desc: '인터넷에서 HTTPS로 이 장치에 접속할 수 있게 합니다',
-            tip: '더 강력한 보호를 위해 설정 > 사용자 > 프로필에서 2단계 인증을 켜세요',
+            tip: '더 강력한 보호를 위해 사용자 > 프로필에서 2단계 인증을 켜세요',
             confirmTitle: '웹 인터페이스를 인터넷에 여시겠습니까?',
             confirmDesc: '그러면 인터넷의 누구나 로그인 페이지에 접속할 수 있습니다. 2단계 인증을 켜 두세요.',
             confirmOk: '공개 접속 허용',
@@ -1001,7 +1001,7 @@ const ko = {
         swap: {
           title: '스왑 파일',
           tip: '메모리 최적화를 활성화한 후에도 문제가 지속되면 스왑 파일을 활성화해 보세요',
-          sizeTip: '파일 크기가 128MB로 설정되며, 설정 > 시스템 > 성능에서 조정할 수 있습니다'
+          sizeTip: '파일 크기가 128MB로 설정되며, 시스템 > 성능에서 조정할 수 있습니다'
         },
         restartTitle: '서비스 재시작',
         restartDesc: '변경한 설정을 적용하거나 Tailscale이 멈췄을 때 다시 연결합니다',
@@ -1190,7 +1190,7 @@ const ko = {
           savedThem: '저장했습니다',
           remaining: '남은 백업 코드: {{remaining}}개',
           clockUnsynced:
-            '장치 시계가 아직 동기화되지 않았습니다. 설정하기 전에 설정 > 시스템 > 시간에서 시간을 동기화하세요.',
+            '장치 시계가 아직 동기화되지 않았습니다. 설정하기 전에 시스템 > 시간에서 시간을 동기화하세요.',
           noBackupCodes: '남은 백업 코드가 없습니다. 생성을 선택해 새로 발급하세요.',
           regenerate: '새 백업 코드',
           regenerateOff: '인증 앱을 켜면 사용할 수 있습니다',

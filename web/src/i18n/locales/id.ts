@@ -609,7 +609,7 @@ const id = {
           domainDesc:
             'Harus mengarah ke perangkat ini, dengan port 443 dapat dijangkau dari internet',
           domainTailscale: 'Ditetapkan oleh Tailscale untuk perangkat ini',
-          domainTip: 'Aktifkan Akses web publik di Pengaturan > Jaringan > Firewall untuk menjangkau perangkat ini dari internet',
+          domainTip: 'Aktifkan Akses web publik di Jaringan > Firewall untuk menjangkau perangkat ini dari internet',
           domainInvalid: 'Gunakan nama domain lengkap, misalnya kvm.example.org',
           email: 'Email sertifikat',
           emailDesc: "Opsional, untuk pemberitahuan dari Let's Encrypt",
@@ -793,7 +793,7 @@ const id = {
           enableHttpsFirst:
             'Aktifkan HTTPS sebelum mengaktifkan mode firewall Terbatas atau Paranoid',
           httpsRequired:
-            'Mode Terbatas dan Paranoid dinonaktifkan sampai HTTPS diaktifkan di Pengaturan > Jaringan > Layanan',
+            'Mode Terbatas dan Paranoid dinonaktifkan sampai HTTPS diaktifkan di Jaringan > Layanan',
           mode: {
             title: 'Mode firewall',
             baseline: 'Dasar',
@@ -841,7 +841,7 @@ const id = {
           publicHttps: {
             title: 'Akses web publik',
             desc: 'Mengizinkan perangkat ini dijangkau dari internet lewat HTTPS',
-            tip: 'Aktifkan autentikasi dua faktor di Pengaturan > Pengguna > Profil untuk perlindungan yang lebih kuat',
+            tip: 'Aktifkan autentikasi dua faktor di Pengguna > Profil untuk perlindungan yang lebih kuat',
             confirmTitle: 'Buka antarmuka web ke internet?',
             confirmDesc: 'Siapa pun di internet kemudian dapat membuka halaman masuk. Biarkan masuk dua langkah tetap aktif.',
             confirmOk: 'Izinkan akses publik',
@@ -1018,7 +1018,7 @@ const id = {
         swap: {
           title: 'File swap',
           tip: 'Jika masalah terus berlanjut setelah mengaktifkan pengoptimalan memori, coba aktifkan file swap',
-          sizeTip: 'Ini menetapkan ukuran file ke 128MB; sesuaikan di Pengaturan > Sistem > Kinerja'
+          sizeTip: 'Ini menetapkan ukuran file ke 128MB; sesuaikan di Sistem > Kinerja'
         },
         restartTitle: 'Mulai ulang layanan',
         restartDesc: 'Menerapkan pengaturan yang diubah, atau menyambung ulang jika Tailscale macet',
@@ -1214,7 +1214,7 @@ const id = {
           savedThem: 'Sudah saya simpan',
           remaining: 'Tersisa {{remaining}} kode cadangan',
           clockUnsynced:
-            'Jam perangkat belum tersinkronisasi. Sinkronkan waktu di Pengaturan > Sistem > Waktu sebelum melakukan penyiapan.',
+            'Jam perangkat belum tersinkronisasi. Sinkronkan waktu di Sistem > Waktu sebelum melakukan penyiapan.',
           noBackupCodes: 'Tidak ada kode cadangan tersisa. Pilih Buat untuk membuat satu set baru.',
           regenerate: 'Kode cadangan baru',
           regenerateOff: 'Tersedia setelah aplikasi autentikator aktif',

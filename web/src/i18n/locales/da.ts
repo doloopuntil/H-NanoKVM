@@ -606,7 +606,7 @@ const da = {
           domain: 'Certifikatdomæne',
           domainDesc: 'Skal pege på denne enhed, og port 443 skal kunne nås fra internettet',
           domainTailscale: 'Angivet af Tailscale til denne enhed',
-          domainTip: 'Slå Offentlig webadgang til under Indstillinger > Netværk > Firewall for at nå denne enhed fra internettet',
+          domainTip: 'Slå Offentlig webadgang til under Netværk > Firewall for at nå denne enhed fra internettet',
           domainInvalid: 'Brug et fuldt domænenavn, for eksempel kvm.example.org',
           email: 'Certifikat-e-mail',
           emailDesc: "Valgfri, til meddelelser fra Let's Encrypt",
@@ -791,7 +791,7 @@ const da = {
           enableHttpsFirst:
             'Aktivér HTTPS, før du aktiverer firewalltilstanden Begrænset eller Paranoid',
           httpsRequired:
-            'Tilstandene Begrænset og Paranoid er deaktiveret, indtil HTTPS er aktiveret under Indstillinger > Netværk > Tjenester',
+            'Tilstandene Begrænset og Paranoid er deaktiveret, indtil HTTPS er aktiveret under Netværk > Tjenester',
           mode: {
             title: 'Firewalltilstand',
             baseline: 'Basis',
@@ -839,7 +839,7 @@ const da = {
           publicHttps: {
             title: 'Offentlig webadgang',
             desc: 'Tillader, at denne enhed kan nås fra internettet via HTTPS',
-            tip: 'Slå totrinsgodkendelse til under Indstillinger > Bruger > Profil for stærkere beskyttelse',
+            tip: 'Slå totrinsgodkendelse til under Bruger > Profil for stærkere beskyttelse',
             confirmTitle: 'Åbn webgrænsefladen mod internettet?',
             confirmDesc: 'Alle på internettet kan så nå login-siden. Behold tofaktorlogin slået til.',
             confirmOk: 'Tillad offentlig adgang',
@@ -1017,7 +1017,7 @@ const da = {
           title: 'Swap-fil',
           tip: 'Hvis problemerne fortsætter efter aktivering af hukommelsesoptimering, prøv at aktivere swap-filen',
           sizeTip:
-            'Det sætter filstørrelsen til 128MB; juster den under Indstillinger > System > Ydelse'
+            'Det sætter filstørrelsen til 128MB; juster den under System > Ydelse'
         },
         restartTitle: 'Genstart af tjenesten',
         restartDesc: 'Anvender ændrede indstillinger eller genopretter forbindelsen, hvis Tailscale hænger',
@@ -1210,7 +1210,7 @@ const da = {
           savedThem: 'Jeg har gemt dem',
           remaining: '{{remaining}} backupkoder tilbage',
           clockUnsynced:
-            'Enhedens ur er endnu ikke synkroniseret. Synkroniser tiden under Indstillinger > System > Tid, før du opsætter.',
+            'Enhedens ur er endnu ikke synkroniseret. Synkroniser tiden under System > Tid, før du opsætter.',
           noBackupCodes:
             'Der er ingen backupkoder tilbage. Vælg Generér for at udstede et nyt sæt.',
           regenerate: 'Nye backupkoder',

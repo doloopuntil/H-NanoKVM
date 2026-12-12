@@ -599,7 +599,7 @@ const et = {
           domainDesc:
             'Peab osutama sellele seadmele ja port 443 peab olema internetist ligipääsetav',
           domainTailscale: 'Määranud Tailscale sellele seadmele',
-          domainTip: 'Lülitage Avalik veebipääs sisse asukohas Seaded > Võrk > Tulemüür, et see seade oleks internetist kättesaadav',
+          domainTip: 'Lülitage Avalik veebipääs sisse asukohas Võrk > Tulemüür, et see seade oleks internetist kättesaadav',
           domainInvalid: 'Kasutage täielikku domeeninime, näiteks kvm.example.org',
           email: 'Sertifikaadi e-post',
           emailDesc: "Valikuline, Let's Encrypti teadete jaoks",
@@ -782,7 +782,7 @@ const et = {
           saved: 'Tulemüüri seaded rakendatud',
           enableHttpsFirst: 'Luba HTTPS enne tulemüüri režiimi Piiratud või Paranoiline lubamist',
           httpsRequired:
-            'Režiimid Piiratud ja Paranoiline on keelatud, kuni HTTPS on lubatud menüüs Seaded > Võrk > Teenused',
+            'Režiimid Piiratud ja Paranoiline on keelatud, kuni HTTPS on lubatud menüüs Võrk > Teenused',
           mode: {
             title: 'Tulemüüri režiim',
             baseline: 'Baas',
@@ -830,7 +830,7 @@ const et = {
           publicHttps: {
             title: 'Avalik veebipääs',
             desc: 'Lubab sellele seadmele juurde pääseda internetist HTTPS kaudu',
-            tip: 'Tugevama kaitse jaoks lülitage kaheastmeline autentimine sisse asukohas Seaded > Kasutaja > Profiil',
+            tip: 'Tugevama kaitse jaoks lülitage kaheastmeline autentimine sisse asukohas Kasutaja > Profiil',
             confirmTitle: 'Kas avada veebiliides internetti?',
             confirmDesc: 'Siis pääseb igaüks internetis sisselogimislehele. Hoidke kaheastmeline sisselogimine sisse lülitatud.',
             confirmOk: 'Luba avalik juurdepääs',
@@ -1006,7 +1006,7 @@ const et = {
           title: 'Swap-fail',
           tip: 'Kui probleemid jätkuvad pärast mälu optimeerimise lubamist, proovi lubada swap-fail',
           sizeTip:
-            'See määrab faili suuruseks 128 MB; seda saab muuta menüüs Seaded > Süsteem > Jõudlus'
+            'See määrab faili suuruseks 128 MB; seda saab muuta menüüs Süsteem > Jõudlus'
         },
         restartTitle: 'Teenuse taaskäivitus',
         restartDesc: 'Rakendab muudetud seaded või ühendab uuesti, kui Tailscale on kinni jäänud',
@@ -1199,7 +1199,7 @@ const et = {
           savedThem: 'Olen need salvestanud',
           remaining: 'Varukoode on alles: {{remaining}}',
           clockUnsynced:
-            'Seadme kell pole veel sünkroonitud. Enne seadistamist sünkrooni aeg menüüs Seaded > Süsteem > Aeg.',
+            'Seadme kell pole veel sünkroonitud. Enne seadistamist sünkrooni aeg menüüs Süsteem > Aeg.',
           noBackupCodes: 'Varukoode ei ole alles. Uue komplekti väljastamiseks vali Loo.',
           regenerate: 'Uued varukoodid',
           regenerateOff: 'Saadaval, kui autentimisrakendus on sisse lülitatud',

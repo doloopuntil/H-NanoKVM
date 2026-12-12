@@ -608,7 +608,7 @@ const pl = {
           domain: 'Domena certyfikatu',
           domainDesc: 'Musi wskazywać na to urządzenie, a port 443 musi być osiągalny z internetu',
           domainTailscale: 'Ustawione przez Tailscale dla tego urządzenia',
-          domainTip: 'Włącz Publiczny dostęp do sieci w Ustawienia > Sieć > Zapora, aby połączyć się z tym urządzeniem z internetu',
+          domainTip: 'Włącz Publiczny dostęp do sieci w Sieć > Zapora, aby połączyć się z tym urządzeniem z internetu',
           domainInvalid: 'Użyj pełnej nazwy domeny, na przykład kvm.example.org',
           email: 'E-mail certyfikatu',
           emailDesc: "Opcjonalnie, dla powiadomień od Let's Encrypt",
@@ -792,7 +792,7 @@ const pl = {
           saved: 'Ustawienia zapory zastosowane',
           enableHttpsFirst: 'Włącz HTTPS przed włączeniem trybu Ograniczony lub Paranoidalny',
           httpsRequired:
-            'Tryby Ograniczony i Paranoidalny są niedostępne, dopóki HTTPS nie zostanie włączony w Ustawienia > Sieć > Usługi',
+            'Tryby Ograniczony i Paranoidalny są niedostępne, dopóki HTTPS nie zostanie włączony w Sieć > Usługi',
           mode: {
             title: 'Tryb zapory',
             baseline: 'Podstawowy',
@@ -840,7 +840,7 @@ const pl = {
           publicHttps: {
             title: 'Publiczny dostęp do sieci',
             desc: 'Pozwala łączyć się z tym urządzeniem z internetu przez HTTPS',
-            tip: 'Dla silniejszej ochrony włącz uwierzytelnianie dwuskładnikowe w Ustawienia > Użytkownik > Profil',
+            tip: 'Dla silniejszej ochrony włącz uwierzytelnianie dwuskładnikowe w Użytkownik > Profil',
             confirmTitle: 'Otworzyć interfejs WWW na internet?',
             confirmDesc: 'Każdy w internecie będzie mógł wtedy wejść na stronę logowania. Pozostaw włączone logowanie dwuskładnikowe.',
             confirmOk: 'Zezwól na dostęp publiczny',
@@ -1018,7 +1018,7 @@ const pl = {
           title: 'Plik wymiany',
           tip: 'Jeśli po włączeniu optymalizacji pamięci problemy nadal występują, spróbuj włączyć plik wymiany',
           sizeTip:
-            'Ustawia to rozmiar pliku na 128MB; możesz go zmienić w Ustawienia > System > Wydajność'
+            'Ustawia to rozmiar pliku na 128MB; możesz go zmienić w System > Wydajność'
         },
         restartTitle: 'Restart usługi',
         restartDesc: 'Stosuje zmienione ustawienia lub łączy ponownie, gdy Tailscale się zawiesi',
@@ -1215,7 +1215,7 @@ const pl = {
           savedThem: 'Zapisałem je',
           remaining: 'Pozostało kodów zapasowych: {{remaining}}',
           clockUnsynced:
-            'Zegar urządzenia nie jest jeszcze zsynchronizowany. Przed konfiguracją zsynchronizuj czas w Ustawienia > System > Czas.',
+            'Zegar urządzenia nie jest jeszcze zsynchronizowany. Przed konfiguracją zsynchronizuj czas w System > Czas.',
           noBackupCodes:
             'Nie pozostały żadne kody zapasowe. Wybierz Wygeneruj, aby utworzyć nowy zestaw.',
           regenerate: 'Nowe kody zapasowe',

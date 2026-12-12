@@ -613,7 +613,7 @@ const nl = {
           domain: 'Certificaatdomein',
           domainDesc: 'Moet naar dit apparaat wijzen, met poort 443 bereikbaar vanaf internet',
           domainTailscale: 'Ingesteld door Tailscale voor dit apparaat',
-          domainTip: 'Schakel Openbare webtoegang in bij Instellingen > Netwerk > Firewall om dit apparaat vanaf internet te bereiken',
+          domainTip: 'Schakel Openbare webtoegang in bij Netwerk > Firewall om dit apparaat vanaf internet te bereiken',
           domainInvalid: 'Gebruik een volledige domeinnaam, zoals kvm.example.org',
           email: 'Certificaat-e-mail',
           emailDesc: "Optioneel, voor berichten van Let's Encrypt",
@@ -799,7 +799,7 @@ const nl = {
           enableHttpsFirst:
             'Schakel HTTPS in voordat u de firewallmodus Beperkt of Paranoïde inschakelt',
           httpsRequired:
-            'De modi Beperkt en Paranoïde zijn uitgeschakeld totdat HTTPS is ingeschakeld bij Instellingen > Netwerk > Diensten',
+            'De modi Beperkt en Paranoïde zijn uitgeschakeld totdat HTTPS is ingeschakeld bij Netwerk > Diensten',
           mode: {
             title: 'Firewallmodus',
             baseline: 'Basis',
@@ -847,7 +847,7 @@ const nl = {
           publicHttps: {
             title: 'Openbare webtoegang',
             desc: 'Staat toe dat dit apparaat vanaf internet via HTTPS wordt bereikt',
-            tip: 'Schakel tweefactorauthenticatie in bij Instellingen > Gebruiker > Profiel voor sterkere beveiliging',
+            tip: 'Schakel tweefactorauthenticatie in bij Gebruiker > Profiel voor sterkere beveiliging',
             confirmTitle: 'De webinterface openen naar internet?',
             confirmDesc: 'Iedereen op internet kan dan de aanmeldpagina bereiken. Laat tweestapsverificatie ingeschakeld.',
             confirmOk: 'Openbare toegang toestaan',
@@ -1025,7 +1025,7 @@ const nl = {
           title: 'Wisselbestand',
           tip: 'Als de problemen aanhouden nadat u geheugenoptimalisatie hebt ingeschakeld, probeer dan het wisselbestand in te schakelen',
           sizeTip:
-            'Hiermee wordt de bestandsgrootte ingesteld op 128MB; pas deze aan via Instellingen > Systeem > Prestaties'
+            'Hiermee wordt de bestandsgrootte ingesteld op 128MB; pas deze aan via Systeem > Prestaties'
         },
         restartTitle: 'Herstart van de service',
         restartDesc: 'Past gewijzigde instellingen toe of verbindt opnieuw als Tailscale vastloopt',
@@ -1222,7 +1222,7 @@ const nl = {
           savedThem: 'Ik heb ze bewaard',
           remaining: 'Nog {{remaining}} back-upcodes over',
           clockUnsynced:
-            'De klok van het apparaat is nog niet gesynchroniseerd. Synchroniseer de tijd via Instellingen > Systeem > Tijd voordat u begint met instellen.',
+            'De klok van het apparaat is nog niet gesynchroniseerd. Synchroniseer de tijd via Systeem > Tijd voordat u begint met instellen.',
           noBackupCodes:
             'Er zijn geen back-upcodes meer. Kies Genereren om een nieuwe set uit te geven.',
           regenerate: 'Nieuwe back-upcodes',

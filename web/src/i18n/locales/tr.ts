@@ -605,7 +605,7 @@ const tr = {
           domainDesc:
             'Bu cihazı göstermeli ve 443 numaralı bağlantı noktasına internetten erişilebilmeli',
           domainTailscale: 'Bu cihaz için Tailscale tarafından belirlendi',
-          domainTip: 'Bu cihaza internetten ulaşmak için Ayarlar > Ağ > Güvenlik duvarı içinde Herkese açık web erişimi seçeneğini açın',
+          domainTip: 'Bu cihaza internetten ulaşmak için Ağ > Güvenlik duvarı içinde Herkese açık web erişimi seçeneğini açın',
           domainInvalid: 'Tam bir alan adı kullanın, örneğin kvm.example.org',
           email: 'Sertifika e-postası',
           emailDesc: "İsteğe bağlı, Let's Encrypt bildirimleri için",
@@ -790,7 +790,7 @@ const tr = {
           enableHttpsFirst:
             "Kısıtlı veya Paranoyak güvenlik duvarı modunu etkinleştirmeden önce HTTPS'i etkinleştirin",
           httpsRequired:
-            'Kısıtlı ve Paranoyak modları, HTTPS Ayarlar > Ağ > Hizmetler bölümünde etkinleştirilene kadar devre dışıdır',
+            'Kısıtlı ve Paranoyak modları, HTTPS Ağ > Hizmetler bölümünde etkinleştirilene kadar devre dışıdır',
           mode: {
             title: 'Güvenlik duvarı modu',
             baseline: 'Temel',
@@ -838,7 +838,7 @@ const tr = {
           publicHttps: {
             title: 'Herkese açık web erişimi',
             desc: 'Bu cihaza internetten HTTPS üzerinden ulaşılmasına izin verir',
-            tip: 'Daha güçlü koruma için Ayarlar > Kullanıcı > Profil içinde iki adımlı doğrulama özelliğini etkinleştirin',
+            tip: 'Daha güçlü koruma için Kullanıcı > Profil içinde iki adımlı doğrulama özelliğini etkinleştirin',
             confirmTitle: 'Web arayüzü internete açılsın mı?',
             confirmDesc: 'Bu durumda internetteki herkes oturum açma sayfasına ulaşabilir. İki adımlı oturum açmayı açık tutun.',
             confirmOk: 'Herkese açık erişime izin ver',
@@ -1017,7 +1017,7 @@ const tr = {
           title: 'Swap dosyası',
           tip: 'Bellek optimizasyonunu etkinleştirdikten sonra sorunlar devam ederse, swap dosyasını etkinleştirmeyi deneyin',
           sizeTip:
-            'Bu, dosya boyutunu 128MB olarak ayarlar; Ayarlar > Sistem > Performans bölümünden değiştirebilirsiniz'
+            'Bu, dosya boyutunu 128MB olarak ayarlar; Sistem > Performans bölümünden değiştirebilirsiniz'
         },
         restartTitle: 'Hizmeti yeniden başlatma',
         restartDesc: 'Değişen ayarları uygular veya Tailscale takılırsa yeniden bağlanır',
@@ -1211,7 +1211,7 @@ const tr = {
           savedThem: 'Kaydettim',
           remaining: '{{remaining}} yedek kod kaldı',
           clockUnsynced:
-            'Cihaz saati henüz senkronize edilmedi. Kurulumdan önce Ayarlar > Sistem > Saat bölümünde saati senkronize edin.',
+            'Cihaz saati henüz senkronize edilmedi. Kurulumdan önce Sistem > Saat bölümünde saati senkronize edin.',
           noBackupCodes: "Hiç yedek kod kalmadı. Yeni bir set oluşturmak için Oluştur'u seçin.",
           regenerate: 'Yeni yedek kodlar',
           regenerateOff: 'Kimlik doğrulama uygulaması açıldığında kullanılabilir',

@@ -577,7 +577,7 @@ const zh_tw = {
           domain: '憑證網域',
           domainDesc: '必須指向此裝置，且連接埠 443 能從網際網路存取',
           domainTailscale: '由 Tailscale 為此裝置設定',
-          domainTip: '在「設定 > 網路 > 防火牆」中開啟公開網頁存取，即可從網際網路存取此裝置',
+          domainTip: '在「網路 > 防火牆」中開啟公開網頁存取，即可從網際網路存取此裝置',
           domainInvalid: '請使用完整網域名稱，例如 kvm.example.org',
           email: '憑證電子郵件',
           emailDesc: "選填，用於接收 Let's Encrypt 的通知",
@@ -754,7 +754,7 @@ const zh_tw = {
           saveFailed: '套用防火牆設定失敗',
           saved: '防火牆設定已套用',
           enableHttpsFirst: '請先啟用 HTTPS，再啟用受限或偏執防火牆模式',
-          httpsRequired: '在「設定 > 網路 > 服務」中啟用 HTTPS 之前，受限和偏執模式無法使用',
+          httpsRequired: '在「網路 > 服務」中啟用 HTTPS 之前，受限和偏執模式無法使用',
           mode: {
             title: '防火牆模式',
             baseline: '基準',
@@ -802,7 +802,7 @@ const zh_tw = {
           publicHttps: {
             title: '公開網頁存取',
             desc: '允許透過 HTTPS 從網際網路存取此裝置',
-            tip: '請在「設定 > 使用者 > 個人資料」中啟用兩步驟驗證以獲得更強的保護',
+            tip: '請在「使用者 > 個人資料」中啟用兩步驟驗證以獲得更強的保護',
             confirmTitle: '向網際網路開放網頁介面？',
             confirmDesc: '網際網路上的任何人都能存取登入頁面。請保持雙重驗證開啟。',
             confirmOk: '允許公開存取',
@@ -975,7 +975,7 @@ const zh_tw = {
         swap: {
           title: 'Swap 檔',
           tip: '如果啟用記憶體最佳化後問題依然存在，可以嘗試啟用 Swap 檔',
-          sizeTip: '這會將檔案大小設定為 128MB，可以在「設定 > 系統 > 效能」中修改'
+          sizeTip: '這會將檔案大小設定為 128MB，可以在「系統 > 效能」中修改'
         },
         restartTitle: '服務重啟',
         restartDesc: '套用變更的設定，或在 Tailscale 卡住時重新連線',
@@ -1156,7 +1156,7 @@ const zh_tw = {
           copied: '已複製備用碼',
           savedThem: '我已儲存',
           remaining: '剩餘 {{remaining}} 個備用碼',
-          clockUnsynced: '裝置時鐘尚未同步。設定前請先在 設定 > 系統 > 時間 中同步時間。',
+          clockUnsynced: '裝置時鐘尚未同步。設定前請先在 系統 > 時間 中同步時間。',
           noBackupCodes: '已沒有備用碼。請選擇「產生」以重新產生一組。',
           regenerate: '新備用碼',
           regenerateOff: '開啟驗證器 App 後可用',

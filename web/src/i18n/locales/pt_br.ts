@@ -607,7 +607,7 @@ const pt_br = {
           domain: 'Domínio do certificado',
           domainDesc: 'Deve apontar para este dispositivo, com a porta 443 acessível pela internet',
           domainTailscale: 'Definido pelo Tailscale para este dispositivo',
-          domainTip: 'Ative Acesso web público em Configurações > Rede > Firewall para acessar este dispositivo pela internet',
+          domainTip: 'Ative Acesso web público em Rede > Firewall para acessar este dispositivo pela internet',
           domainInvalid: 'Use um nome de domínio completo, por exemplo kvm.example.org',
           email: 'E-mail do certificado',
           emailDesc: "Opcional, para avisos do Let's Encrypt",
@@ -793,7 +793,7 @@ const pt_br = {
           enableHttpsFirst:
             'Ative o HTTPS antes de ativar o modo de firewall Restrito ou Paranoico',
           httpsRequired:
-            'Os modos Restrito e Paranoico ficam desativados até que o HTTPS seja ativado em Configurações > Rede > Serviços',
+            'Os modos Restrito e Paranoico ficam desativados até que o HTTPS seja ativado em Rede > Serviços',
           mode: {
             title: 'Modo do firewall',
             baseline: 'Base',
@@ -841,7 +841,7 @@ const pt_br = {
           publicHttps: {
             title: 'Acesso web público',
             desc: 'Permite acessar este dispositivo pela internet por HTTPS',
-            tip: 'Ative a autenticação em duas etapas em Configurações > Usuário > Perfil para uma proteção mais forte',
+            tip: 'Ative a autenticação em duas etapas em Usuário > Perfil para uma proteção mais forte',
             confirmTitle: 'Abrir a interface web para a internet?',
             confirmDesc: 'Qualquer pessoa na internet poderá acessar a página de login. Mantenha a verificação em duas etapas ativada.',
             confirmOk: 'Permitir acesso público',
@@ -1018,7 +1018,7 @@ const pt_br = {
           title: 'Arquivo de swap',
           tip: 'Se os problemas persistirem após ativar a otimização de memória, tente ativar o arquivo de swap',
           sizeTip:
-            'Isso define o tamanho do arquivo como 128MB; ajuste-o em Configurações > Sistema > Desempenho'
+            'Isso define o tamanho do arquivo como 128MB; ajuste-o em Sistema > Desempenho'
         },
         restartTitle: 'Reinício do serviço',
         restartDesc: 'Aplica as configurações alteradas ou reconecta se o Tailscale travar',
@@ -1213,7 +1213,7 @@ const pt_br = {
           savedThem: 'Já salvei',
           remaining: 'Restam {{remaining}} códigos de backup',
           clockUnsynced:
-            'O relógio do dispositivo ainda não está sincronizado. Sincronize a hora em Configurações > Sistema > Hora antes de configurar.',
+            'O relógio do dispositivo ainda não está sincronizado. Sincronize a hora em Sistema > Hora antes de configurar.',
           noBackupCodes:
             'Não restam códigos de backup. Selecione Gerar para criar um novo conjunto.',
           regenerate: 'Novos códigos de backup',

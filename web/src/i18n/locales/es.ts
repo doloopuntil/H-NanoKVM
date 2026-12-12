@@ -611,7 +611,7 @@ const es = {
           domain: 'Dominio del certificado',
           domainDesc: 'Debe apuntar a este dispositivo, con el puerto 443 accesible desde Internet',
           domainTailscale: 'Definido por Tailscale para este dispositivo',
-          domainTip: 'Active Acceso web público en Ajustes > Red > Firewall para acceder a este dispositivo desde Internet',
+          domainTip: 'Active Acceso web público en Red > Firewall para acceder a este dispositivo desde Internet',
           domainInvalid: 'Use un nombre de dominio completo, por ejemplo kvm.example.org',
           email: 'Correo electrónico del certificado',
           emailDesc: "Opcional, para avisos de Let's Encrypt",
@@ -797,7 +797,7 @@ const es = {
           enableHttpsFirst:
             'Activa HTTPS antes de activar el modo de firewall Restringido o Paranoico',
           httpsRequired:
-            'Los modos Restringido y Paranoico están desactivados hasta que se active HTTPS en Ajustes > Red > Servicios',
+            'Los modos Restringido y Paranoico están desactivados hasta que se active HTTPS en Red > Servicios',
           mode: {
             title: 'Modo del firewall',
             baseline: 'Base',
@@ -845,7 +845,7 @@ const es = {
           publicHttps: {
             title: 'Acceso web público',
             desc: 'Permite acceder a este dispositivo desde Internet por HTTPS',
-            tip: 'Active la autenticación en dos pasos en Ajustes > Usuario > Perfil para una protección más sólida',
+            tip: 'Active la autenticación en dos pasos en Usuario > Perfil para una protección más sólida',
             confirmTitle: '¿Abrir la interfaz web a Internet?',
             confirmDesc: 'Cualquier persona en Internet podrá llegar a la página de inicio de sesión. Mantenga activada la verificación en dos pasos.',
             confirmOk: 'Permitir acceso público',
@@ -1023,7 +1023,7 @@ const es = {
         swap: {
           title: 'Archivo swap',
           tip: 'Si los problemas persisten después de activar la optimización de memoria, prueba a activar el archivo swap',
-          sizeTip: 'Esto establece su tamaño en 128 MB; ajústalo en Ajustes > Sistema > Rendimiento'
+          sizeTip: 'Esto establece su tamaño en 128 MB; ajústalo en Sistema > Rendimiento'
         },
         restartTitle: 'Reinicio del servicio',
         restartDesc: 'Aplica los cambios de configuración o reconecta si Tailscale se queda bloqueado',
@@ -1222,7 +1222,7 @@ const es = {
           savedThem: 'Ya los he guardado',
           remaining: 'Quedan {{remaining}} códigos de respaldo',
           clockUnsynced:
-            'El reloj del dispositivo aún no está sincronizado. Sincroniza la hora en Ajustes > Sistema > Hora antes de configurarlo.',
+            'El reloj del dispositivo aún no está sincronizado. Sincroniza la hora en Sistema > Hora antes de configurarlo.',
           noBackupCodes:
             'No quedan códigos de respaldo. Selecciona Generar para crear un conjunto nuevo.',
           regenerate: 'Nuevos códigos de respaldo',

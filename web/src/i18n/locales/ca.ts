@@ -608,7 +608,7 @@ const ca = {
           domain: 'Domini del certificat',
           domainDesc: "Ha d'apuntar a aquest dispositiu, amb el port 443 accessible des d'Internet",
           domainTailscale: 'Definit per Tailscale per a aquest dispositiu',
-          domainTip: "Activeu Accés web públic a Configuració > Xarxa > Tallafoc per accedir a aquest dispositiu des d'Internet",
+          domainTip: "Activeu Accés web públic a Xarxa > Tallafoc per accedir a aquest dispositiu des d'Internet",
           domainInvalid: 'Feu servir un nom de domini complet, per exemple kvm.example.org',
           email: 'Correu electrònic del certificat',
           emailDesc: "Opcional, per als avisos de Let's Encrypt",
@@ -795,7 +795,7 @@ const ca = {
           enableHttpsFirst:
             "Activa HTTPS abans d'activar el mode de tallafoc Restringit o Paranoic",
           httpsRequired:
-            "Els modes Restringit i Paranoic estan desactivats fins que s'activi HTTPS a Configuració > Xarxa > Serveis",
+            "Els modes Restringit i Paranoic estan desactivats fins que s'activi HTTPS a Xarxa > Serveis",
           mode: {
             title: 'Mode del tallafoc',
             baseline: 'Base',
@@ -843,7 +843,7 @@ const ca = {
           publicHttps: {
             title: 'Accés web públic',
             desc: "Permet accedir a aquest dispositiu des d'Internet per HTTPS",
-            tip: "Activeu l'autenticació de dos factors a Configuració > Usuari > Perfil per a més protecció",
+            tip: "Activeu l'autenticació de dos factors a Usuari > Perfil per a més protecció",
             confirmTitle: 'Obrir la interfície web a Internet?',
             confirmDesc: "Qualsevol persona a Internet podrà arribar a la pàgina d'inici de sessió. Mantingueu activada la verificació en dos passos.",
             confirmOk: "Permetre l'accés públic",
@@ -1022,7 +1022,7 @@ const ca = {
           title: 'Fitxer swap',
           tip: "Si els problemes persisteixen després d'activar l'optimització de memòria, prova d'activar el fitxer swap",
           sizeTip:
-            'Això estableix la mida del fitxer a 128MB; ajusta-la a Configuració > Sistema > Rendiment'
+            'Això estableix la mida del fitxer a 128MB; ajusta-la a Sistema > Rendiment'
         },
         restartTitle: 'Reinici del servei',
         restartDesc: 'Aplica els canvis de configuració o reconnecta si Tailscale es queda encallat',
@@ -1220,7 +1220,7 @@ const ca = {
           savedThem: 'Ja els he desat',
           remaining: 'Queden {{remaining}} codis de còpia de seguretat',
           clockUnsynced:
-            "El rellotge del dispositiu encara no està sincronitzat. Sincronitza l'hora a Configuració > Sistema > Hora abans de configurar-ho.",
+            "El rellotge del dispositiu encara no està sincronitzat. Sincronitza l'hora a Sistema > Hora abans de configurar-ho.",
           noBackupCodes:
             'No queda cap codi de còpia de seguretat. Fes clic a Genera per crear-ne un joc nou.',
           regenerate: 'Codis de còpia de seguretat nous',

@@ -612,7 +612,7 @@ const it = {
           domainDesc:
             'Deve puntare a questo dispositivo, con la porta 443 raggiungibile da Internet',
           domainTailscale: 'Impostato da Tailscale per questo dispositivo',
-          domainTip: 'Attivare Accesso web pubblico in Impostazioni > Rete > Firewall per raggiungere questo dispositivo da Internet',
+          domainTip: 'Attivare Accesso web pubblico in Rete > Firewall per raggiungere questo dispositivo da Internet',
           domainInvalid: 'Usa un nome di dominio completo, ad esempio kvm.example.org',
           email: 'Email del certificato',
           emailDesc: "Facoltativa, per gli avvisi di Let's Encrypt",
@@ -799,7 +799,7 @@ const it = {
           enableHttpsFirst:
             'Abilita HTTPS prima di abilitare la modalità firewall Ristretta o Paranoica',
           httpsRequired:
-            'Le modalità Ristretta e Paranoica sono disattivate finché HTTPS non viene abilitato in Impostazioni > Rete > Servizi',
+            'Le modalità Ristretta e Paranoica sono disattivate finché HTTPS non viene abilitato in Rete > Servizi',
           mode: {
             title: 'Modalità firewall',
             baseline: 'Base',
@@ -847,7 +847,7 @@ const it = {
           publicHttps: {
             title: 'Accesso web pubblico',
             desc: 'Consente di raggiungere questo dispositivo da Internet via HTTPS',
-            tip: "Attivare l'autenticazione a due fattori in Impostazioni > Utente > Profilo per una protezione più forte",
+            tip: "Attivare l'autenticazione a due fattori in Utente > Profilo per una protezione più forte",
             confirmTitle: "Aprire l'interfaccia web a Internet?",
             confirmDesc: "Chiunque su Internet potrà raggiungere la pagina di accesso. Mantenere attiva l'autenticazione a due fattori.",
             confirmOk: 'Consenti accesso pubblico',
@@ -1026,7 +1026,7 @@ const it = {
           title: 'File di scambio',
           tip: "Se i problemi persistono dopo aver abilitato l'ottimizzazione della memoria, prova ad abilitare il file di scambio",
           sizeTip:
-            'Questo imposta la dimensione del file su 128MB; regolala in Impostazioni > Sistema > Prestazioni'
+            'Questo imposta la dimensione del file su 128MB; regolala in Sistema > Prestazioni'
         },
         restartTitle: 'Riavvio del servizio',
         restartDesc: 'Applica le impostazioni modificate o si riconnette se Tailscale si blocca',
@@ -1225,7 +1225,7 @@ const it = {
           savedThem: 'Li ho salvati',
           remaining: '{{remaining}} codici di backup rimasti',
           clockUnsynced:
-            "L'orologio del dispositivo non è ancora sincronizzato. Sincronizza l'ora in Impostazioni > Sistema > Ora prima di configurare.",
+            "L'orologio del dispositivo non è ancora sincronizzato. Sincronizza l'ora in Sistema > Ora prima di configurare.",
           noBackupCodes:
             'Non è rimasto alcun codice di backup. Seleziona Genera per creare un nuovo set.',
           regenerate: 'Nuovi codici di backup',

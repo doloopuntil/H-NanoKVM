@@ -615,7 +615,7 @@ const de = {
           domainDesc:
             'Muss auf dieses Gerät zeigen, und Port 443 muss aus dem Internet erreichbar sein',
           domainTailscale: 'Von Tailscale für dieses Gerät festgelegt',
-          domainTip: 'Schalten Sie Öffentlicher Webzugriff unter Einstellungen > Netzwerk > Firewall ein, um dieses Gerät aus dem Internet zu erreichen',
+          domainTip: 'Schalten Sie Öffentlicher Webzugriff unter Netzwerk > Firewall ein, um dieses Gerät aus dem Internet zu erreichen',
           domainInvalid: 'Vollständigen Domainnamen verwenden, zum Beispiel kvm.example.org',
           email: 'Zertifikat-E-Mail',
           emailDesc: "Optional, für Hinweise von Let's Encrypt",
@@ -801,7 +801,7 @@ const de = {
           enableHttpsFirst:
             'HTTPS aktivieren, bevor der Firewall-Modus Eingeschränkt oder Paranoid aktiviert wird',
           httpsRequired:
-            'Die Modi Eingeschränkt und Paranoid sind deaktiviert, bis HTTPS unter Einstellungen > Netzwerk > Dienste aktiviert wird',
+            'Die Modi Eingeschränkt und Paranoid sind deaktiviert, bis HTTPS unter Netzwerk > Dienste aktiviert wird',
           mode: {
             title: 'Firewallmodus',
             baseline: 'Basis',
@@ -849,7 +849,7 @@ const de = {
           publicHttps: {
             title: 'Öffentlicher Webzugriff',
             desc: 'Erlaubt den Zugriff auf dieses Gerät aus dem Internet über HTTPS',
-            tip: 'Aktivieren Sie unter Einstellungen > Benutzer > Profil die Zwei-Faktor-Authentifizierung für stärkeren Schutz',
+            tip: 'Aktivieren Sie unter Benutzer > Profil die Zwei-Faktor-Authentifizierung für stärkeren Schutz',
             confirmTitle: 'Weboberfläche zum Internet öffnen?',
             confirmDesc: 'Dann kann jeder im Internet die Anmeldeseite erreichen. Lassen Sie die Zwei-Faktor-Anmeldung eingeschaltet.',
             confirmOk: 'Öffentlichen Zugriff erlauben',
@@ -1030,7 +1030,7 @@ const de = {
           title: 'Swap-Datei',
           tip: 'Wenn die Probleme nach der Aktivierung der Speicheroptimierung weiterhin bestehen, aktivieren Sie die Swap-Datei',
           sizeTip:
-            'Das setzt die Dateigröße auf 128MB; Sie können sie unter Einstellungen > System > Leistung ändern'
+            'Das setzt die Dateigröße auf 128MB; Sie können sie unter System > Leistung ändern'
         },
         restartTitle: 'Dienst-Neustart',
         restartDesc: 'Übernimmt geänderte Einstellungen oder verbindet neu, wenn Tailscale hängt',
@@ -1231,7 +1231,7 @@ const de = {
           savedThem: 'Ich habe sie gespeichert',
           remaining: 'Noch {{remaining}} Backup-Codes übrig',
           clockUnsynced:
-            'Die Uhr des Geräts ist noch nicht synchronisiert. Synchronisieren Sie die Zeit unter Einstellungen > System > Zeit, bevor Sie die Einrichtung starten.',
+            'Die Uhr des Geräts ist noch nicht synchronisiert. Synchronisieren Sie die Zeit unter System > Zeit, bevor Sie die Einrichtung starten.',
           noBackupCodes:
             'Es sind keine Backup-Codes mehr übrig. Wählen Sie „Erzeugen“, um einen neuen Satz auszustellen.',
           regenerate: 'Neue Backup-Codes',

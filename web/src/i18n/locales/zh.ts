@@ -576,7 +576,7 @@ const zh = {
           domain: '证书域名',
           domainDesc: '必须指向此设备，且端口 443 能从互联网访问',
           domainTailscale: '由 Tailscale 为此设备设置',
-          domainTip: '在“设置 > 网络 > 防火墙”中开启公共网页访问，即可从互联网访问此设备',
+          domainTip: '在“网络 > 防火墙”中开启公共网页访问，即可从互联网访问此设备',
           domainInvalid: '请使用完整域名，例如 kvm.example.org',
           email: '证书电子邮件',
           emailDesc: "可选，用于接收 Let's Encrypt 的通知",
@@ -753,7 +753,7 @@ const zh = {
           saveFailed: '应用防火墙设置失败',
           saved: '防火墙设置已应用',
           enableHttpsFirst: '请先启用 HTTPS，再启用受限或偏执防火墙模式',
-          httpsRequired: '在“设置 > 网络 > 服务”中启用 HTTPS 之前，受限和偏执模式不可用',
+          httpsRequired: '在“网络 > 服务”中启用 HTTPS 之前，受限和偏执模式不可用',
           mode: {
             title: '防火墙模式',
             baseline: '基线',
@@ -800,7 +800,7 @@ const zh = {
           publicHttps: {
             title: '公共网页访问',
             desc: '允许通过 HTTPS 从互联网访问此设备',
-            tip: '请在“设置 > 用户 > 个人资料”中启用两步验证以获得更强的保护',
+            tip: '请在“用户 > 个人资料”中启用两步验证以获得更强的保护',
             confirmTitle: '向互联网开放网页界面？',
             confirmDesc: '互联网上的任何人都可以访问登录页面。请保持两步验证开启。',
             confirmOk: '允许公共访问',
@@ -973,7 +973,7 @@ const zh = {
         swap: {
           title: '交换文件',
           tip: '如果启用内存优化后问题依然存在，可以尝试启用交换文件',
-          sizeTip: '这会将文件大小设置为 128MB，可以在「设置 > 系统 > 性能」中修改'
+          sizeTip: '这会将文件大小设置为 128MB，可以在「系统 > 性能」中修改'
         },
         restartTitle: '服务重启',
         restartDesc: '应用更改的设置，或在 Tailscale 卡住时重新连接',
@@ -1154,7 +1154,7 @@ const zh = {
           copied: '已复制备份码',
           savedThem: '我已保存',
           remaining: '剩余 {{remaining}} 个备份码',
-          clockUnsynced: '设备时钟尚未同步。设置前请先在 设置 > 系统 > 时间 中同步时间。',
+          clockUnsynced: '设备时钟尚未同步。设置前请先在 系统 > 时间 中同步时间。',
           noBackupCodes: '已没有备份码。请选择“生成”以重新生成一组。',
           regenerate: '新备份码',
           regenerateOff: '开启验证器应用后可用',

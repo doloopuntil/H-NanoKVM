@@ -614,7 +614,7 @@ const hu = {
           domainDesc:
             'Erre az eszközre kell mutatnia, és a 443-as portnak elérhetőnek kell lennie az internetről',
           domainTailscale: 'A Tailscale állítja be ehhez az eszközhöz',
-          domainTip: 'Kapcsolja be itt: Beállítások > Hálózat > Tűzfal, a következőt: Nyilvános webes hozzáférés, hogy az eszköz elérhető legyen az internetről',
+          domainTip: 'Kapcsolja be itt: Hálózat > Tűzfal, a következőt: Nyilvános webes hozzáférés, hogy az eszköz elérhető legyen az internetről',
           domainInvalid: 'Teljes tartománynevet használjon, például kvm.example.org',
           email: 'Tanúsítvány e-mail-címe',
           emailDesc: "Nem kötelező, a Let's Encrypt értesítéseihez",
@@ -798,7 +798,7 @@ const hu = {
           enableHttpsFirst:
             'A Korlátozott vagy Paranoid tűzfalmód engedélyezése előtt engedélyezze a HTTPS-t',
           httpsRequired:
-            'A Korlátozott és Paranoid mód le van tiltva, amíg a HTTPS nincs engedélyezve a Beállítások > Hálózat > Szolgáltatások alatt',
+            'A Korlátozott és Paranoid mód le van tiltva, amíg a HTTPS nincs engedélyezve a Hálózat > Szolgáltatások alatt',
           mode: {
             title: 'Tűzfal mód',
             baseline: 'Alap',
@@ -846,7 +846,7 @@ const hu = {
           publicHttps: {
             title: 'Nyilvános webes hozzáférés',
             desc: 'Lehetővé teszi, hogy az eszköz elérhető legyen az internetről HTTPS-en',
-            tip: 'Az erősebb védelemért kapcsolja be itt: Beállítások > Felhasználó > Profil, a következőt: kétfaktoros hitelesítés',
+            tip: 'Az erősebb védelemért kapcsolja be itt: Felhasználó > Profil, a következőt: kétfaktoros hitelesítés',
             confirmTitle: 'Megnyitja a webes felületet az internet felé?',
             confirmDesc: 'Ekkor bárki elérheti a bejelentkezési oldalt az interneten. Tartsa bekapcsolva a kétlépcsős bejelentkezést.',
             confirmOk: 'Nyilvános hozzáférés engedélyezése',
@@ -1025,7 +1025,7 @@ const hu = {
           title: 'Swap fájl',
           tip: 'Ha a memóriaoptimalizálás engedélyezése után is fennállnak a problémák, próbálja meg engedélyezni a swap fájlt',
           sizeTip:
-            'Ez a fájl méretét 128MB értékre állítja; a Beállítások > Rendszer > Teljesítmény menüpontban módosíthatja'
+            'Ez a fájl méretét 128MB értékre állítja; a Rendszer > Teljesítmény menüpontban módosíthatja'
         },
         restartTitle: 'A szolgáltatás újraindítása',
         restartDesc: 'Alkalmazza a módosított beállításokat, vagy újracsatlakozik, ha a Tailscale elakad',
@@ -1221,7 +1221,7 @@ const hu = {
           savedThem: 'Elmentettem őket',
           remaining: '{{remaining}} tartalék kód maradt',
           clockUnsynced:
-            'Az eszköz órája még nincs szinkronizálva. A beállítás előtt szinkronizálja az időt a Beállítások > Rendszer > Idő menüben.',
+            'Az eszköz órája még nincs szinkronizálva. A beállítás előtt szinkronizálja az időt a Rendszer > Idő menüben.',
           noBackupCodes:
             'Nem maradt tartalék kód. Új készlet kiadásához válassza a Generálás gombot.',
           regenerate: 'Új tartalék kódok',

@@ -608,7 +608,7 @@ const se = {
           domain: 'Certifikatdomän',
           domainDesc: 'Måste peka på den här enheten, och port 443 måste vara nåbar från internet',
           domainTailscale: 'Anges av Tailscale för den här enheten',
-          domainTip: 'Slå på Offentlig webbåtkomst under Inställningar > Nätverk > Brandvägg för att nå den här enheten från internet',
+          domainTip: 'Slå på Offentlig webbåtkomst under Nätverk > Brandvägg för att nå den här enheten från internet',
           domainInvalid: 'Använd ett fullständigt domännamn, till exempel kvm.example.org',
           email: 'Certifikat-e-post',
           emailDesc: "Valfritt, för meddelanden från Let's Encrypt",
@@ -792,7 +792,7 @@ const se = {
           enableHttpsFirst:
             'Aktivera HTTPS innan du aktiverar brandväggsläget Begränsad eller Paranoid',
           httpsRequired:
-            'Lägena Begränsad och Paranoid är inaktiverade tills HTTPS har aktiverats under Inställningar > Nätverk > Tjänster',
+            'Lägena Begränsad och Paranoid är inaktiverade tills HTTPS har aktiverats under Nätverk > Tjänster',
           mode: {
             title: 'Brandväggsläge',
             baseline: 'Bas',
@@ -840,7 +840,7 @@ const se = {
           publicHttps: {
             title: 'Offentlig webbåtkomst',
             desc: 'Låter den här enheten nås från internet via HTTPS',
-            tip: 'Slå på tvåfaktorsautentisering under Inställningar > Användare > Profil för starkare skydd',
+            tip: 'Slå på tvåfaktorsautentisering under Användare > Profil för starkare skydd',
             confirmTitle: 'Öppna webbgränssnittet mot internet?',
             confirmDesc: 'Vem som helst på internet kan då nå inloggningssidan. Behåll tvåfaktorsinloggning påslagen.',
             confirmOk: 'Tillåt offentlig åtkomst',
@@ -1019,7 +1019,7 @@ const se = {
           title: 'Swap-fil',
           tip: 'Om problemen kvarstår efter att du har aktiverat minnesoptimering, försök att aktivera swap-filen',
           sizeTip:
-            'Detta ställer in filstorleken till 128MB; justera den i Inställningar > System > Prestanda'
+            'Detta ställer in filstorleken till 128MB; justera den i System > Prestanda'
         },
         restartTitle: 'Omstart av tjänsten',
         restartDesc: 'Tillämpar ändrade inställningar eller återansluter om Tailscale hänger sig',
@@ -1213,7 +1213,7 @@ const se = {
           savedThem: 'Jag har sparat dem',
           remaining: '{{remaining}} reservkoder kvar',
           clockUnsynced:
-            'Enhetens klocka är inte synkroniserad än. Synkronisera tiden i Inställningar > System > Tid innan du konfigurerar.',
+            'Enhetens klocka är inte synkroniserad än. Synkronisera tiden i System > Tid innan du konfigurerar.',
           noBackupCodes:
             'Det finns inga reservkoder kvar. Välj Skapa för att utfärda en ny uppsättning.',
           regenerate: 'Nya reservkoder',

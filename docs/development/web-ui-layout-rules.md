@@ -1,7 +1,7 @@
 ---
 status: current
 applies-to: app 1.0.0
-last-checked: 2026-12-08
+last-checked: 2026-12-12
 ---
 
 # Web UI layout rules for the Settings pages
@@ -40,9 +40,8 @@ and the dialog and toast helpers in `web/src/lib/feedback.ts`.
    least 32px tall, so a line keeps its height whether it is read-only or
    editable.
 5. A read-only line whose value is set somewhere else carries a help tooltip
-   (`LabelTip`) that says where: "Change it in Settings > Network > IP & DNS",
-   "Update it in Settings > System > Updates", "Turn it on or off in Settings >
-   Network > Services". The path is built from the translated menu titles. A value
+   (`LabelTip`) that says where: "Change it in Network > IP & DNS",
+   "Update it in System > Updates", "Turn it on or off in Network > Services" (rule 29). The path is built from the translated menu titles. A value
    nobody can change, such as Uptime, has no tooltip.
 6. Names are shared between pages when they mean the same thing: Connection
    (Network, WireGuard, Tailscale), Encrypted tunnel, Latest version, Login.
@@ -208,7 +207,9 @@ and the dialog and toast helpers in `web/src/lib/feedback.ts`.
     final full stop. Dialogs, banners and step lists stay multi-sentence with
     full stops.
     The role explanation on the Accounts page is a three-sentence tooltip, the one exception.
-29. Menu paths read "Settings > Device > Virtual disk".
+29. Menu paths read "Main menu > Submenu > Row title", as in "Network > Firewall" or
+    "System > Performance". Inside the Settings window they leave out "Settings"; outside it (the
+    image and screen menus, for example) they start with it: "Settings > Device > Virtual disk".
 29a. A row title names the thing, as a noun phrase, never a verb or an instruction ("Kernel log
     forwarding", not "Forward kernel log"). The control shows the state and the caption says what
     On does, so a title has no "when" clause and no "keep", "forward" or "start". A switch is

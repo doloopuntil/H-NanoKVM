@@ -608,7 +608,7 @@ const nb = {
           domain: 'Sertifikatdomene',
           domainDesc: 'Må peke til denne enheten, og port 443 må kunne nås fra internett',
           domainTailscale: 'Satt av Tailscale for denne enheten',
-          domainTip: 'Slå på Offentlig nettilgang under Innstillinger > Nettverk > Brannmur for å nå denne enheten fra internett',
+          domainTip: 'Slå på Offentlig nettilgang under Nettverk > Brannmur for å nå denne enheten fra internett',
           domainInvalid: 'Bruk et fullt domenenavn, for eksempel kvm.example.org',
           email: 'Sertifikat-e-post',
           emailDesc: "Valgfritt, for varsler fra Let's Encrypt",
@@ -793,7 +793,7 @@ const nb = {
           enableHttpsFirst:
             'Aktiver HTTPS før du aktiverer brannmurmodusen Begrenset eller Paranoid',
           httpsRequired:
-            'Modusene Begrenset og Paranoid er deaktivert til HTTPS er aktivert under Innstillinger > Nettverk > Tjenester',
+            'Modusene Begrenset og Paranoid er deaktivert til HTTPS er aktivert under Nettverk > Tjenester',
           mode: {
             title: 'Brannmurmodus',
             baseline: 'Basis',
@@ -841,7 +841,7 @@ const nb = {
           publicHttps: {
             title: 'Offentlig nettilgang',
             desc: 'Lar denne enheten nås fra internett over HTTPS',
-            tip: 'Slå på tofaktorautentisering under Innstillinger > Bruker > Profil for sterkere beskyttelse',
+            tip: 'Slå på tofaktorautentisering under Bruker > Profil for sterkere beskyttelse',
             confirmTitle: 'Åpne nettgrensesnittet mot internett?',
             confirmDesc: 'Hvem som helst på internett kan da nå innloggingssiden. La tofaktorpålogging stå på.',
             confirmOk: 'Tillat offentlig tilgang',
@@ -1019,7 +1019,7 @@ const nb = {
           title: 'Byttefil',
           tip: 'Hvis problemene vedvarer etter at du har aktivert minneoptimalisering, prøv å aktivere byttefilen',
           sizeTip:
-            'Dette setter filstørrelsen til 128MB; juster den i Innstillinger > System > Ytelse'
+            'Dette setter filstørrelsen til 128MB; juster den i System > Ytelse'
         },
         restartTitle: 'Omstart av tjenesten',
         restartDesc: 'Bruker endrede innstillinger eller kobler til på nytt hvis Tailscale henger',
@@ -1213,7 +1213,7 @@ const nb = {
           savedThem: 'Jeg har lagret dem',
           remaining: '{{remaining}} reservekoder igjen',
           clockUnsynced:
-            'Enhetens klokke er ikke synkronisert ennå. Synkroniser tiden i Innstillinger > System > Tid før du setter opp.',
+            'Enhetens klokke er ikke synkronisert ennå. Synkroniser tiden i System > Tid før du setter opp.',
           noBackupCodes:
             'Det er ingen reservekoder igjen. Velg Generer for å utstede et nytt sett.',
           regenerate: 'Nye reservekoder',

@@ -600,7 +600,7 @@ const vi = {
           domain: 'Tên miền chứng chỉ',
           domainDesc: 'Phải trỏ đến thiết bị này, với cổng 443 truy cập được từ internet',
           domainTailscale: 'Do Tailscale đặt cho thiết bị này',
-          domainTip: 'Bật Truy cập web công khai trong Cài đặt > Mạng > Tường lửa để truy cập thiết bị này từ internet',
+          domainTip: 'Bật Truy cập web công khai trong Mạng > Tường lửa để truy cập thiết bị này từ internet',
           domainInvalid: 'Dùng tên miền đầy đủ, ví dụ kvm.example.org',
           email: 'Email chứng chỉ',
           emailDesc: "Tùy chọn, để nhận thông báo từ Let's Encrypt",
@@ -784,7 +784,7 @@ const vi = {
           saved: 'Đã áp dụng cài đặt tường lửa',
           enableHttpsFirst: 'Hãy bật HTTPS trước khi bật chế độ tường lửa Hạn chế hoặc Hoang tưởng',
           httpsRequired:
-            'Các chế độ Hạn chế và Hoang tưởng bị tắt cho đến khi HTTPS được bật trong Cài đặt > Mạng > Dịch vụ',
+            'Các chế độ Hạn chế và Hoang tưởng bị tắt cho đến khi HTTPS được bật trong Mạng > Dịch vụ',
           mode: {
             title: 'Chế độ tường lửa',
             baseline: 'Cơ bản',
@@ -832,7 +832,7 @@ const vi = {
           publicHttps: {
             title: 'Truy cập web công khai',
             desc: 'Cho phép truy cập thiết bị này từ internet qua HTTPS',
-            tip: 'Hãy bật xác thực hai yếu tố trong Cài đặt > Người dùng > Hồ sơ để được bảo vệ tốt hơn',
+            tip: 'Hãy bật xác thực hai yếu tố trong Người dùng > Hồ sơ để được bảo vệ tốt hơn',
             confirmTitle: 'Mở giao diện web ra internet?',
             confirmDesc: 'Khi đó bất kỳ ai trên internet cũng có thể vào trang đăng nhập. Hãy giữ bật đăng nhập hai bước.',
             confirmOk: 'Cho phép truy cập công khai',
@@ -1009,7 +1009,7 @@ const vi = {
           title: 'Tệp hoán đổi',
           tip: 'Nếu sự cố vẫn tiếp diễn sau khi bật tối ưu hóa bộ nhớ, hãy thử bật tệp hoán đổi',
           sizeTip:
-            'Việc này đặt kích thước tệp thành 128MB; có thể điều chỉnh trong Cài đặt > Hệ thống > Hiệu năng'
+            'Việc này đặt kích thước tệp thành 128MB; có thể điều chỉnh trong Hệ thống > Hiệu năng'
         },
         restartTitle: 'Khởi động lại dịch vụ',
         restartDesc: 'Áp dụng cài đặt đã thay đổi, hoặc kết nối lại nếu Tailscale bị treo',
@@ -1203,7 +1203,7 @@ const vi = {
           savedThem: 'Tôi đã lưu',
           remaining: 'Còn {{remaining}} mã dự phòng',
           clockUnsynced:
-            'Đồng hồ thiết bị chưa được đồng bộ. Hãy đồng bộ thời gian tại Cài đặt > Hệ thống > Thời gian trước khi thiết lập.',
+            'Đồng hồ thiết bị chưa được đồng bộ. Hãy đồng bộ thời gian tại Hệ thống > Thời gian trước khi thiết lập.',
           noBackupCodes: 'Không còn mã dự phòng nào. Chọn Tạo để cấp một bộ mới.',
           regenerate: 'Mã dự phòng mới',
           regenerateOff: 'Có sẵn khi ứng dụng xác thực được bật',

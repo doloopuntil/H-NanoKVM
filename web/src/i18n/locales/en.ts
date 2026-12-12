@@ -600,7 +600,7 @@ const en = {
           domain: 'Certificate domain',
           domainDesc: 'Must point to this device, with port 443 reachable from the internet',
           domainTailscale: 'Set by Tailscale for this device',
-          domainTip: 'Turn on Public web access in Settings > Network > Firewall to reach this device from the internet',
+          domainTip: 'Turn on Public web access in Network > Firewall to reach this device from the internet',
           domainInvalid: 'Use a full domain name such as kvm.example.org',
           email: 'Certificate email',
           emailDesc: "Optional, for notices from Let's Encrypt",
@@ -783,7 +783,7 @@ const en = {
           saved: 'Firewall settings applied',
           enableHttpsFirst: 'Enable HTTPS before enabling Restricted or Paranoid Firewall mode',
           httpsRequired:
-            'Restricted and Paranoid modes are disabled until HTTPS is enabled in Settings > Network > Services',
+            'Restricted and Paranoid modes are disabled until HTTPS is enabled in Network > Services',
           mode: {
             title: 'Firewall mode',
             baseline: 'Baseline',
@@ -831,7 +831,7 @@ const en = {
           publicHttps: {
             title: 'Public web access',
             desc: 'Allows this device to be reached from the internet over HTTPS',
-            tip: 'Enable two-factor authentication in Settings > User > Profile for stronger protection',
+            tip: 'Enable two-factor authentication in User > Profile for stronger protection',
             confirmTitle: 'Open the web interface to the internet?',
             confirmDesc: 'Anyone on the internet can then reach the sign-in page. Keep two-factor sign-in on.',
             confirmOk: 'Allow public access',
@@ -1005,7 +1005,7 @@ const en = {
         swap: {
           title: 'Swap file',
           tip: 'If issues persist after enabling memory optimization, try enabling the swap file',
-          sizeTip: 'This sets the file size to 128MB, adjust it in Settings > System > Performance'
+          sizeTip: 'This sets the file size to 128MB, adjust it in System > Performance'
         },
         restartTitle: 'Service restart',
         restartDesc: 'Applies changed settings, or reconnects if Tailscale is stuck',
@@ -1199,7 +1199,7 @@ const en = {
           savedThem: "I've saved them",
           remaining: '{{remaining}} backup codes remaining',
           clockUnsynced:
-            'The device clock is not synchronized yet. Synchronize time in Settings > System > Time before enrolling.',
+            'The device clock is not synchronized yet. Synchronize time in System > Time before enrolling.',
           noBackupCodes: 'No backup codes remain. Select Generate to issue a new set.',
           regenerate: 'New backup codes',
           regenerateOff: 'Available once the authenticator app is on',

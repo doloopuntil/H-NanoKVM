@@ -610,7 +610,7 @@ const fi = {
           domainDesc:
             'Pitää osoittaa tähän laitteeseen, ja portin 443 pitää olla tavoitettavissa internetistä',
           domainTailscale: 'Tailscalen tälle laitteelle määrittämä',
-          domainTip: 'Ota Julkinen verkkokäyttö käyttöön kohdassa Asetukset > Verkko > Palomuuri, jotta tähän laitteeseen pääsee internetistä',
+          domainTip: 'Ota Julkinen verkkokäyttö käyttöön kohdassa Verkko > Palomuuri, jotta tähän laitteeseen pääsee internetistä',
           domainInvalid: 'Käytä koko verkkotunnusta, esimerkiksi kvm.example.org',
           email: 'Varmenteen sähköposti',
           emailDesc: "Valinnainen, Let's Encryptin ilmoituksia varten",
@@ -795,7 +795,7 @@ const fi = {
           enableHttpsFirst:
             'Ota HTTPS käyttöön ennen palomuuritilan Rajoitettu tai Paranoidi käyttöönottoa',
           httpsRequired:
-            'Tilat Rajoitettu ja Paranoidi ovat pois käytöstä, kunnes HTTPS otetaan käyttöön kohdassa Asetukset > Verkko > Palvelut',
+            'Tilat Rajoitettu ja Paranoidi ovat pois käytöstä, kunnes HTTPS otetaan käyttöön kohdassa Verkko > Palvelut',
           mode: {
             title: 'Palomuuritila',
             baseline: 'Perus',
@@ -843,7 +843,7 @@ const fi = {
           publicHttps: {
             title: 'Julkinen verkkokäyttö',
             desc: 'Sallii tähän laitteeseen pääsyn internetistä HTTPS-yhteydellä',
-            tip: 'Ota kaksivaiheinen tunnistautuminen käyttöön kohdassa Asetukset > Käyttäjä > Profiili vahvemman suojan saamiseksi',
+            tip: 'Ota kaksivaiheinen tunnistautuminen käyttöön kohdassa Käyttäjä > Profiili vahvemman suojan saamiseksi',
             confirmTitle: 'Avataanko verkkokäyttöliittymä internetiin?',
             confirmDesc: 'Kuka tahansa internetissä voi silloin avata kirjautumissivun. Pidä kaksivaiheinen kirjautuminen päällä.',
             confirmOk: 'Salli julkinen käyttö',
@@ -1020,7 +1020,7 @@ const fi = {
           title: 'Swap-tiedosto',
           tip: 'Jos ongelmat jatkuvat muistin optimoinnin jälkeen, kokeile ottaa swap-tiedosto käyttöön',
           sizeTip:
-            'Tämä asettaa tiedoston kooksi 128 Mt; voit muuttaa sitä kohdassa Asetukset > Järjestelmä > Suorituskyky'
+            'Tämä asettaa tiedoston kooksi 128 Mt; voit muuttaa sitä kohdassa Järjestelmä > Suorituskyky'
         },
         restartTitle: 'Palvelun uudelleenkäynnistys',
         restartDesc: 'Ottaa muuttuneet asetukset käyttöön tai yhdistää uudelleen, jos Tailscale on jumissa',
@@ -1214,7 +1214,7 @@ const fi = {
           savedThem: 'Olen tallentanut ne',
           remaining: 'Varakoodeja jäljellä: {{remaining}}',
           clockUnsynced:
-            'Laitteen kelloa ei ole vielä synkronoitu. Synkronoi aika kohdassa Asetukset > Järjestelmä > Aika ennen käyttöönottoa.',
+            'Laitteen kelloa ei ole vielä synkronoitu. Synkronoi aika kohdassa Järjestelmä > Aika ennen käyttöönottoa.',
           noBackupCodes: 'Varakoodeja ei ole jäljellä. Luo uusi sarja valitsemalla Luo.',
           regenerate: 'Uudet varakoodit',
           regenerateOff: 'Käytettävissä, kun todennussovellus on päällä',
