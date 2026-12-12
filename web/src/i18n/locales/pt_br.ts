@@ -841,7 +841,7 @@ const pt_br = {
           publicHttps: {
             title: 'Acesso web público',
             desc: 'Permite acessar este dispositivo pela internet por HTTPS',
-            tip: 'Ative a autenticação em duas etapas em Usuário > Perfil para uma proteção mais forte',
+            tip: 'Qualquer pessoa pode se conectar à interface web, ative a autenticação em duas etapas em Usuário > Perfil para uma proteção mais forte',
             confirmTitle: 'Abrir a interface web para a internet?',
             confirmDesc: 'Qualquer pessoa na internet poderá acessar a página de login. Mantenha a verificação em duas etapas ativada.',
             confirmOk: 'Permitir acesso público',

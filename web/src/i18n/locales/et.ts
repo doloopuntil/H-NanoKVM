@@ -830,7 +830,7 @@ const et = {
           publicHttps: {
             title: 'Avalik veebipääs',
             desc: 'Lubab sellele seadmele juurde pääseda internetist HTTPS kaudu',
-            tip: 'Tugevama kaitse jaoks lülitage kaheastmeline autentimine sisse asukohas Kasutaja > Profiil',
+            tip: 'Veebiliidesega saab ühenduse luua igaüks, lülitage kaheastmeline autentimine sisse asukohas Kasutaja > Profiil tugevama kaitse jaoks',
             confirmTitle: 'Kas avada veebiliides internetti?',
             confirmDesc: 'Siis pääseb igaüks internetis sisselogimislehele. Hoidke kaheastmeline sisselogimine sisse lülitatud.',
             confirmOk: 'Luba avalik juurdepääs',

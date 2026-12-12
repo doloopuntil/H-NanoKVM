@@ -840,7 +840,7 @@ const se = {
           publicHttps: {
             title: 'Offentlig webbåtkomst',
             desc: 'Låter den här enheten nås från internet via HTTPS',
-            tip: 'Slå på tvåfaktorsautentisering under Användare > Profil för starkare skydd',
+            tip: 'Vem som helst kan ansluta till webbgränssnittet, slå på tvåfaktorsautentisering under Användare > Profil för starkare skydd',
             confirmTitle: 'Öppna webbgränssnittet mot internet?',
             confirmDesc: 'Vem som helst på internet kan då nå inloggningssidan. Behåll tvåfaktorsinloggning påslagen.',
             confirmOk: 'Tillåt offentlig åtkomst',

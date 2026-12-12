@@ -831,7 +831,7 @@ const en = {
           publicHttps: {
             title: 'Public web access',
             desc: 'Allows this device to be reached from the internet over HTTPS',
-            tip: 'Enable two-factor authentication in User > Profile for stronger protection',
+            tip: 'Anyone can connect to the web interface, enable two-factor authentication in User > Profile for stronger protection',
             confirmTitle: 'Open the web interface to the internet?',
             confirmDesc: 'Anyone on the internet can then reach the sign-in page. Keep two-factor sign-in on.',
             confirmOk: 'Allow public access',

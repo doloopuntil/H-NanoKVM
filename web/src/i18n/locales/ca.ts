@@ -843,7 +843,7 @@ const ca = {
           publicHttps: {
             title: 'Accés web públic',
             desc: "Permet accedir a aquest dispositiu des d'Internet per HTTPS",
-            tip: "Activeu l'autenticació de dos factors a Usuari > Perfil per a més protecció",
+            tip: "Qualsevol persona pot connectar-se a la interfície web, activeu l'autenticació de dos factors a Usuari > Perfil per a més protecció",
             confirmTitle: 'Obrir la interfície web a Internet?',
             confirmDesc: "Qualsevol persona a Internet podrà arribar a la pàgina d'inici de sessió. Mantingueu activada la verificació en dos passos.",
             confirmOk: "Permetre l'accés públic",

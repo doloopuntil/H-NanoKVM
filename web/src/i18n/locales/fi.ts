@@ -843,7 +843,7 @@ const fi = {
           publicHttps: {
             title: 'Julkinen verkkokäyttö',
             desc: 'Sallii tähän laitteeseen pääsyn internetistä HTTPS-yhteydellä',
-            tip: 'Ota kaksivaiheinen tunnistautuminen käyttöön kohdassa Käyttäjä > Profiili vahvemman suojan saamiseksi',
+            tip: 'Kuka tahansa voi muodostaa yhteyden verkkokäyttöliittymään, ota kaksivaiheinen tunnistautuminen käyttöön kohdassa Käyttäjä > Profiili vahvemman suojan saamiseksi',
             confirmTitle: 'Avataanko verkkokäyttöliittymä internetiin?',
             confirmDesc: 'Kuka tahansa internetissä voi silloin avata kirjautumissivun. Pidä kaksivaiheinen kirjautuminen päällä.',
             confirmOk: 'Salli julkinen käyttö',

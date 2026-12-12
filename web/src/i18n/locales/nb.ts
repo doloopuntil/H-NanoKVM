@@ -841,7 +841,7 @@ const nb = {
           publicHttps: {
             title: 'Offentlig nettilgang',
             desc: 'Lar denne enheten nås fra internett over HTTPS',
-            tip: 'Slå på tofaktorautentisering under Bruker > Profil for sterkere beskyttelse',
+            tip: 'Alle kan koble til nettgrensesnittet, slå på tofaktorautentisering under Bruker > Profil for sterkere beskyttelse',
             confirmTitle: 'Åpne nettgrensesnittet mot internett?',
             confirmDesc: 'Hvem som helst på internett kan da nå innloggingssiden. La tofaktorpålogging stå på.',
             confirmOk: 'Tillat offentlig tilgang',
