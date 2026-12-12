@@ -12,6 +12,10 @@ On a NanoKVM Full or PCIe, the ATX board connects to the host's power and reset
 pins. The **Power** menu sends a short or long click of the power button, or a
 reset. Its **Confirmation** switch makes each of them ask first.
 
+Operators and Administrators see the Power menu; Viewers do not
+([roles](sign-in.md#accounts-and-roles)). Changing device settings on this page, such
+as capture, the OLED and swap, needs an Administrator.
+
 A NanoKVM Lite has no ATX board, so the buttons would do nothing. When the device
 looks like a Lite (a `beta` board with no OLED and no Wi-Fi), the Power menu is
 hidden by default. That detection is a guess: if you have customised the menu bar

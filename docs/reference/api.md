@@ -58,10 +58,19 @@ is handled the same way. Authenticated routes keep the detailed message.
 
 ### Auth And Account
 
+Every route below needs a session. `http/access.rs` gives the lowest role that may use each one: a Viewer
+reaches the screen and the pages that render the UI, an Operator adds input, power and attaching images
+already in the library, and anything not listed there needs an Admin ([roles](../guide/sign-in.md#accounts-and-roles)).
+
 | Method   | Path                 | Rust Status                                                                                                    |
 | -------- | -------------------- | -------------------------------------------------------------------------------------------------------------- |
 | POST     | `/api/auth/logout`   | Implemented; revokes current session.                                                                          |
-| GET      | `/api/auth/account`  | Implemented.                                                                                                   |
+| GET      | `/api/auth/account`  | Implemented; returns the user name, the role (`viewer`, `operator` or `admin`) and the session's CSRF token.|
+| GET/POST | `/api/auth/preferences` | Implemented; the account's display preferences (language, layout, menu mode, keyboard indicators, menu icons, leader key). Any role. |
+| GET/POST | `/api/auth/users` | Implemented; Admin only. GET lists the accounts with role and two-factor state; POST creates one from `username`, `password` and `role`. |
+| DELETE   | `/api/auth/users/{username}` | Implemented; Admin only. Revokes the account's sessions. Refuses the last Admin and the caller's own account. |
+| POST     | `/api/auth/users/{username}/role` | Implemented; Admin only. Takes `role`, revokes the account's sessions, and refuses to demote the last Admin. |
+| POST     | `/api/auth/users/{username}/password` | Implemented; Admin only. Takes `password` and the caller's own `adminPassword`, revokes the account's sessions, and never changes the `root` password. |
 | GET/POST | `/api/auth/password` | Implemented; requires the current password, Argon2id writes, legacy verification, password-change session revocation, and root password sync. Existing TOTP enrolment is preserved across a password change, and a `code` is required when the account has one. |
 | GET/DELETE | `/api/auth/totp` | Implemented; GET reports enrolment state, clock-sync state, and remaining backup codes. DELETE disables the second factor and requires the account password, which counts against the shared password lockout, and a `code`. |
 | POST | `/api/auth/totp/enroll` | Implemented; requires the account password (and a `code` if already enrolled). Generates a secret held pending confirmation and returns it with an `otpauth://` URI. Refused while the device clock is unsynchronized. |
@@ -220,7 +229,7 @@ is handled the same way. Authenticated routes keep the detailed message.
 | GET        | `/api/network/wifi`            | Implemented.                                                                  |
 | POST       | `/api/network/wifi/connect`    | Implemented.                                                                  |
 | POST       | `/api/network/wifi/disconnect` | Implemented.                                                                  |
-| GET/POST   | `/api/extensions/tailscale/*`  | Implemented lifecycle/status/login/install flow with safer command execution. Install fetches only the pinned Tailscale 1.104.2 static riscv64 archive over HTTPS and keeps it only when its SHA-256 matches the pin ([optional package pins](security-optional-packages.md)). |
+| GET/POST   | `/api/extensions/tailscale/*`  | Implemented lifecycle/status/login/install flow with safer command execution. Install fetches only the pinned Tailscale 1.104.2 static riscv64 archive over HTTPS and keeps it only when its SHA-256 matches the pin ([package pins](../development/package-pins.md)). |
 
 ### PicoClaw
 

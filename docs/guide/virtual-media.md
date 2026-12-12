@@ -12,6 +12,11 @@ Images live in `/data` on the SD card.
 
 ## Mount an image
 
+An Operator can mount and unmount images that are already in the library. Uploading,
+downloading from a link and deleting images need an Administrator
+([roles](sign-in.md#accounts-and-roles)). Anyone who can mount an image and power the target
+can boot any system in the library, so keep images there that every Operator may boot.
+
 Open **Images** in the menu bar and choose a mount mode above the list. Click an
 image to show **Mount** and **Delete**, then click **Mount**. The mount mode:
 

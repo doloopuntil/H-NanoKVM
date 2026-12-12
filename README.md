@@ -58,7 +58,7 @@ Sipeed NanoKVM improvements are ported, including zero-copy H.264 capture,
 read-only image mounts and HDMI idle handling.
 
 Not carried over: the Go server, Sipeed's per-permission account model (replaced by
-the three roles above, see [Restricted accounts](docs/development/user-roles-proposal.md)),
+the three roles above, see [Accounts and roles](docs/guide/sign-in.md#accounts-and-roles)),
 its MCP endpoint, its OTA servers (updates come from GitHub releases), and the factory
 default credentials.
 

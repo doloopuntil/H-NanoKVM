@@ -1,23 +1,77 @@
 ---
 status: current
 applies-to: system 1.0.0 / app 1.0.0
-last-checked: 2026-12-04
+last-checked: 2026-12-12
 ---
 
 # Sign-in and two-factor
 
-## The account
+## Accounts and roles
 
-There is one administrator account. A freshly flashed card asks you to create
-it on first visit; there is no default `admin/admin`. Its password is also set as
-the `root` password, which SSH accepts until an SSH key is registered or two-factor
+A freshly flashed card asks you to create the first account on first visit; there is
+no default `admin/admin`. That account is an Administrator. Its password is also set
+as the `root` password, which SSH accepts until an SSH key is registered or two-factor
 sign-in is on ([SSH keys](#ssh-keys)).
 
-There is no reset through the web UI or the API. If you lose the password,
-reflash the SD card ([Install](install.md)).
+Change your password in **Settings > User > Profile**. You need the current password,
+and every other session of the account is signed out.
 
-Change the password in **Settings > User > Profile**. You need the current password,
-and every other session is signed out.
+An Administrator can add more accounts in **Settings > User > Accounts**. Each account
+has one role, and each role includes what the one before it can do:
+
+| | Viewer | Operator | Administrator |
+|---|---|---|---|
+| See the target's screen | yes | yes | yes |
+| Keyboard, mouse and paste | no | yes | yes |
+| Power and reset the target, Wake-on-LAN | no | yes | yes |
+| Attach or detach an image already in the library | no | yes | yes |
+| Upload, delete or download images | no | no | yes |
+| Terminal, scripts, autostart | no | no | yes |
+| Network, firewall, WireGuard, Tailscale, HTTPS | no | no | yes |
+| Updates, SSH keys, PicoClaw | no | no | yes |
+| Other accounts, the two-factor policy | no | no | yes |
+| Own password and two-factor sign-in | yes | yes | yes |
+
+Details the table leaves out:
+
+- A Viewer sees the screen and the power and disk lights, and gets only the Settings and
+  Fullscreen buttons in the menu. The console stays connected but is read-only: the
+  server drops the input.
+- An Operator also gets the Screen, Keyboard, Mouse, Image, Wake-on-LAN and Power menus.
+  That includes the picture settings, the mouse jiggler and resetting the HDMI capture.
+  An Operator cannot upload or delete images, change the saved shortcuts or the saved
+  Wake-on-LAN list, or read the system log.
+- An Administrator alone sees the Terminal, Script and PicoClaw menus, and the Settings
+  pages beyond About and User.
+- The Image menu still offers an Operator uploading and deleting images, which only an
+  Administrator may do; the device then refuses it.
+- Changing a role, deleting an account or resetting its password signs that account
+  out everywhere; it signs in again under the new role.
+- Resetting another account's password asks for your own password. It never changes
+  the `root` password; only an Administrator changing their own password does.
+- The last Administrator cannot be demoted or deleted, and nobody can delete their own
+  account.
+- The language, layout and menu settings belong to the account and follow it to any
+  browser.
+- An Operator who can attach an image and power the target can boot any system in the
+  library. That is control of the target, not of the device.
+
+### Managing accounts
+
+Only an Administrator sees **Settings > User > Accounts**.
+
+- **Add account**: enter a user name (up to 64 characters, without quotes, slashes or
+  control characters), a password of 8 to 256 characters and a role.
+- **Change a role** from the list next to the account. The account has to sign in again.
+- **Reset password** asks for your own password and a new one for that account. The
+  account is signed out.
+- **Delete** removes the account and signs it out. You cannot delete your own account.
+- Each account has its own password and its own authenticator
+  ([two-factor](#two-factor-sign-in-totp)). Only an Administrator can switch
+  **Mandatory second factor** on or off for the device.
+
+If the only Administrator loses the password, reflash the SD card
+([Install](install.md)). Another Administrator can reset any other account.
 
 ## What protects a session
 
@@ -84,6 +138,9 @@ over SSH as `root`, with their fingerprints, and adds and removes them.
   notices them within a few seconds and turns password login off then, without
   ending SSH sessions that are already open. Lines the web UI cannot read are kept
   as they are.
+- SSH logs in as `root`, which is the Administrators' password. Password login
+  therefore turns off when any Administrator has two-factor sign-in on, not when a
+  Viewer or an Operator does.
 - With two-factor sign-in on and no key registered, nobody can log in over SSH. The
   Services page warns about it.
 

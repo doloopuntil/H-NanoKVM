@@ -3,7 +3,7 @@
 //! The table lists only what a Viewer or an Operator may reach; any route
 //! missing from it needs an Admin, so a new route is closed until someone
 //! opens it here. `docs/development/user-roles-proposal.md` explains each
-//! entry.
+//! entry; `docs/guide/sign-in.md` describes the roles for users.
 
 use axum::http::Method;
 

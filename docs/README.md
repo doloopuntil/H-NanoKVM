@@ -11,7 +11,7 @@ For people running the device.
 
 - [Install: flash an SD card](guide/install.md), including the first boot
 - [Updates](guide/updates.md): application and system updates
-- [Sign-in and two-factor](guide/sign-in.md)
+- [Sign-in, roles and two-factor](guide/sign-in.md)
 - [Firewall modes](guide/firewall.md)
 - [HTTPS certificate](guide/https-certificate.md): Tailscale or Let's Encrypt instead of the self-signed one
 - [WireGuard](guide/wireguard.md)
@@ -36,13 +36,13 @@ For people running the device.
 - [Rust backend](development/backend.md): what is implemented, two-factor design
 - [Build and deploy the server](development/cross-build.md), including a Docker cross-build
 - [Web UI](development/web.md)
+- [Restricted accounts](development/user-roles-proposal.md): the viewer/operator/admin design and a route-by-route classification
 - [Web UI layout rules](development/web-ui-layout-rules.md), including the copy rules
 - [CI image build](development/ci-image-build.md): rebuilding the SD image from source
 - [Kernel 6.x migration plan](development/kernel-6x-migration-plan.md): the move from the vendor 5.10 kernel to mainline 6.18 (phases, decisions, measurements)
 - [Offloading work to the C906L](development/c906l-offload.md): where the main core's time goes in video and uploads, and why the second core stays parked
 - [Kernel 6.x Phase 0 baseline](development/kernel-6x-phase0-baseline.md): what the 5.10 Lite uses and how fast it is, for comparison
 - [Testing](development/testing.md)
-- [Restricted accounts](development/user-roles-proposal.md): viewer/operator/admin roles and a route-by-route classification
 - [Rust dependency audit](development/dependency-audit.md)
 - [riscv64 thread stack alignment](development/riscv-musl-stack-alignment.md): why the
   server runs on Buildroot's musl loader
@@ -52,7 +52,7 @@ For people running the device.
 ## Releases
 
 - [Changelog](../CHANGELOG.md): the list of release pages
-- [System 1.0.0 / application 1.0.0, Linux 6.18](releases/1.0.0.md) (application published, system not yet)
+- [System 1.0.0 / application 1.0.0, Linux 6.18](releases/1.0.0.md) (published)
 
 ## Archive
 

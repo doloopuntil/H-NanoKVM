@@ -21,6 +21,10 @@ and clicks on it, so you can ask it to carry out a task on the host. The
 
 ## Install and start
 
+Only Administrators see and use PicoClaw ([roles](sign-in.md#accounts-and-roles)). The
+model API key it stores is not tied to an account: if an Administrator is demoted or
+deleted, rotate the key at your model provider if that matters to you.
+
 1. Open the PicoClaw sidebar and press **Install**. The device downloads
    PicoClaw v0.3.1 from its GitHub release and installs it only if the archive
    matches the SHA-256 pinned in the server.

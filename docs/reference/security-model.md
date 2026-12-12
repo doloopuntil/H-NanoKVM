@@ -1,7 +1,7 @@
 ---
 status: current
 applies-to: system 1.0.0 / app 1.0.0 (Linux 6.18)
-last-checked: 2026-11-29
+last-checked: 2026-12-12
 ---
 
 # Security model
@@ -14,10 +14,14 @@ behaviour is in the guides ([sign-in](../guide/sign-in.md),
 
 - The web UI and API are the main attack surface. Everything except sign-in,
   first-account setup, the static UI and a version endpoint needs a session.
-- A signed-in user is the device's administrator: the account is also `root`
-  over SSH, and the terminal and scripts run as root. The controls below keep
-  out people who are not signed in, and limit what a stolen session can do
-  without the password.
+- An Administrator's account is also `root` over SSH, and the terminal and scripts
+  run as root. The controls below keep out people who are not signed in, and limit
+  what a stolen session can do without the password.
+- Accounts have one of three roles: Viewer, Operator or Administrator
+  ([Sign-in](../guide/sign-in.md#accounts-and-roles)). `http/access.rs` lists only
+  what a Viewer or an Operator may reach, so a route added without an entry needs
+  an Administrator. A session keeps the role it was issued with; changing a role,
+  deleting an account or resetting its password revokes that account's sessions.
 - The host machine is not trusted either: what it shows on screen reaches the
   PicoClaw agent, and what the agent returns is rendered in the browser.
 - Updates must be signed; the device trusts only its bundled update keys and, for

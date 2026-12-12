@@ -1,14 +1,16 @@
 ---
-status: in progress
+status: current, implemented (open items at the end)
 applies-to: app 1.0.0
-last-checked: 2026-11-29
+last-checked: 2026-12-12
 ---
 
 # Restricted accounts: roles and route access
 
-Branch `feat/user-roles`. The server side and the web UI are implemented.
-This page describes three fixed roles and classifies every route in
-`server-rust/src/http/routes.rs`.
+Roles are implemented on the server and in the web UI and are on `main`. This page
+records the design: three fixed roles and the role every route in
+`server-rust/src/http/routes.rs` needs. What an end user needs to know is in
+[Sign-in and two-factor](../guide/sign-in.md#accounts-and-roles); the code, `http/access.rs`,
+is the authority when the two differ.
 
 Where it lives:
 
@@ -22,16 +24,18 @@ Where it lives:
 - `ws/hid.rs`: a Viewer's input frames are dropped.
 - Web UI: `roleAtom` (`web/src/jotai/account.ts`) is filled by the desktop page
   from `GET /api/auth/account`; the menu, the input handlers and the Settings
-  pages follow it (`web/src/lib/role.ts`). The Accounts page is
-  `settings/users/`. The page only hides what the server would refuse; the
-  server decides.
+  pages follow it (`web/src/lib/role.ts`). A Viewer gets only Settings (About and
+  User) and Fullscreen; an Operator adds Screen, Keyboard, Mouse, Image, Wake-on-LAN
+  and Power; an Administrator adds Terminal, Script, PicoClaw and the other Settings
+  pages. The Accounts page is `settings/users/`. The page only hides what the server
+  would refuse; the server decides.
 
 ## Why
 
 A second person should be able to use the target machine through the KVM
 without being able to change the device. The upstream Go server solves this with
 13 grants in five groups. That is more than a single-core device with a handful
-of operators needs, so this proposal uses three fixed roles.
+of operators needs, so the device has three fixed roles.
 
 ## Roles
 
@@ -68,6 +72,7 @@ access point), `/api/network/wifi/verify`.
 | Routes | Role | Notes |
 |---|---|---|
 | `/api/auth/logout`, `account`, `password` (own) | Viewer | Every role manages its own login. |
+| `GET` and `POST /api/auth/preferences` | Viewer | The account's display preferences. |
 | `/api/auth/totp*` (enroll, confirm, disable, backup codes) | Viewer | Acts on the caller's own account. |
 | `/api/auth/totp/required` | Admin | Device-wide policy toggle. |
 | `GET` and `POST /api/auth/users`, `DELETE /api/auth/users/{username}`, `POST .../role`, `POST .../password` | Admin | Account management. |
@@ -130,7 +135,8 @@ Admin-only access to `gateway/ws` decides who can start the agent.
 - **The root password belongs to Admins.** Changing your own password changes
   the root password only for an Admin. A reset by another Admin never does.
   SSH keeps accepting passwords unless some Admin has two-factor auth or a key
-  is registered.
+  is registered; a Viewer's or an Operator's two-factor auth does not count
+  (`admin_totp_enabled`, `only_an_admins_enrolment_counts_for_ssh`).
 - **Power versus reboot.** `vm/gpio` powers the target (Operator);
   `vm/system/reboot` restarts the KVM (Admin).
 - **Judgement calls.** `vm/screen`, `mouse-jiggler` and `usb/reconnect` change
@@ -139,8 +145,9 @@ Admin-only access to `gateway/ws` decides who can start the agent.
 - **Mount plus power is strong.** An operator who can mount an image and power
   the target can boot any OS already in the library. That is control of the
   target, not of the device.
-- **Keys outlive roles.** Any API key the AI agent holds survives a demotion
-  unless it is rotated.
+- **Keys outlive roles.** The model API key PicoClaw stores
+  (`/root/.picoclaw/.security.yml`) is not tied to an account, so it survives a
+  demotion or deletion unless it is rotated.
 - **Last Admin.** The last Admin cannot be demoted or deleted, and nobody can
   delete their own account.
 - **Sign-in cost.** Argon2 takes seconds on this board. An unknown username is
@@ -153,21 +160,22 @@ Admin-only access to `gateway/ws` decides who can start the agent.
 - `http/middleware.rs`: a Viewer and an Operator get a 403 on the routes above
   them; an Admin lists, promotes and resets accounts; the last Admin is kept.
 - `auth/password.rs`: independent accounts, last-Admin rule, role kept across
-  a password change, a file from before roles.
+  a password change, a file from before roles, and that only an Admin's
+  two-factor enrolment turns SSH passwords off.
 
 - `web/src/lib/role.test.ts`: role order and parsing. The translation tests
   cover the new strings in every language.
 
-Not yet covered: the Viewer's dropped input frames on `/api/ws`, and the
-Accounts page itself (checked by hand against a mock API in the browser pane,
-as admin, operator and viewer).
+Not covered by a test: the Viewer's dropped input frames on `/api/ws`
+(`ws/hid.rs`), and the Accounts page itself (checked by hand against a mock API
+in the browser pane, as admin, operator and viewer).
 
 ## Open
 
 - The Image menu still offers upload and delete to an Operator; the server
-  answers 403. The same goes for the Screen menu entries an Operator cannot
-  use. Hide them, or split the menu.
+  answers 403. Hide them, or split the menu. (Every Screen menu entry is
+  open to an Operator.)
 - A Viewer has no Screen menu, so cannot change the video mode, which is a
   setting of the page, not of the device.
-- `docs/reference/api.md` and `security-model.md` still describe one account.
-- The mock API of `web/scripts/ui-check` answers as an Admin only.
+- The mock API of `web/scripts/ui-check` answers as an Admin only; the role is fixed
+  in its `/api/auth/account` answer.
