@@ -67,9 +67,10 @@ Not sure whether this firmware is the right one? See
 
 ## Install and update
 
-1. Build the image with the [CI image build](docs/development/ci-image-build.md). The
-   [releases of this repository](https://github.com/doloopuntil/H-NanoKVM/releases) hold
-   update archives, not an SD image.
+1. Download the SD image from a system release (`hnanokvm-system-<version>.img.xz`, with its
+   `SHA256SUMS`) in the
+   [releases of this repository](https://github.com/doloopuntil/H-NanoKVM/releases), or build
+   one with the [CI image build](docs/development/ci-image-build.md).
 2. Flash it to a microSD card: [Install](docs/guide/install.md).
 3. Open the device in a browser and create the account.
 
@@ -97,8 +98,7 @@ or Hardened_NanoKVM if you prefer to stay closer to the original firmware. If yo
 streaming, RustDesk, IPMI or Redfish, choose NanoKVM-OS. 
 
 - **H-NanoKVM** is for a device that should do the KVM job and little else, on a current kernel,
-  reachable only locally or over a VPN. You get the SD image from a CI run, not from a release.
-  It has no MCP endpoint for outside AI clients. Note: this firmware has only been tested on
+  reachable only locally or over a VPN. Its releases carry the SD image. It has no MCP endpoint for outside AI clients. Note: this firmware has only been tested on
   NanoKVM Lite hardware, not on the Cube Full or the PCIe board.
 - **Sipeed NanoKVM** is the vendor's own and the only one that also covers the NanoKVM Pro and
   NanoKVM-USB (the others run only on the SG2002 boards). Pick it if you want the supported
@@ -115,7 +115,7 @@ streaming, RustDesk, IPMI or Redfish, choose NanoKVM-OS.
 | --- | --- | --- | --- | --- |
 | What it is | A fork of Hardened_NanoKVM, rebuilt on a newer base and kept a KVM | The vendor's firmware | Sipeed's firmware with a Rust server and security fixes | A Linux system that is also a KVM |
 | System | Buildroot, Linux 6.x, Rust server and Rust ports of the vendor's native code | Vendor SDK, Linux 5.x, Go server | Buildroot, Linux 5.x, Rust server on the vendor's native code | Alpine, Linux 7.x, C++ server |
-| Install | SD image from a CI run; releases carry updates only | Official image | Prebuilt SD images | Prebuilt SD images |
+| Install | SD image in each system release | Official image | Prebuilt SD images | Prebuilt SD images |
 | Updates | Signed application and system updates | Application OTA from Sipeed | Signed application and system updates | Signed packages per component, stable and beta channels |
 | Accounts | Created on first boot; three roles (viewer, operator, admin); optional two-factor | `admin`/`admin`; admin and user accounts with per-account permissions | One account, created on first boot with a one-time token from the serial console | `admin`/`admin`, changed at once; admin and user roles; two-factor |
 | Remote access | Tailscale, WireGuard | Tailscale | Tailscale | WireGuard, OpenVPN, Tailscale, NetBird, ZeroTier |

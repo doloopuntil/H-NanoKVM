@@ -14,9 +14,8 @@ partitions and can leave a device that does not boot.
 > The update channels are the releases of
 > [doloopuntil/H-NanoKVM](https://github.com/doloopuntil/H-NanoKVM/releases), signed with
 > this project's release key; the devices trust no other key (woffko's channels and keys
-> are not read any more). Application 1.0.5 and system 1.0.5 are published. Releases hold
-> update archives; a system release also holds the SD image of its build, the first ones did
-> not. Install by flashing a card ([Install](install.md)) or
+> are not read any more). Application releases hold update archives; a system release also
+> holds the SD image of its build (system 1.0.9 is the first). Install by flashing a card ([Install](install.md)) or
 > by uploading a bundle (**Local updates**, below). A device still on woffko's
 > firmware or on a system before this one cannot read these channels and has to be flashed
 > ([System-update bundles](../reference/system-update-bundles.md#channels) has the publishing side).
