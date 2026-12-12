@@ -307,13 +307,7 @@ export const Certificate = forwardRef<SystemActionHandle, CertificateProps>(
           />
         </SettingRow>
 
-        {draft.source === 'tailscale' ? (
-          <InfoRow
-            label={t('settings.network.certificate.domain')}
-            description={t('settings.network.certificate.domainTailscale')}
-            value={info.tailscaleDomain}
-          />
-        ) : (
+        {isManaged ? (
           <SettingRow
             label={t('settings.network.certificate.domain')}
             description={t('settings.network.certificate.domainDesc')}
@@ -325,26 +319,40 @@ export const Certificate = forwardRef<SystemActionHandle, CertificateProps>(
               value={draft.domain}
               placeholder="kvm.example.org"
               status={domainInvalid ? 'error' : undefined}
-              disabled={disabled || !isManaged}
+              disabled={disabled}
               onChange={(e) => setDraft({ ...draft, domain: e.target.value })}
             />
           </SettingRow>
+        ) : (
+          <InfoRow
+            label={t('settings.network.certificate.domain')}
+            description={
+              draft.source === 'tailscale'
+                ? t('settings.network.certificate.domainTailscale')
+                : undefined
+            }
+            value={draft.source === 'tailscale' ? info.tailscaleDomain : draft.domain}
+          />
         )}
 
-        <SettingRow
-          label={t('settings.network.certificate.email')}
-          description={t('settings.network.certificate.emailDesc')}
-          error={emailInvalid ? t('settings.network.certificate.emailInvalid') : undefined}
-          inline
-        >
-          <Input
-            className="w-44 min-w-0 text-right sm:w-72"
-            value={draft.email}
-            status={emailInvalid ? 'error' : undefined}
-            disabled={disabled || !isManaged}
-            onChange={(e) => setDraft({ ...draft, email: e.target.value })}
-          />
-        </SettingRow>
+        {isManaged ? (
+          <SettingRow
+            label={t('settings.network.certificate.email')}
+            description={t('settings.network.certificate.emailDesc')}
+            error={emailInvalid ? t('settings.network.certificate.emailInvalid') : undefined}
+            inline
+          >
+            <Input
+              className="w-44 min-w-0 text-right sm:w-72"
+              value={draft.email}
+              status={emailInvalid ? 'error' : undefined}
+              disabled={disabled}
+              onChange={(e) => setDraft({ ...draft, email: e.target.value })}
+            />
+          </SettingRow>
+        ) : (
+          <InfoRow label={t('settings.network.certificate.email')} value={draft.email} />
+        )}
 
         {(info.currentNotAfter !== null ||
           (info.source !== 'selfSigned' && info.status.lastAttempt !== null)) && (
