@@ -604,6 +604,7 @@ const zh_tw = {
           openOk: '開啟',
           blockedClock: '裝置時鐘同步後才能申請憑證',
           blockedParanoid: '防火牆偏執模式會封鎖憑證申請',
+          blockedParanoidDesc: "無法申請或更新 Tailscale 與 Let's Encrypt 憑證。請選擇其他防火牆模式以使用它們。",
           tailscaleUnavailable: 'Tailscale 未執行，或 tailnet 未啟用 HTTPS 憑證'
         },
         dns: {
@@ -797,6 +798,15 @@ const zh_tw = {
             confirmTitle: '切換到開放的基準模式？',
             confirmDesc:
               '防火牆服務維持啟用，但會取消僅限本機來源範圍的限制。若網路會路由，公開來源範圍可能存取暴露的裝置服務。'
+          },
+          publicHttps: {
+            title: '來自網際網路的 HTTPS',
+            desc: '允許任何位址存取 HTTPS 連接埠，其他連接埠仍僅限本機網路',
+            confirmTitle: '向網際網路開放 HTTPS？',
+            confirmDesc: '網際網路上的任何人都能存取登入頁面。請保持雙重驗證開啟。',
+            confirmOk: '開放 HTTPS',
+            alreadyOpen: 'Baseline 模式已允許所有位址',
+            needsHttps: '請先開啟 HTTPS'
           },
           rules: {
             title: '目前規則',

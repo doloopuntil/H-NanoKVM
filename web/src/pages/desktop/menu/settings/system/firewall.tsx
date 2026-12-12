@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useMemo, useState } from 'react';
-import { Spin, Tag } from 'antd';
+import { Spin, Switch, Tag } from 'antd';
 import type { TFunction } from 'i18next';
 import { LockKeyholeIcon, ShieldCheckIcon, ShieldIcon, ShieldOffIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -10,6 +10,7 @@ import type { FirewallMode, FirewallStatus } from '@/api/system-firewall.ts';
 import { confirm, toast } from '@/lib/feedback.ts';
 import { useSettingsLoadState } from '@/hooks/useSettingsLoad.ts';
 import { LabelTip } from '@/components/label-tip.tsx';
+import { SettingRow } from '@/components/setting-rows.tsx';
 
 type ModeOption = {
   mode: FirewallMode;
@@ -145,6 +146,40 @@ export const FirewallSettings = () => {
     });
   }
 
+  function togglePublicHttps(open: boolean) {
+    if (!open) {
+      void applyPublicHttps(false);
+      return;
+    }
+    confirm({
+      danger: true,
+      title: t('settings.system.firewall.publicHttps.confirmTitle'),
+      content: t('settings.system.firewall.publicHttps.confirmDesc'),
+      okText: t('settings.system.firewall.publicHttps.confirmOk'),
+      cancelText: t('common.cancel'),
+      onOk: () => applyPublicHttps(true)
+    });
+  }
+
+  async function applyPublicHttps(open: boolean) {
+    setIsApplying(true);
+    try {
+      const rsp = await api.setPublicHttps(open);
+      if (rsp.code !== 0 || !rsp.data) {
+        toast.error(rsp.msg || t('settings.system.firewall.saveFailed'));
+        return;
+      }
+      setStatus(rsp.data);
+      toast.success(t('settings.system.firewall.saved'));
+    } catch (err) {
+      console.log(err);
+      toast.error(t('settings.system.firewall.saveFailed'));
+    } finally {
+      setIsApplying(false);
+      reload();
+    }
+  }
+
   async function applyMode(mode: FirewallMode) {
     setIsApplying(true);
     try {
@@ -210,6 +245,25 @@ export const FirewallSettings = () => {
           ))}
         </div>
       </div>
+
+      <SettingRow
+        label={t('settings.system.firewall.publicHttps.title')}
+        description={
+          effectiveMode === 'baseline'
+            ? t('settings.system.firewall.publicHttps.alreadyOpen')
+            : status && !status.httpsEnabled
+              ? t('settings.system.firewall.publicHttps.needsHttps')
+              : t('settings.system.firewall.publicHttps.desc')
+        }
+        isSwitch
+      >
+        <Switch
+          checked={!!status?.config.publicHttps && effectiveMode !== 'baseline'}
+          loading={isApplying}
+          disabled={!status || !status.httpsEnabled || effectiveMode === 'baseline'}
+          onChange={togglePublicHttps}
+        />
+      </SettingRow>
 
       <div className="space-y-3">
         <div className="text-neutral-400">{t('settings.system.firewall.rules.title')}</div>

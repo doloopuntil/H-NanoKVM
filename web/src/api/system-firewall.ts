@@ -5,6 +5,7 @@ export type FirewallMode = 'baseline' | 'moderate' | 'restricted' | 'paranoid';
 export type FirewallStatus = {
   config: {
     mode: FirewallMode;
+    publicHttps: boolean;
   };
   effectiveMode: FirewallMode;
   moderateActive: boolean;
@@ -33,6 +34,10 @@ export function getStatus() {
 
 export function setMode(mode: FirewallMode) {
   return http.post('/api/system/firewall', { mode });
+}
+
+export function setPublicHttps(publicHttps: boolean) {
+  return http.post('/api/system/firewall', { publicHttps });
 }
 
 export function confirmPending() {

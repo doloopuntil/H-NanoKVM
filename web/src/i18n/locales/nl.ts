@@ -642,6 +642,7 @@ const nl = {
           blockedClock:
             'Certificaten kunnen pas worden aangevraagd wanneer de klok van het apparaat is gesynchroniseerd',
           blockedParanoid: 'De firewallmodus Paranoïde blokkeert certificaataanvragen',
+          blockedParanoidDesc: "Certificaten van Tailscale en Let's Encrypt kunnen niet worden aangevraagd of verlengd. Kies een andere firewallmodus om er een te gebruiken.",
           tailscaleUnavailable:
             'Tailscale draait niet, of HTTPS-certificaten zijn niet ingeschakeld voor het tailnet'
         },
@@ -842,6 +843,15 @@ const nl = {
             confirmTitle: 'Overschakelen naar de open modus Basis?',
             confirmDesc:
               'De firewalldienst blijft actief, maar de beperking tot lokale bronbereiken vervalt. Openbare bronbereiken kunnen blootgestelde diensten van het apparaat bereiken als het netwerk ze routeert.'
+          },
+          publicHttps: {
+            title: 'HTTPS vanaf internet',
+            desc: 'Laat elk adres de HTTPS-poort bereiken, alle andere poorten blijven alleen lokaal',
+            confirmTitle: 'HTTPS openen naar internet?',
+            confirmDesc: 'Iedereen op internet kan dan de aanmeldpagina bereiken. Laat tweestapsverificatie ingeschakeld.',
+            confirmOk: 'HTTPS openen',
+            alreadyOpen: 'Baseline-modus laat al alle adressen toe',
+            needsHttps: 'Schakel eerst HTTPS in'
           },
           rules: {
             title: 'Huidige regels',

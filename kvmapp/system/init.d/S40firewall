@@ -46,6 +46,11 @@ https_port() {
     echo "$port"
 }
 
+# The HTTPS port open to every address; only while HTTPS is on.
+public_https() {
+    grep -q '"publicHttps"[[:space:]]*:[[:space:]]*true' "$CONFIG_FILE" 2>/dev/null && https_enabled
+}
+
 syslog_port() {
     port="$(sed -n 's/.*"remotePort"[[:space:]]*:[[:space:]]*\([0-9][0-9]*\).*/\1/p' "$SYSLOG_CONFIG" 2>/dev/null | head -n 1)"
     [ -n "$port" ] || port=514
@@ -169,6 +174,11 @@ nft_tailscale() {
     nft_in "iifname \"$TS_IFACE\" ip6 saddr $TS_IPV6_CIDR $1"
 }
 
+nft_public_https() {
+    public_https || return 0
+    nft_in "tcp dport $(nft_port "$(https_port)" 443) ct state new accept"
+}
+
 # Only from the tunnel's port, and only to the peer when its endpoint is an address.
 nft_wg_endpoint() {
     port="$(wg_get EndpointPort)"
@@ -205,6 +215,7 @@ nft_moderate() {
     nft_local 'ct state new accept'
     wg_enabled && nft_wg 'ct state new accept'
     nft_tailscale 'ct state new accept'
+    nft_public_https
     nft_dhcp_in
     nft_icmpv6_control
 }
@@ -222,6 +233,7 @@ nft_restricted() {
     nft_local "tcp dport { $admin } ct state new accept"
     nft_out 'tcp dport 443 ct state new accept'
     nft_tailscale "tcp dport { $admin } ct state new accept"
+    nft_public_https
     if wg_enabled; then
         nft_wg "tcp dport { $admin } ct state new accept"
         nft_wg_endpoint
@@ -244,6 +256,7 @@ nft_paranoid() {
     nft_common
     nft_out 'ct state established,related accept'
     nft_local "tcp dport $port ct state new accept"
+    nft_public_https
     nft_dhcp_in
     nft_dhcp_out
     nft_icmpv6_control

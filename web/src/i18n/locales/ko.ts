@@ -623,6 +623,7 @@ const ko = {
           openOk: '열기',
           blockedClock: '장치 시계가 동기화될 때까지 인증서를 요청할 수 없습니다',
           blockedParanoid: '방화벽 파라노이드 모드에서는 인증서 요청이 차단됩니다',
+          blockedParanoidDesc: "Tailscale 및 Let's Encrypt 인증서는 요청하거나 갱신할 수 없습니다. 사용하려면 다른 방화벽 모드를 선택하세요.",
           tailscaleUnavailable:
             'Tailscale이 실행 중이 아니거나 tailnet에서 HTTPS 인증서가 사용 설정되지 않았습니다'
         },
@@ -821,6 +822,15 @@ const ko = {
             confirmTitle: '개방형 베이스라인 모드로 전환할까요?',
             confirmDesc:
               '방화벽 서비스는 계속 활성화되지만 로컬 전용 소스 범위 제한이 해제됩니다. 네트워크가 라우팅하는 경우 공용 소스 범위에서 노출된 기기 서비스에 접근할 수 있습니다.'
+          },
+          publicHttps: {
+            title: '인터넷에서의 HTTPS',
+            desc: '모든 주소가 HTTPS 포트에 접속할 수 있게 합니다. 다른 포트는 계속 로컬 전용입니다',
+            confirmTitle: 'HTTPS를 인터넷에 여시겠습니까?',
+            confirmDesc: '그러면 인터넷의 누구나 로그인 페이지에 접속할 수 있습니다. 2단계 인증을 켜 두세요.',
+            confirmOk: 'HTTPS 열기',
+            alreadyOpen: 'Baseline 모드는 이미 모든 주소를 허용합니다',
+            needsHttps: '먼저 HTTPS를 켜세요'
           },
           rules: {
             title: '현재 규칙',

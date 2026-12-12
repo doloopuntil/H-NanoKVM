@@ -636,6 +636,7 @@ const ja = {
           openOk: '開く',
           blockedClock: 'デバイスの時計が同期されるまで証明書は要求できません',
           blockedParanoid: 'ファイアウォールのパラノイドモードでは証明書の要求がブロックされます',
+          blockedParanoidDesc: "TailscaleとLet's Encryptの証明書は、要求も更新もできません。使うには別のファイアウォールモードを選んでください。",
           tailscaleUnavailable:
             'Tailscale が実行されていないか、tailnet で HTTPS 証明書が有効になっていません'
         },
@@ -835,6 +836,15 @@ const ja = {
             confirmTitle: 'オープンなベースラインモードに切り替えますか?',
             confirmDesc:
               'ファイアウォールサービスは有効のままですが、ローカル専用の送信元範囲の制限が解除されます。ネットワークが経路を提供している場合、公開側の送信元範囲からデバイスの公開サービスに到達できる可能性があります。'
+          },
+          publicHttps: {
+            title: 'インターネットからのHTTPS',
+            desc: 'どのアドレスからもHTTPSポートに接続できるようにします。他のポートはローカルのみのままです',
+            confirmTitle: 'HTTPSをインターネットに公開しますか?',
+            confirmDesc: 'インターネット上の誰でもサインインページにアクセスできるようになります。二要素認証はオンのままにしてください。',
+            confirmOk: 'HTTPSを公開',
+            alreadyOpen: 'Baselineモードではすでにすべてのアドレスを許可しています',
+            needsHttps: '先にHTTPSをオンにしてください'
           },
           rules: {
             title: '現在のルール',

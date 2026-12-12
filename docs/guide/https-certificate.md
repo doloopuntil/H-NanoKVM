@@ -1,7 +1,7 @@
 ---
 status: current
 applies-to: system 1.0.0 / app 1.0.0
-last-checked: 2026-11-17
+last-checked: 2026-12-12
 ---
 
 # HTTPS certificate
@@ -34,6 +34,10 @@ Let's Encrypt connects to port 443 on your public address from the internet.
 Forward external port 443 to the device's HTTPS port, and point the domain's A record
 (and AAAA, if you use IPv6) at your public address. Behind carrier-grade NAT, with no
 public address, use Tailscale instead.
+
+The firewall admits the internet to the HTTPS port only while an order runs. To reach the
+name from outside afterwards, turn on **HTTPS from the internet** in
+[Firewall modes](firewall.md).
 
 The firewall modes (Moderate, Restricted, Paranoid) accept connections only from the
 local network. While an order runs, the device opens its HTTPS port to the internet

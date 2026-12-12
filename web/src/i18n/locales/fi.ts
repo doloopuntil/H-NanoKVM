@@ -638,6 +638,7 @@ const fi = {
           openOk: 'Avaa',
           blockedClock: 'Varmenteita ei voi pyytää ennen kuin laitteen kello on synkronoitu',
           blockedParanoid: 'Palomuuritila Paranoidi estää varmennepyynnöt',
+          blockedParanoidDesc: "Tailscalen ja Let's Encryptin varmenteita ei voi pyytää eikä uusia. Valitse jokin toinen palomuuritila, jotta voit käyttää niitä.",
           tailscaleUnavailable:
             'Tailscale ei ole käynnissä, tai HTTPS-varmenteet eivät ole käytössä tailnetissä'
         },
@@ -838,6 +839,15 @@ const fi = {
             confirmTitle: 'Siirrytäänkö avoimeen tilaan Perus?',
             confirmDesc:
               'Palomuuripalvelu pysyy käytössä, mutta vain paikallisiin lähdealueisiin rajoittava sääntö poistuu. Julkiset lähdealueet voivat tavoittaa laitteen julkaistut palvelut, jos verkko reitittää ne.'
+          },
+          publicHttps: {
+            title: 'HTTPS internetistä',
+            desc: 'Sallii kaikkien osoitteiden yhteyden HTTPS-porttiin, kaikki muut portit pysyvät vain paikallisina',
+            confirmTitle: 'Avataanko HTTPS internetiin?',
+            confirmDesc: 'Kuka tahansa internetissä voi silloin avata kirjautumissivun. Pidä kaksivaiheinen kirjautuminen päällä.',
+            confirmOk: 'Avaa HTTPS',
+            alreadyOpen: 'Baseline-tila päästää jo kaikki osoitteet sisään',
+            needsHttps: 'Ota ensin HTTPS käyttöön'
           },
           rules: {
             title: 'Nykyiset säännöt',

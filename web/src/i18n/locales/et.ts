@@ -627,6 +627,7 @@ const et = {
           openOk: 'Ava',
           blockedClock: 'Sertifikaate ei saa taotleda enne, kui seadme kell on sünkroonitud',
           blockedParanoid: 'Tulemüüri režiim Paranoiline blokeerib sertifikaaditaotlused',
+          blockedParanoidDesc: "Tailscale'i ja Let's Encrypti sertifikaate ei saa taotleda ega uuendada. Kasutamiseks valige mõni muu tulemüüri režiim.",
           tailscaleUnavailable:
             'Tailscale ei tööta või HTTPS-sertifikaadid pole tailneti jaoks lubatud'
         },
@@ -825,6 +826,15 @@ const et = {
             confirmTitle: 'Lülituda avatud režiimile Baas?',
             confirmDesc:
               'Tulemüüri teenus jääb aktiivseks, kuid kohalike lähtevahemike piirang eemaldatakse. Avalikud lähtevahemikud võivad jõuda seadme avatud teenusteni, kui võrk neid marsruudib.'
+          },
+          publicHttps: {
+            title: 'HTTPS internetist',
+            desc: 'Lubab igal aadressil jõuda HTTPS-pordini, kõik teised pordid jäävad ainult kohalikuks',
+            confirmTitle: 'Kas avada HTTPS internetti?',
+            confirmDesc: 'Siis pääseb igaüks internetis sisselogimislehele. Hoidke kaheastmeline sisselogimine sisse lülitatud.',
+            confirmOk: 'Ava HTTPS',
+            alreadyOpen: 'Režiim Baseline laseb juba kõik aadressid sisse',
+            needsHttps: 'Lülitage esmalt HTTPS sisse'
           },
           rules: {
             title: 'Praegused reeglid',

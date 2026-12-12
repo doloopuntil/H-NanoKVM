@@ -642,6 +642,7 @@ const hu = {
           openOk: 'Megnyitás',
           blockedClock: 'Tanúsítvány csak az eszköz órájának szinkronizálása után igényelhető',
           blockedParanoid: 'A Paranoid tűzfal mód blokkolja a tanúsítványkéréseket',
+          blockedParanoidDesc: "A Tailscale és a Let's Encrypt tanúsítványai nem kérhetők és nem újíthatók meg. Használatukhoz válasszon másik tűzfalmódot.",
           tailscaleUnavailable:
             'A Tailscale nem fut, vagy a HTTPS-tanúsítványok nincsenek engedélyezve a tailnethez'
         },
@@ -841,6 +842,15 @@ const hu = {
             confirmTitle: 'Átvált a nyitott Alap módra?',
             confirmDesc:
               'A tűzfalszolgáltatás aktív marad, de megszűnik a csak helyi forrástartományokra vonatkozó korlátozás. A nyilvános forrástartományok elérhetik az eszköz nyilvános szolgáltatásait, ha a hálózat továbbítja őket.'
+          },
+          publicHttps: {
+            title: 'HTTPS az internetről',
+            desc: 'Bármely cím elérheti a HTTPS-portot, az összes többi port csak helyi marad',
+            confirmTitle: 'Megnyitja a HTTPS-t az internet felé?',
+            confirmDesc: 'Ekkor bárki elérheti a bejelentkezési oldalt az interneten. Tartsa bekapcsolva a kétlépcsős bejelentkezést.',
+            confirmOk: 'HTTPS megnyitása',
+            alreadyOpen: 'A Baseline mód már minden címet beenged',
+            needsHttps: 'Előbb kapcsolja be a HTTPS-t'
           },
           rules: {
             title: 'Aktuális szabályok',

@@ -628,6 +628,7 @@ const en = {
           openOk: 'Open',
           blockedClock: 'Certificates cannot be requested until the device clock is synchronized',
           blockedParanoid: 'Paranoid firewall mode blocks certificate requests',
+          blockedParanoidDesc: "Tailscale and Let's Encrypt certificates cannot be requested or renewed. Choose another firewall mode to use one.",
           tailscaleUnavailable:
             'Tailscale is not running, or HTTPS certificates are not enabled for the tailnet'
         },
@@ -826,6 +827,15 @@ const en = {
             confirmTitle: 'Switch to open Baseline mode?',
             confirmDesc:
               'This keeps the firewall service active but removes the local-only source-range restriction. Public source ranges may reach exposed services on the device if the network routes them.'
+          },
+          publicHttps: {
+            title: 'HTTPS from the internet',
+            desc: 'Lets any address reach the HTTPS port, every other port stays local only',
+            confirmTitle: 'Open HTTPS to the internet?',
+            confirmDesc: 'Anyone on the internet can then reach the sign-in page. Keep two-factor sign-in on.',
+            confirmOk: 'Open HTTPS',
+            alreadyOpen: 'Baseline mode already lets every address in',
+            needsHttps: 'Turn on HTTPS first'
           },
           rules: {
             title: 'Current rules',

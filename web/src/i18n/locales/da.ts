@@ -634,6 +634,7 @@ const da = {
           openOk: 'Åbn',
           blockedClock: 'Certifikater kan ikke anmodes, før enhedens ur er synkroniseret',
           blockedParanoid: 'Firewalltilstanden Paranoid blokerer anmodninger om certifikater',
+          blockedParanoidDesc: "Certifikater fra Tailscale og Let's Encrypt kan ikke anmodes eller fornyes. Vælg en anden firewalltilstand for at bruge dem.",
           tailscaleUnavailable:
             'Tailscale kører ikke, eller HTTPS-certifikater er ikke aktiveret for tailnettet'
         },
@@ -834,6 +835,15 @@ const da = {
             confirmTitle: 'Skifte til den åbne tilstand Basis?',
             confirmDesc:
               'Firewalltjenesten forbliver aktiv, men begrænsningen til lokale kildeintervaller fjernes. Offentlige kildeintervaller kan nå eksponerede tjenester på enheden, hvis netværket router dem.'
+          },
+          publicHttps: {
+            title: 'HTTPS fra internettet',
+            desc: 'Lader enhver adresse nå HTTPS-porten, alle andre porte forbliver kun lokale',
+            confirmTitle: 'Åbn HTTPS mod internettet?',
+            confirmDesc: 'Alle på internettet kan så nå login-siden. Behold tofaktorlogin slået til.',
+            confirmOk: 'Åbn HTTPS',
+            alreadyOpen: 'Baseline-tilstand lader allerede alle adresser ind',
+            needsHttps: 'Slå HTTPS til først'
           },
           rules: {
             title: 'Aktuelle regler',

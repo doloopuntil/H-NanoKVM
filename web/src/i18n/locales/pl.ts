@@ -636,6 +636,7 @@ const pl = {
           openOk: 'Otwórz',
           blockedClock: 'Certyfikaty można żądać dopiero po zsynchronizowaniu zegara urządzenia',
           blockedParanoid: 'Tryb zapory Paranoidalny blokuje żądania certyfikatów',
+          blockedParanoidDesc: "Certyfikatów Tailscale i Let's Encrypt nie można zamówić ani odnowić. Aby z nich korzystać, wybierz inny tryb zapory.",
           tailscaleUnavailable:
             'Tailscale nie działa albo certyfikaty HTTPS nie są włączone dla tailnetu'
         },
@@ -835,6 +836,15 @@ const pl = {
             confirmTitle: 'Przełączyć na otwarty tryb Podstawowy?',
             confirmDesc:
               'Usługa zapory pozostanie aktywna, ale ograniczenie local-only dla zakresów źródłowych zostanie zdjęte. Publiczne zakresy źródłowe mogą dotrzeć do wystawionych usług urządzenia, jeśli sieć je routuje.'
+          },
+          publicHttps: {
+            title: 'HTTPS z internetu',
+            desc: 'Pozwala dowolnemu adresowi połączyć się z portem HTTPS, wszystkie pozostałe porty są nadal tylko lokalne',
+            confirmTitle: 'Otworzyć HTTPS na internet?',
+            confirmDesc: 'Każdy w internecie będzie mógł wtedy wejść na stronę logowania. Pozostaw włączone logowanie dwuskładnikowe.',
+            confirmOk: 'Otwórz HTTPS',
+            alreadyOpen: 'Tryb Baseline już wpuszcza wszystkie adresy',
+            needsHttps: 'Najpierw włącz HTTPS'
           },
           rules: {
             title: 'Aktualne reguły',

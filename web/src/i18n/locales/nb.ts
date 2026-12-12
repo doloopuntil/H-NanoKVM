@@ -636,6 +636,7 @@ const nb = {
           openOk: 'Åpne',
           blockedClock: 'Sertifikater kan ikke ber om før enhetens klokke er synkronisert',
           blockedParanoid: 'Brannmurmodusen Paranoid blokkerer sertifikatforespørsler',
+          blockedParanoidDesc: "Sertifikater fra Tailscale og Let's Encrypt kan ikke bestilles eller fornyes. Velg en annen brannmurmodus for å bruke et.",
           tailscaleUnavailable:
             'Tailscale kjører ikke, eller HTTPS-sertifikater er ikke aktivert for tailnettet'
         },
@@ -836,6 +837,15 @@ const nb = {
             confirmTitle: 'Bytte til åpen Basis-modus?',
             confirmDesc:
               'Brannmurtjenesten forblir aktiv, men begrensningen til lokale kildeområder fjernes. Offentlige kildeområder kan nå eksponerte tjenester på enheten hvis nettverket ruter dem.'
+          },
+          publicHttps: {
+            title: 'HTTPS fra internett',
+            desc: 'Lar alle adresser nå HTTPS-porten, alle andre porter forblir bare lokale',
+            confirmTitle: 'Åpne HTTPS mot internett?',
+            confirmDesc: 'Hvem som helst på internett kan da nå innloggingssiden. La tofaktorpålogging stå på.',
+            confirmOk: 'Åpne HTTPS',
+            alreadyOpen: 'Baseline-modus slipper allerede inn alle adresser',
+            needsHttps: 'Slå på HTTPS først'
           },
           rules: {
             title: 'Gjeldende regler',

@@ -633,6 +633,7 @@ const tr = {
           openOk: 'Aç',
           blockedClock: 'Cihazın saati eşitlenene kadar sertifika istenemez',
           blockedParanoid: 'Güvenlik duvarının Paranoyak modu sertifika isteklerini engeller',
+          blockedParanoidDesc: "Tailscale ve Let's Encrypt sertifikaları istenemez veya yenilenemez. Birini kullanmak için başka bir güvenlik duvarı modu seçin.",
           tailscaleUnavailable:
             'Tailscale çalışmıyor veya tailnet için HTTPS sertifikaları etkin değil'
         },
@@ -833,6 +834,15 @@ const tr = {
             confirmTitle: 'Açık Temel moduna geçilsin mi?',
             confirmDesc:
               'Güvenlik duvarı hizmeti etkin kalır, ancak yalnızca yerel kaynak aralığı kısıtlaması kaldırılır. Ağ yönlendiriyorsa genel kaynak aralıkları cihazın açıkta kalan hizmetlerine ulaşabilir.'
+          },
+          publicHttps: {
+            title: 'İnternetten HTTPS',
+            desc: 'Herhangi bir adresin HTTPS bağlantı noktasına ulaşmasına izin verir, diğer tüm bağlantı noktaları yalnızca yerel kalır',
+            confirmTitle: 'HTTPS internete açılsın mı?',
+            confirmDesc: 'Bu durumda internetteki herkes oturum açma sayfasına ulaşabilir. İki adımlı oturum açmayı açık tutun.',
+            confirmOk: "HTTPS'i aç",
+            alreadyOpen: 'Baseline modu zaten tüm adreslere izin verir',
+            needsHttps: "Önce HTTPS'i açın"
           },
           rules: {
             title: 'Geçerli kurallar',

@@ -637,6 +637,7 @@ const ca = {
           blockedClock:
             'Els certificats no es poden sol·licitar fins que el rellotge del dispositiu estigui sincronitzat',
           blockedParanoid: 'El mode del tallafoc Paranoic bloqueja les sol·licituds de certificat',
+          blockedParanoidDesc: "Els certificats de Tailscale i Let's Encrypt no es poden sol·licitar ni renovar. Trieu un altre mode de tallafoc per utilitzar-ne un.",
           tailscaleUnavailable:
             "Tailscale no s'està executant, o els certificats HTTPS no estan activats per a la tailnet"
         },
@@ -838,6 +839,15 @@ const ca = {
             confirmTitle: 'Canviar al mode Base obert?',
             confirmDesc:
               "El servei de tallafoc continua actiu, però se suprimeix la restricció d'intervals d'origen només locals. Els intervals d'origen públics poden arribar als serveis exposats del dispositiu si la xarxa els encamina."
+          },
+          publicHttps: {
+            title: "HTTPS des d'Internet",
+            desc: 'Permet que qualsevol adreça arribi al port HTTPS, la resta de ports continuen sent només locals',
+            confirmTitle: 'Obrir HTTPS a Internet?',
+            confirmDesc: "Qualsevol persona a Internet podrà arribar a la pàgina d'inici de sessió. Mantingueu activada la verificació en dos passos.",
+            confirmOk: 'Obrir HTTPS',
+            alreadyOpen: 'El mode Baseline ja deixa entrar totes les adreces',
+            needsHttps: 'Activeu primer HTTPS'
           },
           rules: {
             title: 'Regles actuals',

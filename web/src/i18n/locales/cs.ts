@@ -632,6 +632,7 @@ const cz = {
           openOk: 'Otevřít',
           blockedClock: 'Certifikáty nelze vyžádat, dokud nejsou synchronizovány hodiny zařízení',
           blockedParanoid: 'Režim firewallu Paranoidní blokuje žádosti o certifikáty',
+          blockedParanoidDesc: "Certifikáty Tailscale a Let's Encrypt nelze vyžádat ani obnovit. Pro jejich použití zvolte jiný režim brány firewall.",
           tailscaleUnavailable:
             'Tailscale neběží, nebo nejsou pro tailnet povoleny certifikáty HTTPS'
         },
@@ -830,6 +831,15 @@ const cz = {
             confirmTitle: 'Přepnout na otevřený režim Základní?',
             confirmDesc:
               'Služba firewallu zůstane aktivní, ale odstraní se omezení pouze na lokální zdrojové rozsahy. Veřejné zdrojové rozsahy se mohou dostat k vystaveným službám zařízení, pokud je síť směruje.'
+          },
+          publicHttps: {
+            title: 'HTTPS z internetu',
+            desc: 'Povolí přístup k portu HTTPS z jakékoli adresy, ostatní porty zůstanou jen místní',
+            confirmTitle: 'Otevřít HTTPS do internetu?',
+            confirmDesc: 'Každý na internetu pak uvidí přihlašovací stránku. Ponechte zapnuté dvoufázové přihlášení.',
+            confirmOk: 'Otevřít HTTPS',
+            alreadyOpen: 'Režim Baseline už pouští všechny adresy',
+            needsHttps: 'Nejdřív zapněte HTTPS'
           },
           rules: {
             title: 'Aktuální pravidla',

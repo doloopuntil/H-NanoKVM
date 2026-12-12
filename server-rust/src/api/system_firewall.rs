@@ -34,12 +34,15 @@ const WEBRTC_BLOCKED_MESSAGE: &str =
 #[serde(rename_all = "camelCase", default)]
 pub struct FirewallConfig {
     pub mode: String,
+    /// Admit the HTTPS port from any address; the script ignores it while HTTPS is off.
+    pub public_https: bool,
 }
 
 impl Default for FirewallConfig {
     fn default() -> Self {
         Self {
             mode: MODE_MODERATE.to_string(),
+            public_https: false,
         }
     }
 }
@@ -47,7 +50,8 @@ impl Default for FirewallConfig {
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SetFirewallReq {
-    pub mode: String,
+    pub mode: Option<String>,
+    pub public_https: Option<bool>,
 }
 
 #[derive(Debug, Serialize)]
@@ -116,14 +120,12 @@ pub(crate) fn configured_mode() -> String {
 
 /// Put a firewall mode back, for a protocol change that was not confirmed.
 pub(crate) async fn restore_mode(mode: &str) -> Result<()> {
-    write_config(&normalize_mode(mode)?)?;
+    write_config(&with_mode(&read_config().unwrap_or_default(), mode)?)?;
     apply_firewall().await
 }
 
 pub async fn force_moderate_mode() -> Result<()> {
-    let moderate = FirewallConfig {
-        mode: MODE_MODERATE.to_string(),
-    };
+    let moderate = with_mode(&read_config().unwrap_or_default(), MODE_MODERATE)?;
     write_config(&moderate)?;
     remove_file_if_exists(PENDING_FILE)?;
     apply_firewall().await
@@ -134,8 +136,20 @@ pub async fn get_status() -> Result<impl IntoResponse> {
 }
 
 pub async fn set_config(Json(req): Json<SetFirewallReq>) -> Result<impl IntoResponse> {
-    let requested = normalize_mode(&req.mode)?;
     let previous = read_config().unwrap_or_default();
+    let mut requested = match req.mode.as_deref() {
+        Some(mode) => with_mode(&previous, mode)?,
+        None => previous.clone(),
+    };
+    requested.public_https = req.public_https.unwrap_or(previous.public_https);
+    if requested.public_https && !previous.public_https {
+        let config = Config::read()?;
+        if !https_enabled(&config) {
+            return Err(AppError::BadRequest(
+                "enable HTTPS before opening it to the internet".to_string(),
+            ));
+        }
+    }
 
     if mode_requires_https(&requested.mode) {
         ensure_https_mode_can_be_enabled(&requested.mode).await?;
@@ -256,17 +270,30 @@ fn normalize_mode(mode: &str) -> Result<FirewallConfig> {
     match mode {
         MODE_BASELINE | MODE_MODERATE | MODE_RESTRICTED | MODE_PARANOID => Ok(FirewallConfig {
             mode: mode.to_string(),
+            ..FirewallConfig::default()
         }),
         _ => Err(AppError::BadRequest("invalid firewall mode".to_string())),
     }
 }
 
+/// The current settings with another mode; the HTTPS opening does not change with it.
+fn with_mode(current: &FirewallConfig, mode: &str) -> Result<FirewallConfig> {
+    Ok(FirewallConfig {
+        public_https: current.public_https,
+        ..normalize_mode(mode)?
+    })
+}
+
 fn read_config() -> Result<FirewallConfig> {
-    match fs::read_to_string(CONFIG_FILE) {
+    read_config_at(Path::new(CONFIG_FILE))
+}
+
+fn read_config_at(path: &Path) -> Result<FirewallConfig> {
+    match fs::read_to_string(path) {
         Ok(content) => {
             let config: FirewallConfig = serde_json::from_str(&content)
                 .map_err(|err| AppError::Config(format!("invalid firewall config: {err}")))?;
-            normalize_mode(&config.mode)
+            with_mode(&config, &config.mode)
         }
         Err(err) if err.kind() == std::io::ErrorKind::NotFound => Ok(FirewallConfig::default()),
         Err(err) => Err(AppError::Io(err)),
@@ -316,7 +343,8 @@ where
         return Ok(false);
     }
     let record = read_pending_at(pending)?;
-    write_config_to(config, &normalize_mode(&record.previous_mode)?)?;
+    let current = read_config_at(config).unwrap_or_default();
+    write_config_to(config, &with_mode(&current, &record.previous_mode)?)?;
     apply().await?;
     fs::remove_file(pending)?;
     Ok(true)
@@ -578,12 +606,49 @@ mod tests {
     #[test]
     fn defaults_to_moderate_mode() {
         assert_eq!(FirewallConfig::default().mode, MODE_MODERATE);
+        assert!(!FirewallConfig::default().public_https);
+    }
+
+    #[test]
+    fn an_old_config_without_the_https_opening_keeps_it_closed() {
+        let config: FirewallConfig = serde_json::from_str(r#"{"mode":"restricted"}"#).unwrap();
+        assert_eq!(config.mode, MODE_RESTRICTED);
+        assert!(!config.public_https);
+    }
+
+    #[test]
+    fn a_mode_change_keeps_the_https_opening() {
+        let open = FirewallConfig {
+            public_https: true,
+            ..FirewallConfig::default()
+        };
+        let next = with_mode(&open, MODE_RESTRICTED).unwrap();
+        assert_eq!(next.mode, MODE_RESTRICTED);
+        assert!(next.public_https);
+        assert!(with_mode(&open, "off").is_err());
+    }
+
+    #[tokio::test]
+    async fn a_rollback_keeps_the_https_opening() {
+        let dir = tempfile::tempdir().unwrap();
+        let (pending, config) = (dir.path().join("pending"), dir.path().join("firewall.json"));
+        fs::write(&config, br#"{"mode":"restricted","publicHttps":true}"#).unwrap();
+        fs::write(&pending, record("moderate")).unwrap();
+        roll_back_unconfirmed_in(&pending, &config, || async { Ok(()) })
+            .await
+            .unwrap();
+        let kept = read_config_at(&config).unwrap();
+        assert_eq!(
+            (kept.mode.as_str(), kept.public_https),
+            (MODE_MODERATE, true)
+        );
     }
 
     #[test]
     fn paranoid_requires_https_for_effective_mode() {
         let firewall = FirewallConfig {
             mode: MODE_PARANOID.to_string(),
+            ..FirewallConfig::default()
         };
         let mut config = Config {
             proto: "http".to_string(),
@@ -599,6 +664,7 @@ mod tests {
     fn restricted_requires_https_for_effective_mode() {
         let firewall = FirewallConfig {
             mode: MODE_RESTRICTED.to_string(),
+            ..FirewallConfig::default()
         };
         let mut config = Config {
             proto: "http".to_string(),
@@ -614,6 +680,7 @@ mod tests {
     fn moderate_does_not_require_https_for_effective_mode() {
         let firewall = FirewallConfig {
             mode: MODE_MODERATE.to_string(),
+            ..FirewallConfig::default()
         };
         let config = Config {
             proto: "http".to_string(),
