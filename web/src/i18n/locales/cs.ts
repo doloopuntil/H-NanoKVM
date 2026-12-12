@@ -833,8 +833,8 @@ const cz = {
           },
           publicHttps: {
             title: 'Veřejný webový přístup',
-            desc: 'Umožňuje přístup k tomuto zařízení z internetu přes HTTPS',
-            tip: 'K webovému rozhraní se může připojit kdokoli, pro silnější ochranu zapněte dvoufázové ověření v Uživatel > Profil',
+            desc: 'Umožňuje komukoli na internetu přístup k webovému rozhraní přes HTTPS',
+            tip: 'Pro silnější ochranu před neoprávněným přístupem zapněte dvoufázové ověření v Uživatel > Profil',
             confirmTitle: 'Otevřít webové rozhraní do internetu?',
             confirmDesc: 'Každý na internetu pak uvidí přihlašovací stránku. Ponechte zapnuté dvoufázové přihlášení.',
             confirmOk: 'Povolit veřejný přístup',

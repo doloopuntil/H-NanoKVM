@@ -830,8 +830,8 @@ const vi = {
           },
           publicHttps: {
             title: 'Truy cập web công khai',
-            desc: 'Cho phép truy cập thiết bị này từ internet qua HTTPS',
-            tip: 'Bất kỳ ai cũng có thể kết nối với giao diện web, hãy bật xác thực hai yếu tố trong Người dùng > Hồ sơ để được bảo vệ tốt hơn',
+            desc: 'Cho phép bất kỳ ai trên internet truy cập giao diện web qua HTTPS',
+            tip: 'Hãy bật xác thực hai yếu tố trong Người dùng > Hồ sơ để được bảo vệ tốt hơn trước truy cập trái phép',
             confirmTitle: 'Mở giao diện web ra internet?',
             confirmDesc: 'Khi đó bất kỳ ai trên internet cũng có thể vào trang đăng nhập. Hãy giữ bật đăng nhập hai bước.',
             confirmOk: 'Cho phép truy cập công khai',

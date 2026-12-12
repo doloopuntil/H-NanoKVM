@@ -845,8 +845,8 @@ const nl = {
           },
           publicHttps: {
             title: 'Openbare webtoegang',
-            desc: 'Staat toe dat dit apparaat vanaf internet via HTTPS wordt bereikt',
-            tip: 'Iedereen kan verbinding maken met de webinterface, schakel tweefactorauthenticatie in bij Gebruiker > Profiel voor sterkere beveiliging',
+            desc: 'Staat iedereen op internet toe de webinterface via HTTPS te bereiken',
+            tip: 'Schakel tweefactorauthenticatie in bij Gebruiker > Profiel voor sterkere bescherming tegen ongeautoriseerde toegang',
             confirmTitle: 'De webinterface openen naar internet?',
             confirmDesc: 'Iedereen op internet kan dan de aanmeldpagina bereiken. Laat tweestapsverificatie ingeschakeld.',
             confirmOk: 'Openbare toegang toestaan',

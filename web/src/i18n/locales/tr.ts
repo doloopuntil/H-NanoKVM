@@ -836,8 +836,8 @@ const tr = {
           },
           publicHttps: {
             title: 'Herkese açık web erişimi',
-            desc: 'Bu cihaza internetten HTTPS üzerinden ulaşılmasına izin verir',
-            tip: 'Herkes web arayüzüne bağlanabilir, daha güçlü koruma için Kullanıcı > Profil içinde iki adımlı doğrulamayı etkinleştirin',
+            desc: 'İnternetteki herkesin web arayüzüne HTTPS üzerinden ulaşmasına izin verir',
+            tip: 'Yetkisiz erişime karşı daha güçlü koruma için Kullanıcı > Profil içinde iki adımlı doğrulamayı etkinleştirin',
             confirmTitle: 'Web arayüzü internete açılsın mı?',
             confirmDesc: 'Bu durumda internetteki herkes oturum açma sayfasına ulaşabilir. İki adımlı oturum açmayı açık tutun.',
             confirmOk: 'Herkese açık erişime izin ver',

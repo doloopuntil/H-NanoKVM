@@ -843,8 +843,8 @@ const es = {
           },
           publicHttps: {
             title: 'Acceso web público',
-            desc: 'Permite acceder a este dispositivo desde Internet por HTTPS',
-            tip: 'Cualquiera puede conectarse a la interfaz web, active la autenticación en dos pasos en Usuario > Perfil para una protección más sólida',
+            desc: 'Permite que cualquiera en Internet acceda a la interfaz web por HTTPS',
+            tip: 'Active la autenticación en dos pasos en Usuario > Perfil para una protección más sólida contra accesos no autorizados',
             confirmTitle: '¿Abrir la interfaz web a Internet?',
             confirmDesc: 'Cualquier persona en Internet podrá llegar a la página de inicio de sesión. Mantenga activada la verificación en dos pasos.',
             confirmOk: 'Permitir acceso público',

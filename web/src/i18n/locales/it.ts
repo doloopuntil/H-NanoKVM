@@ -845,8 +845,8 @@ const it = {
           },
           publicHttps: {
             title: 'Accesso web pubblico',
-            desc: 'Consente di raggiungere questo dispositivo da Internet via HTTPS',
-            tip: "Chiunque può connettersi all'interfaccia web, attivare l'autenticazione a due fattori in Utente > Profilo per una protezione più forte",
+            desc: "Consente a chiunque su Internet di raggiungere l'interfaccia web via HTTPS",
+            tip: "Attivare l'autenticazione a due fattori in Utente > Profilo per una protezione più forte contro gli accessi non autorizzati",
             confirmTitle: "Aprire l'interfaccia web a Internet?",
             confirmDesc: "Chiunque su Internet potrà raggiungere la pagina di accesso. Mantenere attiva l'autenticazione a due fattori.",
             confirmOk: 'Consenti accesso pubblico',
