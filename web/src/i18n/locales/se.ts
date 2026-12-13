@@ -115,8 +115,8 @@ const se = {
       frameDetectTip:
         'Jämför ramar och slutar skicka video så länge fjärrvärdens skärm inte ändras',
       resetHdmi: 'Återställ HDMI',
-      webrtcConnectionFailed: {
-        title: 'WebRTC-anslutningen misslyckades',
+      connectionFailed: {
+        title: 'Videoanslutningen misslyckades',
         description: 'Kontrollera nätverksanslutningen eller byt videoläge'
       },
       captureStatus: {

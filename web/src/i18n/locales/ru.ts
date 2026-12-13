@@ -117,8 +117,8 @@ const ru = {
       frameDetectTip:
         'Сравнивает кадры и прекращает передачу видео, пока экран удалённого узла не меняется',
       resetHdmi: 'Перезагрузить HDMI подсистему',
-      webrtcConnectionFailed: {
-        title: 'Не удалось подключиться через WebRTC',
+      connectionFailed: {
+        title: 'Ошибка подключения видео',
         description: 'Проверьте сетевое подключение или переключите режим видео'
       },
       captureStatus: {

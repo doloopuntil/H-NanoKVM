@@ -45,6 +45,7 @@ export class WsClient {
   private shouldReconnect = true;
 
   private readonly eventHandlers = new Map<string, Set<MessageHandler>>();
+  private readonly closeHandlers = new Set<() => void>();
 
   constructor(options: WsClientOptions = {}) {
     this.options = { ...DEFAULT_OPTIONS, ...options };
@@ -77,6 +78,14 @@ export class WsClient {
           this.eventHandlers.delete(type);
         }
       }
+    };
+  }
+
+  // Called when the current socket closes without a call to close().
+  public onClose(handler: () => void): () => void {
+    this.closeHandlers.add(handler);
+    return () => {
+      this.closeHandlers.delete(handler);
     };
   }
 
@@ -158,6 +167,7 @@ export class WsClient {
 
   private handleClose(): void {
     this.stopHeartbeat();
+    this.closeHandlers.forEach((handler) => handler());
     this.scheduleReconnect();
   }
 

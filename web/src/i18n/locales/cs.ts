@@ -114,8 +114,8 @@ const cz = {
       frameDetectTip:
         'Porovnává snímky a zastaví odesílání videa, dokud se obrazovka vzdáleného hostitele nemění',
       resetHdmi: 'Resetovat HDMI',
-      webrtcConnectionFailed: {
-        title: 'Připojení WebRTC se nezdařilo',
+      connectionFailed: {
+        title: 'Připojení videa se nezdařilo',
         description: 'Zkontrolujte síťové připojení nebo přepněte režim videa'
       },
       captureStatus: {

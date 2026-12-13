@@ -115,8 +115,8 @@ const ca = {
       frameDetectTip:
         "Compara els fotogrames i atura l'enviament de vídeo mentre la pantalla de l'amfitrió remot no canvia",
       resetHdmi: 'Restablir HDMI',
-      webrtcConnectionFailed: {
-        title: 'Error de connexió WebRTC',
+      connectionFailed: {
+        title: 'Error de connexió de vídeo',
         description: 'Comprova la connexió de xarxa o canvia el mode de vídeo'
       },
       captureStatus: {

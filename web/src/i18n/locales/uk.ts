@@ -117,8 +117,8 @@ const uk = {
       frameDetectTip:
         'Порівнює кадри та припиняє надсилання відео, доки екран віддаленого хоста не змінюється',
       resetHdmi: 'Перезавантажити HDMI підсистему',
-      webrtcConnectionFailed: {
-        title: 'Не вдалося підключитися через WebRTC',
+      connectionFailed: {
+        title: 'Помилка підключення відео',
         description: "Перевірте мережеве з'єднання або змініть режим відео"
       },
       captureStatus: {

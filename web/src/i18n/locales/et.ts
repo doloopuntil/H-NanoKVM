@@ -113,8 +113,8 @@ const et = {
       frameDetect: 'Kaadrimuutuse tuvastus',
       frameDetectTip: 'Võrdleb kaadreid ja peatab video saatmise, kuni kaugmasina ekraan ei muutu',
       resetHdmi: 'Lähtesta HDMI',
-      webrtcConnectionFailed: {
-        title: 'WebRTC-ühendus nurjus',
+      connectionFailed: {
+        title: 'Videoühendus nurjus',
         description: 'Kontrolli võrguühendust või vaheta videorežiimi'
       },
       captureStatus: {

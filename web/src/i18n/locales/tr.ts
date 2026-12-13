@@ -115,8 +115,8 @@ const tr = {
       frameDetectTip:
         'Kareleri karşılaştırır ve uzak ana bilgisayarın ekranı değişmediği sürece video göndermeyi durdurur',
       resetHdmi: 'HDMI sıfırla',
-      webrtcConnectionFailed: {
-        title: 'WebRTC bağlantısı başarısız',
+      connectionFailed: {
+        title: 'Video bağlantısı başarısız',
         description: 'Ağ bağlantısını kontrol edin veya video modunu değiştirin'
       },
       captureStatus: {

@@ -117,8 +117,8 @@ const it = {
       frameDetectTip:
         "Confronta i frame e interrompe l'invio del video finché lo schermo del dispositivo remoto non cambia",
       resetHdmi: 'Reimposta HDMI',
-      webrtcConnectionFailed: {
-        title: 'Connessione WebRTC non riuscita',
+      connectionFailed: {
+        title: 'Connessione video non riuscita',
         description: 'Controlla la connessione di rete o cambia la modalità video'
       },
       captureStatus: {

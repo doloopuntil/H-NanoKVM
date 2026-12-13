@@ -117,8 +117,8 @@ const de = {
       frameDetectTip:
         'Vergleicht die Einzelbilder und beendet die Videoübertragung, solange sich der Bildschirm des Hosts nicht ändert',
       resetHdmi: 'HDMI zurücksetzen',
-      webrtcConnectionFailed: {
-        title: 'WebRTC-Verbindung fehlgeschlagen',
+      connectionFailed: {
+        title: 'Videoverbindung fehlgeschlagen',
         description: 'Überprüfen Sie die Netzwerkverbindung oder wechseln Sie den Videomodus'
       },
       captureStatus: {

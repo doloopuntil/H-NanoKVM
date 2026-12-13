@@ -107,8 +107,8 @@ const zh = {
       frameDetect: '帧差检测',
       frameDetectTip: '比较帧并在远程主机画面不变时停止传输视频',
       resetHdmi: '重置 HDMI',
-      webrtcConnectionFailed: {
-        title: 'WebRTC 连接失败',
+      connectionFailed: {
+        title: '视频连接失败',
         description: '请检查网络连接或切换视频模式'
       },
       captureStatus: {

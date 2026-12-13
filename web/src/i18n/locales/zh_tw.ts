@@ -108,8 +108,8 @@ const zh_tw = {
       frameDetect: '影格檢測',
       frameDetectTip: '比較影格，並在遠端主機畫面未變動時停止傳輸視訊',
       resetHdmi: '重置 HDMI',
-      webrtcConnectionFailed: {
-        title: 'WebRTC 連線失敗',
+      connectionFailed: {
+        title: '影片連線失敗',
         description: '請檢查網路連線或切換影片模式'
       },
       captureStatus: {

@@ -117,8 +117,8 @@ const nb = {
       frameDetectTip:
         'Sammenligner bilder og stopper videooverføringen så lenge den eksterne vertens skjerm ikke endres',
       resetHdmi: 'Tilbakestill HDMI',
-      webrtcConnectionFailed: {
-        title: 'WebRTC-tilkobling mislyktes',
+      connectionFailed: {
+        title: 'Videotilkobling mislyktes',
         description: 'Kontroller nettverkstilkoblingen eller bytt videomodus'
       },
       captureStatus: {

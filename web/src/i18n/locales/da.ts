@@ -115,8 +115,8 @@ const da = {
       frameDetectTip:
         'Sammenligner frames og stopper med at sende video, så længe fjerncomputerens skærm ikke ændrer sig',
       resetHdmi: 'Nulstil HDMI',
-      webrtcConnectionFailed: {
-        title: 'WebRTC-forbindelse mislykkedes',
+      connectionFailed: {
+        title: 'Videoforbindelse mislykkedes',
         description: 'Kontrollér netværksforbindelsen, eller skift videotilstand'
       },
       captureStatus: {

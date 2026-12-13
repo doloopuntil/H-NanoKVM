@@ -115,8 +115,8 @@ const fi = {
       frameDetectTip:
         'Vertaa kehyksiä ja pysäyttää videon lähetyksen, kun etäkoneen näyttö ei muutu',
       resetHdmi: 'Nollaa HDMI',
-      webrtcConnectionFailed: {
-        title: 'WebRTC-yhteys epäonnistui',
+      connectionFailed: {
+        title: 'Videoyhteys epäonnistui',
         description: 'Tarkista verkkoyhteys tai vaihda videotilaa'
       },
       captureStatus: {

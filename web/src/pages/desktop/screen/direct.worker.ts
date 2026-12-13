@@ -15,9 +15,10 @@ let pendingAckTimestamp: number | null = null;
 let decodeBackpressured = false;
 let reportedFrameWidth = 0;
 let reportedFrameHeight = 0;
+let liveReported = false;
 
 const maxQueuedFrames = 1;
-const maxReconnectDelayMs = 5_000;
+const maxReconnectDelayMs = 3_000;
 const frameAckMessage = 2;
 const streamResyncMessage = 3;
 const flowControlWindow = 8;
@@ -27,7 +28,7 @@ const frameQueue = new Queue<VideoFrame>();
 const frameChannel = new MessageChannel();
 
 type WorkerMessage = {
-  type: 'h264' | 'stop';
+  type: 'h264' | 'pause' | 'resume' | 'stop';
   canvas?: OffscreenCanvas;
   url?: string;
 };
@@ -49,6 +50,7 @@ self.onmessage = (event: MessageEvent<WorkerMessage>) => {
       canvas = offscreenCanvas;
       reportedFrameWidth = 0;
       reportedFrameHeight = 0;
+      liveReported = false;
       ctx = canvas!.getContext('2d', {
         alpha: false,
         desynchronized: true
@@ -57,11 +59,20 @@ self.onmessage = (event: MessageEvent<WorkerMessage>) => {
       stopped = false;
       connect();
       break;
+    case 'pause':
     case 'stop':
       stopped = true;
       clearReconnectTimer();
       disconnect();
       resetDecoder();
+      break;
+    case 'resume':
+      if (stopped && streamUrl) {
+        stopped = false;
+        reconnectDelayMs = 250;
+        liveReported = false;
+        connect();
+      }
       break;
   }
 };
@@ -114,6 +125,8 @@ function connect() {
       decodeBackpressured = false;
       resetDecoder();
       scheduleReconnect();
+      liveReported = false;
+      self.postMessage({ type: 'lost' });
     };
   } catch (error) {
     console.error('Failed to create Direct H264 WebSocket:', error);
@@ -314,6 +327,11 @@ function renderFrame(frame: VideoFrame) {
       canvas.height = frame.displayHeight;
     }
     ctx.drawImage(frame, 0, 0, canvas.width, canvas.height);
+
+    if (!liveReported) {
+      liveReported = true;
+      self.postMessage({ type: 'live' });
+    }
 
     if (reportedFrameWidth !== frame.displayWidth || reportedFrameHeight !== frame.displayHeight) {
       reportedFrameWidth = frame.displayWidth;

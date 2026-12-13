@@ -113,8 +113,8 @@ const ko = {
       frameDetectTip:
         '프레임을 비교하여 원격 호스트 화면이 변하지 않는 동안 비디오 전송을 중지합니다',
       resetHdmi: 'HDMI 초기화',
-      webrtcConnectionFailed: {
-        title: 'WebRTC 연결에 실패했습니다',
+      connectionFailed: {
+        title: '비디오 연결에 실패했습니다',
         description: '네트워크 연결을 확인하거나 비디오 모드를 전환하세요'
       },
       captureStatus: {

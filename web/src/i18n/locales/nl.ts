@@ -117,8 +117,8 @@ const nl = {
       frameDetectTip:
         'Vergelijkt frames en stopt met het verzenden van video zolang het scherm van de externe host niet verandert',
       resetHdmi: 'HDMI resetten',
-      webrtcConnectionFailed: {
-        title: 'WebRTC-verbinding mislukt',
+      connectionFailed: {
+        title: 'Videoverbinding mislukt',
         description: 'Controleer de netwerkverbinding of wijzig de videomodus'
       },
       captureStatus: {

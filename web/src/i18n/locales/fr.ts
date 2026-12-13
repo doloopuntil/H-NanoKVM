@@ -118,8 +118,8 @@ const fr = {
       frameDetectTip:
         "Compare les images et arrête l'envoi de la vidéo tant que l'écran de l'hôte distant ne change pas",
       resetHdmi: 'Réinitialiser le HDMI',
-      webrtcConnectionFailed: {
-        title: 'Échec de la connexion WebRTC',
+      connectionFailed: {
+        title: 'Échec de la connexion vidéo',
         description: 'Vérifiez la connexion réseau ou changez de mode vidéo'
       },
       captureStatus: {

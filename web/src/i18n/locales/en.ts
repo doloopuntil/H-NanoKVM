@@ -114,8 +114,8 @@ const en = {
       frameDetectTip:
         "Compares frames and stops sending video while the remote host's screen does not change",
       resetHdmi: 'Reset HDMI',
-      webrtcConnectionFailed: {
-        title: 'WebRTC connection failed',
+      connectionFailed: {
+        title: 'Video connection failed',
         description: 'Check the network connection or switch the video mode'
       },
       captureStatus: {

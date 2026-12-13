@@ -115,8 +115,8 @@ const hu = {
       frameDetectTip:
         'Összehasonlítja a képkockákat, és leállítja a videó küldését, amíg a távoli gép képernyője nem változik',
       resetHdmi: 'HDMI visszaállítása',
-      webrtcConnectionFailed: {
-        title: 'A WebRTC-kapcsolat sikertelen',
+      connectionFailed: {
+        title: 'A videókapcsolat sikertelen',
         description: 'Ellenőrizze a hálózati kapcsolatot, vagy váltson videómódot'
       },
       captureStatus: {

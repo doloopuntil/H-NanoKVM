@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { notification, Spin } from 'antd';
 import clsx from 'clsx';
 import { useAtom, useAtomValue } from 'jotai';
-import { useTranslation } from 'react-i18next';
 
 import * as storage from '@/lib/localstorage.ts';
 import { getBaseUrl } from '@/lib/service.ts';
 import { mouseStyleAtom } from '@/jotai/mouse.ts';
 import { resolutionAtom, videoScaleAtom } from '@/jotai/screen.ts';
 
+import { StreamStatus, type StreamState } from './stream-status.tsx';
 import { useScreenFit } from './use-screen-fit.ts';
 
 type SignalingMessage = {
@@ -16,7 +15,6 @@ type SignalingMessage = {
   data?: string;
 };
 
-const WEBRTC_CONNECTION_FAILED_NOTIFICATION_KEY = 'webrtc_connection_failed';
 const WEBRTC_CONNECTION_TIMEOUT = 10 * 1000;
 const WEBRTC_RECONNECT_DELAY = 3 * 1000;
 
@@ -28,14 +26,12 @@ const parseSignalingData = <T,>(data?: string): T | null => {
   return JSON.parse(data) as T;
 };
 
-export const H264Webrtc = () => {
+export const H264Webrtc = ({ paused }: { paused: boolean }) => {
   const resolution = useAtomValue(resolutionAtom);
-  const { t } = useTranslation();
   const mouseStyle = useAtomValue(mouseStyleAtom);
   const [videoScale, setVideoScale] = useAtom(videoScaleAtom);
-  const [isLoading, setIsLoading] = useState(true);
+  const [state, setState] = useState<StreamState>('connecting');
   const [connectionAttempt, setConnectionAttempt] = useState(0);
-  const [notificationApi, contextHolder] = notification.useNotification();
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const videoOfferSent = useRef(false);
@@ -45,13 +41,19 @@ export const H264Webrtc = () => {
     maxHeight: '100%',
     objectFit: 'scale-down'
   });
-  const translationRef = useRef(t);
+
+  // showing the page again connects anew
+  const [wasPaused, setWasPaused] = useState(paused);
+  if (wasPaused !== paused) {
+    setWasPaused(paused);
+    if (!paused) setState('connecting');
+  }
 
   useEffect(() => {
-    translationRef.current = t;
-  }, [t]);
+    if (paused) {
+      return;
+    }
 
-  useEffect(() => {
     const url = `${getBaseUrl('ws')}/api/stream/h264`;
     const ws = new WebSocket(url);
     const videoElement = videoRef.current;
@@ -60,17 +62,6 @@ export const H264Webrtc = () => {
     let heartbeatTimer: ReturnType<typeof setInterval> | null = null;
     let reconnectTimer: ReturnType<typeof setTimeout> | null = null;
     let disposed = false;
-
-    const showConnectionFailureNotification = () => {
-      notificationApi.error({
-        key: WEBRTC_CONNECTION_FAILED_NOTIFICATION_KEY,
-        title: translationRef.current('screen.webrtcConnectionFailed.title'),
-        description: translationRef.current('screen.webrtcConnectionFailed.description'),
-        placement: 'topRight',
-        closable: false,
-        duration: false
-      });
-    };
 
     const cancelReconnect = () => {
       if (!reconnectTimer) {
@@ -87,8 +78,7 @@ export const H264Webrtc = () => {
       }
 
       console.error(`WebRTC connection failed: ${reason}`, error);
-      showConnectionFailureNotification();
-      setIsLoading(false);
+      setState('failed');
 
       if (reconnectTimer) {
         return;
@@ -155,7 +145,7 @@ export const H264Webrtc = () => {
           scheduleReconnect('peer connection state is failed');
         } else if (peer.connectionState === 'connected') {
           cancelReconnect();
-          notificationApi.destroy(WEBRTC_CONNECTION_FAILED_NOTIFICATION_KEY);
+          setState('live');
         }
       };
 
@@ -274,10 +264,8 @@ export const H264Webrtc = () => {
     };
 
     const loadingTimer = setTimeout(() => {
-      setIsLoading(false);
-
       if (!video || video.connectionState !== 'connected') {
-        showConnectionFailureNotification();
+        setState('failed');
       }
     }, 5 * 1000);
 
@@ -311,13 +299,7 @@ export const H264Webrtc = () => {
       clearTimeout(loadingTimer);
       clearTimeout(connectionTimeoutTimer);
     };
-  }, [connectionAttempt, notificationApi]);
-
-  useEffect(() => {
-    return () => {
-      notificationApi.destroy(WEBRTC_CONNECTION_FAILED_NOTIFICATION_KEY);
-    };
-  }, [notificationApi]);
+  }, [connectionAttempt, paused]);
 
   useEffect(() => {
     const scale = storage.getVideoScale();
@@ -328,8 +310,6 @@ export const H264Webrtc = () => {
 
   return (
     <div className="relative size-full min-h-0 min-w-0 overflow-hidden">
-      {contextHolder}
-
       <div
         ref={containerRef}
         data-kvm-screen-scroll
@@ -349,16 +329,12 @@ export const H264Webrtc = () => {
             e.preventDefault();
           }}
           onPlaying={() => {
-            setIsLoading(false);
+            setState('live');
           }}
         />
       </div>
 
-      {isLoading && (
-        <div className="pointer-events-none absolute inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-[2px] transition-all duration-300">
-          <Spin size="large" />
-        </div>
-      )}
+      <StreamStatus state={state} />
     </div>
   );
 };

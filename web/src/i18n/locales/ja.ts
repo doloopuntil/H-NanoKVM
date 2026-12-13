@@ -114,8 +114,8 @@ const ja = {
       frameDetectTip:
         'フレームを比較し、リモートホストの画面が変わらない間はビデオの送信を停止します',
       resetHdmi: 'HDMI をリセット',
-      webrtcConnectionFailed: {
-        title: 'WebRTC 接続に失敗しました',
+      connectionFailed: {
+        title: '映像接続に失敗しました',
         description: 'ネットワーク接続を確認するか、ビデオモードを切り替えてください'
       },
       captureStatus: {

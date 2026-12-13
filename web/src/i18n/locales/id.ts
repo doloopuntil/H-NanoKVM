@@ -115,8 +115,8 @@ const id = {
       frameDetectTip:
         'Membandingkan frame dan menghentikan pengiriman video selama layar host jarak jauh tidak berubah',
       resetHdmi: 'Atur ulang HDMI',
-      webrtcConnectionFailed: {
-        title: 'Koneksi WebRTC gagal',
+      connectionFailed: {
+        title: 'Koneksi video gagal',
         description: 'Periksa koneksi jaringan atau ganti mode video'
       },
       captureStatus: {

@@ -115,8 +115,8 @@ const pl = {
       frameDetectTip:
         'Porównuje klatki i wstrzymuje wysyłanie wideo, dopóki ekran zdalnego hosta się nie zmienia',
       resetHdmi: 'Resetuj HDMI',
-      webrtcConnectionFailed: {
-        title: 'Połączenie WebRTC nie powiodło się',
+      connectionFailed: {
+        title: 'Połączenie wideo nie powiodło się',
         description: 'Sprawdź połączenie sieciowe lub zmień tryb wideo'
       },
       captureStatus: {

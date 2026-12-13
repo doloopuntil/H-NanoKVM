@@ -114,8 +114,8 @@ const vi = {
       frameDetectTip:
         'So sánh các khung hình và dừng gửi video khi màn hình máy chủ từ xa không thay đổi',
       resetHdmi: 'Đặt lại HDMI',
-      webrtcConnectionFailed: {
-        title: 'Kết nối WebRTC thất bại',
+      connectionFailed: {
+        title: 'Kết nối video thất bại',
         description: 'Kiểm tra kết nối mạng hoặc chuyển đổi chế độ video'
       },
       captureStatus: {

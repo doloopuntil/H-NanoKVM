@@ -112,8 +112,8 @@ const th = {
       frameDetectTip:
         'เปรียบเทียบเฟรมและหยุดส่งวิดีโอตราบใดที่หน้าจอของคอมพิวเตอร์ต้นทางไม่เปลี่ยนแปลง',
       resetHdmi: 'รีเช็ท HDMI',
-      webrtcConnectionFailed: {
-        title: 'การเชื่อมต่อ WebRTC ล้มเหลว',
+      connectionFailed: {
+        title: 'การเชื่อมต่อวิดีโอล้มเหลว',
         description: 'โปรดตรวจสอบการเชื่อมต่อเครือข่ายหรือสลับโหมดวิดีโอ'
       },
       captureStatus: {

@@ -114,8 +114,8 @@ const pt_br = {
       frameDetectTip:
         'Compara os quadros e interrompe o envio de vídeo enquanto a tela do host remoto não mudar',
       resetHdmi: 'Redefinir HDMI',
-      webrtcConnectionFailed: {
-        title: 'Falha na conexão WebRTC',
+      connectionFailed: {
+        title: 'Falha na conexão de vídeo',
         description: 'Verifique a conexão de rede ou alterne o modo de vídeo'
       },
       captureStatus: {
