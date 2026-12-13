@@ -28,7 +28,7 @@ import { useTranslation } from 'react-i18next';
 import semver from 'semver';
 
 import * as api from '@/api/application.ts';
-import { attempt } from '@/lib/feedback.ts';
+import { attempt, takeToastResults, type ToastResult } from '@/lib/feedback.ts';
 import * as ls from '@/lib/localstorage.ts';
 import { roleAtLeast } from '@/lib/role.ts';
 import { roleAtom } from '@/jotai/account.ts';
@@ -38,6 +38,7 @@ import { useIsTouchLayout } from '@/hooks/useResponsiveLayout.ts';
 import { Tailscale as TailscaleIcon } from '@/components/icons/tailscale';
 import { PageHeaderSlotContext } from '@/components/page-header-slot.ts';
 import { SettingsLoadGroup } from '@/components/settings-load-group.tsx';
+import { RESULT_SECONDS, SettingsResult } from '@/components/settings-result.tsx';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
 import { About } from './about';
@@ -78,6 +79,19 @@ export const Settings = () => {
   const closeRequest = useAtomValue(closeSettingsRequestAtom);
   const isModalOpenRef = useRef(false);
   isModalOpenRef.current = isModalOpen;
+  const [result, setResult] = useState<ToastResult | null>(null);
+
+  // the results of what happens in the window show in its result bar
+  useEffect(() => {
+    if (!isModalOpen) return;
+    return takeToastResults(setResult);
+  }, [isModalOpen]);
+
+  useEffect(() => {
+    if (!result || result.kind === 'error' || result.kind === 'warning') return;
+    const timer = setTimeout(() => setResult(null), RESULT_SECONDS * 1000);
+    return () => clearTimeout(timer);
+  }, [result]);
 
   const systemTab = (section: SystemSection, icon: ReactNode, title: string): Tab => ({
     id: `system.${section}`,
@@ -209,6 +223,7 @@ export const Settings = () => {
     }
 
     setCurrentTab(tab);
+    setResult(null);
 
     if (isUpdateAvailable && tab === 'system.updates') {
       setIsUpdateAvailable(false);
@@ -233,6 +248,7 @@ export const Settings = () => {
   function finishClose() {
     setIsKeyboardEnable(true);
     setIsModalOpen(false);
+    setResult(null);
     setCurrentTab('about');
     setSubmenuOpenCount((count) => Math.max(0, count - 1));
   }
@@ -438,6 +454,8 @@ export const Settings = () => {
                   </div>
                 </div>
               </ScrollArea>
+
+              {result && <SettingsResult result={result} onDismiss={() => setResult(null)} />}
             </div>
           </PageHeaderSlotContext.Provider>
         </div>

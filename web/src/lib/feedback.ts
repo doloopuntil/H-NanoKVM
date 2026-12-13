@@ -1,27 +1,51 @@
-import { message, Modal, notification, type ModalFuncProps } from 'antd';
+import { createElement } from 'react';
+import { message, Modal, type ModalFuncProps } from 'antd';
 import i18n from 'i18next';
 
-const ERROR_SECONDS = 5;
+const ERROR_SECONDS = 7;
 
-type CardOptions = { key?: string; description?: string };
+export type ToastKind = 'success' | 'info' | 'warning' | 'error';
+type ToastOptions = { key?: string; description?: string };
+export type ToastResult = ToastOptions & { kind: ToastKind; text: string };
 
-function card(type: 'error' | 'warning', content: string, options: CardOptions) {
-  notification[type]({
-    title: content,
-    description: options.description,
-    key: options.key,
-    duration: ERROR_SECONDS,
-    placement: 'topRight'
+let resultSink: ((result: ToastResult) => void) | undefined;
+
+// While the Settings window is open it takes the results in its result bar; see `toast`.
+export function takeToastResults(sink: (result: ToastResult) => void) {
+  resultSink = sink;
+  return () => {
+    if (resultSink === sink) resultSink = undefined;
+  };
+}
+
+function pill(kind: ToastKind, text: string, { key, description }: ToastOptions) {
+  message.open({
+    key,
+    type: kind,
+    duration: kind === 'error' || kind === 'warning' ? ERROR_SECONDS : undefined,
+    content: description
+      ? createElement(
+          'span',
+          { className: 'inline-flex flex-col text-left' },
+          text,
+          createElement('span', { className: 'text-sm text-neutral-400' }, description)
+        )
+      : text
   });
 }
 
-// Transient result of a user action. Failures and warnings are cards from the right so they
-// stand out; the rest are one-line messages at the top.
+function show(kind: ToastKind, text: string, options: ToastOptions) {
+  if (resultSink) resultSink({ kind, text, ...options });
+  else pill(kind, text, options);
+}
+
+// Transient result of a user action: a pill at the top, or the result bar of the Settings window
+// while that is open. Both carry the optional second line.
 export const toast = {
-  success: (content: string) => message.success(content),
-  info: (content: string) => message.info(content),
-  warning: (content: string, options: CardOptions = {}) => card('warning', content, options),
-  error: (content: string, options: CardOptions = {}) => card('error', content, options)
+  success: (content: string, options: ToastOptions = {}) => show('success', content, options),
+  info: (content: string, options: ToastOptions = {}) => show('info', content, options),
+  warning: (content: string, options: ToastOptions = {}) => show('warning', content, options),
+  error: (content: string, options: ToastOptions = {}) => show('error', content, options)
 };
 
 const LOAD_FAILED_KEY = 'load-failed';

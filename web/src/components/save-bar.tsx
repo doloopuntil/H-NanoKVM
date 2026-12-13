@@ -37,7 +37,7 @@ export const SaveBar = ({
 }: SaveBarProps) => (
   <div className="bg-settings-panel sticky bottom-0 z-10 flex min-w-0 flex-wrap items-center justify-end gap-3 border-t border-white/6 py-4 shadow-[0_-20px_20px_-20px_rgba(0,0,0,0.5)]">
     {statusText && (
-      <span className={`min-w-0 text-xs ${statusColors[statusKind || 'warning']}`}>
+      <span className={`min-w-0 text-sm ${statusColors[statusKind || 'warning']}`}>
         {statusText}
       </span>
     )}

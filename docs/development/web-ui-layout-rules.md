@@ -200,7 +200,12 @@ and the dialog and toast helpers in `web/src/lib/feedback.ts`.
     close icon at its top right, no button under the text. The caption stays one line.
 26. A control stays disabled until its own load has succeeded
     (`useSettingsLoad`), and every failed action is visible (`attempt()` and
-    `toast`).
+    `toast`). While the Settings window is open `toast` writes to its result bar
+    (`SettingsResult`, under the page and its `SaveBar`, 14px text, an icon, the detail on a
+    second line, a close button): a success clears after 4 seconds, a warning or failure stays
+    until the next result, a change of page or the close button. Anywhere else `toast` is a pill
+    at the top (`message`): red for a failure, held for 7 seconds. A `notification` card is only
+    for a state that persists, such as a lost video connection.
 
 ## Text
 
