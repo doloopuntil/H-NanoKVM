@@ -654,7 +654,7 @@ const es = {
             'Los certificados no se pueden solicitar hasta que el reloj del dispositivo esté sincronizado',
           blockedParanoid: "El modo de cortafuegos Paranoid bloquea los certificados de Tailscale y Let's Encrypt",
           tailscaleUnavailable:
-            'Tailscale no se está ejecutando, o los certificados HTTPS no están habilitados para la tailnet'
+            'No hay un certificado de Tailscale disponible porque Tailscale no se está ejecutando, o la tailnet no ha habilitado los certificados HTTPS'
         },
         dns: {
           title: 'DNS',

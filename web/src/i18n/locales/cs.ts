@@ -644,7 +644,7 @@ const cz = {
           blockedClock: 'Certifikáty nelze vyžádat, dokud nejsou synchronizovány hodiny zařízení',
           blockedParanoid: "Režim brány firewall Paranoid blokuje certifikáty Tailscale a Let's Encrypt",
           tailscaleUnavailable:
-            'Tailscale neběží, nebo nejsou pro tailnet povoleny certifikáty HTTPS'
+            'Certifikát Tailscale není k dispozici, protože Tailscale neběží, nebo tailnet nemá povoleny certifikáty HTTPS'
         },
         dns: {
           title: 'DNS',

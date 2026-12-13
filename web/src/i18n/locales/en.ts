@@ -639,7 +639,7 @@ const en = {
           blockedClock: 'Certificates cannot be requested until the device clock is synchronized',
           blockedParanoid: "Paranoid firewall mode blocks Tailscale and Let's Encrypt certificates",
           tailscaleUnavailable:
-            'Tailscale is not running, or HTTPS certificates are not enabled for the tailnet'
+            'A Tailscale certificate is unavailable because Tailscale is not running, or the tailnet has not enabled HTTPS certificates'
         },
         dns: {
           title: 'DNS',

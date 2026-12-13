@@ -659,7 +659,7 @@ const de = {
             'Zertifikate können erst angefordert werden, wenn die Gerätezeit synchronisiert ist',
           blockedParanoid: "Der Firewallmodus Paranoid blockiert Zertifikate von Tailscale und Let's Encrypt",
           tailscaleUnavailable:
-            'Tailscale läuft nicht, oder HTTPS-Zertifikate sind für das Tailnet nicht aktiviert'
+            'Ein Tailscale-Zertifikat ist nicht verfügbar, weil Tailscale nicht läuft oder das Tailnet keine HTTPS-Zertifikate aktiviert hat'
         },
         dns: {
           title: 'DNS',

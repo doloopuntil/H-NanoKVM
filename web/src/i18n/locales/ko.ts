@@ -634,7 +634,7 @@ const ko = {
           blockedClock: '장치 시계가 동기화될 때까지 인증서를 요청할 수 없습니다',
           blockedParanoid: "Paranoid 방화벽 모드는 Tailscale 및 Let's Encrypt 인증서를 차단합니다",
           tailscaleUnavailable:
-            'Tailscale이 실행 중이 아니거나 tailnet에서 HTTPS 인증서가 사용 설정되지 않았습니다'
+            'Tailscale이 실행 중이 아니거나 tailnet에서 HTTPS 인증서를 사용 설정하지 않아 Tailscale 인증서를 사용할 수 없습니다'
         },
         dns: {
           title: 'DNS',

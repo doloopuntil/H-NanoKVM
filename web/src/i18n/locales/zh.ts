@@ -609,7 +609,8 @@ const zh = {
           openOk: '打开',
           blockedClock: '设备时钟同步后才能申请证书',
           blockedParanoid: "Paranoid 防火墙模式会阻止 Tailscale 和 Let's Encrypt 证书",
-          tailscaleUnavailable: 'Tailscale 未运行，或 tailnet 未启用 HTTPS 证书'
+          tailscaleUnavailable:
+            'Tailscale 证书不可用，因为 Tailscale 未运行，或 tailnet 未启用 HTTPS 证书'
         },
         dns: {
           title: 'DNS',

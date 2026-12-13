@@ -219,10 +219,26 @@ export const Certificate = forwardRef<SystemActionHandle, CertificateProps>(
         canSave: hasPending && !hasInvalid && !isBusy && isReady,
         isBusy,
         statusText: hasPending ? (blockedReason ?? t('settings.system.unsaved')) : '',
-        statusKind: hasPending ? (blockedReason ? 'error' : 'warning') : '',
+        // Tailscale being unavailable is a state to know about, not an error
+        statusKind: !hasPending
+          ? ''
+          : !blockedReason
+            ? 'warning'
+            : blockedReason === tailscaleDownText
+              ? 'info'
+              : 'error',
         label: t('settings.system.saveChanges')
       });
-    }, [blockedReason, hasInvalid, hasPending, isBusy, isReady, onActionStateChange, t]);
+    }, [
+      blockedReason,
+      hasInvalid,
+      hasPending,
+      isBusy,
+      isReady,
+      onActionStateChange,
+      t,
+      tailscaleDownText
+    ]);
 
     useEffect(() => {
       onBlockedChange?.(info?.httpsEnabled ? blockerText : null);
@@ -274,11 +290,7 @@ export const Certificate = forwardRef<SystemActionHandle, CertificateProps>(
           label={
             <span className="flex items-center gap-2">
               {tailscaleDownText ? (
-                <LabelTip
-                  text={t('settings.network.certificate.title')}
-                  tip={tailscaleDownText}
-                  warning
-                />
+                <LabelTip text={t('settings.network.certificate.title')} tip={tailscaleDownText} />
               ) : (
                 t('settings.network.certificate.title')
               )}
@@ -296,6 +308,7 @@ export const Certificate = forwardRef<SystemActionHandle, CertificateProps>(
               : t('settings.network.certificate.desc')
           }
           error={draft.source === 'tailscale' ? (tailscaleDownText ?? undefined) : undefined}
+          errorKind="info"
           inline
         >
           <Select

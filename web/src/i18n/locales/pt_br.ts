@@ -650,7 +650,7 @@ const pt_br = {
             'Os certificados só podem ser solicitados depois que o relógio do dispositivo for sincronizado',
           blockedParanoid: "O modo de firewall Paranoid bloqueia os certificados do Tailscale e do Let's Encrypt",
           tailscaleUnavailable:
-            'O Tailscale não está em execução, ou os certificados HTTPS não estão ativados para a tailnet'
+            'Um certificado do Tailscale não está disponível porque o Tailscale não está em execução, ou a tailnet não ativou os certificados HTTPS'
         },
         dns: {
           title: 'DNS',

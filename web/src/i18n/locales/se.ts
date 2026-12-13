@@ -648,7 +648,7 @@ const se = {
           blockedClock: 'Certifikat kan inte begäras förrän enhetens klocka är synkroniserad',
           blockedParanoid: "Brandväggsläget Paranoid blockerar certifikat från Tailscale och Let's Encrypt",
           tailscaleUnavailable:
-            'Tailscale körs inte, eller så är HTTPS-certifikat inte aktiverade för tailnet'
+            'Ett Tailscale-certifikat är inte tillgängligt eftersom Tailscale inte körs, eller så har tailnet inte aktiverat HTTPS-certifikat'
         },
         dns: {
           title: 'DNS',

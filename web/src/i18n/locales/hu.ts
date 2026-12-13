@@ -655,7 +655,7 @@ const hu = {
           blockedClock: 'Tanúsítvány csak az eszköz órájának szinkronizálása után igényelhető',
           blockedParanoid: "A Paranoid tűzfalmód blokkolja a Tailscale és a Let's Encrypt tanúsítványait",
           tailscaleUnavailable:
-            'A Tailscale nem fut, vagy a HTTPS-tanúsítványok nincsenek engedélyezve a tailnethez'
+            'A Tailscale-tanúsítvány nem érhető el, mert a Tailscale nem fut, vagy a tailneten nincsenek engedélyezve a HTTPS-tanúsítványok'
         },
         dns: {
           title: 'DNS',

@@ -1,4 +1,4 @@
-export type SystemActionStatusKind = 'error' | 'success' | 'warning' | '';
+export type SystemActionStatusKind = 'error' | 'success' | 'warning' | 'info' | '';
 
 export type SystemActionState = {
   hasPending: boolean;

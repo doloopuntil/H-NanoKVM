@@ -648,7 +648,7 @@ const id = {
           blockedClock: 'Sertifikat tidak dapat diminta sampai jam perangkat disinkronkan',
           blockedParanoid: "Mode firewall Paranoid memblokir sertifikat Tailscale dan Let's Encrypt",
           tailscaleUnavailable:
-            'Tailscale tidak berjalan, atau sertifikat HTTPS tidak diaktifkan untuk tailnet'
+            'Sertifikat Tailscale tidak tersedia karena Tailscale tidak berjalan, atau tailnet belum mengaktifkan sertifikat HTTPS'
         },
         dns: {
           title: 'DNS',

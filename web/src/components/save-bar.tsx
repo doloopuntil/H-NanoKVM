@@ -2,7 +2,7 @@ import { Button } from 'antd';
 
 type SaveBarProps = {
   statusText?: string;
-  statusKind?: 'error' | 'warning' | 'success' | '';
+  statusKind?: 'error' | 'warning' | 'success' | 'info' | '';
   label: string;
   loading?: boolean;
   disabled?: boolean;
@@ -16,7 +16,8 @@ type SaveBarProps = {
 const statusColors = {
   error: 'text-red-400',
   success: 'text-green-400',
-  warning: 'text-yellow-400/80'
+  warning: 'text-yellow-400/80',
+  info: 'text-neutral-400'
 };
 
 // The bar that sticks to the bottom of a settings page while it has changes to save. It is as wide

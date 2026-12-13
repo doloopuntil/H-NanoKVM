@@ -640,7 +640,7 @@ const vi = {
           blockedClock: 'Không thể yêu cầu chứng chỉ cho đến khi đồng hồ thiết bị được đồng bộ',
           blockedParanoid: "Chế độ tường lửa Paranoid chặn chứng chỉ Tailscale và Let's Encrypt",
           tailscaleUnavailable:
-            'Tailscale không chạy, hoặc chứng chỉ HTTPS chưa được bật cho tailnet'
+            'Chứng chỉ Tailscale không khả dụng vì Tailscale không chạy, hoặc tailnet chưa bật chứng chỉ HTTPS'
         },
         dns: {
           title: 'DNS',

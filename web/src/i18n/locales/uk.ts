@@ -653,7 +653,7 @@ const uk = {
           blockedClock: 'Сертифікати не можна запитати, доки годинник пристрою не синхронізовано',
           blockedParanoid: "Режим брандмауера Paranoid блокує сертифікати Tailscale і Let's Encrypt",
           tailscaleUnavailable:
-            'Tailscale не запущено, або сертифікати HTTPS не ввімкнено для tailnet'
+            'Сертифікат Tailscale недоступний, тому що Tailscale не запущено або в tailnet не ввімкнено сертифікати HTTPS'
         },
         dns: {
           title: 'DNS',

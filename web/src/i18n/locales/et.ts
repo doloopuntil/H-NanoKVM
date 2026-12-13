@@ -638,7 +638,7 @@ const et = {
           blockedClock: 'Sertifikaate ei saa taotleda enne, kui seadme kell on sünkroonitud',
           blockedParanoid: "Tulemüüri režiim Paranoid blokeerib Tailscale'i ja Let's Encrypti sertifikaadid",
           tailscaleUnavailable:
-            'Tailscale ei tööta või HTTPS-sertifikaadid pole tailneti jaoks lubatud'
+            "Tailscale'i sertifikaat pole saadaval, sest Tailscale ei tööta või tailnetis pole HTTPS-sertifikaadid lubatud"
         },
         dns: {
           title: 'DNS',

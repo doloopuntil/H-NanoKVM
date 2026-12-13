@@ -651,7 +651,7 @@ const fi = {
           blockedClock: 'Varmenteita ei voi pyytää ennen kuin laitteen kello on synkronoitu',
           blockedParanoid: "Paranoid-palomuuritila estää Tailscalen ja Let's Encryptin varmenteet",
           tailscaleUnavailable:
-            'Tailscale ei ole käynnissä, tai HTTPS-varmenteet eivät ole käytössä tailnetissä'
+            'Tailscale-varmenne ei ole saatavilla, koska Tailscale ei ole käynnissä tai tailnetissä ei ole otettu HTTPS-varmenteita käyttöön'
         },
         dns: {
           title: 'DNS',

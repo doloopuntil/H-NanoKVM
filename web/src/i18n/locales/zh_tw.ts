@@ -611,7 +611,8 @@ const zh_tw = {
           openOk: '開啟',
           blockedClock: '裝置時鐘同步後才能申請憑證',
           blockedParanoid: "Paranoid 防火牆模式會封鎖 Tailscale 與 Let's Encrypt 憑證",
-          tailscaleUnavailable: 'Tailscale 未執行，或 tailnet 未啟用 HTTPS 憑證'
+          tailscaleUnavailable:
+            'Tailscale 憑證無法使用，因為 Tailscale 未執行，或 tailnet 未啟用 HTTPS 憑證'
         },
         dns: {
           title: 'DNS',

@@ -647,7 +647,7 @@ const nb = {
           blockedClock: 'Sertifikater kan ikke ber om før enhetens klokke er synkronisert',
           blockedParanoid: "Brannmurmodusen Paranoid blokkerer sertifikater fra Tailscale og Let's Encrypt",
           tailscaleUnavailable:
-            'Tailscale kjører ikke, eller HTTPS-sertifikater er ikke aktivert for tailnettet'
+            'Et Tailscale-sertifikat er utilgjengelig fordi Tailscale ikke kjører, eller tailnettet ikke har aktivert HTTPS-sertifikater'
         },
         dns: {
           title: 'DNS',

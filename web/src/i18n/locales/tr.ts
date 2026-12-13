@@ -645,7 +645,7 @@ const tr = {
           blockedClock: 'Cihazın saati eşitlenene kadar sertifika istenemez',
           blockedParanoid: "Paranoid güvenlik duvarı modu Tailscale ve Let's Encrypt sertifikalarını engeller",
           tailscaleUnavailable:
-            'Tailscale çalışmıyor veya tailnet için HTTPS sertifikaları etkin değil'
+            'Tailscale sertifikası kullanılamıyor çünkü Tailscale çalışmıyor veya tailnet HTTPS sertifikalarını etkinleştirmedi'
         },
         dns: {
           title: 'DNS',

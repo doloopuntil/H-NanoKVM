@@ -73,6 +73,7 @@ export const SettingRow = ({
   label,
   description,
   error,
+  errorKind = 'error',
   isSwitch = false,
   inline = false,
   children
@@ -80,6 +81,8 @@ export const SettingRow = ({
   label: ReactNode;
   description?: ReactNode;
   error?: string;
+  // grey for a state to know about that is no fault
+  errorKind?: 'error' | 'info';
   isSwitch?: boolean;
   // keeps a narrow control on the label's row on a phone instead of under it
   inline?: boolean;
@@ -103,7 +106,11 @@ export const SettingRow = ({
     >
       {children}
       {error && (
-        <div className="mt-1 w-0 min-w-full text-xs text-red-400 sm:w-auto sm:max-w-72 sm:min-w-0 sm:text-right">
+        <div
+          className={`mt-1 w-0 min-w-full text-xs sm:w-auto sm:max-w-72 sm:min-w-0 sm:text-right ${
+            errorKind === 'info' ? 'text-neutral-400' : 'text-red-400'
+          }`}
+        >
           {error}
         </div>
       )}

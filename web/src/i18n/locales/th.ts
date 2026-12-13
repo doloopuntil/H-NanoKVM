@@ -632,7 +632,7 @@ const th = {
           blockedClock: 'ไม่สามารถขอใบรับรองได้จนกว่านาฬิกาของอุปกรณ์จะซิงโครไนซ์',
           blockedParanoid: "โหมดไฟร์วอลล์ Paranoid บล็อกใบรับรองของ Tailscale และ Let's Encrypt",
           tailscaleUnavailable:
-            'Tailscale ไม่ได้ทำงาน หรือยังไม่ได้เปิดใช้ใบรับรอง HTTPS สำหรับ tailnet'
+            'ใบรับรอง Tailscale ใช้งานไม่ได้ เพราะ Tailscale ไม่ได้ทำงาน หรือ tailnet ยังไม่ได้เปิดใช้ใบรับรอง HTTPS'
         },
         dns: {
           title: 'DNS',

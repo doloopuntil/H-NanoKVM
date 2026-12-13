@@ -646,7 +646,7 @@ const da = {
           blockedClock: 'Certifikater kan ikke anmodes, før enhedens ur er synkroniseret',
           blockedParanoid: "Firewalltilstanden Paranoid blokerer certifikater fra Tailscale og Let's Encrypt",
           tailscaleUnavailable:
-            'Tailscale kører ikke, eller HTTPS-certifikater er ikke aktiveret for tailnettet'
+            'Et Tailscale-certifikat er utilgængeligt, fordi Tailscale ikke kører, eller tailnettet ikke har aktiveret HTTPS-certifikater'
         },
         dns: {
           title: 'DNS',

@@ -649,7 +649,7 @@ const ja = {
           blockedClock: 'デバイスの時計が同期されるまで証明書は要求できません',
           blockedParanoid: "ParanoidファイアウォールモードではTailscaleとLet's Encryptの証明書がブロックされます",
           tailscaleUnavailable:
-            'Tailscale が実行されていないか、tailnet で HTTPS 証明書が有効になっていません'
+            'Tailscale が実行されていないか、tailnet で HTTPS 証明書が有効になっていないため、Tailscale の証明書を利用できません'
         },
         dns: {
           title: 'DNS',

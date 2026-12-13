@@ -657,7 +657,7 @@ const nl = {
             'Certificaten kunnen pas worden aangevraagd wanneer de klok van het apparaat is gesynchroniseerd',
           blockedParanoid: "Firewallmodus Paranoid blokkeert certificaten van Tailscale en Let's Encrypt",
           tailscaleUnavailable:
-            'Tailscale draait niet, of HTTPS-certificaten zijn niet ingeschakeld voor het tailnet'
+            'Een Tailscale-certificaat is niet beschikbaar omdat Tailscale niet draait, of het tailnet geen HTTPS-certificaten heeft ingeschakeld'
         },
         dns: {
           title: 'DNS',

@@ -657,7 +657,7 @@ const fr = {
             "Les certificats ne peuvent être demandés qu'une fois l'horloge de l'appareil synchronisée",
           blockedParanoid: "Le mode de pare-feu Paranoid bloque les certificats Tailscale et Let's Encrypt",
           tailscaleUnavailable:
-            "Tailscale n'est pas en cours d'exécution, ou les certificats HTTPS ne sont pas activés pour le tailnet"
+            "Un certificat Tailscale n'est pas disponible, car Tailscale n'est pas en cours d'exécution, ou le tailnet n'a pas activé les certificats HTTPS"
         },
         dns: {
           title: 'DNS',

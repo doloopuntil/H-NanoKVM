@@ -650,7 +650,7 @@ const ca = {
             'Els certificats no es poden sol·licitar fins que el rellotge del dispositiu estigui sincronitzat',
           blockedParanoid: "El mode de tallafoc Paranoid bloqueja els certificats de Tailscale i Let's Encrypt",
           tailscaleUnavailable:
-            "Tailscale no s'està executant, o els certificats HTTPS no estan activats per a la tailnet"
+            "Un certificat de Tailscale no està disponible perquè Tailscale no s'està executant, o la tailnet no ha activat els certificats HTTPS"
         },
         dns: {
           title: 'DNS',

@@ -650,7 +650,7 @@ const pl = {
           blockedClock: 'Certyfikaty można żądać dopiero po zsynchronizowaniu zegara urządzenia',
           blockedParanoid: "Tryb zapory Paranoid blokuje certyfikaty Tailscale i Let's Encrypt",
           tailscaleUnavailable:
-            'Tailscale nie działa albo certyfikaty HTTPS nie są włączone dla tailnetu'
+            'Certyfikat Tailscale jest niedostępny, ponieważ Tailscale nie działa albo tailnet nie włączył certyfikatów HTTPS'
         },
         dns: {
           title: 'DNS',

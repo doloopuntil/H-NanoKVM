@@ -651,7 +651,7 @@ const ru = {
           blockedClock: 'Сертификаты нельзя запросить, пока часы устройства не синхронизированы',
           blockedParanoid: "Режим брандмауэра Paranoid блокирует сертификаты Tailscale и Let's Encrypt",
           tailscaleUnavailable:
-            'Tailscale не запущен, или сертификаты HTTPS не включены для tailnet'
+            'Сертификат Tailscale недоступен, потому что Tailscale не запущен или в tailnet не включены сертификаты HTTPS'
         },
         dns: {
           title: 'DNS',
