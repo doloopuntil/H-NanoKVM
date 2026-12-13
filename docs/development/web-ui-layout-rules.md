@@ -138,8 +138,10 @@ and the dialog and toast helpers in `web/src/lib/feedback.ts`.
     confirmation. Its OK button names what it does: Save for a key or a setting
     (the common Save), Join for the Wi-Fi password. Its title names the task,
     and it has the common Cancel. The Wi-Fi connect dialog is the model.
-20. Unsaved changes show in the sticky `SaveBar` at the bottom, never in the
-    page header. The bar is as wide as the content, in the panel colour
+20. Unsaved changes show in the `SaveBar` at the bottom, never in the
+    page header. The bar is anchored under the scroll area (`PageFooterSlotContext`, as
+    the page header is above it), so a page ends above it with its usual padding. It is as
+    wide as the content, in the panel colour
     (`bg-settings-panel`) like the page header, with a hairline above it and a
     shadow that pushes up from there, with the same negative spread as the
     header's.

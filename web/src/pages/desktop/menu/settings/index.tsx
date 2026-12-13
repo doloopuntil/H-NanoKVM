@@ -36,7 +36,7 @@ import { isKeyboardEnableAtom } from '@/jotai/keyboard.ts';
 import { closeSettingsRequestAtom, submenuOpenCountAtom } from '@/jotai/settings.ts';
 import { useIsTouchLayout } from '@/hooks/useResponsiveLayout.ts';
 import { Tailscale as TailscaleIcon } from '@/components/icons/tailscale';
-import { PageHeaderSlotContext } from '@/components/page-header-slot.ts';
+import { PageFooterSlotContext, PageHeaderSlotContext } from '@/components/page-header-slot.ts';
 import { SettingsLoadGroup } from '@/components/settings-load-group.tsx';
 import { RESULT_SECONDS, SettingsResult } from '@/components/settings-result.tsx';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -71,7 +71,10 @@ export const Settings = () => {
   const [openGroups, setOpenGroups] = useState<string[]>([]);
   const scrollViewportRef = useRef<HTMLDivElement>(null);
   const [headerSlot, setHeaderSlot] = useState<HTMLDivElement | null>(null);
+  const [footerSlot, setFooterSlot] = useState<HTMLDivElement | null>(null);
   const isTouchLayout = useIsTouchLayout();
+  // the page column's side padding; the right one includes the scrollbar's
+  const footerPadding = isTouchLayout ? 'px-4' : 'pr-7.5 pl-6';
 
   const [isUpdateAvailable, setIsUpdateAvailable] = useState(false);
   const setIsKeyboardEnable = useSetAtom(isKeyboardEnableAtom);
@@ -422,41 +425,52 @@ export const Settings = () => {
           </div>
 
           <PageHeaderSlotContext.Provider value={headerSlot}>
-            <div
-              className={clsx(
-                'bg-settings-panel flex w-full max-w-full min-w-0 flex-col',
-                isTouchLayout ? 'min-h-0 flex-1 rounded-none' : 'h-full rounded-r-lg'
-              )}
-            >
-              {/* the page header, outside the scroll area; the right padding is the scrollbar's */}
-              {!isTouchLayout && <div ref={setHeaderSlot} className="shrink-0 pt-10 pr-7.5 pl-6" />}
-
-              <ScrollArea
-                viewportRef={scrollViewportRef}
+            <PageFooterSlotContext.Provider value={footerSlot}>
+              <div
                 className={clsx(
-                  'min-h-0 w-full max-w-full flex-1 overflow-x-hidden overscroll-x-none',
-                  isTouchLayout ? 'px-4' : '[scrollbar-gutter:stable] px-6'
+                  'bg-settings-panel flex w-full max-w-full min-w-0 flex-col',
+                  isTouchLayout ? 'min-h-0 flex-1 rounded-none' : 'h-full rounded-r-lg'
                 )}
               >
-                <div className="flex min-h-full w-full min-w-0 justify-center">
-                  <div
-                    className={clsx(
-                      'min-w-0',
-                      isTouchLayout ? 'w-full max-w-full' : 'w-full max-w-2xl',
-                      isTouchLayout
-                        ? 'pt-4 pb-[calc(env(safe-area-inset-bottom)+1rem)]'
-                        : 'pt-8 pb-10'
-                    )}
-                  >
-                    <SettingsLoadGroup key={currentTab} slot>
-                      {pages.find((tab) => tab.id === currentTab)?.component}
-                    </SettingsLoadGroup>
-                  </div>
-                </div>
-              </ScrollArea>
+                {/* the page header, outside the scroll area; the right padding is the scrollbar's */}
+                {!isTouchLayout && (
+                  <div ref={setHeaderSlot} className="shrink-0 pt-10 pr-7.5 pl-6" />
+                )}
 
-              {result && <SettingsResult result={result} onDismiss={() => setResult(null)} />}
-            </div>
+                <ScrollArea
+                  viewportRef={scrollViewportRef}
+                  className={clsx(
+                    'min-h-0 w-full max-w-full flex-1 overflow-x-hidden overscroll-x-none',
+                    isTouchLayout ? 'px-4' : '[scrollbar-gutter:stable] px-6'
+                  )}
+                >
+                  <div className="flex min-h-full w-full min-w-0 justify-center">
+                    <div
+                      className={clsx(
+                        'min-w-0',
+                        isTouchLayout ? 'w-full max-w-full' : 'w-full max-w-2xl',
+                        isTouchLayout
+                          ? 'pt-4 pb-[calc(env(safe-area-inset-bottom)+1rem)]'
+                          : 'pt-8 pb-10'
+                      )}
+                    >
+                      <SettingsLoadGroup key={currentTab} slot>
+                        {pages.find((tab) => tab.id === currentTab)?.component}
+                      </SettingsLoadGroup>
+                    </div>
+                  </div>
+                </ScrollArea>
+
+                {/* the SaveBar of the page, outside the scroll area */}
+                <div ref={setFooterSlot} className={clsx('shrink-0 empty:hidden', footerPadding)} />
+
+                {result && (
+                  <div className={clsx('shrink-0', footerPadding)}>
+                    <SettingsResult result={result} onDismiss={() => setResult(null)} />
+                  </div>
+                )}
+              </div>
+            </PageFooterSlotContext.Provider>
           </PageHeaderSlotContext.Provider>
         </div>
       </Modal>
