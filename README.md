@@ -7,7 +7,7 @@
   </picture>
 </p>
 
-H-NanoKVM (Hardened NanoKVM) is a security-focused firmware for the
+H-NanoKVM is a security-focused firmware for the
 [Sipeed NanoKVM](https://github.com/sipeed/NanoKVM) (Cube Lite, Cube Full and
 PCIe, all SG2002 based). It keeps the NanoKVM hardware support, the native video
 pipeline and the familiar web UI, and replaces the rest: a Rust web server
