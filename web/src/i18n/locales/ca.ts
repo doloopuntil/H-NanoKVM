@@ -475,7 +475,7 @@ const ca = {
           tip: "Definiu una contrasenya segura a Usuari > Perfil > Contrasenya abans d'activar aquesta opció"
         },
         sshKeys: {
-          section: 'Claus SSH',
+          section: 'Shell segur',
           passwordLogin: 'Inici de sessió amb contrasenya',
           on: 'Activat',
           off: 'Desactivat',
@@ -484,6 +484,7 @@ const ca = {
           passwordLoginOffDesc:
             "Desactivat mentre hi hagi una clau SSH registrada o l'autenticació de dos factors estigui activa, de manera que SSH només accepta claus",
           unnamed: 'Clau sense nom',
+          keyFor: 'Clau per a {{label}}',
           options: 'Opcions',
           removeConfirm: 'Voleu treure aquesta clau?',
           add: 'Clau pública',
@@ -579,7 +580,7 @@ const ca = {
           joinBtn: 'Connecta'
         },
         tls: {
-          description: 'Serveix la interfície per HTTPS',
+          description: 'Serveix la interfície web per HTTPS',
           tip: 'HTTPS pot afegir latència, sobretot en el mode de vídeo MJPEG',
           restartTitle: 'Vols reiniciar el servidor?',
           restartDesc:
@@ -598,8 +599,7 @@ const ca = {
           certReverted: 'El certificat anterior ha tornat'
         },
         trustedProxies: {
-          section: 'Servidor intermediari invers',
-          title: 'Servidors intermediaris de confiança',
+          title: 'Servidors intermediaris inversos de confiança',
           description:
             "Servidors intermediaris inversos en què el dispositiu confia per informar de l'adreça i el protocol del client",
           tip: "Un servidor intermediari de la llista decideix quina adreça de client registren el límit d'inici de sessió i el registre, així que només hi poseu servidors intermediaris que controleu",

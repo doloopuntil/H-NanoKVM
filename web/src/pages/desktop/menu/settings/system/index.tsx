@@ -134,14 +134,8 @@ export const System = ({ section, setIsLocked }: SystemProps) => {
                 <Alert type="warning" showIcon title={t('settings.device.sshKeys.lockout')} />
               )}
 
-              <SettingSection title={t('settings.device.sections.connectivity')}>
-                <Ssh />
-                <Mdns />
-              </SettingSection>
-
-              <SectionDivider />
-
               <SettingSection title={t('settings.device.sshKeys.section')}>
+                <Ssh />
                 <SshKeys onLockoutChange={setSshLockout} />
               </SettingSection>
 
@@ -158,7 +152,8 @@ export const System = ({ section, setIsLocked }: SystemProps) => {
 
               <SectionDivider />
 
-              <SettingSection title={t('settings.network.trustedProxies.section')}>
+              <SettingSection title={t('settings.device.sections.connectivity')}>
+                <Mdns />
                 <TrustedProxies />
               </SettingSection>
             </div>

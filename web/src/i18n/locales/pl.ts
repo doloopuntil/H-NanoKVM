@@ -479,7 +479,7 @@ const pl = {
           tip: 'Przed włączeniem tej opcji ustaw silne hasło w Użytkownik > Profil > Hasło'
         },
         sshKeys: {
-          section: 'Klucze SSH',
+          section: 'Bezpieczna powłoka',
           passwordLogin: 'Logowanie hasłem',
           on: 'Włączone',
           off: 'Wyłączone',
@@ -488,6 +488,7 @@ const pl = {
           passwordLoginOffDesc:
             'Wyłączone, dopóki zarejestrowany jest klucz SSH lub uwierzytelnianie dwuskładnikowe jest włączone, więc SSH przyjmuje tylko klucze',
           unnamed: 'Klucz bez nazwy',
+          keyFor: 'Klucz dla {{label}}',
           options: 'Opcje',
           removeConfirm: 'Usunąć ten klucz?',
           add: 'Klucz publiczny',
@@ -580,7 +581,7 @@ const pl = {
           joinBtn: 'Połącz'
         },
         tls: {
-          description: 'Udostępniaj interfejs przez HTTPS',
+          description: 'Udostępniaj interfejs WWW przez HTTPS',
           tip: 'HTTPS może zwiększyć opóźnienie, zwłaszcza w trybie wideo MJPEG',
           restartTitle: 'Uruchomić serwer ponownie?',
           restartDesc:
@@ -599,8 +600,7 @@ const pl = {
           certReverted: 'Poprzedni certyfikat wrócił'
         },
         trustedProxies: {
-          section: 'Odwrotny serwer proxy',
-          title: 'Zaufane serwery proxy',
+          title: 'Zaufane odwrotne serwery proxy',
           description:
             'Odwrotne serwery proxy, którym urządzenie ufa w podawaniu adresu i protokołu klienta',
           tip: 'Wymieniony serwer proxy decyduje, jaki adres klienta zapisują limit logowania i dziennik, więc wpisuj tylko serwery proxy, które kontrolujesz',

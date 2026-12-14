@@ -481,7 +481,7 @@ const fr = {
           tip: "Définissez un mot de passe fort dans Utilisateur > Profil > Mot de passe avant d'activer cette option"
         },
         sshKeys: {
-          section: 'Clés SSH',
+          section: 'Shell sécurisé',
           passwordLogin: 'Connexion par mot de passe',
           on: 'Activée',
           off: 'Désactivée',
@@ -490,6 +490,7 @@ const fr = {
           passwordLoginOffDesc:
             "Désactivée tant qu'une clé SSH est enregistrée ou que l'authentification à deux facteurs est activée, SSH n'accepte alors que des clés",
           unnamed: 'Clé sans nom',
+          keyFor: 'Clé pour {{label}}',
           options: 'Options',
           removeConfirm: 'Retirer cette clé?',
           add: 'Clé publique',
@@ -586,7 +587,7 @@ const fr = {
           joinBtn: 'Rejoindre'
         },
         tls: {
-          description: "Servir l'interface en HTTPS",
+          description: "Servir l'interface web en HTTPS",
           tip: 'HTTPS peut augmenter la latence, surtout en mode vidéo MJPEG',
           restartTitle: 'Redémarrer le serveur?',
           restartDesc:
@@ -605,8 +606,7 @@ const fr = {
           certReverted: 'Le certificat précédent est de retour'
         },
         trustedProxies: {
-          section: 'Proxy inverse',
-          title: 'Proxys de confiance',
+          title: 'Proxys inverses de confiance',
           description:
             "Proxys inverses auxquels l'appareil fait confiance pour indiquer l'adresse et le protocole du client",
           tip: 'Un proxy listé décide quelle adresse client la limite de connexion et le journal enregistrent, ne listez donc que des proxys que vous contrôlez',

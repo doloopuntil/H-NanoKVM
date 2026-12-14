@@ -479,7 +479,7 @@ const es = {
           tip: 'Establezca una contraseña segura en Usuario > Perfil > Contraseña antes de activar esta opción'
         },
         sshKeys: {
-          section: 'Claves SSH',
+          section: 'Shell seguro',
           passwordLogin: 'Inicio de sesión con contraseña',
           on: 'Activado',
           off: 'Desactivado',
@@ -488,6 +488,7 @@ const es = {
           passwordLoginOffDesc:
             'Desactivado mientras haya una clave SSH registrada o la autenticación en dos pasos esté activada, así que SSH solo acepta claves',
           unnamed: 'Clave sin nombre',
+          keyFor: 'Clave para {{label}}',
           options: 'Opciones',
           removeConfirm: '¿Quitar esta clave?',
           add: 'Clave pública',
@@ -583,7 +584,7 @@ const es = {
           joinBtn: 'Unirse'
         },
         tls: {
-          description: 'Servir la interfaz por HTTPS',
+          description: 'Servir la interfaz web por HTTPS',
           tip: 'HTTPS puede aumentar la latencia, sobre todo en el modo de vídeo MJPEG',
           restartTitle: '¿Reiniciar el servidor?',
           restartDesc:
@@ -602,8 +603,7 @@ const es = {
           certReverted: 'El certificado anterior ha vuelto'
         },
         trustedProxies: {
-          section: 'Proxy inverso',
-          title: 'Proxies de confianza',
+          title: 'Proxies inversos de confianza',
           description:
             'Proxies inversos en los que el dispositivo confía para informar de la dirección y el protocolo del cliente',
           tip: 'Un proxy de la lista decide qué dirección de cliente registran el límite de inicios de sesión y el registro, así que incluya solo proxies que controle',

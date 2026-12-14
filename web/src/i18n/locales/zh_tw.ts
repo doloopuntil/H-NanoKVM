@@ -451,13 +451,14 @@ const zh_tw = {
           tip: '啟用此選項前，請先在「使用者 > 個人資料 > 密碼」中設定強密碼'
         },
         sshKeys: {
-          section: 'SSH 金鑰',
+          section: '安全殼層',
           passwordLogin: '密碼登入',
           on: '開',
           off: '關',
           passwordLoginOnDesc: '登記了 SSH 金鑰或開啟兩步驟驗證後會關閉',
           passwordLoginOffDesc: '已登記 SSH 金鑰或兩步驟驗證開啟期間關閉，SSH 只接受金鑰',
           unnamed: '未命名金鑰',
+          keyFor: '{{label}} 的金鑰',
           options: '選項',
           removeConfirm: '移除此金鑰？',
           add: '公開金鑰',
@@ -547,7 +548,7 @@ const zh_tw = {
           joinBtn: '加入'
         },
         tls: {
-          description: '透過 HTTPS 提供介面',
+          description: '透過 HTTPS 提供網頁介面',
           tip: 'HTTPS 可能增加延遲，尤其是在 MJPEG 影片模式下',
           restartTitle: '重新啟動伺服器？',
           restartDesc: '通訊協定變更會重新啟動伺服器。瀏覽器將在 {{seconds}} 秒後切換到新位址：',
@@ -563,8 +564,7 @@ const zh_tw = {
           certReverted: '已恢復先前的憑證'
         },
         trustedProxies: {
-          section: '反向代理',
-          title: '信任的代理',
+          title: '信任的反向代理',
           description: '裝置信任其回報用戶端位址與通訊協定的反向代理',
           tip: '清單中的代理伺服器決定登入限制與記錄所採用的用戶端位址，因此只列出您自己控制的代理伺服器',
           none: '無',

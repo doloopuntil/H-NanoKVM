@@ -469,7 +469,7 @@ const en = {
           tip: 'Set a strong password in User > Profile > Password before enabling this option'
         },
         sshKeys: {
-          section: 'SSH keys',
+          section: 'Secure shell',
           passwordLogin: 'Password login',
           on: 'On',
           off: 'Off',
@@ -477,6 +477,7 @@ const en = {
           passwordLoginOffDesc:
             'Off while an SSH key is registered or two-factor auth is on, so SSH accepts keys only',
           unnamed: 'Unnamed key',
+          keyFor: 'Key for {{label}}',
           options: 'Options',
           removeConfirm: 'Remove this key?',
           add: 'Public key',
@@ -508,7 +509,7 @@ const en = {
           description: 'Require login again after this long without activity'
         },
         mdns: {
-          description: 'Lets you reach this device by its .local name',
+          description: 'Reach this device by its .local name',
           tip:
             "Not needed if you connect by IP address or the network's DNS already resolves its hostname"
         },
@@ -569,7 +570,7 @@ const en = {
           joinBtn: 'Join'
         },
         tls: {
-          description: 'Serve the interface over HTTPS',
+          description: 'Serve the web interface over HTTPS',
           tip: 'HTTPS can add latency, especially in MJPEG video mode',
           restartTitle: 'Restart the server?',
           restartDesc:
@@ -588,8 +589,7 @@ const en = {
           certReverted: 'The previous certificate is back'
         },
         trustedProxies: {
-          section: 'Reverse proxy',
-          title: 'Trusted proxies',
+          title: 'Trusted reverse proxies',
           description:
             'Reverse proxies that the device trusts to report the client address and protocol',
           tip: 'A listed proxy decides which client address the login limit and the log record, so list only proxies you control',

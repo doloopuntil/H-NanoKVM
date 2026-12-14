@@ -472,7 +472,7 @@ const cz = {
           tip: 'Před zapnutím této možnosti nastavte silné heslo v Uživatel > Profil > Heslo'
         },
         sshKeys: {
-          section: 'Klíče SSH',
+          section: 'Zabezpečený shell',
           passwordLogin: 'Přihlášení heslem',
           on: 'Zapnuto',
           off: 'Vypnuto',
@@ -481,6 +481,7 @@ const cz = {
           passwordLoginOffDesc:
             'Vypnuto, dokud je zaregistrován klíč SSH nebo je zapnuté dvoufázové ověření, takže SSH přijímá jen klíče',
           unnamed: 'Klíč bez názvu',
+          keyFor: 'Klíč pro {{label}}',
           options: 'Volby',
           removeConfirm: 'Odebrat tento klíč?',
           add: 'Veřejný klíč',
@@ -574,7 +575,7 @@ const cz = {
           joinBtn: 'Připojit'
         },
         tls: {
-          description: 'Poskytovat rozhraní přes HTTPS',
+          description: 'Poskytovat webové rozhraní přes HTTPS',
           tip: 'HTTPS může zvýšit latenci, zejména v režimu videa MJPEG',
           restartTitle: 'Restartovat server?',
           restartDesc:
@@ -593,8 +594,7 @@ const cz = {
           certReverted: 'Předchozí certifikát je zpět'
         },
         trustedProxies: {
-          section: 'Reverzní proxy server',
-          title: 'Důvěryhodné proxy servery',
+          title: 'Důvěryhodné reverzní proxy servery',
           description:
             'Reverzní proxy servery, kterým zařízení věří, že hlásí adresu a protokol klienta',
           tip: 'Uvedený proxy server určuje, kterou adresu klienta zaznamená omezení přihlášení a protokol, proto uvádějte jen proxy servery, které sami spravujete',

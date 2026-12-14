@@ -476,7 +476,7 @@ const nb = {
           tip: 'Angi et sterkt passord under Bruker > Profil > Passord før du slår på dette alternativet'
         },
         sshKeys: {
-          section: 'SSH-nøkler',
+          section: 'Sikkert skall',
           passwordLogin: 'Pålogging med passord',
           on: 'På',
           off: 'Av',
@@ -485,6 +485,7 @@ const nb = {
           passwordLoginOffDesc:
             'Av mens en SSH-nøkkel er registrert eller tofaktorautentisering er på, så SSH godtar bare nøkler',
           unnamed: 'Nøkkel uten navn',
+          keyFor: 'Nøkkel for {{label}}',
           options: 'Alternativer',
           removeConfirm: 'Fjerne denne nøkkelen?',
           add: 'Offentlig nøkkel',
@@ -578,7 +579,7 @@ const nb = {
           joinBtn: 'Koble til'
         },
         tls: {
-          description: 'Server grensesnittet over HTTPS',
+          description: 'Server nettgrensesnittet over HTTPS',
           tip: 'HTTPS kan øke ventetiden, spesielt i MJPEG-videomodus',
           restartTitle: 'Starte serveren på nytt?',
           restartDesc:
@@ -597,8 +598,7 @@ const nb = {
           certReverted: 'Det forrige sertifikatet er tilbake'
         },
         trustedProxies: {
-          section: 'Omvendt proxy',
-          title: 'Klarerte proxyer',
+          title: 'Klarerte omvendte proxyer',
           description: 'Omvendte proxyer som enheten stoler på for klientens adresse og protokoll',
           tip: 'En oppført proxy bestemmer hvilken klientadresse innloggingsgrensen og loggen registrerer, så oppfør bare proxyer du selv kontrollerer',
           none: 'Ingen',

@@ -469,7 +469,7 @@ const vi = {
           tip: 'Hãy đặt mật khẩu mạnh trong Người dùng > Hồ sơ > Mật khẩu trước khi bật tùy chọn này'
         },
         sshKeys: {
-          section: 'Khóa SSH',
+          section: 'Shell bảo mật',
           passwordLogin: 'Đăng nhập bằng mật khẩu',
           on: 'Bật',
           off: 'Tắt',
@@ -477,6 +477,7 @@ const vi = {
           passwordLoginOffDesc:
             'Tắt khi đã đăng ký khóa SSH hoặc xác thực hai yếu tố được bật, nên SSH chỉ nhận khóa',
           unnamed: 'Khóa chưa đặt tên',
+          keyFor: 'Khóa cho {{label}}',
           options: 'Tùy chọn',
           removeConfirm: 'Gỡ bỏ khóa này?',
           add: 'Khóa công khai',
@@ -571,7 +572,7 @@ const vi = {
           joinBtn: 'Tham gia'
         },
         tls: {
-          description: 'Phục vụ giao diện qua HTTPS',
+          description: 'Phục vụ giao diện web qua HTTPS',
           tip: 'HTTPS có thể làm tăng độ trễ, đặc biệt ở chế độ video MJPEG',
           restartTitle: 'Khởi động lại máy chủ?',
           restartDesc:
@@ -590,8 +591,7 @@ const vi = {
           certReverted: 'Chứng chỉ trước đã được khôi phục'
         },
         trustedProxies: {
-          section: 'Proxy ngược',
-          title: 'Proxy tin cậy',
+          title: 'Proxy ngược tin cậy',
           description: 'Proxy ngược mà thiết bị tin cậy để báo địa chỉ và giao thức của máy khách',
           tip: 'Proxy trong danh sách quyết định địa chỉ máy khách nào được giới hạn đăng nhập và nhật ký ghi lại, vì vậy chỉ liệt kê các proxy do bạn kiểm soát',
           none: 'Không có',

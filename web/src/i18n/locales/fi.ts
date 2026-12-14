@@ -479,7 +479,7 @@ const fi = {
           tip: 'Aseta vahva salasana kohdassa Käyttäjä > Profiili > Salasana ennen tämän asetuksen käyttöönottoa'
         },
         sshKeys: {
-          section: 'SSH-avaimet',
+          section: 'Suojattu komentotulkki',
           passwordLogin: 'Kirjautuminen salasanalla',
           on: 'Päällä',
           off: 'Pois',
@@ -488,6 +488,7 @@ const fi = {
           passwordLoginOffDesc:
             'Pois, kun SSH-avain on lisätty tai kaksivaiheinen tunnistautuminen on päällä, joten SSH hyväksyy vain avaimia',
           unnamed: 'Nimetön avain',
+          keyFor: 'Avain kohteelle {{label}}',
           options: 'Asetukset',
           removeConfirm: 'Poistetaanko tämä avain?',
           add: 'Julkinen avain',
@@ -580,7 +581,7 @@ const fi = {
           joinBtn: 'Liity'
         },
         tls: {
-          description: 'Tarjoa käyttöliittymä HTTPS:n kautta',
+          description: 'Tarjoa verkkokäyttöliittymä HTTPS:n kautta',
           tip: 'HTTPS voi lisätä viivettä, erityisesti MJPEG-videotilassa',
           restartTitle: 'Käynnistetäänkö palvelin uudelleen?',
           restartDesc:
@@ -599,8 +600,7 @@ const fi = {
           certReverted: 'Edellinen varmenne on takaisin'
         },
         trustedProxies: {
-          section: 'Käänteinen välityspalvelin',
-          title: 'Luotetut välityspalvelimet',
+          title: 'Luotetut käänteiset välityspalvelimet',
           description:
             'Käänteiset välityspalvelimet, joiden ilmoittamaan asiakkaan osoitteeseen ja protokollaan laite luottaa',
           tip: 'Luettelossa oleva välityspalvelin päättää, minkä asiakasosoitteen kirjautumisraja ja loki tallentavat, joten lisää vain omia välityspalvelimiasi',

@@ -474,7 +474,7 @@ const da = {
           tip: 'Angiv en stærk adgangskode under Bruger > Profil > Adgangskode, før du slår denne indstilling til'
         },
         sshKeys: {
-          section: 'SSH-nøgler',
+          section: 'Sikker shell',
           passwordLogin: 'Login med adgangskode',
           on: 'Til',
           off: 'Fra',
@@ -483,6 +483,7 @@ const da = {
           passwordLoginOffDesc:
             'Fra, mens en SSH-nøgle er registreret, eller totrinsgodkendelse er slået til, så SSH kun accepterer nøgler',
           unnamed: 'Unavngiven nøgle',
+          keyFor: 'Nøgle til {{label}}',
           options: 'Indstillinger',
           removeConfirm: 'Fjern denne nøgle?',
           add: 'Offentlig nøgle',
@@ -576,7 +577,7 @@ const da = {
           joinBtn: 'Tilslut'
         },
         tls: {
-          description: 'Server grænsefladen via HTTPS',
+          description: 'Server webgrænsefladen via HTTPS',
           tip: 'HTTPS kan øge latensen, især i MJPEG-videotilstand',
           restartTitle: 'Genstart serveren?',
           restartDesc:
@@ -595,8 +596,7 @@ const da = {
           certReverted: 'Det forrige certifikat er tilbage'
         },
         trustedProxies: {
-          section: 'Omvendt proxy',
-          title: 'Betroede proxyer',
+          title: 'Betroede omvendte proxyer',
           description:
             'Omvendte proxyer, som enheden stoler på til at oplyse klientens adresse og protokol',
           tip: 'En angivet proxy bestemmer, hvilken klientadresse loginbegrænsningen og loggen registrerer, så angiv kun proxyer, du selv styrer',

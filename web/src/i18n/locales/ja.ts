@@ -480,7 +480,7 @@ const ja = {
           tip: 'このオプションを有効にする前に、「ユーザー > プロフィール > パスワード」で強力なパスワードを設定してください'
         },
         sshKeys: {
-          section: 'SSH 鍵',
+          section: 'セキュアシェル',
           passwordLogin: 'パスワードでのログイン',
           on: 'オン',
           off: 'オフ',
@@ -488,6 +488,7 @@ const ja = {
           passwordLoginOffDesc:
             'SSH 鍵が登録されているか二要素認証がオンの間はオフで、SSH は鍵のみ受け付けます',
           unnamed: '名前のない鍵',
+          keyFor: '{{label}} 用の鍵',
           options: 'オプション',
           removeConfirm: 'この鍵を削除しますか？',
           add: '公開鍵',
@@ -580,7 +581,7 @@ const ja = {
           joinBtn: '接続'
         },
         tls: {
-          description: 'HTTPS でインターフェースを提供する',
+          description: 'HTTPS で Web インターフェースを提供する',
           tip: 'HTTPSは遅延を増やすことがあり、特にMJPEGビデオモードで顕著です',
           restartTitle: 'サーバーを再起動しますか?',
           restartDesc:
@@ -599,8 +600,7 @@ const ja = {
           certReverted: '前の証明書に戻りました'
         },
         trustedProxies: {
-          section: 'リバースプロキシ',
-          title: '信頼するプロキシ',
+          title: '信頼するリバースプロキシ',
           description: 'クライアントのアドレスとプロトコルの報告を信頼するリバースプロキシ',
           tip: 'リストにあるプロキシが、ログイン制限とログに記録されるクライアントのアドレスを決めるため、自分で管理しているプロキシだけを登録してください',
           none: 'なし',

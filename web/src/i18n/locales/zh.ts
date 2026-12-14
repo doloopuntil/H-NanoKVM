@@ -450,13 +450,14 @@ const zh = {
           tip: '启用此选项前，请先在“用户 > 个人资料 > 密码”中设置强密码'
         },
         sshKeys: {
-          section: 'SSH 密钥',
+          section: '安全外壳',
           passwordLogin: '密码登录',
           on: '开',
           off: '关',
           passwordLoginOnDesc: '登记了 SSH 密钥或开启两步验证后会关闭',
           passwordLoginOffDesc: '已登记 SSH 密钥或两步验证开启期间关闭，SSH 只接受密钥',
           unnamed: '未命名密钥',
+          keyFor: '{{label}} 的密钥',
           options: '选项',
           removeConfirm: '移除此密钥？',
           add: '公钥',
@@ -545,7 +546,7 @@ const zh = {
           joinBtn: '加入'
         },
         tls: {
-          description: '通过 HTTPS 提供界面',
+          description: '通过 HTTPS 提供网页界面',
           tip: 'HTTPS 可能增加延迟，尤其是在 MJPEG 视频模式下',
           restartTitle: '重启服务器？',
           restartDesc: '协议更改会重启服务器。浏览器将在 {{seconds}} 秒后切换到新地址：',
@@ -561,8 +562,7 @@ const zh = {
           certReverted: '已恢复之前的证书'
         },
         trustedProxies: {
-          section: '反向代理',
-          title: '受信任的代理',
+          title: '受信任的反向代理',
           description: '设备信任其报告客户端地址和协议的反向代理',
           tip: '列表中的代理决定登录限制和日志所记录的客户端地址，因此只列出您自己控制的代理',
           none: '无',

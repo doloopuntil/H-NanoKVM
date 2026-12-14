@@ -480,7 +480,7 @@ const hu = {
           tip: 'Az opció bekapcsolása előtt állítson be erős jelszót itt: Felhasználó > Profil > Jelszó'
         },
         sshKeys: {
-          section: 'SSH-kulcsok',
+          section: 'Biztonságos shell',
           passwordLogin: 'Bejelentkezés jelszóval',
           on: 'Be',
           off: 'Ki',
@@ -489,6 +489,7 @@ const hu = {
           passwordLoginOffDesc:
             'Ki, amíg van regisztrált SSH-kulcs, vagy be van kapcsolva a kétfaktoros hitelesítés, így az SSH csak kulcsot fogad el',
           unnamed: 'Névtelen kulcs',
+          keyFor: 'Kulcs ehhez: {{label}}',
           options: 'Beállítások',
           removeConfirm: 'Eltávolítja ezt a kulcsot?',
           add: 'Nyilvános kulcs',
@@ -584,7 +585,7 @@ const hu = {
           joinBtn: 'Csatlakozás'
         },
         tls: {
-          description: 'A felület kiszolgálása HTTPS-en',
+          description: 'A webes felület kiszolgálása HTTPS-en',
           tip: 'A HTTPS növelheti a késleltetést, különösen MJPEG videómódban',
           restartTitle: 'Újraindítja a szervert?',
           restartDesc:
@@ -603,8 +604,7 @@ const hu = {
           certReverted: 'Az előző tanúsítvány visszatért'
         },
         trustedProxies: {
-          section: 'Fordított proxy',
-          title: 'Megbízható proxyk',
+          title: 'Megbízható fordított proxyk',
           description:
             'Fordított proxyk, amelyeknek az eszköz hisz az ügyfél címének és protokolljának megadásában',
           tip: 'A felsorolt proxy határozza meg, hogy a kliens melyik címét rögzíti a bejelentkezési korlát és a napló, ezért csak saját proxykat adjon meg',

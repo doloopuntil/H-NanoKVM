@@ -480,7 +480,7 @@ const it = {
           tip: 'Impostare una password robusta in Utente > Profilo > Password prima di attivare questa opzione'
         },
         sshKeys: {
-          section: 'Chiavi SSH',
+          section: 'Shell sicura',
           passwordLogin: 'Accesso con password',
           on: 'Attivo',
           off: 'Disattivo',
@@ -489,6 +489,7 @@ const it = {
           passwordLoginOffDesc:
             "Disattivo finché è registrata una chiave SSH o l'autenticazione a due fattori è attiva, quindi SSH accetta solo chiavi",
           unnamed: 'Chiave senza nome',
+          keyFor: 'Chiave per {{label}}',
           options: 'Opzioni',
           removeConfirm: 'Rimuovere questa chiave?',
           add: 'Chiave pubblica',
@@ -583,7 +584,7 @@ const it = {
           joinBtn: 'Connetti'
         },
         tls: {
-          description: "Servi l'interfaccia tramite HTTPS",
+          description: "Servi l'interfaccia web tramite HTTPS",
           tip: 'HTTPS può aumentare la latenza, soprattutto nella modalità video MJPEG',
           restartTitle: 'Riavviare il server?',
           restartDesc:
@@ -602,8 +603,7 @@ const it = {
           certReverted: 'Il certificato precedente è tornato'
         },
         trustedProxies: {
-          section: 'Proxy inverso',
-          title: 'Proxy attendibili',
+          title: 'Proxy inversi attendibili',
           description:
             "Proxy inversi di cui il dispositivo si fida per l'indirizzo e il protocollo del client",
           tip: 'Un proxy elencato decide quale indirizzo client registrano il limite di accesso e il log, quindi elencare solo proxy che si controllano',

@@ -475,7 +475,7 @@ const se = {
           tip: 'Ange ett starkt lösenord under Användare > Profil > Lösenord innan du slår på det här alternativet'
         },
         sshKeys: {
-          section: 'SSH-nycklar',
+          section: 'Säkert skal',
           passwordLogin: 'Inloggning med lösenord',
           on: 'På',
           off: 'Av',
@@ -484,6 +484,7 @@ const se = {
           passwordLoginOffDesc:
             'Av medan en SSH-nyckel är registrerad eller tvåfaktorsautentisering är på, så SSH tar bara emot nycklar',
           unnamed: 'Namnlös nyckel',
+          keyFor: 'Nyckel för {{label}}',
           options: 'Alternativ',
           removeConfirm: 'Ta bort den här nyckeln?',
           add: 'Offentlig nyckel',
@@ -578,7 +579,7 @@ const se = {
           joinBtn: 'Anslut'
         },
         tls: {
-          description: 'Servera gränssnittet över HTTPS',
+          description: 'Servera webbgränssnittet över HTTPS',
           tip: 'HTTPS kan öka fördröjningen, särskilt i MJPEG-videoläge',
           restartTitle: 'Starta om servern?',
           restartDesc:
@@ -597,8 +598,7 @@ const se = {
           certReverted: 'Det förra certifikatet är tillbaka'
         },
         trustedProxies: {
-          section: 'Omvänd proxyserver',
-          title: 'Betrodda proxyservrar',
+          title: 'Betrodda omvända proxyservrar',
           description:
             'Omvända proxyservrar som enheten litar på för klientens adress och protokoll',
           tip: 'En listad proxy avgör vilken klientadress inloggningsgränsen och loggen registrerar, så lista bara proxyer du själv kontrollerar',

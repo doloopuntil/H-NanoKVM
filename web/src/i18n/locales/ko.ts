@@ -467,7 +467,7 @@ const ko = {
           tip: '이 옵션을 켜기 전에 사용자 > 프로필 > 비밀번호에서 강력한 비밀번호를 설정하세요'
         },
         sshKeys: {
-          section: 'SSH 키',
+          section: '보안 셸',
           passwordLogin: '비밀번호 로그인',
           on: '켜짐',
           off: '꺼짐',
@@ -475,6 +475,7 @@ const ko = {
           passwordLoginOffDesc:
             'SSH 키가 등록되어 있거나 2단계 인증이 켜져 있는 동안 꺼져 있어 SSH는 키만 받습니다',
           unnamed: '이름 없는 키',
+          keyFor: '{{label}}용 키',
           options: '옵션',
           removeConfirm: '이 키를 제거할까요?',
           add: '공개 키',
@@ -566,7 +567,7 @@ const ko = {
           joinBtn: '연결'
         },
         tls: {
-          description: 'HTTPS로 인터페이스 제공',
+          description: 'HTTPS로 웹 인터페이스 제공',
           tip: 'HTTPS는 지연 시간을 늘릴 수 있으며, 특히 MJPEG 비디오 모드에서 그렇습니다',
           restartTitle: '서버를 다시 시작할까요?',
           restartDesc:
@@ -585,8 +586,7 @@ const ko = {
           certReverted: '이전 인증서가 복원되었습니다'
         },
         trustedProxies: {
-          section: '리버스 프록시',
-          title: '신뢰하는 프록시',
+          title: '신뢰하는 리버스 프록시',
           description: '클라이언트 주소와 프로토콜을 알려 주는 것을 장치가 신뢰하는 리버스 프록시',
           tip: '목록에 있는 프록시가 로그인 제한과 로그에 기록되는 클라이언트 주소를 결정하므로, 직접 관리하는 프록시만 등록하세요',
           none: '없음',

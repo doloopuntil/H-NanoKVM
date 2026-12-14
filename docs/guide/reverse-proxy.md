@@ -1,7 +1,7 @@
 ---
 status: current
 applies-to: system 1.0.0 / app 1.0.0
-last-checked: 2026-11-03
+last-checked: 2026-12-14
 ---
 
 # Reverse proxy with Caddy and WireGuard
@@ -18,7 +18,7 @@ browser --HTTPS--> Caddy on the VPS --HTTP, inside WireGuard--> KVM (10.0.0.2:80
 
 If you have no proxy, leave this page alone: the device's own HTTPS
 ([HTTPS certificate](https-certificate.md)) is the way to get an encrypted
-connection, and **Trusted proxies** stays empty.
+connection, and **Trusted reverse proxies** stays empty.
 
 ## What the device needs to know
 
@@ -30,7 +30,7 @@ proxy that is always the proxy, so:
 - the session cookie would not be marked `Secure`, because the connection to the
   device is plain HTTP.
 
-Listing the proxy under **Trusted proxies** tells the device to believe two
+Listing the proxy under **Trusted reverse proxies** tells the device to believe two
 headers, but only from that address:
 
 - `X-Forwarded-For` gives the visitor's address. The device takes the rightmost
@@ -63,8 +63,8 @@ Paranoid need HTTPS on the device, so they do not fit this setup
 
 ### 2. Trust the proxy
 
-Open **Settings > Network > Services**, and in **Reverse proxy** choose **Edit**
-on **Edit list**. Enter the VPS's address *inside the tunnel*
+Open **Settings > Network > Services**, and in **Connectivity** choose **Edit**
+on **Proxy list**, under **Trusted reverse proxies**. Enter the VPS's address *inside the tunnel*
 (`10.0.0.1`), the address the device sees the connection come from, then confirm
 with your password (and a two-factor code if the account has one). A range such as
 `10.0.0.0/24` works too, but list as little as you can: anything that can open a

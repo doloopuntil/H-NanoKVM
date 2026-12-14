@@ -482,7 +482,7 @@ const de = {
           tip: 'Legen Sie unter Benutzer > Profil > Passwort ein starkes Passwort fest, bevor Sie diese Option aktivieren'
         },
         sshKeys: {
-          section: 'SSH-Schlüssel',
+          section: 'Secure Shell',
           passwordLogin: 'Anmeldung mit Passwort',
           on: 'An',
           off: 'Aus',
@@ -491,6 +491,7 @@ const de = {
           passwordLoginOffDesc:
             'Aus, solange ein SSH-Schlüssel hinterlegt oder die Zwei-Faktor-Authentifizierung aktiv ist, SSH nimmt dann nur Schlüssel an',
           unnamed: 'Unbenannter Schlüssel',
+          keyFor: 'Schlüssel für {{label}}',
           options: 'Optionen',
           removeConfirm: 'Diesen Schlüssel entfernen?',
           add: 'Öffentlicher Schlüssel',
@@ -587,7 +588,7 @@ const de = {
           joinBtn: 'Verbinden'
         },
         tls: {
-          description: 'Oberfläche über HTTPS bereitstellen',
+          description: 'Weboberfläche über HTTPS bereitstellen',
           tip: 'HTTPS kann die Latenz erhöhen, besonders im MJPEG-Videomodus',
           restartTitle: 'Server neu starten?',
           restartDesc:
@@ -606,8 +607,7 @@ const de = {
           certReverted: 'Das vorherige Zertifikat ist wieder aktiv'
         },
         trustedProxies: {
-          section: 'Reverse-Proxy',
-          title: 'Vertrauenswürdige Proxys',
+          title: 'Vertrauenswürdige Reverse-Proxys',
           description:
             'Reverse-Proxys, denen das Gerät bei Adresse und Protokoll des Clients vertraut',
           tip: 'Ein gelisteter Proxy bestimmt, welche Client-Adresse die Anmeldesperre und das Protokoll erfassen, also tragen Sie nur Proxys ein, die Sie selbst betreiben',

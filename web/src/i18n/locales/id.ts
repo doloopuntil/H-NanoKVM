@@ -475,7 +475,7 @@ const id = {
           tip: 'Setel kata sandi yang kuat di Pengguna > Profil > Kata sandi sebelum mengaktifkan opsi ini'
         },
         sshKeys: {
-          section: 'Kunci SSH',
+          section: 'Shell aman',
           passwordLogin: 'Masuk dengan kata sandi',
           on: 'Aktif',
           off: 'Nonaktif',
@@ -484,6 +484,7 @@ const id = {
           passwordLoginOffDesc:
             'Nonaktif selama ada kunci SSH terdaftar atau autentikasi dua faktor aktif, jadi SSH hanya menerima kunci',
           unnamed: 'Kunci tanpa nama',
+          keyFor: 'Kunci untuk {{label}}',
           options: 'Opsi',
           removeConfirm: 'Hapus kunci ini?',
           add: 'Kunci publik',
@@ -577,7 +578,7 @@ const id = {
           joinBtn: 'Gabung'
         },
         tls: {
-          description: 'Sajikan antarmuka lewat HTTPS',
+          description: 'Sajikan antarmuka web lewat HTTPS',
           tip: 'HTTPS dapat menambah latensi, terutama pada mode video MJPEG',
           restartTitle: 'Mulai ulang server?',
           restartDesc:
@@ -596,8 +597,7 @@ const id = {
           certReverted: 'Sertifikat sebelumnya kembali'
         },
         trustedProxies: {
-          section: 'Proxy terbalik',
-          title: 'Proxy tepercaya',
+          title: 'Proxy terbalik tepercaya',
           description:
             'Proxy terbalik yang dipercaya perangkat untuk melaporkan alamat dan protokol klien',
           tip: 'Proxy yang terdaftar menentukan alamat klien mana yang dicatat oleh batas login dan log, jadi daftarkan hanya proxy yang Anda kelola',

@@ -467,7 +467,7 @@ const et = {
           tip: 'Enne selle valiku sisselülitamist määrake tugev parool asukohas Kasutaja > Profiil > Parool'
         },
         sshKeys: {
-          section: 'SSH-võtmed',
+          section: 'Turvaline kest',
           passwordLogin: 'Parooliga sisselogimine',
           on: 'Sees',
           off: 'Väljas',
@@ -476,6 +476,7 @@ const et = {
           passwordLoginOffDesc:
             'Väljas, kuni mõni SSH-võti on lisatud või kaheastmeline autentimine on sees, nii et SSH võtab vastu ainult võtmeid',
           unnamed: 'Nimeta võti',
+          keyFor: 'Võti {{label}} jaoks',
           options: 'Valikud',
           removeConfirm: 'Kas eemaldada see võti?',
           add: 'Avalik võti',
@@ -567,7 +568,7 @@ const et = {
           joinBtn: 'Liitu'
         },
         tls: {
-          description: 'Edasta liides HTTPS-i kaudu',
+          description: 'Edasta veebiliides HTTPS-i kaudu',
           tip: 'HTTPS võib latentsust suurendada, eriti MJPEG-videorežiimis',
           restartTitle: 'Kas taaskäivitada server?',
           restartDesc:
@@ -586,8 +587,7 @@ const et = {
           certReverted: 'Eelmine sertifikaat on tagasi'
         },
         trustedProxies: {
-          section: 'Pöördpuhverserver',
-          title: 'Usaldusväärsed puhverserverid',
+          title: 'Usaldusväärsed pöördpuhverserverid',
           description:
             'Pöördpuhverserverid, mida seade usaldab kliendi aadressi ja protokolli teatamisel',
           tip: 'Loendis olev puhverserver määrab, millise kliendiaadressi sisselogimispiirang ja logi registreerivad, seega lisage ainult enda hallatavaid puhverservereid',

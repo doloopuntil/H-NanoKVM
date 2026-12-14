@@ -477,7 +477,7 @@ const pt_br = {
           tip: 'Defina uma senha forte em Usuário > Perfil > Senha antes de ativar esta opção'
         },
         sshKeys: {
-          section: 'Chaves SSH',
+          section: 'Shell seguro',
           passwordLogin: 'Login com senha',
           on: 'Ligado',
           off: 'Desligado',
@@ -486,6 +486,7 @@ const pt_br = {
           passwordLoginOffDesc:
             'Desligado enquanto houver uma chave SSH cadastrada ou a autenticação em duas etapas estiver ativa, então o SSH aceita só chaves',
           unnamed: 'Chave sem nome',
+          keyFor: 'Chave para {{label}}',
           options: 'Opções',
           removeConfirm: 'Remover esta chave?',
           add: 'Chave pública',
@@ -579,7 +580,7 @@ const pt_br = {
           joinBtn: 'Entrar'
         },
         tls: {
-          description: 'Servir a interface por HTTPS',
+          description: 'Servir a interface web por HTTPS',
           tip: 'O HTTPS pode aumentar a latência, principalmente no modo de vídeo MJPEG',
           restartTitle: 'Reiniciar o servidor?',
           restartDesc:
@@ -598,8 +599,7 @@ const pt_br = {
           certReverted: 'O certificado anterior voltou'
         },
         trustedProxies: {
-          section: 'Proxy reverso',
-          title: 'Proxies confiáveis',
+          title: 'Proxies reversos confiáveis',
           description:
             'Proxies reversos em que o dispositivo confia para informar o endereço e o protocolo do cliente',
           tip: 'Um proxy listado decide qual endereço de cliente o limite de login e o registro gravam, então liste apenas proxies que você controla',

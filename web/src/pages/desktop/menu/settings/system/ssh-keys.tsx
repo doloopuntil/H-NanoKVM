@@ -94,7 +94,9 @@ export const SshKeys = ({ onLockoutChange }: SshKeysProps) => {
           key={key.fingerprint}
           label={
             <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              {key.label || t('settings.device.sshKeys.unnamed')}
+              {key.label
+                ? t('settings.device.sshKeys.keyFor', { label: key.label })
+                : t('settings.device.sshKeys.unnamed')}
               {key.hasOptions && <Tag className="m-0">{t('settings.device.sshKeys.options')}</Tag>}
             </span>
           }

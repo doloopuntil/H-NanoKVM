@@ -1,7 +1,7 @@
 ---
 status: current
 applies-to: system 1.0.0 / app 1.0.0
-last-checked: 2026-12-12
+last-checked: 2026-12-14
 ---
 
 # Sign-in and two-factor
@@ -121,7 +121,7 @@ SSH off, reflash the card.
 
 ## SSH keys
 
-**Settings > Network > Services > SSH keys** lists the public keys that can log in
+**Settings > Network > Services > Secure shell** lists the public keys that can log in
 over SSH as `root`, with their fingerprints, and adds and removes them.
 
 - **Add key** takes one public key, such as the contents of `~/.ssh/id_ed25519.pub`

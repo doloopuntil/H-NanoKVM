@@ -482,7 +482,7 @@ const nl = {
           tip: 'Stel een sterk wachtwoord in bij Gebruiker > Profiel > Wachtwoord voordat u deze optie inschakelt'
         },
         sshKeys: {
-          section: 'SSH-sleutels',
+          section: 'Secure shell',
           passwordLogin: 'Inloggen met wachtwoord',
           on: 'Aan',
           off: 'Uit',
@@ -491,6 +491,7 @@ const nl = {
           passwordLoginOffDesc:
             'Uit zolang er een SSH-sleutel is geregistreerd of tweefactorauthenticatie aan staat, dus SSH accepteert alleen sleutels',
           unnamed: 'Naamloze sleutel',
+          keyFor: 'Sleutel voor {{label}}',
           options: 'Opties',
           removeConfirm: 'Deze sleutel verwijderen?',
           add: 'Openbare sleutel',
@@ -586,7 +587,7 @@ const nl = {
           joinBtn: 'Verbinden'
         },
         tls: {
-          description: 'De interface aanbieden via HTTPS',
+          description: 'De webinterface aanbieden via HTTPS',
           tip: 'HTTPS kan de latentie verhogen, vooral in de MJPEG-videomodus',
           restartTitle: 'De server opnieuw opstarten?',
           restartDesc:
@@ -605,8 +606,7 @@ const nl = {
           certReverted: 'Het vorige certificaat is terug'
         },
         trustedProxies: {
-          section: 'Reverse proxy',
-          title: "Vertrouwde proxy's",
+          title: "Vertrouwde reverse proxy's",
           description:
             "Reverse proxy's die het apparaat vertrouwt voor het adres en protocol van de client",
           tip: "Een vermelde proxy bepaalt welk clientadres de aanmeldlimiet en het logboek vastleggen, dus vermeld alleen proxy's die u zelf beheert",

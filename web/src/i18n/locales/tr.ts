@@ -472,7 +472,7 @@ const tr = {
           tip: 'Bu seçeneği açmadan önce Kullanıcı > Profil > Şifre içinde güçlü bir parola belirleyin'
         },
         sshKeys: {
-          section: 'SSH anahtarları',
+          section: 'Güvenli kabuk',
           passwordLogin: 'Parolayla giriş',
           on: 'Açık',
           off: 'Kapalı',
@@ -481,6 +481,7 @@ const tr = {
           passwordLoginOffDesc:
             'Bir SSH anahtarı kayıtlıyken veya iki adımlı doğrulama açıkken kapalıdır, bu yüzden SSH yalnızca anahtar kabul eder',
           unnamed: 'Adsız anahtar',
+          keyFor: '{{label}} için anahtar',
           options: 'Seçenekler',
           removeConfirm: 'Bu anahtar kaldırılsın mı?',
           add: 'Genel anahtar',
@@ -512,7 +513,7 @@ const tr = {
           description: 'Bu süreden sonra yeniden giriş iste'
         },
         mdns: {
-          description: 'Bu cihaza .local adıyla erişmenizi sağlar',
+          description: 'Bu cihaza .local adıyla erişim sağlar',
           tip:
             'IP adresiyle bağlanıyorsanız veya ağdaki DNS ana makine adını zaten çözüyorsa gerekmez'
         },
@@ -574,7 +575,7 @@ const tr = {
           joinBtn: 'Katıl'
         },
         tls: {
-          description: 'Arayüzü HTTPS üzerinden sun',
+          description: 'Web arayüzünü HTTPS üzerinden sun',
           tip: 'HTTPS gecikmeyi artırabilir, özellikle MJPEG video modunda',
           restartTitle: 'Sunucu yeniden başlatılsın mı?',
           restartDesc:
@@ -593,8 +594,7 @@ const tr = {
           certReverted: 'Önceki sertifika geri geldi'
         },
         trustedProxies: {
-          section: 'Ters proxy',
-          title: "Güvenilen proxy'ler",
+          title: "Güvenilen ters proxy'ler",
           description:
             "Cihazın istemci adresini ve protokolünü bildirme konusunda güvendiği ters proxy'ler",
           tip: 'Listelenen bir ara sunucu, oturum açma sınırının ve günlüğün hangi istemci adresini kaydedeceğini belirler, bu yüzden yalnızca kendi denetiminizdeki ara sunucuları listeleyin',
