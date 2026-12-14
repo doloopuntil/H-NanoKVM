@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import * as api from '@/api/network.ts';
 import type { IPv6Mode } from '@/api/network.ts';
+import { toast } from '@/lib/feedback.ts';
 import { useSettingsLoad } from '@/hooks/useSettingsLoad.ts';
 import { EditableInfoRow, InfoRow } from '@/components/setting-rows.tsx';
 
@@ -85,8 +86,6 @@ export const IPv6 = forwardRef<NetworkSectionHandle, IPv6Props>(
     const [originalPrefix, setOriginalPrefix] = useState('64');
     const [originalRouter, setOriginalRouter] = useState('');
     const [isSaving, setIsSaving] = useState(false);
-    const [message, setMessage] = useState('');
-    const [error, setError] = useState('');
 
     const applyIPv6State = (rsp: { data?: any }) => {
       const data = rsp.data as IPv6State;
@@ -120,7 +119,7 @@ export const IPv6 = forwardRef<NetworkSectionHandle, IPv6Props>(
       try {
         const rsp = await api.getIPv6();
         if (rsp.code !== 0) {
-          setError(rsp.msg);
+          toast.error(rsp.msg);
           return;
         }
 
@@ -134,15 +133,12 @@ export const IPv6 = forwardRef<NetworkSectionHandle, IPv6Props>(
       if (isSaving) return { changed: false };
       if (!hasChanges && !needsApply) return { changed: false };
 
-      setMessage('');
-      setError('');
-
       const normalizedAddress = normalizeIPv6(address);
       const normalizedRouter = normalizeIPv6(router);
       const trimmedPrefix = prefix.trim();
 
       if (mode === 'dhcpv6' && !clientAvailable) {
-        setError(t('settings.network.ipv6.clientMissing'));
+        toast.error(t('settings.network.ipv6.clientMissing'));
         return { changed: false, error: true };
       }
 
@@ -152,7 +148,7 @@ export const IPv6 = forwardRef<NetworkSectionHandle, IPv6Props>(
           !isValidPrefix(trimmedPrefix) ||
           !isValidIPv6(normalizedRouter))
       ) {
-        setError(t('settings.network.ipv6.invalidManual'));
+        toast.error(t('settings.network.ipv6.invalidManual'));
         return { changed: false, error: true };
       }
 
@@ -170,7 +166,7 @@ export const IPv6 = forwardRef<NetworkSectionHandle, IPv6Props>(
             : undefined
         );
         if (rsp.code !== 0) {
-          setError(rsp.msg || t('settings.network.ipv6.saveFailed'));
+          toast.error(rsp.msg || t('settings.network.ipv6.saveFailed'));
           return { changed: true, error: true };
         }
 
@@ -179,11 +175,11 @@ export const IPv6 = forwardRef<NetworkSectionHandle, IPv6Props>(
         setOriginalPrefix(trimmedPrefix);
         setOriginalRouter(normalizedRouter);
         await getIPv6();
-        setMessage(t('settings.network.ipv6.saved'));
+        toast.success(t('settings.network.ipv6.saved'));
         return { changed: true };
       } catch (err) {
         console.log(err);
-        setError(t('settings.network.ipv6.saveFailed'));
+        toast.error(t('settings.network.ipv6.saveFailed'));
         return { changed: true, error: true };
       } finally {
         setIsSaving(false);
@@ -211,11 +207,12 @@ export const IPv6 = forwardRef<NetworkSectionHandle, IPv6Props>(
       !isSaving &&
       !hasInvalidManual &&
       !(mode === 'dhcpv6' && !clientAvailable);
-    const statusText =
-      error ||
-      message ||
-      (needsApply ? statusMessage : hasChanges ? t('settings.network.ipv6.unsaved') : '');
-    const statusKind = error ? 'error' : message ? 'success' : statusText ? 'warning' : '';
+    const statusText = needsApply
+      ? statusMessage
+      : hasChanges
+        ? t('settings.network.ipv6.unsaved')
+        : '';
+    const statusKind = statusText ? 'warning' : '';
     const addressList = addresses.map(formatAddress).join(', ');
     // what the interface has been given, when the address comes from SLAAC or DHCPv6
     const liveAddress = addresses.find((item) => item.scope !== 'link');
@@ -270,8 +267,6 @@ export const IPv6 = forwardRef<NetworkSectionHandle, IPv6Props>(
               onChange={(val) => {
                 setMode(val as IPv6Mode);
                 setStatus('');
-                setMessage('');
-                setError('');
               }}
               options={[
                 { label: t('settings.network.ipv6.disabled'), value: 'disabled' },
@@ -296,8 +291,6 @@ export const IPv6 = forwardRef<NetworkSectionHandle, IPv6Props>(
                 status={address.trim() && !isValidIPv6(normalizedAddress) ? 'error' : undefined}
                 onChange={(value) => {
                   setAddress(value);
-                  setMessage('');
-                  setError('');
                 }}
               />
               <EditableInfoRow
@@ -308,8 +301,6 @@ export const IPv6 = forwardRef<NetworkSectionHandle, IPv6Props>(
                 status={prefix.trim() && !isValidPrefix(trimmedPrefix) ? 'error' : undefined}
                 onChange={(value) => {
                   setPrefix(value);
-                  setMessage('');
-                  setError('');
                 }}
               />
               <EditableInfoRow
@@ -320,8 +311,6 @@ export const IPv6 = forwardRef<NetworkSectionHandle, IPv6Props>(
                 status={router.trim() && !isValidIPv6(normalizedRouter) ? 'error' : undefined}
                 onChange={(value) => {
                   setRouter(value);
-                  setMessage('');
-                  setError('');
                 }}
               />
             </>

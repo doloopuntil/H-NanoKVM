@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import * as api from '@/api/network.ts';
 import type { DNSMode } from '@/api/network.ts';
 import { rightAlignedTags } from '@/lib/antd-styles.ts';
+import { toast } from '@/lib/feedback.ts';
 import { useSettingsLoad } from '@/hooks/useSettingsLoad.ts';
 import { EditableInfoRow, InfoRow, SectionDivider } from '@/components/setting-rows.tsx';
 
@@ -167,8 +168,6 @@ export const DNS = forwardRef<NetworkSectionHandle, DNSProps>(
     const [originalGateway, setOriginalGateway] = useState('');
 
     const [isSaving, setIsSaving] = useState(false);
-    const [message, setMessage] = useState('');
-    const [error, setError] = useState('');
 
     const applyDNSState = (rsp: { data?: any }) => {
       const data = rsp.data as DNSState;
@@ -205,7 +204,7 @@ export const DNS = forwardRef<NetworkSectionHandle, DNSProps>(
       try {
         const rsp = await api.getDNS();
         if (rsp.code !== 0) {
-          setError(rsp.msg);
+          toast.error(rsp.msg);
           return;
         }
 
@@ -219,15 +218,12 @@ export const DNS = forwardRef<NetworkSectionHandle, DNSProps>(
       if (isSaving) return { changed: false };
       if (!hasChanges) return { changed: false };
 
-      setMessage('');
-      setError('');
-
       const normalized = normalizeServers(servers);
       if (
         dnsMode === 'manual' &&
         (normalized.length === 0 || normalized.some((server) => !isValidIP(server)))
       ) {
-        setError(t('settings.network.dns.invalid'));
+        toast.error(t('settings.network.dns.invalid'));
         return { changed: false, error: true };
       }
 
@@ -243,7 +239,7 @@ export const DNS = forwardRef<NetworkSectionHandle, DNSProps>(
           isSameSubnet(normalizedAddress, normalizedGateway, normalizedSubnetMask));
       const redirectURL = isStatic ? buildRedirectURL(normalizedAddress) : '';
       if (!hasValidManualNetwork) {
-        setError(t('settings.network.dns.invalidNetwork'));
+        toast.error(t('settings.network.dns.invalidNetwork'));
         return { changed: false, error: true };
       }
 
@@ -260,7 +256,7 @@ export const DNS = forwardRef<NetworkSectionHandle, DNSProps>(
       setIsSaving(true);
       let redirectTimer: number | undefined;
       if (isStatic) {
-        setMessage(t('settings.network.dns.redirecting'));
+        toast.info(t('settings.network.dns.redirecting'));
         redirectTimer = window.setTimeout(() => window.location.assign(redirectURL), 5000);
       }
 
@@ -289,7 +285,7 @@ export const DNS = forwardRef<NetworkSectionHandle, DNSProps>(
         }
         if (rsp.code !== 0) {
           if (redirectTimer) window.clearTimeout(redirectTimer);
-          setError(rsp.msg || t('settings.network.dns.saveFailed'));
+          toast.error(rsp.msg || t('settings.network.dns.saveFailed'));
           return { changed: true, error: true };
         }
 
@@ -308,24 +304,24 @@ export const DNS = forwardRef<NetworkSectionHandle, DNSProps>(
 
         if (isStatic) {
           if (redirectTimer) window.clearTimeout(redirectTimer);
-          setMessage(t('settings.network.dns.redirecting'));
+          toast.info(t('settings.network.dns.redirecting'));
           window.setTimeout(() => window.location.assign(redirectURL), 800);
           return { changed: true, redirecting: true };
         } else {
           await getDNS();
-          setMessage(t('settings.network.dns.saved'));
+          toast.success(t('settings.network.dns.saved'));
           return { changed: true };
         }
       } catch (err) {
         console.log(err);
         if (isStatic) {
           if (!redirectTimer) {
-            setMessage(t('settings.network.dns.redirecting'));
+            toast.info(t('settings.network.dns.redirecting'));
             window.setTimeout(() => window.location.assign(redirectURL), 1200);
           }
           return { changed: true, redirecting: true };
         }
-        setError(t('settings.network.dns.saveFailed'));
+        toast.error(t('settings.network.dns.saveFailed'));
         return { changed: true, error: true };
       } finally {
         setIsSaving(false);
@@ -358,8 +354,8 @@ export const DNS = forwardRef<NetworkSectionHandle, DNSProps>(
           trimmedSubnetMask !== originalSubnetMask ||
           normalizedGateway !== originalGateway));
 
-    const statusText = error || message || (hasChanges ? t('settings.network.dns.unsaved') : '');
-    const statusKind = error ? 'error' : message ? 'success' : hasChanges ? 'warning' : '';
+    const statusText = hasChanges ? t('settings.network.dns.unsaved') : '';
+    const statusKind = hasChanges ? 'warning' : '';
     const serversDescription =
       dnsMode === 'dhcp'
         ? t('settings.network.dns.dhcpServersDescription')
@@ -430,8 +426,6 @@ export const DNS = forwardRef<NetworkSectionHandle, DNSProps>(
                         ? originalDnsMode
                         : 'dhcp'
                   );
-                  setMessage('');
-                  setError('');
                 }}
                 options={[
                   { label: t('settings.network.dns.dhcp'), value: 'dhcp' },
@@ -452,8 +446,6 @@ export const DNS = forwardRef<NetworkSectionHandle, DNSProps>(
                   status={address.trim() && !isValidIPv4(normalizedAddress) ? 'error' : undefined}
                   onChange={(value) => {
                     setAddress(value);
-                    setMessage('');
-                    setError('');
                   }}
                 />
                 <EditableInfoRow
@@ -465,8 +457,6 @@ export const DNS = forwardRef<NetworkSectionHandle, DNSProps>(
                   }
                   onChange={(value) => {
                     setSubnetMask(value);
-                    setMessage('');
-                    setError('');
                   }}
                 />
                 <EditableInfoRow
@@ -476,8 +466,6 @@ export const DNS = forwardRef<NetworkSectionHandle, DNSProps>(
                   status={gateway.trim() && !isValidIPv4(normalizedGateway) ? 'error' : undefined}
                   onChange={(value) => {
                     setGateway(value);
-                    setMessage('');
-                    setError('');
                   }}
                 />
               </>
@@ -512,8 +500,6 @@ export const DNS = forwardRef<NetworkSectionHandle, DNSProps>(
                 value={dnsMode}
                 onChange={(val) => {
                   setDnsMode(val as DNSMode);
-                  setMessage('');
-                  setError('');
                 }}
                 options={[
                   {
@@ -572,8 +558,6 @@ export const DNS = forwardRef<NetworkSectionHandle, DNSProps>(
                   </span>
                 )}
                 onChange={(next) => {
-                  setMessage('');
-                  setError('');
                   setServers(next.map(String));
                 }}
               />
