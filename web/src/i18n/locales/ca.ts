@@ -756,7 +756,7 @@ const ca = {
           dataPartition: 'Partició de dades',
           unavailable: 'No disponible',
           noReadings: 'El dispositiu no retorna lectures',
-          refresh: "S'actualitza cada segon mentre aquesta pàgina és oberta"
+          refresh: "Aquesta pàgina s'actualitza cada segon"
         },
         sections: {
           time: 'Hora',

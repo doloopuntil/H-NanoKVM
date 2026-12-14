@@ -753,7 +753,7 @@ const ja = {
           dataPartition: 'データパーティション',
           unavailable: '利用できません',
           noReadings: 'デバイスから値が返されません',
-          refresh: 'このページを開いている間、1 秒ごとに更新されます'
+          refresh: 'このページは 1 秒ごとに更新されます'
         },
         sections: {
           time: '時刻',

@@ -756,7 +756,7 @@ const fi = {
           dataPartition: 'Dataosio',
           unavailable: 'Ei saatavilla',
           noReadings: 'Laite ei palauta lukemia',
-          refresh: 'Päivittyy sekunnin välein, kun tämä sivu on auki'
+          refresh: 'Tämä sivu päivittyy sekunnin välein'
         },
         sections: {
           time: 'Aika',

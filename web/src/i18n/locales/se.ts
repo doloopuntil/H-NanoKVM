@@ -753,7 +753,7 @@ const se = {
           dataPartition: 'Datapartition',
           unavailable: 'Inte tillgänglig',
           noReadings: 'Enheten returnerar inga mätvärden',
-          refresh: 'Uppdateras varje sekund medan den här sidan är öppen'
+          refresh: 'Den här sidan uppdateras varje sekund'
         },
         sections: {
           time: 'Tid',

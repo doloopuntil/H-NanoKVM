@@ -744,7 +744,7 @@ const en = {
           dataPartition: 'Data partition',
           unavailable: 'Not available',
           noReadings: 'The device is not returning readings',
-          refresh: 'Updates every second while this page is open'
+          refresh: 'This page updates every second'
         },
         sections: {
           time: 'Time',

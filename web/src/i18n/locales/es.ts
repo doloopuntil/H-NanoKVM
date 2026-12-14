@@ -759,7 +759,7 @@ const es = {
           dataPartition: 'Partición de datos',
           unavailable: 'No disponible',
           noReadings: 'El dispositivo no devuelve lecturas',
-          refresh: 'Se actualiza cada segundo mientras esta página está abierta'
+          refresh: 'Esta página se actualiza cada segundo'
         },
         sections: {
           time: 'Hora',

@@ -759,7 +759,7 @@ const hu = {
           dataPartition: 'Adatpartíció',
           unavailable: 'Nem érhető el',
           noReadings: 'Az eszköz nem ad vissza mérési adatokat',
-          refresh: 'Másodpercenként frissül, amíg az oldal nyitva van'
+          refresh: 'Ez az oldal másodpercenként frissül'
         },
         sections: {
           time: 'Idő',

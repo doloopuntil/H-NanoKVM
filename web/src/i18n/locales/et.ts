@@ -742,7 +742,7 @@ const et = {
           dataPartition: 'Andmepartitsioon',
           unavailable: 'Pole saadaval',
           noReadings: 'Seade ei anna mõõtmistulemusi',
-          refresh: 'Uueneb iga sekund, kui see leht on avatud'
+          refresh: 'See leht uueneb iga sekund'
         },
         sections: {
           time: 'Aeg',

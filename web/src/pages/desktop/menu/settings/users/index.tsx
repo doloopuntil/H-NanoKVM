@@ -4,7 +4,6 @@ import { useAtomValue } from 'jotai';
 import { useTranslation } from 'react-i18next';
 
 import * as api from '@/api/auth.ts';
-import { fieldWidth } from '@/lib/antd-styles.ts';
 import { attempt, toast } from '@/lib/feedback.ts';
 import { isRole, ROLES, type Role } from '@/lib/role.ts';
 import { usernameAtom } from '@/jotai/account.ts';
@@ -15,6 +14,41 @@ import { PageHeader } from '@/components/page-header.tsx';
 import { PasswordDialog, type PasswordForm } from '@/components/password-dialog.tsx';
 import { confirmOkProps } from '@/components/popconfirm-ok.ts';
 import { SectionDivider, SettingRow, SettingSection } from '@/components/setting-rows.tsx';
+
+type RoleOption = { value: Role; label: string };
+
+// A select as wide as the widest role, so that every row has the same width and it is no wider
+// than it needs to be: the hidden copies of the labels size the cell the select fills.
+const RoleSelect = ({
+  value,
+  options,
+  disabled,
+  onChange
+}: {
+  value: Role;
+  options: RoleOption[];
+  disabled: boolean;
+  onChange: (role: Role) => void;
+}) => (
+  <div className="inline-grid">
+    <Select
+      className="col-start-1 row-start-1 w-full"
+      popupMatchSelectWidth={false}
+      value={value}
+      options={options}
+      disabled={disabled}
+      onChange={onChange}
+    />
+    <div
+      aria-hidden
+      className="invisible col-start-1 row-start-1 flex h-0 flex-col overflow-hidden pr-[34px] pl-[11px] text-sm whitespace-nowrap"
+    >
+      {options.map((option) => (
+        <span key={option.value}>{option.label}</span>
+      ))}
+    </div>
+  </div>
+);
 
 type User = {
   username: string;
@@ -111,8 +145,7 @@ export const Users = () => {
               description={user.username === self ? t('settings.users.you') : undefined}
             >
               <div className="flex flex-wrap items-center justify-end gap-2">
-                <Select
-                  className={fieldWidth}
+                <RoleSelect
                   value={user.role}
                   options={roleOptions}
                   disabled={!ready}

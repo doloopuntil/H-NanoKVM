@@ -761,7 +761,7 @@ const it = {
           dataPartition: 'Partizione dati',
           unavailable: 'Non disponibile',
           noReadings: 'Il dispositivo non restituisce letture',
-          refresh: 'Si aggiorna ogni secondo mentre questa pagina è aperta'
+          refresh: 'Questa pagina si aggiorna ogni secondo'
         },
         sections: {
           time: 'Ora',

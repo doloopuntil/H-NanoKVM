@@ -70,7 +70,10 @@ and the dialog and toast helpers in `web/src/lib/feedback.ts`.
 9. Inputs are sized to their content with standard Tailwind widths (`w-20`,
    `w-24`, `sm:w-36`, `sm:w-72`). The one accepted exception is the WireGuard
    public key. The select and the text input of one page share one width (`fieldWidth`,
-   `lib/antd-styles.ts`), so that they line up. A unit is a fixed label beside the box (`Space.Compact` with
+   `lib/antd-styles.ts`), so that they line up. A select with a few short
+   fixed options (the role in Accounts) is as wide as its widest option in the
+   current language, the same in every row, so a row stays on one line more often
+   (`RoleSelect`: hidden copies of the labels size it). A unit is a fixed label beside the box (`Space.Compact` with
    `Space.Addon`), never part of the value.
 10. A field that depends on a switch stays visible and is disabled while the
    switch is off. Nothing appears or disappears with a switch.

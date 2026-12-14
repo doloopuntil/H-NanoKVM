@@ -749,7 +749,7 @@ const cz = {
           dataPartition: 'Datový oddíl',
           unavailable: 'Není k dispozici',
           noReadings: 'Zařízení nevrací žádná měření',
-          refresh: 'Aktualizuje se každou sekundu, dokud je tato stránka otevřená'
+          refresh: 'Tato stránka se aktualizuje každou sekundu'
         },
         sections: {
           time: 'Čas',

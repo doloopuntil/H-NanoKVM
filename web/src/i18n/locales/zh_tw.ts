@@ -714,7 +714,7 @@ const zh_tw = {
           dataPartition: '資料分區',
           unavailable: '無法使用',
           noReadings: '裝置未回傳讀數',
-          refresh: '此頁面開啟期間每秒更新一次'
+          refresh: '此頁面每秒更新一次'
         },
         sections: {
           time: '時間',

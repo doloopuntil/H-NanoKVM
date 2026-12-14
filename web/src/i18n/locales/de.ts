@@ -764,7 +764,7 @@ const de = {
           dataPartition: 'Datenpartition',
           unavailable: 'Nicht verfügbar',
           noReadings: 'Das Gerät liefert keine Messwerte',
-          refresh: 'Wird jede Sekunde aktualisiert, solange diese Seite geöffnet ist'
+          refresh: 'Diese Seite wird jede Sekunde aktualisiert'
         },
         sections: {
           time: 'Zeit',

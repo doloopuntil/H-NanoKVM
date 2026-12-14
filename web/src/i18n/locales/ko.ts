@@ -738,7 +738,7 @@ const ko = {
           dataPartition: '데이터 파티션',
           unavailable: '사용할 수 없음',
           noReadings: '장치가 측정값을 반환하지 않습니다',
-          refresh: '이 페이지가 열려 있는 동안 1초마다 업데이트됩니다'
+          refresh: '이 페이지는 1초마다 업데이트됩니다'
         },
         sections: {
           time: '시간',

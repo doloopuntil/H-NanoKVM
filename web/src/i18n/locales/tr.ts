@@ -750,7 +750,7 @@ const tr = {
           dataPartition: 'Veri bölümü',
           unavailable: 'Kullanılamıyor',
           noReadings: 'Cihaz okuma değeri döndürmüyor',
-          refresh: 'Bu sayfa açıkken her saniye güncellenir'
+          refresh: 'Bu sayfa her saniye güncellenir'
         },
         sections: {
           time: 'Saat',

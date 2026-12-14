@@ -745,7 +745,7 @@ const vi = {
           dataPartition: 'Phân vùng dữ liệu',
           unavailable: 'Không có sẵn',
           noReadings: 'Thiết bị không trả về số liệu',
-          refresh: 'Cập nhật mỗi giây khi trang này đang mở'
+          refresh: 'Trang này cập nhật mỗi giây'
         },
         sections: {
           time: 'Thời gian',

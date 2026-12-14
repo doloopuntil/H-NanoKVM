@@ -712,7 +712,7 @@ const zh = {
           dataPartition: '数据分区',
           unavailable: '不可用',
           noReadings: '设备未返回读数',
-          refresh: '此页面打开期间每秒更新一次'
+          refresh: '此页面每秒更新一次'
         },
         sections: {
           time: '时间',

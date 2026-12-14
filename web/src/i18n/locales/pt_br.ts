@@ -755,7 +755,7 @@ const pt_br = {
           dataPartition: 'Partição de dados',
           unavailable: 'Indisponível',
           noReadings: 'O dispositivo não está retornando leituras',
-          refresh: 'Atualizado a cada segundo enquanto esta página estiver aberta'
+          refresh: 'Esta página é atualizada a cada segundo'
         },
         sections: {
           time: 'Hora',

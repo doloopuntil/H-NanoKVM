@@ -763,7 +763,7 @@ const fr = {
           dataPartition: 'Partition de données',
           unavailable: 'Non disponible',
           noReadings: "L'appareil ne renvoie aucune mesure",
-          refresh: 'Mise à jour chaque seconde tant que cette page est ouverte'
+          refresh: 'Cette page est mise à jour chaque seconde'
         },
         sections: {
           time: 'Heure',

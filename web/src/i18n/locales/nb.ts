@@ -752,7 +752,7 @@ const nb = {
           dataPartition: 'Datapartisjon',
           unavailable: 'Ikke tilgjengelig',
           noReadings: 'Enheten returnerer ingen målinger',
-          refresh: 'Oppdateres hvert sekund mens denne siden er åpen'
+          refresh: 'Denne siden oppdateres hvert sekund'
         },
         sections: {
           time: 'Tid',

@@ -753,7 +753,7 @@ const id = {
           dataPartition: 'Partisi data',
           unavailable: 'Tidak tersedia',
           noReadings: 'Perangkat tidak mengembalikan pembacaan',
-          refresh: 'Diperbarui setiap detik selama halaman ini terbuka'
+          refresh: 'Halaman ini diperbarui setiap detik'
         },
         sections: {
           time: 'Waktu',

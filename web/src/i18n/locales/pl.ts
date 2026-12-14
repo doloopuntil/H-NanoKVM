@@ -755,7 +755,7 @@ const pl = {
           dataPartition: 'Partycja danych',
           unavailable: 'Niedostępne',
           noReadings: 'Urządzenie nie zwraca odczytów',
-          refresh: 'Odświeżane co sekundę, gdy ta strona jest otwarta'
+          refresh: 'Ta strona odświeża się co sekundę'
         },
         sections: {
           time: 'Czas',

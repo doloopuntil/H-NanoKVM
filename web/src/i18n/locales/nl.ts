@@ -762,7 +762,7 @@ const nl = {
           dataPartition: 'Datapartitie',
           unavailable: 'Niet beschikbaar',
           noReadings: 'Het apparaat geeft geen metingen terug',
-          refresh: 'Wordt elke seconde bijgewerkt zolang deze pagina open is'
+          refresh: 'Deze pagina wordt elke seconde bijgewerkt'
         },
         sections: {
           time: 'Tijd',

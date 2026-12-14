@@ -751,7 +751,7 @@ const da = {
           dataPartition: 'Datapartition',
           unavailable: 'Ikke tilgængelig',
           noReadings: 'Enheden leverer ingen målinger',
-          refresh: 'Opdateres hvert sekund, mens siden er åben'
+          refresh: 'Denne side opdateres hvert sekund'
         },
         sections: {
           time: 'Tid',
