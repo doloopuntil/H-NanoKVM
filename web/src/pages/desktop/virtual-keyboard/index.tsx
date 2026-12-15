@@ -22,6 +22,7 @@ import {
   keyboardControlPadOptions,
   keyboardOptions,
   modifierKeys,
+  russianKeyName,
   specialKeyMap
 } from './virtual-keys.ts';
 
@@ -159,6 +160,11 @@ export const VirtualKeyboard = () => {
       key.endsWith(`_${keyboardLanguage}`)
     ) {
       return getKeycode(key.slice(0, -(keyboardLanguage.length + 1)));
+    }
+
+    const russianKey = russianKeyName(key);
+    if (russianKey) {
+      return getKeycode(russianKey);
     }
 
     const specialKey = specialKeyMap.get(key);

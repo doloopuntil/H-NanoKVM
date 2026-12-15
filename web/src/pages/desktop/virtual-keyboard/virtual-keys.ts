@@ -486,6 +486,13 @@ export const keyboardArrowsOptions = {
   }
 };
 
+// A Russian key is named for the key it sits on: RusQ is KeyQ, RusBracketLeft is BracketLeft.
+export function russianKeyName(key: string): string | undefined {
+  const match = /^Rus([A-Za-z]+)$/.exec(key);
+  if (!match) return undefined;
+  return match[1].length === 1 ? `Key${match[1]}` : match[1];
+}
+
 // keys require special mapping
 export const specialKeyMap = new Map([
   ['{escape}', 'Escape'],
