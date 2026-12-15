@@ -22,7 +22,8 @@ HNANOKVM_SG2002_FIP_SDK_PATCH_FILES = \
 	$(BR2_EXTERNAL_SIPEED_LICHEERV_NANO_PATH)/boot/fsbl-sg200x/0004-gcc-maybe-uninitialized.patch \
 	$(BR2_EXTERNAL_SIPEED_LICHEERV_NANO_PATH)/boot/fsbl-sg200x/0005-ld-remove-gcc-optimization-option.patch
 HNANOKVM_SG2002_FIP_PATCH_FILES = \
-	$(BR2_EXTERNAL_HNANOKVM_PATH)/board/sg2002/fsbl-patches/fsbl-boot-guard.patch
+	$(BR2_EXTERNAL_HNANOKVM_PATH)/board/sg2002/fsbl-patches/fsbl-boot-guard.patch \
+	$(BR2_EXTERNAL_HNANOKVM_PATH)/board/sg2002/fsbl-patches/fsbl-cache-range-a0.patch
 
 define HNANOKVM_SG2002_FIP_APPLY_PATCHES
 	if [ ! -e $(@D)/.stamp_hnanokvm_patched ]; then \
